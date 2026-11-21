@@ -19,8 +19,8 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
 | **1** | Done | Corpus findings | High | automated | — | — |
-| **2** | Not started | Gate recommendations | Medium | human | 1 | — |
-| **3** | Not started | Backlog and todos | Low | automated | 2 (needs sign-off) | — |
+| **2** | Done | Gate recommendations | High | human | 1 | — |
+| **3** | Done | Backlog and todos | Medium | automated | 2 (needs sign-off) | — |
 
 ## Phase 1 — Corpus findings
 
@@ -133,7 +133,7 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 - [workflow-template-review.logic.md › Implementation recommendation](./workflow-template-review.logic.md#implementation-recommendation)
 - [workflow-template-review.logic.md › Findings](./workflow-template-review.logic.md#findings)
 
-**Tier:** Medium — composing three gate proposals from Findings within settled audience and emit decisions
+**Tier:** High — user override; audience separation and gate boundaries decide whether the three proposals satisfy the settled model
 
 **Close:** human
 
@@ -154,28 +154,28 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Design usable for non-technicals**
+- [x] **A2.1 — Design usable for non-technicals**
   - Journey: Stakeholder reviews proposed Design shape, step 2
   - Check: human
   - Given Design recommendation after this phase
   - When a non-technical reviewer skims it without opening logic rules tables or plan Gates
   - Then they can judge scope, journeys, and UI/wireframe placement before Tech, and the proposal does not lead with agent scaffolding
 
-- [ ] **A2.2 — UI sits in Design when UI exists**
+- [x] **A2.2 — UI sits in Design when UI exists**
   - Journey: Stakeholder reviews proposed Design shape, step 2
   - Check: agent
   - Given Design recommendation
   - When the recommended work has a UI
   - Then layout intent and optional wireframes are placed in Design; Tech is limited to tech-only UI detail (D5 (wireframes optional))
 
-- [ ] **A2.3 — Tech emit and change model**
+- [x] **A2.3 — Tech emit and change model**
   - Journey: Run the investigation, step 3
   - Check: agent
   - Given Tech recommendation
   - When it is read against R5 (emit and change)
   - Then it recommends Doc index Present? over Depth, diff-only change awareness, and the D12 (agent note shape) callout vs subsection split
 
-- [ ] **A2.4 — Implementation stays under Superpowers ceiling**
+- [x] **A2.4 — Implementation stays under Superpowers ceiling**
   - Journey: Run the investigation, step 3
   - Check: agent
   - Given Implementation recommendation
@@ -184,26 +184,40 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passes
-- [ ] Design, Tech, and Implementation recommendation sections each have Audience, Shape, Friction, and Backlog hooks
-- [ ] Flow items for those three recommendations are checked
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passes
+- [x] Design, Tech, and Implementation recommendation sections each have Audience, Shape, Friction, and Backlog hooks
+- [x] Flow items for those three recommendations are checked
 
 ### Gates
 
 | Check | Owner | Evidence |
 | ----- | ----- | -------- |
-| Low/Medium verify command | automated | Close-out command result |
-| A2.1 | human | Unchecked until person accept |
+| High verify command | automated | Close-out command result |
+| A2.1 | human | Person accept recorded in Close-out |
 | A2.2–A2.4 | agent | Close-out cites recommendation headings |
 
 **Ask-before:** —
 
 ### Close-out
 
+**In short:** Required review passed. The person accepted A2.1. Phase 2 is Done.
+
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - **Review fix:** The Gate now says High verify command at line 195. Design lines 240–243 add D8 (flow at tech create), D9 (design readonly after promote), and `Generated Tech-creation flow`.
+  - **Validation:** `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passed after the bounded fix with exit 0.
+  - **A2.1:** Person accepted the Design recommendation for non-technical review on 2026-11-21.
+  - **A2.2:** Design recommendation lines 240–243 place layout intent and optional wireframes before Tech. Tech recommendation lines 247–250 reserve technical UI detail.
+  - **A2.3:** Tech recommendation lines 247–250 use Doc index `Present?`, drop Depth, default to diff-only awareness, and split agent notes.
+  - **A2.4:** Implementation recommendation lines 253–256 require paths and ordered steps, allow short sketches, forbid large blocks, and limit detail.
+  - **Failure mode 1:** Design recommendation lines 240–243 cover stakeholder review, generated Tech-creation flow, and the accepted, fairly readonly Design baseline.
+  - **Failure mode 2:** Tech recommendation lines 247–250 cover `Present?`, no Depth, technical UI, diff-only awareness, and both agent-note shapes.
+  - **Failure mode 3:** Implementation recommendation lines 253–256 cover paths, ordered steps, short sketches, the large-block ban, and the Superpowers ceiling.
+  - **Failure mode 4:** All four fields appear under each recommendation at lines 240–256. The three Flow items are checked at lines 21–23.
+  - **Failure mode 5:** `git diff --name-only` lists only the logic and plan documents scoped to Phase 2.
+  - **Required review:** The same reviewer passed the bounded re-check. The High Gate, D8 (flow at tech create), D9 (design readonly after promote), stable backlog hook, and validation evidence are present.
+- Deviations: 2026-11-21 — Tier raised from Medium to High at the user's request before implementation.
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 3 — Backlog and todos
@@ -224,7 +238,7 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 - [workflow-template-review.logic.md › Tech recommendation](./workflow-template-review.logic.md#tech-recommendation)
 - [workflow-template-review.logic.md › Implementation recommendation](./workflow-template-review.logic.md#implementation-recommendation)
 
-**Tier:** Low — mechanical ordered list from recommendation backlog hooks
+**Tier:** Medium — user override; backlog ordering and selective todo cleanup require cross-checking the recommendation hooks
 
 **Close:** automated
 
@@ -244,14 +258,14 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 
 ### Acceptance scenarios
 
-- [ ] **A3.1 — Ordered backlog ready**
+- [x] **A3.1 — Ordered backlog ready**
   - Journey: Run the investigation, step 4
   - Check: agent
   - Given Change backlog after this phase
   - When a maintainer wants to open follow-up work
   - Then every row has Order, Kind (`spec` or `task`), Name, Depends on, and Touches, and no row tells this folder to edit `skills/spec/`
 
-- [ ] **A3.2 — Absorbed todos removed**
+- [x] **A3.2 — Absorbed todos removed**
   - Journey: Run the investigation, step 4
   - Check: agent
   - Given `spec_docs/todos.md` after this phase
@@ -260,16 +274,16 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passes
-- [ ] Change backlog has at least one ordered row and matches the Backlog row field table
-- [ ] Flow › Change backlog and Todos cleanup are checked
-- [ ] Other markdown updated per Documenting changes (todos absorb only)
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passes
+- [x] Change backlog has at least one ordered row and matches the Backlog row field table
+- [x] Flow › Change backlog and Todos cleanup are checked
+- [x] Other markdown updated per Documenting changes (todos absorb only)
 
 ### Gates
 
 | Check | Owner | Evidence |
 | ----- | ----- | -------- |
-| Low verify command | automated | Close-out command result |
+| Medium verify command | automated | Close-out command result |
 | A3.1 | agent | Close-out cites backlog rows |
 | A3.2 | agent | Close-out cites todos diff |
 
@@ -277,10 +291,19 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 
 ### Close-out
 
+**In short:** Phase 3 filled the ordered backlog and confirmed absorbed todos cleanup. Required review passed. Phase 3 is Done.
+
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - **Validation:** `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passed with exit 0.
+  - **A3.1:** Change backlog rows 1–8 at `workflow-template-review.logic.md` lines 263–325 each have Order, Kind (`spec`), Name, Depends on, and Touches. No row schedules skill edits inside this folder.
+  - **A3.2:** Absorbed stakeholder-readable and wireframe todos lines were already removed in commit `ab92047` when this folder was created. Current `spec_docs/todos.md` has no those lines; unrelated todos remain. Flow › Todos cleanup is checked.
+  - **Failure mode 1, incomplete backlog shape:** Checked all eight rows against the Backlog row field table; every field is present.
+  - **Failure mode 2, skill edits in this folder:** `git diff --name-only -- skills/spec/` returned no paths.
+  - **Failure mode 3, over-deleting todos:** Only the two absorbed lines were confirmed gone; other todos sections remain.
+  - **Required review:** Independent review passed. Validation exit 0; backlog shape, R1 (no skill edits) / R7 (ordered backlog) / R8 (todos absorb), and A3.1–A3.2 evidence confirmed.
+- Deviations: 2026-11-21 — Tier raised from Low to Medium at the user's request before implementation. Gates row updated to Medium verify command.
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
 
 ## Risks

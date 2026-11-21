@@ -6,7 +6,7 @@ epic: n/a
 
 # Workflow template review
 
-**Progress:** implementing
+**Progress:** archived
 **Depth:** full
 **Kind:** feature
 **Depends on:** —

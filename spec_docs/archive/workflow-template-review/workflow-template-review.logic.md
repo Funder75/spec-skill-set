@@ -18,12 +18,12 @@ Rules for **workflow-template-review**. [workflow-template-review.spec.md](./wor
 - [x] **Tech** — Logic emitted; contracts and UI marked not needed (`Progress: tech`).
 - [x] **Plan** — Phases for corpus, proposals, backlog, and todos cleanup (`Progress: plan`).
 - [x] **Corpus synthesis** — Cited findings written under Findings.
-- [ ] **Design recommendation** — Stakeholder Design shape under D4 (audience by gate), D5 (wireframes optional), D9 (design readonly after promote).
-- [ ] **Tech recommendation** — Less re-read, emit flags, agent notes, diff-only.
-- [ ] **Implementation recommendation** — AI-facing plan under D7 (plan code closeness).
-- [ ] **Change backlog** — Ordered follow-up specs/tasks; no skill edits here.
-- [ ] **Todos cleanup** — Absorbed lines removed from `spec_docs/todos.md`.
-- [ ] **Archive** — Folder moved when every phase is Done or Deferred.
+- [x] **Design recommendation** — Stakeholder Design shape under D4 (audience by gate), D5 (wireframes optional), D9 (design readonly after promote).
+- [x] **Tech recommendation** — Less re-read, emit flags, agent notes, diff-only.
+- [x] **Implementation recommendation** — AI-facing plan under D7 (plan code closeness).
+- [x] **Change backlog** — Ordered follow-up specs/tasks; no skill edits here.
+- [x] **Todos cleanup** — Absorbed lines removed from `spec_docs/todos.md`.
+- [x] **Archive** — Folder moved when every phase is Done or Deferred.
 
 ## Rules
 
@@ -237,19 +237,92 @@ Goes wrong when:
 
 ## Design recommendation
 
-*(Fill during phase 2.)*
+- **Audience:** Non-technical stakeholders lead this gate under D4 (audience by gate). They judge scope, journeys, UI intent, and visible workflow before Tech.
+- **Shape:** Provide a short stakeholder skim of scope and journeys. For UI work, include layout intent and optional wireframes under D5 (wireframes optional). When Tech is created, generate a small stakeholder-readable flow diagram or checklist under D8 (flow at tech create). After promotion, Design remains the accepted, fairly readonly baseline under D9 (design readonly after promote).
+- **Friction:** One document currently mixes stakeholder decisions with agent routing. UI intent also arrives at inconsistent gates, obscuring review and flow.
+- **Backlog hooks:** `Stakeholder-first Design gate`, `Optional Design wireframes`, and `Generated Tech-creation flow`.
 
 ## Tech recommendation
 
-*(Fill during phase 2.)*
+- **Audience:** Humans and agents share this gate under D4 (audience by gate). Stakeholders should not need it to understand the approved Design.
+- **Shape:** Hold technical decisions, constraints, and technical UI detail after Design. Show sibling emission with Doc index `Present?`; drop Depth under D10 (emit flags).
+- **Friction:** Re-reading repeated context hides changes. Default to diff-only awareness under D11 (diff only), preserving Design as the stable stakeholder view.
+- **Backlog hooks:** `Technical promotion contract`, `Diff-only Tech updates`, and `Tiered agent notes`. Brief notes use callouts; nested tables or fences use agent subsections.
 
 ## Implementation recommendation
 
-*(Fill during phase 2.)*
+- **Audience:** Agents are the primary readers under D4 (audience by gate). Humans can skim execution order and intended landing points.
+- **Shape:** Require land-in paths and ordered steps under D7 (plan code closeness). Allow short sketches, forbid large code blocks, and stay below Superpowers detail.
+- **Friction:** Repeated phase context increases re-reading, while code-heavy plans duplicate implementation and become stale before agents execute them.
+- **Backlog hooks:** `Code-close Implementation plan` and `Lean phase handoff`.
 
 ## Change backlog
 
-*(Fill during phase 3. Ordered rows per R7 (ordered backlog).)*
+**In short:** Ordered follow-up work from the gate recommendations. Rows are specs or tasks for later folders. This folder never edits `skills/spec`.
+
+### 1 — Stakeholder-first Design gate
+
+- **Order:** 1
+- **Kind:** spec
+- **Name:** Stakeholder-first Design gate
+- **Depends on:** —
+- **Touches:** `skills/spec/templates/spec.md`, `skills/spec/stages/create-spec.md`, `skills/spec/writing-style.md`
+
+### 2 — Optional Design wireframes
+
+- **Order:** 2
+- **Kind:** spec
+- **Name:** Optional Design wireframes
+- **Depends on:** Stakeholder-first Design gate
+- **Touches:** `skills/spec/templates/spec.md`, `skills/spec/stages/create-spec.md`, `skills/spec/templates/ui.md`
+
+### 3 — Technical promotion contract
+
+- **Order:** 3
+- **Kind:** spec
+- **Name:** Technical promotion contract
+- **Depends on:** Stakeholder-first Design gate
+- **Touches:** `skills/spec/stages/tech-specs.md`, `skills/spec/templates/spec.md`, Doc index Present? guidance
+
+### 4 — Generated Tech-creation flow
+
+- **Order:** 4
+- **Kind:** spec
+- **Name:** Generated Tech-creation flow
+- **Depends on:** Technical promotion contract
+- **Touches:** `skills/spec/stages/tech-specs.md`, Flow checklist generation
+
+### 5 — Diff-only Tech updates
+
+- **Order:** 5
+- **Kind:** spec
+- **Name:** Diff-only Tech updates
+- **Depends on:** Technical promotion contract
+- **Touches:** `skills/spec/stages/tech-specs.md`, `skills/spec/writing-style.md`
+
+### 6 — Tiered agent notes
+
+- **Order:** 6
+- **Kind:** spec
+- **Name:** Tiered agent notes
+- **Depends on:** Technical promotion contract
+- **Touches:** `skills/spec/templates/business-logic.md`, `skills/spec/templates/contracts.md`, `skills/spec/writing-style.md`
+
+### 7 — Code-close Implementation plan
+
+- **Order:** 7
+- **Kind:** spec
+- **Name:** Code-close Implementation plan
+- **Depends on:** Technical promotion contract
+- **Touches:** `skills/spec/templates/implementation-plan.md`, `skills/spec/stages/plan.md`
+
+### 8 — Lean phase handoff
+
+- **Order:** 8
+- **Kind:** spec
+- **Name:** Lean phase handoff
+- **Depends on:** Code-close Implementation plan
+- **Touches:** `skills/spec/stages/implement.md`, `skills/spec/templates/implementation-plan.md`
 
 ## Interactions with existing domain
 
