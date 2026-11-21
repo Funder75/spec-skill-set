@@ -72,7 +72,8 @@ Kind resolution at create: see [stages/create-spec.md](stages/create-spec.md) �
 | Role | Emitted filename |
 | ---- | ---------------- |
 | Design overview | `<slug>.spec.md` — lean Design stays free of Progress, Depth, Present?, and Doc index |
-| Folder gate | `<slug>.gate.md` — Kind, epic when applicable, Progress, Present? (`yes` / `folded → …` / `not needed` / `pending` for logic, contracts, UI); emit state lives on the gate (D1 (gate present)); created at Tech promote or when the gate first appears for a lean packet (D12 (gate filename)); no phase status; no Doc index on Design. Historical gates may still carry Depth (dual-read when Present? absent) |
+| Folder gate | `<slug>.gate.md` — Kind, epic when applicable, Progress (canonical folder gate; `/spec next` and stage detection read Progress, not Flow), Present? (`yes` / `folded → …` / `not needed` / `pending` for logic, contracts, UI), and `## Flow` (stakeholder glance; checkmarks mirror Progress only); emit state lives on the gate (D1 (gate present)); created at Tech promote or when the gate first appears for a lean packet (D12 (gate filename)); no phase status; no Doc index on Design. Historical gates may still carry Depth (dual-read when Present? absent) |
+
 | Epic overview | `<slug>.epic.md` |
 | Business rules | `<slug>.logic.md` |
 | Types / API / storage | `<slug>.contracts.md` |
@@ -138,11 +139,11 @@ First match. When `spec_docs/<slug>/<slug>.epic.md` exists, use the epic match b
 
 **Resolve Progress and sibling contract (R4 (infer design)) — after epic checks, before the Progress-value bullets:**
 
-1. If `<slug>.gate.md` exists → read `**Progress:**` from the gate. Do not read Progress from Design. If the gate has **Present?**, use Present? + Progress for new-work routing and do **not** use Depth as the sibling contract. If Present? is absent, dual-read `**Depth:**` when present (R6 (depth dual-read)).
+1. If `<slug>.gate.md` exists → read `**Progress:**` from the gate. Do not read Progress from Design. Do **not** read `## Flow` to choose the next offer (Flow is glance-only; Progress stays canonical). If the gate has **Present?**, use Present? + Progress for new-work routing and do **not** use Depth as the sibling contract. If Present? is absent, dual-read `**Depth:**` when present (R6 (depth dual-read)).
 2. Else if `<slug>.spec.md` has a `**Progress:**` line → **historical Progress-on-Design compatibility:** read Progress (and Depth when present) from Design. Do not invent a gate.
 3. Else if `<slug>.spec.md` exists and `<slug>.gate.md` does not → treat Progress as `design` (lean Design; gate not created yet). New work has no Depth; offer promote to tech specs (design-only). A lean packet already writes the gate at first Progress with Present? (R5 (lean packet)).
 
-Then match from that Progress value (Present? when present; else Depth when Present? absent):
+Then match from that Progress value (Present? when present; else Depth when Present? absent). `/spec next` uses this Progress resolution only — never Flow ticks:
 
 - `spec_docs/README.md` missing, and the user asked to create a spec → bootstrap in [stages/create-spec.md](stages/create-spec.md), then continue from the user's intent.
 - `spec_docs/README.md` missing, and the user asked to fill conventions → [stages/fill-conventions.md](stages/fill-conventions.md) direct entry (it copies the template). Do not ask the bootstrap opt-in again.

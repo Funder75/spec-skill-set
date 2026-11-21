@@ -209,7 +209,7 @@ Likely touched paths: `skills/spec/stages/tech-specs.md`, `skills/spec/templates
 
 **Slug:** generated-tech-creation-flow
 **Depends on:** S4 (promotion contract)
-**Status:** created
+**Status:** done
 
 - **What:** When creating tech docs, generate a small stakeholder-readable flow diagram or checklist.
 - **Why:** Non-technicals need a start-to-finish view of Design → Tech → Implementation without reading stage files.

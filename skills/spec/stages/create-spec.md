@@ -5,7 +5,7 @@ Write or resume lean `spec_docs/<slug>/<slug>.spec.md` (R1 (filename pattern), R
 **Packet paths (Approach A):**
 
 - **Design-only (default).** Write lean Design. Do not create tech siblings, a plan, or a gate in this action. Stages infer design while the gate is absent. Sibling emit is decided later at promote ([tech-specs.md](tech-specs.md)).
-- **Lean packet.** When all tech concerns fold or are `not needed` and a thin plan belongs in-session, write lean Design, the thin `<slug>.plan.md`, and `<slug>.gate.md` (`**Progress:** plan` plus Present? for logic / contracts / UI — and plan as appropriate) in the same session after one approval (R5 (lean packet), G3 (gate present)). MUST NOT write Depth on that gate.
+- **Lean packet.** When all tech concerns fold or are `not needed` and a thin plan belongs in-session, write lean Design, the thin `<slug>.plan.md`, and `<slug>.gate.md` (`**Progress:** plan`, `## Flow` with Tech **n/a**, plus Present? for logic / contracts / UI — and plan as appropriate) in the same session after one approval (R5 (lean packet), G3 (gate present)). MUST NOT write Depth on that gate.
 
 Do not rename existing bare siblings (R4 (no auto migrate)).
 
@@ -202,7 +202,8 @@ If a section is rejected, revise that section in chat and ask again. Do not crea
 Only after Chat design approval, or after the assumptions path recorded unsettled items. Create `spec_docs/<slug>/` and write lean `<slug>.spec.md` from [templates/spec.md](../templates/spec.md), filled to review-ready quality. Set `**Kind:**` to the settled value; when the folder is an epic child, also emit a plain `**Epic:**` body link. Do **not** write `**Depth:**`, `**Progress:**`, Present?, or a Doc index onto Design (R1 (no gate lines), R3 (no depth write), D5 (no depth on design)). Path is `spec_docs/<slug>/<slug>.spec.md` — never bare `spec.md` (G1 (slug prefix), R3 (new names only)). Feature and bugfix only.
 
 - **Design-only:** Do not write tech siblings, a plan, or `<slug>.gate.md` here (R2 (no pre-tech gate)). Stages infer design while the gate is absent.
-- **Lean packet:** Fill **Technical notes (folded)** when folding. Never emit `<slug>.logic.md`, `<slug>.contracts.md`, or `<slug>.ui.md`. After the spec file is ready, write the thin plan (below) and create `<slug>.gate.md` with Kind, epic when applicable, `**Progress:** plan`, and Present? folded / not needed for logic / contracts / UI (and plan Present? as appropriate). MUST NOT write Depth (R4 (gate present), R5 (lean packet)). A child of an epic skips the thin plan and gate in that turn; Design stays lean with no Progress / Depth / Present? lines (R10 (one child)).
+- **Lean packet:** Fill **Technical notes (folded)** when folding. Never emit `<slug>.logic.md`, `<slug>.contracts.md`, or `<slug>.ui.md`. After the spec file is ready, write the thin plan (below) and create `<slug>.gate.md` with Kind, epic when applicable, `**Progress:** plan`, `## Flow` above Present? (Tech as **n/a**, not a checkbox — R5 (na skipped tech)), and Present? folded / not needed for logic / contracts / UI (and plan Present? as appropriate). MUST NOT write Depth (R4 (gate present), R5 (lean packet)). A child of an epic skips the thin plan and gate in that turn; Design stays lean with no Progress / Depth / Present? lines (R10 (one child)).
+
 
 Follow [writing-style.md](../writing-style.md). Design text targets a non-technical primary reader (R8 (design reader)).
 
@@ -306,10 +307,26 @@ When the lean packet applies, after lean `<slug>.spec.md` is written (Technical 
 1. Start from the seed [templates/implementation-plan.md](../templates/implementation-plan.md) directly (R6 (template seeds stay)) — for a typical 1-phase lean plan this seed plus [design-quality.md](../design-quality.md) › Phase tier and Phase close is enough; opening the full [plan.md](plan.md) › What to write is only needed for a lean plan with more than one phase.
 2. Emit a thin `<slug>.plan.md` — typically **one** phase, filling the template's phase block (Goal, Covers, Read first, Deliverables, Acceptance scenarios, Done when, Gates). Prefer Tier **Low** unless a deciding factor clearly raises it (see [design-quality.md](../design-quality.md) › Phase tier). Set **Close** and **Gates** (see [design-quality.md](../design-quality.md) › Phase close); prefer **Close** `automated` unless a person must check the result. **Read first** points at **Technical notes** anchors (or the spec) as needed. Scenario Trace follows Kind: feature / missing Kind → `Journey: …` or `Journey: —`; **Kind: bugfix** → 1:1 **Trace** to a behaviour-list item, and at least one scenario marked **Regression: yes** (same rules as [plan.md](plan.md) › What to write).
 3. Walk [plan.md](plan.md) › Ready to implement, including the **Open questions** / **Blocks** scan, before moving on. A question may remain only if its **Blocks** line does not include phase 1.
-4. Write `<slug>.gate.md` with `**Kind:**` (settled), a plain epic body line when applicable, `**Progress:** plan`, and a **Present?** table for logic, contracts, and UI as `folded → …` or `not needed` (and plan Present? as appropriate — typically `yes` when the thin plan exists). MUST NOT write `**Depth:**` (R3 (no depth write), R4 (gate present), R5 (lean packet)). Do **not** write Progress, Depth, or Present? onto Design.
+4. Write `<slug>.gate.md` in the same write with `**Kind:**` (settled), a plain epic body line when applicable, `**Progress:** plan`, `## Flow` above Present? (R1 (emit on create), R4 (checklist shape), R5 (na skipped tech)), and a **Present?** table for logic, contracts, and UI as `folded → …` or `not needed` (and plan Present? as appropriate — typically `yes` when the thin plan exists). MUST NOT write `**Depth:**` (R3 (no depth write), R4 (gate present), R5 (lean packet)). Do **not** write Progress, Depth, Present?, or Flow onto Design. Lean gate Flow shape:
+
+```text
+## Flow
+
+Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stays canonical.
+
+- [x] **Design** — Scope accepted; Design stays the human baseline.
+- **n/a** **Tech** — No separate Tech promote (Present? folded / not needed).
+- [ ] **Plan** — Implementation plan written _(current)_.
+- [ ] **Implementing** — Phases in progress.
+- [ ] **Archive** — Folder moved when work is finished.
+
+## Present?
+```
+
 5. Run the plan stage's Linear hooks when write-back is allowed: Progress → Tracker Spec, and Tracker Phase create / update / cancel ([plan.md](plan.md) › Update / Tracker Phases). Do not invent a second sync path.
 
-**MUST NOT:** Emit tech sibling files for the lean packet. Embed the plan inside `<slug>.spec.md`. Create `<slug>.gate.md` on design-only before Tech promote (R2 (no pre-tech gate)). Write Depth under another name.
+**MUST NOT:** Emit tech sibling files for the lean packet. Embed the plan inside `<slug>.spec.md`. Create `<slug>.gate.md` on design-only before Tech promote (R2 (no pre-tech gate)). Write Depth under another name. Mark lean Tech Flow as checked or open (must be **n/a**).
+
 
 ### Link-back after Work item
 
@@ -344,7 +361,8 @@ After writing lean `<slug>.spec.md` (and the lean-packet plan + gate, when appli
 
 1. Contradictions between goals, non-goals, journeys (feature) or behaviour lists (bugfix), and decisions. `Kind` is set on Design. Design has no Progress, Depth, Present?, or Doc index lines.
 2. Scope leaks into **Non-goals** (or the reverse).
-3. Packet path settled. For lean packet (non-child): no tech sibling files; `<slug>.plan.md` exists; `<slug>.gate.md` exists with Kind, `**Progress:** plan`, and Present? (folded / not needed for tech roles; plan as appropriate); no Depth line on the gate; Design still has no Progress, Depth, or Present?. A lean-packet child of an epic instead has no `<child>.plan.md` and no gate, and stays inferred design. Each plan phase has **Close** (`automated` or `human`) in the overview and on the phase, and a **Gates** table.
+3. Packet path settled. For lean packet (non-child): no tech sibling files; `<slug>.plan.md` exists; `<slug>.gate.md` exists with Kind, `**Progress:** plan`, `## Flow` (Tech **n/a**; Plan current) above Present? (folded / not needed for tech roles; plan as appropriate); no Depth line on the gate; Design still has no Progress, Depth, Present?, or Flow. A lean-packet child of an epic instead has no `<child>.plan.md` and no gate, and stays inferred design. Each plan phase has **Close** (`automated` or `human`) in the overview and on the phase, and a **Gates** table.
+
 4. Design-only create did not write `<slug>.gate.md`.
 
 **Manual mechanical review (fallback only — when the script failed to run):**
@@ -368,7 +386,7 @@ Do not create branches, worktrees, or commits unless the user explicitly asks in
 
 **Lean packet:**
 
-- Thin `<slug>.plan.md` and `<slug>.gate.md` (`**Progress:** plan` + Present?; no Depth) were already written in this session. Do not embed the plan in `<slug>.spec.md`. Do not write Progress, Depth, or Present? onto Design.
+- Thin `<slug>.plan.md` and `<slug>.gate.md` (`**Progress:** plan` + Flow with Tech **n/a** + Present?; no Depth) were already written in this session. Do not embed the plan in `<slug>.spec.md`. Do not write Progress, Depth, Present?, or Flow onto Design.
 - Run Chalk wireframe › Offer once when the feature is UI-primary (skip copy-only lean packet with no layout fork).
 - **Simple lean packet** — single Low (or clearly Low) phase with **Close** `automated`: next offer is implement. Do not ask humans to re-read the plan as a second design gate. Mention that Design, plan, and gate exist; do not require a separate plan-review approval.
 - **Harder lean packet** — multi-phase, Tier above Low, or **Close** `human`: present the plan once for review, then next offer is implement.

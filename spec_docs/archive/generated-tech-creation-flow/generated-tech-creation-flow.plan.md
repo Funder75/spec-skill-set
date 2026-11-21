@@ -10,8 +10,8 @@ Two phases — emit and role copy first (work split items 1–2), then Progress 
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Emit Flow and role copy | Medium | automated | — | — |
-| **2** | Not started | Refresh Flow on Progress | Low | automated | 1 | — |
+| **1** | Done | Emit Flow and role copy | Medium | automated | — | — |
+| **2** | Done | Refresh Flow on Progress | Low | automated | 1 | — |
 
 ## Prerequisites
 
@@ -70,21 +70,21 @@ Two phases — emit and role copy first (work split items 1–2), then Progress 
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Tech promote gate has skimable Flow**
+- [x] **A1.1 — Tech promote gate has skimable Flow**
   - Journey: Stakeholder opens the gate after Tech promote, steps 1–3
   - Check: agent
   - Given Design accepted and Tech promote just wrote or updated the gate
   - When a stakeholder opens `<slug>.gate.md` and skims `## Flow`
   - Then Design is checked, Tech is open and marked current, later coarse steps are open, and the prose needs no stage-file reading
 
-- [ ] **A1.2 — Lean first gate includes Flow with Tech n/a**
+- [x] **A1.2 — Lean first gate includes Flow with Tech n/a**
   - Journey: Lean packet first creates the gate without a Tech promote, steps 1–2
   - Check: agent
   - Given a lean packet writes the gate at `Progress: plan` with Present? folded / not needed
   - When the gate first appears
   - Then `## Flow` exists above Present?, Design is checked, Tech uses the n/a marker (not checked, not open), and Plan is current
 
-- [ ] **A1.3 — Role copy names Flow as glance only**
+- [x] **A1.3 — Role copy names Flow as glance only**
   - Journey: —
   - Check: agent
   - Given SKILL gate role and README seed / live README after this phase
@@ -93,9 +93,9 @@ Two phases — emit and role copy first (work split items 1–2), then Progress 
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] Project docs / other markdown updated per Documenting changes (`SKILL.md` gate role, `spec-docs-readme.md`, live `spec_docs/README.md`)
-- [ ] Gate create paths in tech-specs and create-spec both require `## Flow` in the same write as the gate
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Project docs / other markdown updated per Documenting changes (`SKILL.md` gate role, `spec-docs-readme.md`, live `spec_docs/README.md`)
+- [x] Gate create paths in tech-specs and create-spec both require `## Flow` in the same write as the gate
 
 ### Gates
 
@@ -108,10 +108,10 @@ Two phases — emit and role copy first (work split items 1–2), then Progress 
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: **pass** — `/bin/sh skills/spec/scripts/validate spec_docs/generated-tech-creation-flow/` exit 0 (no findings). A1.1: `tech-specs.md` › Update folder gate body shape emits Flow with Design checked, Tech open _(current)_, later open above Present?. A1.2: `create-spec.md` lean-packet gate write emits Flow with Tech `**n/a**`, Plan _(current)_ above Present?. A1.3: SKILL Folder gate + `templates/spec-docs-readme.md` + live `spec_docs/README.md` name Flow as stakeholder glance; Progress canonical / drives next; Flow does not drive `/spec next`.
+- Deviations: —
+- Follow-ups: Phase 2 — refresh Flow when plan/implement/archive advance Progress.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Refresh Flow on Progress
@@ -150,21 +150,21 @@ Two phases — emit and role copy first (work split items 1–2), then Progress 
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Progress advance refreshes Flow in the same write**
+- [x] **A2.1 — Progress advance refreshes Flow in the same write**
   - Journey: Agent advances Progress and keeps Flow aligned, steps 1–2
   - Check: agent
   - Given a gate with Flow at `Progress: tech`
   - When plan promote sets `Progress: plan` on the gate
   - Then Flow checkmarks match `plan` (Design and Tech checked; Plan current; later open) in that same write
 
-- [ ] **A2.2 — `/spec next` still reads Progress, not Flow**
+- [x] **A2.2 — `/spec next` still reads Progress, not Flow**
   - Journey: Agent advances Progress and keeps Flow aligned, step 3
   - Check: agent
   - Given SKILL Stage detection after this phase
   - When an author runs `/spec next`
   - Then the offer is chosen from Progress (and Present?), and Flow is not a routing input
 
-- [ ] **A2.3 — Lean Tech n/a survives later Progress**
+- [x] **A2.3 — Lean Tech n/a survives later Progress**
   - Journey: Lean packet first creates the gate without a Tech promote, step 3
   - Check: agent
   - Given a lean gate whose Tech Flow row is n/a at `Progress: plan`
@@ -173,9 +173,9 @@ Two phases — emit and role copy first (work split items 1–2), then Progress 
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] Every plan / implement / archive Progress write on the gate also refreshes Flow
-- [ ] Stage detection still resolves next offer from Progress, not Flow
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Every plan / implement / archive Progress write on the gate also refreshes Flow
+- [x] Stage detection still resolves next offer from Progress, not Flow
 
 ### Gates
 
@@ -188,10 +188,10 @@ Two phases — emit and role copy first (work split items 1–2), then Progress 
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: **pass** — `/bin/sh skills/spec/scripts/validate spec_docs/generated-tech-creation-flow/` exit 0. A2.1: `plan.md` › Update folder Progress refreshes Flow in the same write (post-Tech: Design+Tech checked, Plan current). A2.2: `SKILL.md` › Stage detection — do not read Flow for next; `/spec next` uses Progress only. A2.3: `implement.md` first implementing + Archive Progress writes keep Tech **n/a** and refresh other rows.
+- Deviations: Also refreshed Flow on Progress writes in `tech-specs.md` › Update folder gate (R2 (refresh on progress) lands there; not listed in phase deliverables).
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
 
 ## Risks

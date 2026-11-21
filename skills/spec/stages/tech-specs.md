@@ -114,15 +114,26 @@ Do not rewrite Design for Progress, Depth, Present?, or Doc index (R3 (promote c
   - `**Kind:**` copied from Design (missing → `feature`)
   - plain epic body line when Design has one (omit otherwise)
   - `**Progress:** tech`
+  - `## Flow` checklist above Present? (same write — R1 (emit on create), R4 (checklist shape)): Design checked; Tech open _(current)_; Plan, Implementing, and Archive open
   - Present? table for logic, contracts, and UI from the settled proposal (tokens: `yes`, `folded → …`, `not needed`, `pending`)
   - MUST NOT write a `**Depth:**` line on a new gate
-- When the gate already exists, set `Progress: tech` only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `plan`, `implementing`, or `archived` keeps its Progress value even when this stage fills a late tech doc. Write or refresh the Present? table from the settled rows. Do not wipe Kind or epic. Do not add Depth to a gate that lacks it. Historical Depth on an older gate may remain (dual-read only) — do not strip it in this stage.
-- Gate body shape after promote (Present? on the gate; no phase status — D8 (gate only)):
+- When the gate already exists, set `Progress: tech` only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `plan`, `implementing`, or `archived` keeps its Progress value even when this stage fills a late tech doc. Write or refresh the Present? table from the settled rows. When this write sets or keeps Progress on the gate, refresh `## Flow` in the same write to mirror that Progress (R2 (refresh on progress)); when first adding Flow, use the Progress-mirrored shape above Present?. Do not wipe Kind or epic. Do not add Depth to a gate that lacks it. Historical Depth on an older gate may remain (dual-read only) — do not strip it in this stage.
+- Gate body shape after promote (Flow above Present? on the gate; no phase status — D8 (gate only)):
 
 ```text
 **Kind:** feature
 **Progress:** tech
 **Epic:** `spec_docs/…`   # when applicable
+
+## Flow
+
+Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stays canonical.
+
+- [x] **Design** — Scope accepted; Design stays the human baseline.
+- [ ] **Tech** — Technical docs and Present? settled _(current)_.
+- [ ] **Plan** — Implementation plan written.
+- [ ] **Implementing** — Phases in progress.
+- [ ] **Archive** — Folder moved when work is finished.
 
 ## Present?
 
@@ -132,6 +143,7 @@ Do not rewrite Design for Progress, Depth, Present?, or Doc index (R3 (promote c
 | contracts | folded → [Technical notes › Contracts](…) | … |
 | ui | not needed | … |
 ```
+
 
 - MUST NOT write `**Progress:**`, `**Depth:**`, Present?, or a Doc index back into Design.
 - Do **not** invent a gate for historical Progress-on-Design folders (Design already has Progress; corpus rewrite is out of scope). Stage detection and validate keep that compatibility path until a later migration.
