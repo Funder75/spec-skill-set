@@ -6,7 +6,7 @@ epic: n/a
 
 # Epic suggested-spec Status
 
-**Progress:** implementing
+**Progress:** archived
 **Depth:** lite
 **Kind:** bugfix
 **Depends on:** —

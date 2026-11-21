@@ -8,9 +8,8 @@ Once promoted to a spec - we should remove it entirely from here.
 
 - "Kind" should be part of the meta data of the markdown
 - Better collabotae tools
-- UI wireframes should be a more integrated part of epics and spec's
-- Spec and epic doc should be readable by stakeholders, ui designers and Product owners - it should be iterated by non techies before promoting.
 - Better mono repo support
+
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
 
