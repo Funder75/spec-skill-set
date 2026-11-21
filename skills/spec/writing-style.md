@@ -41,6 +41,13 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 - Epic suggested-spec seed versus child Design: keep the seed seed-sized — see R4 (epic seed size) and `templates/epic.md` Suggested specs. Do not paste full child journeys, behaviour lists, or plan-ready acceptance into the epic.
 - Per-template keep / merge / cite / drop maps live in the logic Section maps and in each template's author notes. Do not duplicate those maps here as a second doctrine.
 
+## Tech change awareness
+
+**In short:** The diff is the only default “what changed” surface for Tech. Do not invent a second pointer.
+
+- **Diff only (D1 (diff only)).** For Tech siblings and folded Technical notes, authors and agents MUST use the diff as the default change awareness. MUST NOT invent another lean “what changed” pointer beyond the diff by default (R3 (no second pointer)).
+- **No second surface.** Do not add a Changelog, History, or restated “what changed” note that duplicates the diff. Point readers at the diff instead.
+
 ## Examples
 
 Bad:

@@ -102,6 +102,14 @@ One fact, one home. A tech doc owns only its concern. Link to `<slug>.spec.md` f
 
 Do not add a decisions or open-questions section to a tech doc. Record those in `<slug>.spec.md`. Do not resolve a question by guessing. A **Priority** `high` question is one whose answer would change these docs.
 
+### Change awareness
+
+**In short:** After Tech exists, the diff is the default way to see what changed. Do not add a changelog surface.
+
+- **Diff default (R1 (diff default)).** When Tech siblings or folded Technical notes change, agents and humans MUST treat reading the diff as the default change awareness.
+- **No changelog (R2 (no changelog section)).** On emit or update, MUST NOT require or invent a Changelog, History, or “what changed” section on Tech siblings or in promote guidance.
+- **Scope (R4 (scope)).** This habit is for Tech inside the skill. It does not rewrite project Documenting changes outside Tech.
+
 ## Update folder gate
 
 Do not rewrite Design for Progress, Depth, Present?, or Doc index (R3 (promote creates gate), R5 (design readonly gate), R4 (gate present)). When Design already has a Doc index (historical folders), update Present? rows there: `Present?` is `yes` (and link the D1 name), `folded →` an anchor, `not needed`, or `pending`. Do **not** invent a Doc index or Present? on lean Design.

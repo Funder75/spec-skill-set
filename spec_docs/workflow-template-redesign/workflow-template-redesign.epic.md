@@ -229,6 +229,7 @@ Likely touched paths: `skills/spec/stages/tech-specs.md`, and whichever template
 
 **Slug:** diff-only-tech-updates
 **Depends on:** S4 (promotion contract)
+**Status:** done
 
 - **What:** Make reading the diff the default “what changed” habit for Tech updates.
 - **Why:** Change logs fight a lean workflow and encourage re-reading restated context.
