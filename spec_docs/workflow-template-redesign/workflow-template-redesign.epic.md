@@ -154,6 +154,7 @@ Likely touched paths: `skills/spec/templates/ui.md` (or removal), `skills/spec/t
 
 **Slug:** lean-template-structure
 **Depends on:** S2 (tech portfolio)
+**Status:** created
 
 - **What:** After audience and sibling portfolio are settled, restructure surviving Design / Tech / plan templates (and related writing-style + README seed guidance) so section order matches the primary reader and facts are not restated across layers.
 - **Why:** S1 and S2 change who owns content and which files exist; they do not systematically apply fold / cite-once / split to overlapping sections. Corpus still shows journeys vs UI depth, expected behaviour vs logic vs plan acceptance, and epic prose repeating children.
