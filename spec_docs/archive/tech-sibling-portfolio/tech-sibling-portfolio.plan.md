@@ -10,8 +10,8 @@ Two phases — emit bar and role copy first (work split item 1), then surviving 
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Portfolio emit and role copy | High | automated | — | — |
-| **2** | Not started | Tech-only templates | Medium | automated | 1 | — |
+| **1** | Done | Portfolio emit and role copy | High | automated | — | — |
+| **2** | Done | Tech-only templates | Medium | automated | 1 | — |
 
 ## Phase 1 — Portfolio emit and role copy
 
@@ -67,35 +67,35 @@ Restatement: Design layout intent / wires → fold-back defect
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Fates are nameable from tech-specs**
+- [x] **A1.1 — Fates are nameable from tech-specs**
   - Journey: Promote Tech without restating Design, step 1
   - Check: agent
   - Given `skills/spec/stages/tech-specs.md` after this phase
   - When a reviewer looks for portfolio guidance
   - Then they can name keep+slim for logic and contracts, UI keep-role + slim + fold-by-default, and Technical notes as fold home, without reading S3 (lean structure) or S4 (promotion contract)
 
-- [ ] **A1.2 — UI defaults to fold unless D5 (ui emit examples) is met**
+- [x] **A1.2 — UI defaults to fold unless D5 (ui emit examples) is met**
   - Journey: Promote Tech without restating Design, step 3
   - Check: agent
   - Given the UI sibling emit bar after this phase
   - When Design already holds visual intent and only paths or i18n/a11y would be added
   - Then promote guidance defaults UI to fold or `not needed`, and path-only or i18n/a11y-alone MUST NOT force emit
 
-- [ ] **A1.3 — Binding tables plus paths may emit UI**
+- [x] **A1.3 — Binding tables plus paths may emit UI**
   - Journey: Promote Tech without restating Design, step 3
   - Check: agent
   - Given D5 (ui emit examples) examples in tech-specs
   - When binding interaction or state tables plus component paths exceed Design screen depth
   - Then emit of tech-only `<slug>.ui.md` is allowed
 
-- [ ] **A1.4 — Restatement covers Design visuals**
+- [x] **A1.4 — Restatement covers Design visuals**
   - Journey: Promote Tech without restating Design, goes wrong
   - Check: agent
   - Given the restatement defect after this phase
   - When Tech would re-author Design layout intent or wires
   - Then that is a fold-back defect, and goals / journeys / non-goals coverage remains
 
-- [ ] **A1.5 — Role copy says UI is optional and tech-only**
+- [x] **A1.5 — Role copy says UI is optional and tech-only**
   - Journey: Review Tech as a human after Design, steps 2–3
   - Check: agent
   - Given SKILL / README / Technical notes role copy touched by this phase
@@ -104,9 +104,9 @@ Restatement: Design layout intent / wires → fold-back defect
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/tech-sibling-portfolio/` from repo root)
-- [ ] UI emit bar no longer uses “surface new or significantly changed” alone
-- [ ] Project docs / README seeds updated per Documenting changes where role copy changed
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/tech-sibling-portfolio/` from repo root)
+- [x] UI emit bar no longer uses “surface new or significantly changed” alone
+- [x] Project docs / README seeds updated per Documenting changes where role copy changed
 
 ### Gates
 
@@ -120,9 +120,15 @@ Restatement: Design layout intent / wires → fold-back defect
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - High verify: `/bin/sh skills/spec/scripts/validate spec_docs/tech-sibling-portfolio/` → exit 0
+  - **A1.1:** `skills/spec/stages/tech-specs.md` › Sibling emit bar — **Portfolio fates (v1):** logic keep+slim; contracts keep+slim; UI keep role + slim + fold-by-default; Technical notes fold home (nameable without S3 (lean structure) or S4 (promotion contract))
+  - **A1.2:** same file — UI emit row defaults fold/`not needed`; **Do not emit** bullets for surface-new-alone, path-only, and i18n/a11y-alone
+  - **A1.3:** same file — **Do emit** when binding interaction/state tables **plus** component paths exceed Design screen depth (tech-only `ui.md`)
+  - **A1.4:** same file — Restatement defect keeps goals/journeys/non-goals and adds Design layout intent/wires as fold-back; Writing section cites layout intent and wires
+  - **A1.5:** `skills/spec/SKILL.md` UI role-map row “optional, tech-only” (D1 (ui slim fold)); `spec_docs/README.md` + `skills/spec/templates/spec-docs-readme.md` UI path/Technical specs wording; `skills/spec/templates/spec.md` Technical notes fold-home + no peer Design-pass implication. No Present?/Depth inventing (S4 (promotion contract) out of scope)
+- Deviations: —
+- Follow-ups: Phase 2 still owns `templates/ui.md`, `templates/business-logic.md`, `templates/contracts.md` slim/tech-only seeds (R2 (tech-only ui), R6 (logic slim notes), R7 (contracts slim notes))
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Tech-only templates
@@ -173,21 +179,21 @@ logic/contracts: same jobs; author notes forbid Design restatement
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — UI seed is tech-only**
+- [x] **A2.1 — UI seed is tech-only**
   - Journey: Review Tech as a human after Design, step 1
   - Check: agent
   - Given `skills/spec/templates/ui.md` after this phase
   - When a reviewer opens the seed
   - Then it holds implementable UI detail and does not lead with journey tables, Design layout prose, or wireframe blocks
 
-- [ ] **A2.2 — Rare emit cites Design for visuals**
+- [x] **A2.2 — Rare emit cites Design for visuals**
   - Journey: Promote Tech without restating Design, step 4
   - Check: agent
   - Given the rewritten UI seed
   - When `<slug>.ui.md` is emitted
   - Then the seed instructs citing Design or a Design-owned companion for layout and wires
 
-- [ ] **A2.3 — Logic and contracts slim notes**
+- [x] **A2.3 — Logic and contracts slim notes**
   - Journey: Promote Tech without restating Design, step 2
   - Check: agent
   - Given `templates/business-logic.md` and `templates/contracts.md` after this phase
@@ -196,9 +202,9 @@ logic/contracts: same jobs; author notes forbid Design restatement
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/tech-sibling-portfolio/` from repo root)
-- [ ] UI seed no longer requires Journey steps covered or Wireframe as Design restatement
-- [ ] Logic and contracts seeds still describe rules/workflows and types/commands/storage
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/tech-sibling-portfolio/` from repo root)
+- [x] UI seed no longer requires Journey steps covered or Wireframe as Design restatement
+- [x] Logic and contracts seeds still describe rules/workflows and types/commands/storage
 
 ### Gates
 
@@ -212,8 +218,12 @@ logic/contracts: same jobs; author notes forbid Design restatement
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
+  - Medium verify: `/bin/sh skills/spec/scripts/validate spec_docs/tech-sibling-portfolio/` → exit 0
+  - **A2.1:** `skills/spec/templates/ui.md` — no Journey steps covered, Layout, or Wireframe sections; leads with implementable IA / Interactions / States / Copy / a11y
+  - **A2.2:** same seed — top author note + **Design reference** cite Design or companion for layout and wires; body says do not restate Design-owned layout or wireframes
+  - **A2.3:** `skills/spec/templates/business-logic.md` and `contracts.md` author notes MUST NOT restate Design goals/journeys/non-goals/layout intent/wires; jobs remain rules/workflows/states and types/commands/storage; contracts forbids absorbing UI tech detail. Role-map UI land-in preserved in `skills/spec/SKILL.md`
+- Deviations: —
+- Follow-ups: —
 - Blocked:
 - Ran while awaiting: —
 

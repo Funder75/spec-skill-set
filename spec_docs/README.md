@@ -12,7 +12,7 @@ For a short first-read overview (folder role, write loop, tips), see the [projec
 | `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line and no Depth line. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
 | `<slug>/<slug>.logic.md` | Rules, workflows, state transitions (when needed) |
 | `<slug>/<slug>.contracts.md` | Types, API contracts, state ownership, storage (when needed) |
-| `<slug>/<slug>.ui.md` | Layout, interaction, states, copy (when needed) |
+| `<slug>/<slug>.ui.md` | Optional tech-only UI sibling (components, binding interactions/states, i18n, a11y). Fold into Technical notes by default; emit only when the promote emit bar is met |
 | `<slug>/<slug>.plan.md` | Phases and the only phase status. Always emitted; for lite, written in the same create session as a thin 1-phase plan |
 | `<slug>/<slug>.wire.html` | Optional Chalk wireframe (advisory). Offered once at create for UI-primary features. Styles via pinned chalk-css CDN |
 | `<slug>/<slug>.data.md` | Legacy data doc (same as contracts) after a hand rename of bare `data.md` |
@@ -37,7 +37,7 @@ Not sure a folder is needed? `/spec explore` is read-only: no-spec / Depth+slug 
 Full path:
 
 1. **Spec design** — lean `<slug>.spec.md` only (no gate yet; stages infer design). Iterate here.
-2. **Technical specs** — `<slug>.logic.md`, `<slug>.contracts.md`, and `<slug>.ui.md` when that concern needs its own file. Older folders may still have bare `data.md` until a person renames; after rename it is `<slug>.data.md` (same doc as contracts). Otherwise the notes stay in `<slug>.spec.md` under **Technical notes**. First Tech promote creates `<slug>.gate.md` with `Progress: tech`.
+2. **Technical specs** — `<slug>.logic.md` and `<slug>.contracts.md` when that concern meets the emit bar. `<slug>.ui.md` is optional and tech-only: default is fold into **Technical notes** or `not needed`; emit only when binding tables plus component paths exceed Design screen depth. Older folders may still have bare `data.md` until a person renames; after rename it is `<slug>.data.md` (same doc as contracts). Otherwise the notes stay in `<slug>.spec.md` under **Technical notes**. First Tech promote creates `<slug>.gate.md` with `Progress: tech`.
 3. **Implementation plan** — `<slug>.plan.md`: phases, Done when, phase status, and **Close** (`automated` or `human`) (gate `Progress: plan`).
 4. **Implement** one phase at a time (gate `Progress: implementing`). When the work is done, move the folder to `archive/` (gate `Progress: archived`).
 

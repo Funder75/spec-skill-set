@@ -84,7 +84,7 @@ Kind resolution at create: see [stages/create-spec.md](stages/create-spec.md) �
 | Epic overview | `<slug>.epic.md` |
 | Business rules | `<slug>.logic.md` |
 | Types / API / storage | `<slug>.contracts.md` |
-| UI | `<slug>.ui.md` |
+| UI (optional, tech-only) | `<slug>.ui.md` — emit only when the UI sibling emit bar is met; otherwise fold into **Technical notes** or `not needed` |
 | Implementation plan | `<slug>.plan.md` |
 | Legacy data (same doc as contracts) | `<slug>.data.md` — only when that folder already used `data.md` and a person renamed it |
 
@@ -98,7 +98,7 @@ Templates are a starting shape. When promoting to tech specs, skip a section tha
 
 Tables (binding): a cell holds a name, ID, status, value, or path, in about 10 words. Anything longer goes in a per-item list. Goals, decisions, open questions, work split, glossary, acceptance scenarios, risks, and external contracts are lists, not tables.
 
-Tech docs (emitted): `<slug>.logic.md`, `<slug>.contracts.md`, `<slug>.ui.md`. An older folder may still have bare `data.md` until a person renames; do not rename it as a side effect. After a hand rename that sibling is `<slug>.data.md` (same doc as contracts).
+Tech docs (when emitted): `<slug>.logic.md`, `<slug>.contracts.md`, and optionally `<slug>.ui.md` (tech-only; fold-by-default — see [stages/tech-specs.md](stages/tech-specs.md) › Sibling emit bar). An older folder may still have bare `data.md` until a person renames; do not rename it as a side effect. After a hand rename that sibling is `<slug>.data.md` (same doc as contracts).
 
 IDs: `G` goals, `R` rules, `A<phase>.<n>` acceptance scenarios, `D` decisions, `Q` open questions, and `S` suggested specs in `<slug>.epic.md`. Define and cite `G`, `R`, `D`, `Q`, and `S` as `G1 (short name)`: a 2–4 word lowercase name in parentheses. Every citation uses the full form; a bare `G1` or `S3` is a defect. Never reuse a number. Renaming updates every citation in the folder. `A2.1` keeps its form. Decisions and open questions live in `<slug>.spec.md`, as lists with no index table. A long **Open questions** list at design is normal. Set **Priority** to `high` when the answer would change later specs, the plan, or other goals; otherwise `—`. Elsewhere, `> **Open:** Q1 (short name)` points at an item there. Suggested specs are sections in the epic, not rows in a dependency table.
 

@@ -1,16 +1,16 @@
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
 
-<!-- Seed basename ui.md stays on disk (R6). Emitted filename is {{feature-slug}}.ui.md. Write this after reading each module in {{feature-slug}}.spec.md Touched paths. Each surface and screen state names the component file it is expected to change, and the existing component when there is one. Follow the patterns already in those files. Interactions and states are binding; paths and wireframes are advisory. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
+<!-- Seed basename ui.md stays on disk (R6). Emitted filename is {{feature-slug}}.ui.md. Emit only when the UI sibling emit bar is met (binding interaction/state tables plus component paths beyond Design screen depth); otherwise fold into Technical notes or mark not needed. Write this after reading each module in {{feature-slug}}.spec.md Touched paths. This sibling is tech-only: components, routes or IA, binding interactions and states, i18n keys, implementable a11y. Cite Design (or a Design-owned companion such as ./{{feature-slug}}.wire.html) for layout intent and wires — do not re-author them here. Do not restate journey tables or Design-owned layout prose. Each surface names the component file it is expected to change, and the existing component when there is one. Follow the patterns already in those files. Interactions and states are binding; paths are advisory. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
 
 # {{Feature title}} — UI
 
-> Created because: {{one line}}
+> Created because: {{one line — implementable UI detail beyond Design screen depth}}
 
-Layout and interaction for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md) owns scope, journeys, and decisions; cite them in full form (`see D3 (short name)`).
+Implementable UI for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md) owns scope, journeys, layout intent, and wires; cite them in full form (`see D3 (short name)`). Do not restate Design-owned layout or wireframes here.
 
 Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this file. Do not guess component props.
 
-**Design reference:** {{`./feature-slug.wire.html` (Chalk, advisory), Figma link, screenshot path, or "none"}}
+**Design reference:** {{`./feature-slug.wire.html` (Chalk, advisory), Figma link, screenshot path, or "none" — cite for layout and wires; do not paste Design layout prose or wire markup into this file}}
 
 ## TL;DR
 
@@ -18,23 +18,15 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 
 - {{…}}
 
-## Journey steps covered
-
-<!-- required when <slug>.spec.md has user journeys. Every journey step that touches a screen appears once. -->
-
-| Journey | Step | Surface | State |
-| ------- | ---- | ------- | ----- |
-| {{journey title}} | {{n}} | {{surface}} | {{state, or —}} |
-
 ## Principles
 
-<!-- include when: a constraint is specific to this feature. Do not restate general UI rules. -->
+<!-- include when: a constraint is specific to this feature's implementable UI. Do not restate general UI rules or Design layout intent. -->
 
 - {{…}}
 
 ## Information architecture
 
-<!-- required -->
+<!-- include when: routes or locations go beyond what Design screen depth already stated. -->
 
 | Surface | Route / location | Route name | Auth | Iframe | Change |
 | ------- | ---------------- | ---------- | ---- | ------ | ------ |
@@ -42,19 +34,15 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 
 ## {{Surface}}
 
-<!-- required. Repeat this section per surface. -->
+<!-- required. Repeat this section per surface that needs implementable detail beyond Design. -->
 
 **Location / opens from:** {{…}}
 
 **Component:** `{{path}}` — {{extend `ExistingComponent`, or new because: one-line reason}}
 
-### Layout
-
-{{structure}}
-
 ### Interactions
 
-<!-- Binding. -->
+<!-- Binding. Detail beyond Design screen depth. -->
 
 | Action | Control | Result |
 | ------ | ------- | ------ |
@@ -72,19 +60,11 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 
 ### Copy
 
-<!-- include when: the surface has user-facing strings -->
+<!-- include when: the surface has user-facing strings / i18n keys to land -->
 
 | String | i18n key |
 | ------ | -------- |
 | {{exact copy}} | {{key, or —}} |
-
-### Wireframe
-
-<!-- include when: the layout is easier to show than to describe. Advisory. Prefer `./{{feature-slug}}.wire.html` when that file exists — point at Design reference instead of pasting markup. Use an ASCII block only when there is no .wire.html. -->
-
-```
-{{rough layout, or omit this fenced block and write: See Design reference.}}
-```
 
 ### Components to reuse
 
@@ -96,12 +76,12 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 
 ## Accessibility
 
-<!-- include when: focus, labels, or reduced motion need more than the Accessibility line in <slug>.spec.md Constraints -->
+<!-- include when: focus, labels, or reduced motion need implementable detail beyond Design Constraints -->
 
 - {{…}}
 
 ## Responsive
 
-<!-- include when: a breakpoint or a mobile deferral changes the layout -->
+<!-- include when: a breakpoint or mobile deferral changes implementable behaviour beyond Design -->
 
 - {{…}}

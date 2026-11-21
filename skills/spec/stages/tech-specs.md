@@ -19,13 +19,22 @@ Read `<slug>.spec.md`. Then read each module in **Touched paths** — enough to 
 
 Emit `<slug>.logic.md`, `<slug>.contracts.md`, or `<slug>.ui.md` **only** when the default bar below is met, unless **Project conventions** override. Otherwise fold or mark `not needed`. Do not pressure the user into three tech files.
 
+**Portfolio fates (v1):** logic — keep + slim; contracts — keep + slim; UI — keep the role + slim template + fold-by-default emit; **Technical notes** — keep as fold home (especially default UI). No merge or drop of a role in v1 beyond UI’s default fold path.
+
 | Sibling | Emit when (default bar) |
 | ------- | ----------------------- |
 | `<slug>.logic.md` | About three or more distinct rules, a multi-step workflow, or non-obvious state transitions |
 | `<slug>.contracts.md` | Types, API, or persistence change beyond what `<slug>.spec.md` already states |
-| `<slug>.ui.md` | A surface is new or significantly changed |
+| `<slug>.ui.md` | Binding interaction or state tables **plus** component paths that exceed Design screen depth (rare; default is fold / `not needed`) |
 
-**Restatement defect (R10 (restatement defect)):** A sibling whose body mostly restates goals, journeys, or non-goals is a defect — fold it back into **Technical notes** or drop it. Do not leave that file.
+**UI emit examples (do / do-not):**
+
+- **Do emit** when binding interaction or state tables **plus** component paths exceed what Design screen depth already stated — tech-only detail (components, routes or IA, binding states, i18n keys, implementable a11y). Cite Design or `./<slug>.wire.html` for layout and wires; do not re-author them.
+- **Do not emit** only because a surface is new or significantly changed when Design already holds the visual intent — fold or `not needed`.
+- **Do not emit** for path-only naming of a new or changed component — fold or `not needed`.
+- **Do not emit** for i18n keys or implementable a11y alone — fold into **Technical notes**.
+
+**Restatement defect (R10 (restatement defect)):** A sibling whose body mostly restates goals, journeys, or non-goals is a defect — fold it back into **Technical notes** or drop it. Re-authoring Design layout intent or wires in Tech is the same fold-back defect. Do not leave that file.
 
 Each emitted sibling MUST open with `> Created because: …` naming the bar row it met (R9).
 
@@ -55,8 +64,7 @@ A tech doc is specific enough to implement from. Length follows the feature.
 - Each workflow step and error case names the function that handles it, when that function exists or is about to be added.
 - Types and components follow the patterns already in those files. Add a short code sketch where the shape would otherwise be ambiguous.
 - Field tables and rules are binding. Paths and sketches are advisory; a phase that departs records it in **Close-out**.
-- `<slug>.ui.md` covers every journey step in `<slug>.spec.md` that touches a screen.
-- When emitting `<slug>.ui.md`, if `spec_docs/<slug>/<slug>.wire.html` exists, set **Design reference** to `` `./<slug>.wire.html` (Chalk, advisory) ``. Prefer that over an ASCII **Wireframe** block. Do not create or re-offer a wireframe at promote — create-spec owns that offer.
+- When emitting `<slug>.ui.md`, keep it tech-only: components, routes or IA, binding interactions and states, i18n keys, implementable a11y. Link to Design for journeys, layout intent, and wires — do not restate them. If `spec_docs/<slug>/<slug>.wire.html` exists, cite `` `./<slug>.wire.html` (Chalk, advisory) `` as a Design-owned reference. Do not create or re-offer a wireframe at promote — create-spec owns that offer.
 - When reading the code shows a behaviour `<slug>.spec.md` did not decide, add a **Q** item to `<slug>.spec.md` and point at it with `> **Open:** Q1 (short name)`. Do not fill the gap in the tech doc.
 
 Do not add a feature `README.md`. `<slug>.spec.md` is the overview.
@@ -65,7 +73,7 @@ Do not add a feature `README.md`. `<slug>.spec.md` is the overview.
 
 Follow [writing-style.md](../writing-style.md) and the table rule in `SKILL.md`. Start from [templates/](../templates/). They are guidelines, not a required outline. Skip a section that this feature does not need. Replace a section when another shape is clearer. Keep the binding facts (rules, contracts). Match the spec's scope, glossary, and non-goals. Open each doc with its TL;DR. Replace every `{{…}}` placeholder. Strip every HTML comment. Open with `> Created because: …` naming the sibling emit bar met (R9 (sibling emit bar)).
 
-One fact, one home. A tech doc owns only its concern. Link to `<slug>.spec.md` for scope, non-goals, glossary, journeys, touched paths, and the work split. Do not restate them — restatement is a fold-back defect (R10 (restatement defect)). Number rules `R1 (short name)`… and write them with MUST, MUST NOT, and SHOULD.
+One fact, one home. A tech doc owns only its concern. Link to `<slug>.spec.md` for scope, non-goals, glossary, journeys, layout intent, wires, touched paths, and the work split. Do not restate them — restatement is a fold-back defect (R10 (restatement defect)). Number rules `R1 (short name)`… and write them with MUST, MUST NOT, and SHOULD.
 
 Do not add a decisions or open-questions section to a tech doc. Record those in `<slug>.spec.md`. Do not resolve a question by guessing. A **Priority** `high` question is one whose answer would change these docs.
 

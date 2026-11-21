@@ -126,7 +126,7 @@ Likely touched paths: `skills/spec/templates/spec.md`, `skills/spec/stages/creat
 
 **Slug:** tech-sibling-portfolio
 **Depends on:** S1 (stakeholder design)
-**Status:** created
+**Status:** done
 
 - **What:** Inventory `logic`, `contracts`, `ui`, and folded Technical notes; keep, slim, merge, or drop each so Tech supports stakeholder Design without restating it.
 - **Why:** Promote-time Present? alone does not fix sibling *content*. Today’s `ui.md` especially mixes Design-owned layout/wires with implementable UI detail and may not earn a file after S1.
