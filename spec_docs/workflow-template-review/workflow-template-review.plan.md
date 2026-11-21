@@ -18,7 +18,7 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Corpus findings | Medium | automated | — | — |
+| **1** | Done | Corpus findings | High | automated | — | — |
 | **2** | Not started | Gate recommendations | Medium | human | 1 | — |
 | **3** | Not started | Backlog and todos | Low | automated | 2 (needs sign-off) | — |
 
@@ -38,7 +38,7 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 - [workflow-template-review.logic.md › Interactions with existing domain](./workflow-template-review.logic.md#interactions-with-existing-domain)
 - [workflow-template-review.logic.md › Flow](./workflow-template-review.logic.md#flow)
 
-**Tier:** Medium — local judgment on what counts as a finding within a fixed citation shape
+**Tier:** High — user override; corpus-wide evidence quality and cross-source synthesis decide whether each finding is defensible
 
 **Close:** automated
 
@@ -58,21 +58,21 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Findings cite paths**
+- [x] **A1.1 — Findings cite paths**
   - Journey: Run the investigation, step 2
   - Check: agent
   - Given Findings after this phase
   - When a reviewer opens each Finding
   - Then every Finding has Evidence with a concrete path or the literal `unavailable`, and Patterns cover redundancy, flow, audience, and ui-timing at least once each
 
-- [ ] **A1.2 — Prior skill work named**
+- [x] **A1.2 — Prior skill work named**
   - Journey: Run the investigation, step 2
   - Check: agent
   - Given Findings that imply template or stage changes already touched by prior skill work
   - When those Findings are read
   - Then `reduce-spec-bloat` and/or `fewer-human-stops` are named where a recommendation would otherwise repeat them without saying what is still missing
 
-- [ ] **A1.3 — No skill edits**
+- [x] **A1.3 — No skill edits**
   - Journey: —
   - Check: automated
   - Given the working tree for this phase
@@ -81,15 +81,15 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passes
-- [ ] Findings section is non-empty and matches the Finding field table
-- [ ] Flow › Corpus synthesis is checked
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passes
+- [x] Findings section is non-empty and matches the Finding field table
+- [x] Flow › Corpus synthesis is checked
 
 ### Gates
 
 | Check | Owner | Evidence |
 | ----- | ----- | -------- |
-| Low/Medium verify command | automated | Close-out command result |
+| High verify command | automated | Close-out command result |
 | A1.1 | agent | Close-out cites Finding Evidence lines |
 | A1.2 | agent | Close-out cites archive name lines |
 | A1.3 | automated | Close-out: no `skills/spec/` in diff |
@@ -99,9 +99,19 @@ Phases for [workflow-template-review.spec.md](./workflow-template-review.spec.md
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - `/bin/sh skills/spec/scripts/validate spec_docs/workflow-template-review/` passed on attempt 1 with exit 0.
+  - A1.1 passed. Finding Evidence is at `workflow-template-review.logic.md` lines 184–189, 197–204, 212–218, and 226–234. Pattern lines 183, 196, 211, and 225 cover redundancy, flow, audience, and ui-timing.
+  - A1.2 passed. Archive paths are named at `workflow-template-review.logic.md` lines 198–199. The remaining gap is stated after both archive names at line 205.
+  - A1.3 passed. `git diff --name-only -- skills/spec/` returned no paths.
+  - Failure mode 1, missing or invented Evidence and pattern gaps: checked every cited path while reading the corpus; all paths were readable, and all four required patterns are present.
+  - Failure mode 2, repeating prior work: checked the flow finding against `reduce-spec-bloat` and `fewer-human-stops`; it names both and isolates the remaining gap.
+  - Failure mode 3, skill modification: checked the scoped git diff; no file under `skills/spec/` changed.
+  - Failure mode 4, unreadable external corpus: all four external roots were readable, so no `unavailable` Evidence was required.
+  - Failure mode 5, incomplete shape or Flow: each finding has Title, Pattern, Evidence, Implication, and Related. Flow › Corpus synthesis is checked.
+  - Required phase review passed. It reran validation with exit 0 and confirmed A1.1–A1.3 evidence.
+- Deviations: 2026-11-21 — Tier raised from Medium to High at the user's request before implementation.
+- Follow-ups: Phase 2 and Phase 3 remain Not started; this unit added findings only.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Gate recommendations

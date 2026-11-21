@@ -17,7 +17,7 @@ Rules for **workflow-template-review**. [workflow-template-review.spec.md](./wor
 - [x] **Design** — Scope, goals, and decisions accepted (`Progress: design` → tech).
 - [x] **Tech** — Logic emitted; contracts and UI marked not needed (`Progress: tech`).
 - [x] **Plan** — Phases for corpus, proposals, backlog, and todos cleanup (`Progress: plan`).
-- [ ] **Corpus synthesis** — Cited findings written under Findings.
+- [x] **Corpus synthesis** — Cited findings written under Findings.
 - [ ] **Design recommendation** — Stakeholder Design shape under D4 (audience by gate), D5 (wireframes optional), D9 (design readonly after promote).
 - [ ] **Tech recommendation** — Less re-read, emit flags, agent notes, diff-only.
 - [ ] **Implementation recommendation** — AI-facing plan under D7 (plan code closeness).
@@ -175,7 +175,65 @@ Goes wrong when:
 
 ## Findings
 
-*(Fill during phase 1.)*
+**In short:** The corpus shows four backlog-worthy gaps. Process copies drift, phase packets stay heavy, audiences share one surface, and UI detail lands at inconsistent gates.
+
+### Copied process guides drift
+
+- **Title:** Copied process guides drift
+- **Pattern:** redundancy
+- **Evidence:**
+  - `skills/spec/templates/spec-docs-readme.md`
+  - `/Users/dan/Documents/smart-home/spec_docs/README.md`
+  - `/Users/dan/Documents/combat-system-app/spec_docs/README.md`
+  - `/Users/dafc/Work/enity/services/ems-frontend/spec_docs/README.md`
+  - `/Users/dafc/Work/enity/services/lumen/spec_docs/README.md`
+- **Implication:** Project copies repeat the workflow and status vocabulary, then age separately. Backlog work should reduce copied process text or make drift visible.
+- **Related:** G8 (corpus backlog)
+
+### Phase packets still repeat context
+
+- **Title:** Phase packets still repeat context
+- **Pattern:** flow
+- **Evidence:**
+  - `spec_docs/archive/reduce-spec-bloat/reduce-spec-bloat.spec.md`
+  - `spec_docs/archive/fewer-human-stops/fewer-human-stops.epic.md`
+  - `skills/spec/templates/implementation-plan.md`
+  - `skills/spec/stages/implement.md`
+  - `/Users/dan/Documents/smart-home/spec_docs/tv-return-home/tv-return-home.plan.md`
+  - `/Users/dan/Documents/combat-system-app/spec_docs/archive/timeline-redo/timeline-redo.plan.md`
+  - `/Users/dafc/Work/enity/services/ems-frontend/spec_docs/archive/iframe-browser-title/iframe-browser-title.plan.md`
+- **Implication:** `reduce-spec-bloat` shortened Lite review, and `fewer-human-stops` improved waiting and sign-off. The remaining backlog gap is repeated phase context and growing Close-out text, not those solved gates.
+- **Related:** G8 (corpus backlog)
+
+### One document serves unlike readers
+
+- **Title:** One document serves unlike readers
+- **Pattern:** audience
+- **Evidence:**
+  - `skills/spec/templates/spec.md`
+  - `spec_docs/archive/reduce-spec-bloat/reduce-spec-bloat.spec.md`
+  - `/Users/dan/Documents/smart-home/spec_docs/tv-return-home/tv-return-home.spec.md`
+  - `/Users/dan/Documents/combat-system-app/spec_docs/archive/timeline-redo/timeline-redo.spec.md`
+  - `/Users/dafc/Work/enity/services/ems-frontend/spec_docs/energy-model-exclude-restore/energy-model-exclude-restore.spec.md`
+  - `/Users/dafc/Work/enity/services/lumen/spec_docs/razor-migration/razor-migration.epic.md`
+- **Implication:** Stakeholder scope and journeys share a surface with IDs, doc routing, touched paths, and work decomposition. Backlog work should provide a clear stakeholder skim without creating a second source of truth.
+- **Related:** G8 (corpus backlog)
+
+### UI detail lands at different gates
+
+- **Title:** UI detail lands at different gates
+- **Pattern:** ui-timing
+- **Evidence:**
+  - `skills/spec/templates/spec.md`
+  - `skills/spec/templates/ui.md`
+  - `skills/spec/stages/create-spec.md`
+  - `skills/spec/stages/tech-specs.md`
+  - `/Users/dan/Documents/smart-home/spec_docs/tv-return-home/tv-return-home.ui.md`
+  - `/Users/dan/Documents/combat-system-app/spec_docs/archive/timeline-redo/timeline-redo.spec.md`
+  - `/Users/dafc/Work/enity/services/ems-frontend/spec_docs/energy-model-exclude-restore/energy-model-exclude-restore.spec.md`
+  - `/Users/dafc/Work/enity/services/lumen/spec_docs/razor-migration/razor-migration.epic.md`
+- **Implication:** UI intent ranges from design-stage screen depth to folded detail or a later UI sibling. Backlog work should make stakeholder-visible UI decisions early and reserve component detail for technical promotion.
+- **Related:** G8 (corpus backlog)
 
 ## Design recommendation
 
