@@ -183,7 +183,7 @@ Likely touched paths: `skills/spec/templates/spec.md`, surviving tech templates 
 
 **Slug:** technical-promotion-contract
 **Depends on:** S3 (lean structure)
-**Status:** created
+**Status:** done
 
 - **What:** At Design → Tech promote, choose sibling emit via Doc index `Present?` and drop Depth.
 - **Why:** Corpus Depth labels did not match emitted file shape; Doc index already carries emit state.

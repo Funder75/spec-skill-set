@@ -25,7 +25,7 @@ Subagents only for serial implement under [stages/implement.md](stages/implement
 
 ## Progress
 
-Folder Progress lives on `<slug>.gate.md` after the first Progress write (Tech promote for standard/full, or lite create when Progress becomes `plan` — D15 (lite gate at plan)). Values:
+Folder Progress lives on `<slug>.gate.md` after the first Progress write (Tech promote, or when the gate first appears for a lean packet). Values:
 
 `Progress: design | tech | plan | implementing | archived`
 
@@ -37,23 +37,15 @@ Set it only when a gate is crossed. Writes are monotonic: set `Progress` only wh
 
 An epic has no Progress line (D10 (no epic progress)). Do not add one. When `<slug>.epic.md` is present, do not use a missing Progress line to choose a gate. Stage detection matches that file first.
 
-## Depth
+## Present?
 
-Depth lives on `<slug>.gate.md` next to Progress after the first Progress write (until S4 (promotion contract) removes it). Lean Design MUST NOT carry Depth (D5 (no depth on design)).
+For new work, sibling emit state lives on `<slug>.gate.md` as **Present?** (next to Progress). Allowed tokens: `yes`, `folded → …` (anchor or equal), `not needed`, `pending`. After promote — or when the gate first appears for a lean packet — record Present? for logic, contracts, and UI. Folded tech points at Design Technical notes (or equal) via Present?. Lean Design MUST NOT carry Progress, Depth, Present?, or Doc index.
 
-`Depth: full | standard | lite`
+New folders MUST NOT write a Depth line on Design or on the gate under the recommended model. Do not pick lite / standard / full as the sibling contract for new work. Always emit `<slug>.plan.md` for feature and bugfix (implement and Linear require it). An epic has no Present? table and does not emit a plan.
 
-Read Depth from the gate when present; else from Design when it still has a Depth line (historical); else the settled create value. Missing Depth → treat as `full`. That default applies to feature/bugfix folders, not to `<slug>.epic.md`. An epic has no Depth line. Do not treat it as full, and do not add a Depth line. Set Depth once at create (after Analysis); persist it on the gate at first Progress write; change it only when the user asks. Depth chooses process and which siblings are expected — not a second skill.
+A child written by create spec for an epic stops at inferred design (no gate). Its thin plan and gate wait for a later turn (R10 (one child)).
 
-| Depth | Create | Tech docs | Plan | Progress path | Progress set by |
-| ----- | ------ | --------- | ---- | ------------- | ---------------- |
-| **lite** | Assumptions by default; one chat approval for the whole packet | Fold into **Technical notes** or mark `not needed` at create — never emit tech siblings | Thin 1-phase `<slug>.plan.md` in the same create session | Ends at `Progress: plan` on `<slug>.gate.md` | create-spec.md writes gate with `plan` (D15 (lite gate at plan)); no separate tech step |
-| **standard** | Normal Clarify; Approach only if a real fork | Promote folds / `not needed` only; siblings unusual | Separate promote; few phases | inferred `design` → gate `tech` → gate `plan` | tech-specs.md creates gate at `tech` (plan.md calls Standard fold when still design); plan.md sets `plan` on the gate |
-| **full** | Elaborate create-spec as today | Tech-specs siblings when needed | Full plan stage | Unchanged path on the gate | tech-specs.md creates gate at `tech`; plan.md sets `plan` on the gate |
-
-Always emit `<slug>.plan.md` for feature and bugfix (implement and Linear require it). Lite does not embed the plan in `<slug>.spec.md`. An epic has no Depth line and does not emit a plan.
-
-A child written by create spec for an epic stops at inferred design (no gate), even at Depth lite. Its thin plan and gate wait for a later turn (R10 (one child)).
+**Historical Depth (dual-read only):** Older folders may still carry `Depth: full | standard | lite` on the gate or Design. When Present? is absent, stages dual-read that Depth for routing (R6 (depth dual-read)). When Present? is present, ignore Depth as the sibling contract. Do not rewrite the corpus to strip Depth (D5 (compat only)).
 
 ## Kind
 
@@ -61,13 +53,13 @@ Each `<slug>.spec.md` carries what kind of work the folder is (plain body line).
 
 `Kind: feature | bugfix`
 
-An epic is not that file. `<slug>.epic.md` carries `Kind: epic` and omits Progress and Depth (D6 (omit depth), D10 (no epic progress)). It also omits a file-level Depends on. Each suggested spec is its own section, numbered `S1 (short name)`, with its own Depends on. Tasks stay under `## Tasks`.
+An epic is not that file. `<slug>.epic.md` carries `Kind: epic` and omits Progress, Depth, and Present? (D6 (omit depth), D10 (no epic progress)). It also omits a file-level Depends on. Each suggested spec is its own section, numbered `S1 (short name)`, with its own Depends on. Tasks stay under `## Tasks`.
 
 Missing Kind on an older folder → treat as `feature`. That rule applies to an older `<slug>.spec.md`. A folder that has `<slug>.epic.md` is an epic, not a missing-Kind feature. Set Kind once at create; change it only when the user asks. Create MUST NOT rewrite older folders only to add Kind.
 
 - **feature** (default) — today's shape: **User journeys** and **Work split** stay required.
-- **bugfix** — omit **User journeys** and **Work split**; emit **Current behaviour**, **Expected behaviour**, **Unchanged behaviour**, and **Root cause** (cite Investigate-opened modules only). Any Depth is allowed; help SHOULD recommend **lite** for many bugs, not require it.
-- **epic** — `<slug>.epic.md` only. Not an implementable spec. No Depth round and no Progress line. Create writes that file from [stages/create-spec.md](stages/create-spec.md) › Write branch by Kind.
+- **bugfix** — omit **User journeys** and **Work split**; emit **Current behaviour**, **Expected behaviour**, **Unchanged behaviour**, and **Root cause** (cite Investigate-opened modules only). Sibling emit follows Present? on the gate, same as feature.
+- **epic** — `<slug>.epic.md` only. Not an implementable spec. No Present? / Depth round and no Progress line. Create writes that file from [stages/create-spec.md](stages/create-spec.md) › Write branch by Kind.
 
 Kind resolution at create: see [stages/create-spec.md](stages/create-spec.md) › Kind resolution.
 
@@ -79,8 +71,8 @@ Kind resolution at create: see [stages/create-spec.md](stages/create-spec.md) �
 
 | Role | Emitted filename |
 | ---- | ---------------- |
-| Design overview | `<slug>.spec.md` |
-| Folder gate | `<slug>.gate.md` — Kind, epic when applicable, Progress, Depth; created at Tech promote or lite first Progress write (D12 (gate filename), D15 (lite gate at plan)); no phase status; no Doc index / Present? until S4 (promotion contract) |
+| Design overview | `<slug>.spec.md` — lean Design stays free of Progress, Depth, Present?, and Doc index |
+| Folder gate | `<slug>.gate.md` — Kind, epic when applicable, Progress, Present? (`yes` / `folded → …` / `not needed` / `pending` for logic, contracts, UI); emit state lives on the gate (D1 (gate present)); created at Tech promote or when the gate first appears for a lean packet (D12 (gate filename)); no phase status; no Doc index on Design. Historical gates may still carry Depth (dual-read when Present? absent) |
 | Epic overview | `<slug>.epic.md` |
 | Business rules | `<slug>.logic.md` |
 | Types / API / storage | `<slug>.contracts.md` |
@@ -111,7 +103,7 @@ IDs: `G` goals, `R` rules, `A<phase>.<n>` acceptance scenarios, `D` decisions, `
 If the message is only `spec`, `/spec`, or `/spec help` — no slug and no action — stop. Do not bootstrap, do not open a stage file, and do not start a spec.
 
 - `spec_docs/README.md` exists → point the user at that file. Do not restate it.
-- It does not exist → explain what this skill does: the lifecycle (`<slug>.spec.md` → tech specs → `<slug>.plan.md` → one phase → archive), that **Depth** (`full` / `standard` / `lite`) shortens gates for smaller work, that **Kind** (`feature` / `bugfix`) chooses design shape (say `create … as bugfix`; lite is recommended for many bugs, not required), that read-only **explore** decides whether a folder is needed, and the actions in the table below. Also name `create epic`, suggested specs numbered like `S1 (short name)`, `/spec create spec for` an epic file, and tasks that are not specs. A task is done by hand or in a chat. It does not get a folder.
+- It does not exist → explain what this skill does: the lifecycle (`<slug>.spec.md` → tech specs → `<slug>.plan.md` → one phase → archive), that **Present?** on the folder gate (with Progress) records sibling emit as `yes` / `folded → …` / `not needed` / `pending`, that **Kind** (`feature` / `bugfix`) chooses design shape (say `create … as bugfix`), that read-only **explore** decides whether a folder is needed, and the actions in the table below. Also name `create epic`, suggested specs numbered like `S1 (short name)`, `/spec create spec for` an epic file, and tasks that are not specs. A task is done by hand or in a chat. It does not get a folder. Do not tell authors to pick lite / standard / full as the sibling contract; older Depth lines are historical dual-read only.
 
 ## Infer, otherwise ask
 
@@ -119,14 +111,14 @@ Explicit verbs skip the "what next?" question. Read the matching stage file and 
 
 | User said | Action | Stage file |
 | --------- | ------ | ---------- |
-| explore / `/spec explore` / should this be a spec / do I need a folder | Read-only: restate ask, optional approaches, exactly one outcome (no spec / spec at Depth+slug / spike). Writes nothing under `spec_docs/` | [stages/explore.md](stages/explore.md) |
-| `create epic` | Write the epic file. No Depth and no Progress. Do not write `<slug>.spec.md`. Match this row before the create row below | [stages/create-spec.md](stages/create-spec.md) |
-| `/spec create spec for` an epic file | One child lean `<child>.spec.md` at inferred design (no gate), even at lite. No plan, no gate, and no tech sibling. Match this row before the create row below | [stages/create-spec.md](stages/create-spec.md) › Create spec for an epic |
-| create spec from … / name it … / create … as lite\|standard\|full / create … as bugfix\|feature | Write or resume lean `<slug>.spec.md` (lite also writes thin plan and gate at `Progress: plan`). Not `create epic` or create spec for an epic file (rows above). Explicit `as lite\|standard\|full` sets Depth without the Depth round ask. Explicit `as bugfix` or `as feature` (alone or with a Depth) sets Kind without the recommend ask | [stages/create-spec.md](stages/create-spec.md) |
+| explore / `/spec explore` / should this be a spec / do I need a folder | Read-only: restate ask, optional approaches, exactly one outcome (no spec / folder+slug / spike). Writes nothing under `spec_docs/` | [stages/explore.md](stages/explore.md) |
+| `create epic` | Write the epic file. No Depth, no Present?, and no Progress. Do not write `<slug>.spec.md`. Match this row before the create row below | [stages/create-spec.md](stages/create-spec.md) |
+| `/spec create spec for` an epic file | One child lean `<child>.spec.md` at inferred design (no gate). No plan, no gate, and no tech sibling — even when a lean packet would otherwise apply. Match this row before the create row below | [stages/create-spec.md](stages/create-spec.md) › Create spec for an epic |
+| create spec from … / name it … / create … as bugfix\|feature | Write or resume lean `<slug>.spec.md`. Lean packet (all tech folded / not needed + thin plan) also writes thin plan and gate at `Progress: plan` with Present? (no Depth). Design-only stops at inferred design. Not `create epic` or create spec for an epic file (rows above). Explicit `as bugfix` or `as feature` sets Kind without the recommend ask. Do **not** treat `as lite\|standard\|full` as Depth persistence | [stages/create-spec.md](stages/create-spec.md) |
 | fill conventions / set up conventions / update project conventions | Interview and write **Project conventions** in `spec_docs/README.md`, independent of bootstrap. Creates the README first if missing | [stages/fill-conventions.md](stages/fill-conventions.md) |
-| promote to tech specs | Technical docs only. Create `<slug>.gate.md` with `Progress: tech` when lean Design has no gate. No-op when `Depth: lite` | [stages/tech-specs.md](stages/tech-specs.md) |
-| promote to implementation plan | Plan only. Gate skip depends on Depth (see [stages/plan.md](stages/plan.md)) | [stages/plan.md](stages/plan.md) |
-| next | If `<slug>.epic.md` exists, treat the folder as an epic before any Progress check and describe the suggested specs with each section's Status from the epic (Stage detection). Do not offer tech, plan, implement, or archive. Otherwise resolve Progress (gate → historical Design → inferred design), read Depth, name the next gate, and ask to continue. Do not open a stage file until they confirm | — |
+| promote to tech specs | Technical docs only. Propose Present?; create `<slug>.gate.md` with `Progress: tech` and Present? when lean Design has no gate. No-op when lean-packet Present? already folded / not needed (or historical `Depth: lite` with Present? absent) | [stages/tech-specs.md](stages/tech-specs.md) |
+| promote to implementation plan | Plan only. Gate skip follows Present? / Progress; dual-read historical Depth when Present? absent (see [stages/plan.md](stages/plan.md)) | [stages/plan.md](stages/plan.md) |
+| next | If `<slug>.epic.md` exists, treat the folder as an epic before any Progress check and describe the suggested specs with each section's Status from the epic (Stage detection). Do not offer tech, plan, implement, or archive. Otherwise resolve Progress (gate → historical Design → inferred design), read Present? when present (else dual-read Depth), name the next gate, and ask to continue. Do not open a stage file until they confirm | — |
 | implement / continue | One phase, or one combinable group | [stages/implement.md](stages/implement.md) |
 | archive | Move the folder after explicit confirmation | [stages/implement.md](stages/implement.md) |
 | audit / review spec | Read-only report in chat | [stages/audit.md](stages/audit.md) |
@@ -144,27 +136,28 @@ Editing an earlier doc is allowed at any later gate. If scope, non-goals, or glo
 
 First match. When `spec_docs/<slug>/<slug>.epic.md` exists, use the epic match below before any Progress check. Do not require `<slug>.spec.md` and do not read a Progress line.
 
-**Resolve Progress (R4 (infer design)) — after epic checks, before the Progress-value bullets:**
+**Resolve Progress and sibling contract (R4 (infer design)) — after epic checks, before the Progress-value bullets:**
 
-1. If `<slug>.gate.md` exists → read `**Progress:**` (and `**Depth:**` when present) from the gate. Do not read Progress from Design.
+1. If `<slug>.gate.md` exists → read `**Progress:**` from the gate. Do not read Progress from Design. If the gate has **Present?**, use Present? + Progress for new-work routing and do **not** use Depth as the sibling contract. If Present? is absent, dual-read `**Depth:**` when present (R6 (depth dual-read)).
 2. Else if `<slug>.spec.md` has a `**Progress:**` line → **historical Progress-on-Design compatibility:** read Progress (and Depth when present) from Design. Do not invent a gate.
-3. Else if `<slug>.spec.md` exists and `<slug>.gate.md` does not → treat Progress as `design` (lean Design; gate not created yet). Depth comes from the settled create value when known; missing → `full` for offer purposes (lite already writes the gate at first Progress — D15 (lite gate at plan)).
+3. Else if `<slug>.spec.md` exists and `<slug>.gate.md` does not → treat Progress as `design` (lean Design; gate not created yet). New work has no Depth; offer promote to tech specs (design-only). A lean packet already writes the gate at first Progress with Present? (R5 (lean packet)).
 
-Then match from that Progress value (and Depth when present):
+Then match from that Progress value (Present? when present; else Depth when Present? absent):
 
 - `spec_docs/README.md` missing, and the user asked to create a spec → bootstrap in [stages/create-spec.md](stages/create-spec.md), then continue from the user's intent.
 - `spec_docs/README.md` missing, and the user asked to fill conventions → [stages/fill-conventions.md](stages/fill-conventions.md) direct entry (it copies the template). Do not ask the bootstrap opt-in again.
 - `spec_docs/README.md` missing, and the user asked to explore → [stages/explore.md](stages/explore.md). Explore is read-only and does not bootstrap.
 - `spec_docs/README.md` missing, and the user asked for any other action (audit, implement, next, promote, archive, linear sync) → report that there is no spec yet and stop. Do not bootstrap.
 - No `spec_docs/<slug>/` and the user asked to explore → [stages/explore.md](stages/explore.md), not create.
-- No `spec_docs/<slug>/` and the user supplied input (create intent, not explore) → create spec (inferred design until the first Progress write; or `plan` on the gate when Depth is lite and the thin plan is written in the same session). `create epic` does not use this bullet. It follows Infer › `create epic` and writes `<slug>.epic.md` only, with no Progress line. `/spec create spec for` an epic file does not use this bullet either. It follows [stages/create-spec.md](stages/create-spec.md) › Create spec for an epic and stops at inferred design (no gate).
+- No `spec_docs/<slug>/` and the user supplied input (create intent, not explore) → create spec (inferred design until the first Progress write; or `plan` on the gate when the lean packet writes the thin plan in the same session). `create epic` does not use this bullet. It follows Infer › `create epic` and writes `<slug>.epic.md` only, with no Progress line. `/spec create spec for` an epic file does not use this bullet either. It follows [stages/create-spec.md](stages/create-spec.md) › Create spec for an epic and stops at inferred design (no gate).
 - The author names a task under `## Tasks`, with any verb, including `/spec create spec for` that task → reply with Task row: That item is a task. It does not become a spec. Do not open a stage and do not create a folder (R8 (task row)). A task name is never a slug.
 - `<slug>.epic.md` is in the folder, and the user said implement, continue, promote to tech specs, or promote to implementation plan → refuse before reading the stage file (R4 (refuse gates)). Reply with **Refusal**: This folder is an epic, so it is not implemented. Spec work belongs on a child. A task is done by hand or in a chat. Then list each suggested spec as `S1 (short name)` plus its slug, that section's `**Status:**` from the epic (`created` or `done`, or say Status is absent), and what it covers, and list the task names under `## Tasks`. Write none for an empty list. Read Status only from the epic file. Do not open `spec_docs/<child>/` or `spec_docs/archive/<child>/` to invent Progress for that list. Do not invent Status. Do not open [stages/implement.md](stages/implement.md), [stages/tech-specs.md](stages/tech-specs.md), or [stages/plan.md](stages/plan.md). Leave the epic folder unchanged on refuse. A child slug is its own folder, so those verbs on a child follow today's stages. Archive of a child updates the parent S Status per [stages/implement.md](stages/implement.md) › Archive (D5 (no archive gate) still means the epic itself has no archive Progress rule).
 - `<slug>.epic.md` is in the folder → this folder is an epic, including when `<slug>.spec.md` is also present. Do not require `<slug>.spec.md`. Do not use a Progress line on the epic folder to choose a gate (an epic has none). This match is the `/spec next` reply. Read `<slug>.epic.md` and describe the suggested specs. Name each as `S1 (short name)`, then its slug, that section's Status from the epic (`created` or `done`, or Status absent), and what it covers — same Status rules as the refuse-gates bullet above (read the epic only; do not invent Status or child Progress). A task is a `###` heading under `## Tasks`. When Suggested specs or Tasks is the single word `none`, say none for that list. For each suggested spec whose Depends on names a task, name each such task, then that spec. Then name the remaining specs and tasks. Tell the author to create or open a child spec with `/spec create spec for`, or to do a task by hand or in a chat. Do not start a task. Do not offer tech, plan, implement, or archive.
-- `design` and `Depth: lite` → finish the lite create packet and set `Progress: plan` on `<slug>.gate.md` (create the gate if missing — D15 (lite gate at plan)), whether or not `<slug>.plan.md` is already written. If the thin plan exists, finish only the missing packet pieces and set `Progress: plan` on the gate. Do not rewrite the plan or offer a separate tech promote. Do not write Progress onto Design.
-- `design` and Depth is `standard` or `full` (or missing) → next offer: promote to tech specs (standard expects fold / `not needed` only).
+- `design` and lean packet (gate Present? already folded / not needed for tech, or interrupted lean create with thin plan intent) → finish the lean packet and set `Progress: plan` on `<slug>.gate.md` (create the gate if missing, with Present?, MUST NOT write Depth), whether or not `<slug>.plan.md` is already written. If the thin plan exists, finish only the missing packet pieces and set `Progress: plan` on the gate. Do not rewrite the plan or offer a separate tech promote. Do not write Progress onto Design.
+- `design` and historical `Depth: lite` (Present? absent) → same finish-packet path as lean packet above (dual-read); create the gate with Present? when writing a new gate, and do not strip historical Depth if it already exists on an older gate.
+- `design` otherwise (design-only new work, or historical Depth `standard` / `full` / missing with Present? absent) → next offer: promote to tech specs (propose Present?; historical standard expects fold / `not needed` only via Standard fold).
 - `tech` → next offer: create the implementation plan.
-- `plan` or `implementing`, with a phase open → next offer: implement the active or next phase. When Depth is lite and the plan exists, never offer promote-to-tech.
+- `plan` or `implementing`, with a phase open → next offer: implement the active or next phase. When lean-packet Present? already folded / not needed for tech (or historical Depth is lite with Present? absent) and the plan exists, never offer promote-to-tech.
 - Every phase `Done`, or only `Done` plus `Deferred` → offer archive.
 - `archived`, or the path is under `spec_docs/archive/` → report archived; stop unless they ask for a doc correction.
 
@@ -187,7 +180,7 @@ If `spec_docs/README.md` does not exist (whether or not `spec_docs/` or sibling 
 
 ## Work items
 
-When the input is a work-item id on a feature or bugfix, follow **Project conventions** for how to fetch it. Keep the title and description in the source note, and map acceptance criteria onto the goals. Do not paste the raw work-item payload into `<slug>.spec.md`, `<slug>.epic.md`, or the reply. After feature or bugfix create sets frontmatter `work_item`, link-back and other Linear writes follow [stages/linear-sync.md](stages/linear-sync.md) — do not invent a second sync doctrine (R20 (routing entry)). Durable Linear foreign keys (`work_item`, `tracker_spec_url`) live in YAML frontmatter on `<slug>.spec.md`, or on `<slug>.epic.md` for an epic. An epic may also store `linear_project` and `linear_project_url` when explicit sync created a Linear project instead of an issue. A spec does not use those two keys. Epic create does not fetch Linear into the epic and does not map acceptance criteria onto goals. When the input is a work-item id, it stores that id and runs one-way link-back (repo → Linear). `/spec linear sync` on an epic asks whether to create a Linear project or an issue, then pushes one way and does not pull Linear prose back. A project is not also created as an issue. Explicit sync also asks whether to copy the full spec or epic into the issue or project description. Create and routine hooks do not. `Progress`, `Depth`, `Kind`, and a file-level `Depends on` stay out of the epic body. An epic body has Kind, and each suggested spec carries its own Depends on.
+When the input is a work-item id on a feature or bugfix, follow **Project conventions** for how to fetch it. Keep the title and description in the source note, and map acceptance criteria onto the goals. Do not paste the raw work-item payload into `<slug>.spec.md`, `<slug>.epic.md`, or the reply. After feature or bugfix create sets frontmatter `work_item`, link-back and other Linear writes follow [stages/linear-sync.md](stages/linear-sync.md) — do not invent a second sync doctrine (R20 (routing entry)). Durable Linear foreign keys (`work_item`, `tracker_spec_url`) live in YAML frontmatter on `<slug>.spec.md`, or on `<slug>.epic.md` for an epic. An epic may also store `linear_project` and `linear_project_url` when explicit sync created a Linear project instead of an issue. A spec does not use those two keys. Epic create does not fetch Linear into the epic and does not map acceptance criteria onto goals. When the input is a work-item id, it stores that id and runs one-way link-back (repo → Linear). `/spec linear sync` on an epic asks whether to create a Linear project or an issue, then pushes one way and does not pull Linear prose back. A project is not also created as an issue. Explicit sync also asks whether to copy the full spec or epic into the issue or project description. Create and routine hooks do not. `Progress`, `Depth`, `Present?`, `Kind`, and a file-level `Depends on` stay out of the epic body. An epic body has Kind, and each suggested spec carries its own Depends on.
 
 ## Bounds
 

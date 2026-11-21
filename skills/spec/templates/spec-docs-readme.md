@@ -5,13 +5,13 @@ Planning documents for this repo. One folder per feature spec. The spec workflow
 | Path | Role |
 | ---- | ---- |
 | `<slug>/` | Active spec or epic. Start at `<slug>.spec.md`, or at `<slug>.epic.md` for an epic |
-| `<slug>/<slug>.spec.md` | Stakeholder Design overview (scope, journeys / behaviour lists, Kind; epic link when a child). Lean new emits omit Progress, Depth, and Doc index. Linear FKs (`work_item`, URLs) live in YAML frontmatter |
-| `<slug>/<slug>.gate.md` | Folder gate after the first Progress write: Kind, epic when applicable, `Progress`, and `Depth`. Created at Tech promote (standard/full) or when lite sets `Progress: plan`. No phase status; no Doc index / Present? yet |
-| `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line and no Depth line. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
+| `<slug>/<slug>.spec.md` | Stakeholder Design overview (scope, journeys / behaviour lists, Kind; epic link when a child). Lean new emits omit Progress, Depth, Present?, and Doc index. Linear FKs (`work_item`, URLs) live in YAML frontmatter |
+| `<slug>/<slug>.gate.md` | Folder gate after the first Progress write: Kind, epic when applicable, `Progress`, and Present? (`yes` / `folded → …` / `not needed` / `pending` for logic, contracts, UI). Emit state lives on the gate. Created at Tech promote or when the gate first appears for a lean packet. No phase status. Design stays free of Progress, Depth, Present?, and Doc index. Older gates may still carry Depth (dual-read when Present? is absent) |
+| `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line, no Depth line, and no Present? table. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
 | `<slug>/<slug>.logic.md` | Rules, workflows, state transitions (when needed) |
 | `<slug>/<slug>.contracts.md` | Types, API contracts, state ownership, storage (when needed) |
 | `<slug>/<slug>.ui.md` | Optional tech-only UI sibling (components, binding interactions/states, i18n, a11y). Fold into Technical notes by default; emit only when the promote emit bar is met |
-| `<slug>/<slug>.plan.md` | Phases and the only phase status. Always emitted; for lite, written in the same create session as a thin 1-phase plan |
+| `<slug>/<slug>.plan.md` | Phases and the only phase status. Always emitted; for a lean packet, written in the same create session as a thin 1-phase plan |
 | `<slug>/<slug>.wire.html` | Optional Chalk wireframe (advisory). Offered once at create for UI-primary features. Styles via pinned chalk-css CDN |
 | `<slug>/<slug>.data.md` | Legacy data doc (same as contracts) after a hand rename of bare `data.md` |
 | `archive/<slug>/` | Finished specs |
@@ -20,9 +20,9 @@ Planning documents for this repo. One folder per feature spec. The spec workflow
 
 When this file and the **spec** skill disagree on process, the skill wins.
 
-`Depth` on `<slug>.gate.md` (after the first Progress write) chooses the path: **lite** (lean Design + thin plan + gate → implement), **standard** (Design → fold tech → thin plan → implement), **full** (Design → tech siblings when needed → plan → implement). Missing Depth → full. Older folders may still carry Depth on Design until migrated. Say `create … as lite` to skip the Depth ask.
+For new work, sibling emit state is **Present?** on `<slug>.gate.md` (with Progress): `yes`, `folded → …`, `not needed`, or `pending` for logic, contracts, and UI. Lean Design omits Progress, Depth, Present?, and Doc index. Promote records Present? after author approval; a lean packet records folded / not needed when the gate first appears. Do not pick lite / standard / full as the sibling contract for new folders. Older folders may still carry Depth; stages dual-read it when Present? is absent.
 
-`Kind` in `<slug>.spec.md` is `feature` (default) or `bugfix` (also copied onto the gate after first Progress write). Say `create … as bugfix` (alone or with a Depth) to set Kind without a recommend ask. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split.
+`Kind` in `<slug>.spec.md` is `feature` (default) or `bugfix` (also copied onto the gate after first Progress write). Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split.
 
 Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress.
 

@@ -6,9 +6,8 @@ Create the technical docs for `spec_docs/<slug>/` using the D1 (role map) names 
 
 - **Epic folder.** When `spec_docs/<slug>/<slug>.epic.md` is present, stop here, before the checks below (R4 (refuse gates)). Reply with [SKILL.md](../SKILL.md) › Stage detection › Refusal, naming each suggested spec and the task names, or none. Do not write a tech doc, set Progress, or change the folder. A child slug is its own folder and is not stopped here.
 - The user asked to promote to tech specs, or confirmed that step after `/spec next`.
-- Read `Depth` from `<slug>.gate.md` when that file exists; else from `<slug>.spec.md` when present (historical Progress-on-Design); else the settled create value (missing → treat as `full`).
-- **Depth: lite** — Tech was folded (or marked `not needed`) at create. Do not promote. Tell the user tech siblings are out of scope for lite; next step is implement (or edit the existing thin plan). Stop unless they explicitly ask to raise Depth first.
 - Resolve Progress per [SKILL.md](../SKILL.md) › Stage detection (gate → Design Progress → inferred design). Progress must be `design` (including lean Design with no gate). If it is already `tech` or later, resume missing docs. Do not wipe existing files. Do not wipe an existing gate (R3 (promote creates gate)).
+- **Historical Depth dual-read (when Present? absent):** Read `Depth` from `<slug>.gate.md` when that file exists; else from `<slug>.spec.md` when present (historical Progress-on-Design); else the settled create value (missing → treat as `full`). When `Depth: lite`, tech was folded (or marked `not needed`) at create — do not promote. Tell the user tech siblings are out of scope for lite; next step is implement (or edit the existing thin plan). Stop unless they explicitly ask to raise Depth first. When the gate already has Present?, do not use Depth as the sibling-shape decision.
 - If `<slug>.spec.md` is still a draft the user has not accepted, ask before generating siblings.
 
 ## What to write
@@ -38,23 +37,49 @@ Emit `<slug>.logic.md`, `<slug>.contracts.md`, or `<slug>.ui.md` **only** when t
 
 Each emitted sibling MUST open with `> Created because: …` naming the bar row it met (R9).
 
-### Standard fold
+### Propose Present? (R1 (propose present), R7 (proposal quality), D4 (propose approve))
 
-**Depth: standard** calls this subsection — the one owner of the standard-depth fold procedure. [plan.md](plan.md) › Preconditions routes here instead of inlining its own steps when a standard-depth folder is promoted straight to plan from `design`.
+**In short:** Analyse → propose Present? rows with emit-bar reasons → wait → write. Do not write siblings, folds, or the gate Present? table before the author settles the proposal.
 
-Prefer fold into **Technical notes** or `not needed`. Emit a sibling only when the sibling emit bar is met (rare under standard). Set the doc index row and **Technical notes** anchor as needed when Design already has a Doc index (below), then update per **Update folder gate** (sets `Progress: tech` on the gate) before returning to the caller's flow.
+1. Analyse Design against the **Sibling emit bar** for the S2 (tech portfolio) set: logic, contracts, and UI. The emit bar is analysis input only — do not invent new sibling roles.
+2. Propose a concrete Present? value for each of those roles, plus a short reason that names which emit-bar clause applied (or why fold / not needed). Allowed tokens: `yes`, `folded → …` (anchor or equal), `not needed`, `pending` ([SKILL.md](../SKILL.md) › Present?).
+3. Chat shape — one row per role, value + reason. A proposal that only lists roles without reasons MUST NOT count as meeting G1 (propose present).
+4. MUST NOT ask the author to invent Present? from a blank questionnaire.
+5. MUST NOT ask lite / standard / full as the sibling-shape decision.
 
-**Depth: full** — Create a sibling when that concern meets the sibling emit bar, as below.
+### Wait for approve or edit (R2 (approve then emit))
+
+- MUST wait for the author to approve or edit the proposed Present? rows before writing siblings, folds, or gate Present?.
+- Edited rows MUST keep an allowed Present? token (`yes`, `folded → …`, `not needed`, or `pending`).
+- Reject a blank Present? form if the author asks for one — restate the proposal with reasons instead.
+- Reject lite / standard / full if offered as the sibling-shape pick — return to the Present? proposal.
+
+### Emit, fold, or skip after settlement
+
+After the author settles the rows, emit, fold, or skip **exactly** per those Present? values. Then update the gate per **Update folder gate**.
+
+| Present? | Action |
+| -------- | ------ |
+| `yes` | Emit the D1 sibling from the seed template (below) |
+| `folded → …` | Fold notes into `<slug>.spec.md` under **Technical notes (folded)** (one subsection per concern: Rules, Contracts, UI) and point Present? at that anchor (or equal) |
+| `not needed` | Skip the sibling; record `not needed` on the gate |
+| `pending` | Do not emit yet; leave the row `pending` on the gate |
 
 Emit the D1 name; start from the seed template (R6 (template seeds stay)):
 
 | Emit as | Start from | Include when |
 | ------- | ---------- | ------------ |
-| `<slug>.logic.md` | [templates/business-logic.md](../templates/business-logic.md) | Sibling emit bar for logic met |
-| `<slug>.contracts.md` | [templates/contracts.md](../templates/contracts.md) | Sibling emit bar for contracts met |
-| `<slug>.ui.md` | [templates/ui.md](../templates/ui.md) | Sibling emit bar for UI met |
+| `<slug>.logic.md` | [templates/business-logic.md](../templates/business-logic.md) | Present? is `yes` for logic |
+| `<slug>.contracts.md` | [templates/contracts.md](../templates/contracts.md) | Present? is `yes` for contracts |
+| `<slug>.ui.md` | [templates/ui.md](../templates/ui.md) | Present? is `yes` for UI |
 
-Otherwise fold the notes into `<slug>.spec.md` under **Technical notes (folded)**, one subsection per concern (Rules, Contracts, UI), and set that doc index row to `folded → [Technical notes › …](#…)`. Set a row to `not needed` when the concern does not apply. Never emit bare `business-logic.md` (R2 (short roles only)). An older folder may still have bare `data.md` until a person renames; do not rename it. After a hand rename that sibling is `<slug>.data.md` (same doc as contracts).
+Never emit bare `business-logic.md` (R2 (short roles only)). An older folder may still have bare `data.md` until a person renames; do not rename it. After a hand rename that sibling is `<slug>.data.md` (same doc as contracts).
+
+When Design already has a Doc index (historical folders), update Present? rows there as today (`yes` + D1 link, `folded →` anchor, `not needed`, or `pending`). Do **not** invent a Doc index or Present? on lean Design.
+
+### Standard fold (historical Depth: standard)
+
+[plan.md](plan.md) › Preconditions may still call this subsection when a historical `Depth: standard` folder is promoted straight to plan from `design`. Prefer fold into **Technical notes** or `not needed` for logic, contracts, and UI (same bar as analysis input above). Set historical Doc index rows when Design already has a Doc index; then update per **Update folder gate** (sets `Progress: tech` and Present? on the gate; MUST NOT write Depth on a new gate) before returning to the caller's flow. Do not ask lite / standard / full as a sibling pick here.
 
 ## Close to the code
 
@@ -79,28 +104,36 @@ Do not add a decisions or open-questions section to a tech doc. Record those in 
 
 ## Update folder gate
 
-Do not rewrite Design for Progress, Depth, or Doc index (R3 (promote creates gate), R5 (design readonly gate)). When Design already has a Doc index (historical folders), update Present? rows there: `Present?` is `yes` (and link the D1 name), `folded →` an anchor, `not needed`, or `pending`. Do **not** invent a Doc index on lean Design.
+Do not rewrite Design for Progress, Depth, Present?, or Doc index (R3 (promote creates gate), R5 (design readonly gate), R4 (gate present)). When Design already has a Doc index (historical folders), update Present? rows there: `Present?` is `yes` (and link the D1 name), `folded →` an anchor, `not needed`, or `pending`. Do **not** invent a Doc index or Present? on lean Design.
 
-**Progress home:** Prefer `<slug>.gate.md` when it exists. Otherwise, when Design still has a Progress line and no gate (historical Progress-on-Design compatibility), update that Design Progress line as today. New lean Design has no Progress line — create the gate instead (below). Never write Progress or Depth onto lean Design.
+**Progress home:** Prefer `<slug>.gate.md` when it exists. Otherwise, when Design still has a Progress line and no gate (historical Progress-on-Design compatibility), update that Design Progress line as today. New lean Design has no Progress line — create the gate instead (below). Never write Progress, Depth, or Present? onto lean Design.
 
-**Create or update `<slug>.gate.md` (R3 (promote creates gate), D4 (promote sidecar), D12 (gate filename)):**
+**Create or update `<slug>.gate.md` (R3 (promote creates gate), D4 (promote sidecar), D12 (gate filename), D1 (gate present), R4 (gate present)):**
 
 - When `<slug>.spec.md` exists, `<slug>.gate.md` is missing, and Design has no `**Progress:**` line, create the gate with:
   - `**Kind:**` copied from Design (missing → `feature`)
   - plain epic body line when Design has one (omit otherwise)
   - `**Progress:** tech`
-  - `**Depth:**` from the settled create value (missing → `full`)
-- When the gate already exists, set `Progress: tech` only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `plan`, `implementing`, or `archived` keeps its Progress value even when this stage fills a late tech doc. Do not wipe Kind, epic, or Depth.
-- Gate body shape (no Doc index / Present?, no phase status — D8 (gate only), D14 (omit present until s4)):
+  - Present? table for logic, contracts, and UI from the settled proposal (tokens: `yes`, `folded → …`, `not needed`, `pending`)
+  - MUST NOT write a `**Depth:**` line on a new gate
+- When the gate already exists, set `Progress: tech` only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `plan`, `implementing`, or `archived` keeps its Progress value even when this stage fills a late tech doc. Write or refresh the Present? table from the settled rows. Do not wipe Kind or epic. Do not add Depth to a gate that lacks it. Historical Depth on an older gate may remain (dual-read only) — do not strip it in this stage.
+- Gate body shape after promote (Present? on the gate; no phase status — D8 (gate only)):
 
 ```text
 **Kind:** feature
 **Progress:** tech
-**Depth:** standard
-# epic plain line when applicable
+**Epic:** `spec_docs/…`   # when applicable
+
+## Present?
+
+| Doc | Present? | Reason |
+| --- | -------- | ------ |
+| logic | yes | emit bar: … |
+| contracts | folded → [Technical notes › Contracts](…) | … |
+| ui | not needed | … |
 ```
 
-- MUST NOT write `**Progress:**`, `**Depth:**`, or a Doc index back into Design.
+- MUST NOT write `**Progress:**`, `**Depth:**`, Present?, or a Doc index back into Design.
 - Do **not** invent a gate for historical Progress-on-Design folders (Design already has Progress; corpus rewrite is out of scope). Stage detection and validate keep that compatibility path until a later migration.
 
 When this update changes `Progress` to `tech`, run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)). Update **only** the Tracker Spec by its stored frontmatter `work_item` id. On a real Progress delta, append a progress-log comment; no-op → none (R13 (progress log)). MUST NOT run full explicit sync for a routine gate change. `work_item: n/a` (or missing) → skip (R22 (reference gate)). MCP / map missing → warn once; skip write-back (R1 (conventions gate), R21 (mcp session)). Linear MUST NOT drive Progress (G7 (repo canonical)). If this stage rewrites TL;DR or goals on a linked folder, the Linear description is stale: tell the user to run `/spec linear sync` ([linear-sync/link-document.md](linear-sync/link-document.md) › Description › Refresh).

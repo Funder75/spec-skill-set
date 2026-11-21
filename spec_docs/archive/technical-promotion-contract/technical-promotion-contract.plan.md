@@ -10,9 +10,9 @@ Three phases — gate Present? docs model first (work split item 1), then promot
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Gate Present? docs model | Medium | automated | — | — |
-| **2** | Not started | Promote propose-and-approve | High | automated | 1 | — |
-| **3** | Not started | Create routing and dual-read | High | automated | 2 | — |
+| **1** | Done | Gate Present? docs model | Medium | automated | — | — |
+| **2** | Done | Promote propose-and-approve | High | automated | 1 | — |
+| **3** | Done | Create routing and dual-read | High | automated | 2 | — |
 
 ## Phase 1 — Gate Present? docs model
 
@@ -60,14 +60,14 @@ Depth → historical dual-read only (pointer; phase 3 owns behaviour)
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Help and README teach Present?, not Depth**
+- [x] **A1.1 — Help and README teach Present?, not Depth**
   - Journey: Author creates a lean packet without a Depth round, step 1
   - Check: agent
   - Given SKILL help and README seed / live README after this phase
   - When a maintainer reads how new folders choose sibling shape
   - Then copy names Present? and Progress, and does not tell authors to pick lite / standard / full as the sibling contract
 
-- [ ] **A1.2 — Gate Role names Present? tokens**
+- [x] **A1.2 — Gate Role names Present? tokens**
   - Journey: Author promotes Design to Tech with a proposed Present? matrix, step 4
   - Check: agent
   - Given SKILL gate Role (and README gate path row) after this phase
@@ -76,8 +76,8 @@ Depth → historical dual-read only (pointer; phase 3 owns behaviour)
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] Project docs / other markdown updated per Documenting changes (`SKILL.md` help surface, `spec-docs-readme.md`, live `spec_docs/README.md`)
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Project docs / other markdown updated per Documenting changes (`SKILL.md` help surface, `spec-docs-readme.md`, live `spec_docs/README.md`)
 
 ### Gates
 
@@ -90,10 +90,10 @@ Depth → historical dual-read only (pointer; phase 3 owns behaviour)
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: Medium validate pass after Close-out citation fix (`/bin/sh skills/spec/scripts/validate spec_docs/technical-promotion-contract/`, exit 0, empty stdout). A1.1: Help (`skills/spec/SKILL.md` › Help) and both READMEs name Present? + Progress; How to use / Help forbid lite/standard/full as sibling contract. A1.2: D1 (gate present) gate Role and README gate rows document Present? tokens (`yes` / `folded → …` / `not needed` / `pending`); Design rows keep Progress/Depth/Present?/Doc index off Design.
+- Deviations: none
+- Follow-ups: Phase 3 still owns Infer/Stage detection Depth routing bullets and create Depth-round removal; Infer table still mentions `as lite|standard|full` for current create-spec until then.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Promote propose-and-approve
@@ -141,21 +141,21 @@ Analyse → propose rows + reasons → wait → write → gate Present? (no Dept
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Promote proposes Present? with reasons**
+- [x] **A2.1 — Promote proposes Present? with reasons**
   - Journey: Author promotes Design to Tech with a proposed Present? matrix, steps 1–2
   - Check: agent
   - Given `skills/spec/stages/tech-specs.md` after this phase
   - When an author asks to promote to tech specs
   - Then the stage requires analysis against the emit bar and a concrete Present? proposal with a short reason per row before any write
 
-- [ ] **A2.2 — Author approves or edits, then emit runs**
+- [x] **A2.2 — Author approves or edits, then emit runs**
   - Journey: Author promotes Design to Tech with a proposed Present? matrix, steps 3–4
   - Check: agent
   - Given the same stage after this phase
   - When the author approves or edits proposed rows
   - Then the stage waits for that confirmation, writes per settled rows, updates the gate with Present? and Progress tech, and does not write Depth or put Present? on Design
 
-- [ ] **A2.3 — No blank Present? form and no Depth sibling pick**
+- [x] **A2.3 — No blank Present? form and no Depth sibling pick**
   - Journey: Author promotes Design to Tech with a proposed Present? matrix, step 3
   - Check: agent
   - Given the same stage after this phase
@@ -164,8 +164,8 @@ Analyse → propose rows + reasons → wait → write → gate Present? (no Dept
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] D14 (omit present until s4) wording is gone from tech-specs; gate update writes Present?
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] D14 (omit present until s4) wording is gone from tech-specs; gate update writes Present?
 
 ### Gates
 
@@ -178,10 +178,10 @@ Analyse → propose rows + reasons → wait → write → gate Present? (no Dept
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: High validate pass (`/bin/sh skills/spec/scripts/validate spec_docs/technical-promotion-contract/`, exit 0, empty stdout). Approach: Analyse → propose Present? rows + emit-bar reasons → wait for approve/edit → write siblings/folds → gate Present? + Progress tech, no Depth (deciding factor: no write before approve; R7 (proposal quality) reasons required). A2.1: Propose Present? requires emit-bar analysis and a reason per logic/contracts/UI row before any write (`skills/spec/stages/tech-specs.md` › Propose Present?). A2.2: Wait for approve or edit then Emit/fold/skip; Update folder gate writes Present? table + Progress tech, MUST NOT write Depth on new gates, MUST NOT put Present? on Design. A2.3: Blank Present? questionnaires and lite/standard/full as sibling-shape pick are forbidden (Propose Present? + Wait). Failure modes covered: blank form → restate proposal; Depth ask → return to Present? proposal; Present? on Design → rejected (gate only). D14 (omit present until s4) wording removed.
+- Deviations: none
+- Follow-ups: Phase 3 still owns create Depth-round removal, plan/implement Depth precondition rewrite, validate Present? accept + historical Depth dual-read paths, and SKILL Infer/Stage detection Depth bullets.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 3 — Create routing and dual-read
@@ -235,21 +235,21 @@ Validate → Present? OK; historical Depth OK; no corpus strip
 
 ### Acceptance scenarios
 
-- [ ] **A3.1 — Create has no Depth round**
+- [x] **A3.1 — Create has no Depth round**
   - Journey: Author creates a lean packet without a Depth round, steps 1–2
   - Check: agent
   - Given create-spec and Stage detection after this phase
   - When an author creates a small feature where tech folds or is not needed
   - Then create does not ask lite / standard / full, and the lean packet path does not require a Depth pick
 
-- [ ] **A3.2 — Lean gate records Present?, not Depth**
+- [x] **A3.2 — Lean gate records Present?, not Depth**
   - Journey: Author creates a lean packet without a Depth round, step 3
   - Check: agent
   - Given create-spec / plan gate-create instructions after this phase
   - When the gate first appears for that lean packet
   - Then Present? records folded / not needed (and plan as appropriate), and no Depth line is written
 
-- [ ] **A3.3 — Historical Depth dual-reads without corpus rewrite**
+- [x] **A3.3 — Historical Depth dual-reads without corpus rewrite**
   - Journey: Maintainer leaves an older Depth folder alone, steps 1–3
   - Check: agent
   - Given SKILL Stage detection, plan/implement dual-read notes, and validate after this phase
@@ -258,9 +258,9 @@ Validate → Present? OK; historical Depth OK; no corpus strip
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] Create Depth round is gone; validate accepts a gate Present? fixture shape without rejecting historical Depth paths
-- [ ] Project docs / other markdown updated per Documenting changes if SKILL Stage detection copy still needed a phase-3 pass
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Create Depth round is gone; validate accepts a gate Present? fixture shape without rejecting historical Depth paths
+- [x] Project docs / other markdown updated per Documenting changes if SKILL Stage detection copy still needed a phase-3 pass
 
 ### Gates
 
@@ -273,9 +273,9 @@ Validate → Present? OK; historical Depth OK; no corpus strip
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
+- Verified: High validate pass (`/bin/sh skills/spec/scripts/validate spec_docs/technical-promotion-contract/`, exit 0, empty stdout). Fixture Present? gate accepted (`skills/spec/scripts/fixtures/present-gate-ok/`, exit 0). Historical Depth gate accepted (`skills/spec/scripts/fixtures/historical-depth-ok/`, exit 0). Bad Present? token rejected (exit 1). This folder’s gate still has `**Depth:** standard` (not stripped). A3.1: `skills/spec/stages/create-spec.md` removes Depth round; Packet path forbids lite/standard/full; Infer drops `as lite|standard|full` Depth persistence (`skills/spec/SKILL.md`). A3.2: lean-packet gate write records Present? folded/not needed (+ plan) and MUST NOT write Depth (`create-spec.md` › Lean packet; `plan.md` › Progress home). A3.3: Stage detection / plan / implement dual-read Depth when Present? absent; validate accepts historical Depth; no corpus strip.
+- Deviations: —
+- Follow-ups: —
 - Blocked:
 - Ran while awaiting: —
 

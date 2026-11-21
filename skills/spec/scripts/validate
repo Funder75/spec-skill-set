@@ -788,9 +788,11 @@ check_child_folder_links() {
 
 # --- Epic file, or design overview + Progress (lean Design / gate / historical) ---
 # R10 (validate lean gate): lean Design without Progress OK when no gate; require
-# Progress on the gate when present; reject Progress/Depth on Design under new
-# rules (gate present); historical Progress-on-Design (Progress on Design, no
-# gate) remains accepted. Gate must not require phase status or Present?.
+# Progress on the gate when present; reject Progress/Depth/Present? on Design
+# under new rules (gate present); historical Progress-on-Design (Progress on
+# Design, no gate) remains accepted. Gate Present? is optional; when present,
+# tokens must be allowed. Historical Depth on the gate remains accepted (do
+# not require corpus Depth strip). Gate must not require phase status.
 count_progress_lines() {
   # $1 = file
   c=$(grep -cE '^\*\*Progress:\*\*' "$1" 2>/dev/null || true)
@@ -803,6 +805,43 @@ count_depth_lines() {
   c=$(grep -cE '^\*\*Depth:\*\*' "$1" 2>/dev/null || true)
   c=$(echo "$c" | tr -d '[:space:]')
   echo "${c:-0}"
+}
+
+gate_has_present_section() {
+  # $1 = gate file
+  grep -qE '^## Present\?' "$1" 2>/dev/null
+}
+
+# When ## Present? exists on the gate, each Present? table cell must be an
+# allowed token: yes | folded → … | not needed | pending. Present? is not
+# required. Historical Depth on the same gate is left alone.
+check_gate_present_tokens() {
+  gate_file=$1
+  gate_has_present_section "$gate_file" || return 0
+  awk '
+    BEGIN { in_present = 0 }
+    /^## Present\?/ { in_present = 1; next }
+    /^## / { if (in_present) exit }
+    in_present && /^\|/ {
+      line = $0
+      sub(/^\|[[:space:]]*/, "", line)
+      n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
+      if (n < 2) next
+      doc = cells[1]
+      val = cells[2]
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", doc)
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+      if (doc == "" || doc == "Doc" || doc ~ /^-+$/) next
+      if (val == "" || val == "Present?" || val ~ /^-+$/) next
+      # Allowed: yes | not needed | pending | folded → … (any non-empty fold target)
+      if (val == "yes" || val == "not needed" || val == "pending") next
+      if (val ~ /^folded[[:space:]]*(→|->)[[:space:]]*.+/) next
+      print val
+    }
+  ' "$gate_file" | while IFS= read -r bad || [ -n "$bad" ]; do
+    [ -n "$bad" ] || continue
+    emit "${gate_file}: Present? token not allowed (${bad})"
+  done
 }
 
 if [ -f "$EPIC" ]; then
@@ -827,7 +866,10 @@ else
       if [ "$spec_depth_count" -gt 0 ]; then
         emit "${SPEC}: Depth line not allowed on Design when ${SLUG}.gate.md exists"
       fi
-      # No phase status or Doc index / Present? required on the gate (D8, D14).
+      # Present? optional on the gate; validate tokens when the section exists.
+      # Historical Depth on the gate is accepted (compat dual-read; no strip).
+      # No phase status required on the gate (D8).
+      check_gate_present_tokens "$GATE"
     else
       # No gate: lean Design (no Progress) OK, or historical Progress-on-Design.
       if [ "$spec_progress_count" -gt 1 ]; then
