@@ -1,6 +1,8 @@
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
 
-<!-- Seed basename business-logic.md stays on disk (R6). Emitted filename is {{feature-slug}}.logic.md (R2 (short roles only)). Write this after reading each module in {{feature-slug}}.spec.md Touched paths. Each rule names the file it is expected to change, and the existing symbol when there is one. Each workflow step and error case names the function that handles it, when that function exists or is about to be added. Rules are binding; paths are advisory. MUST NOT restate Design goals, journeys, non-goals, layout intent, or wires — cite Design instead. Keep this sibling's job: rules, workflows, states. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
+<!-- Section map (Logic): keep Created because, TL;DR, Rules (primary skim); keep Actors, Workflows, States, Conditions and error cases, Interactions with existing domain when used; cite → Design for goals / journeys / layout / wires (do not restate). Skim: Rules (and TL;DR) before optional workflow/state blocks. Role stays logic sibling — no role reopen. -->
+
+<!-- Seed basename business-logic.md stays on disk (R6). Emitted filename is {{feature-slug}}.logic.md (R2 (short roles only)). Write this after reading each module in {{feature-slug}}.spec.md Touched paths. Each rule names the file it is expected to change, and the existing symbol when there is one. Each workflow step and error case names the function that handles it, when that function exists or is about to be added. Rules are binding; paths are advisory. MUST NOT restate Design goals, journeys, non-goals, layout intent, or wires — cite Design instead (`see G1 (short name)`, journey title, or path). Keep this sibling's job: rules, workflows, states. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
 
 # {{Feature title}} — business logic
 
@@ -16,7 +18,7 @@ Rules for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.sp
 
 ## Rules
 
-<!-- required. Binding. This is why the file exists. The name in parentheses is used in every citation. Use MUST, MUST NOT, SHOULD. -->
+<!-- required. Binding. Primary Tech skim — lead with this section. The name in parentheses is used in every citation. Use MUST, MUST NOT, SHOULD. -->
 
 ### R1 ({{short name}})
 

@@ -25,11 +25,11 @@ Emit `<slug>.logic.md`, `<slug>.contracts.md`, or `<slug>.ui.md` **only** when t
 | ------- | ----------------------- |
 | `<slug>.logic.md` | About three or more distinct rules, a multi-step workflow, or non-obvious state transitions |
 | `<slug>.contracts.md` | Types, API, or persistence change beyond what `<slug>.spec.md` already states |
-| `<slug>.ui.md` | Binding interaction or state tables **plus** component paths that exceed Design screen depth (rare; default is fold / `not needed`) |
+| `<slug>.ui.md` | Binding interaction or state tables **plus** component paths that exceed Design journey screen-depth / layout intent (rare; default is fold / `not needed`) |
 
 **UI emit examples (do / do-not):**
 
-- **Do emit** when binding interaction or state tables **plus** component paths exceed what Design screen depth already stated — tech-only detail (components, routes or IA, binding states, i18n keys, implementable a11y). Cite Design or `./<slug>.wire.html` for layout and wires; do not re-author them.
+- **Do emit** when binding interaction or state tables **plus** component paths exceed what Design already stated under **User journeys** (screen-depth bullets or adjacent block) — tech-only detail (components, routes or IA, binding states, i18n keys, implementable a11y). Cite Design or `./<slug>.wire.html` for layout and wires; do not re-author them.
 - **Do not emit** only because a surface is new or significantly changed when Design already holds the visual intent — fold or `not needed`.
 - **Do not emit** for path-only naming of a new or changed component — fold or `not needed`.
 - **Do not emit** for i18n keys or implementable a11y alone — fold into **Technical notes**.

@@ -1,12 +1,14 @@
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
 
-<!-- Seed basename contracts.md stays on disk (R6). Emitted filename is {{feature-slug}}.contracts.md. Write this after reading each module in {{feature-slug}}.spec.md Touched paths. Each type, command, and contract names the file it is expected to change, and the existing symbol when there is one. A new symbol names the file it will be added to, following that package's folder layout. Follow the patterns already in those files. Field tables are binding; paths and sketches are advisory. MUST NOT restate Design goals, journeys, non-goals, layout intent, or wires — cite Design instead. Keep this sibling's job: types, commands, storage. MUST NOT absorb UI tech detail as a substitute for {{feature-slug}}.ui.md. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
+<!-- Section map (Contracts): keep TL;DR, Summary of changes (when multi-layer); keep Existing types, Types and fields, Commands, External contracts (primary skim); keep State ownership, Persistence, Access / Migration / Rollout when used; cite → Design or UI sibling for goals / journeys / layout / wires / UI tech — MUST NOT absorb UI into contracts. Skim: types and commands before optional persistence/rollout. Role stays contracts sibling — no role reopen. -->
+
+<!-- Seed basename contracts.md stays on disk (R6). Emitted filename is {{feature-slug}}.contracts.md. Write this after reading each module in {{feature-slug}}.spec.md Touched paths. Each type, command, and contract names the file it is expected to change, and the existing symbol when there is one. A new symbol names the file it will be added to, following that package's folder layout. Follow the patterns already in those files. Field tables are binding; paths and sketches are advisory. MUST NOT restate Design goals, journeys, non-goals, layout intent, or wires — cite Design instead (`see G1 (short name)`, journey title, or path). Keep this sibling's job: types, commands, storage. MUST NOT absorb UI tech detail as a substitute for {{feature-slug}}.ui.md — cite the UI sibling when that detail lives there. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
 
 # {{Feature title}} — contracts
 
 > Created because: {{one line}}
 
-Types, API contracts, state ownership, and storage for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md) owns scope, journeys, layout intent, wires, and decisions; cite them in full form (`see D3 (short name)`). Do not restate those Design-owned facts here. Do not merge UI tech detail into this file.
+Types, API contracts, state ownership, and storage for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md) owns scope, journeys, layout intent, wires, and decisions; cite them in full form (`see D3 (short name)`). Do not restate those Design-owned facts here. Do not merge UI tech detail into this file — cite `{{feature-slug}}.ui.md` when UI owns the detail.
 
 Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this file.
 
@@ -26,7 +28,7 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 
 ## Existing types reused
 
-<!-- include when: an existing type is reused. No changes unless noted. -->
+<!-- include when: an existing type is reused. No changes unless noted. Primary Tech skim starts here with Types and fields / Commands. -->
 
 | Type | Location | Usage in this feature |
 | ---- | -------- | --------------------- |
@@ -34,7 +36,7 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 
 ## Types and fields
 
-<!-- include when: types change. The table is binding. -->
+<!-- include when: types change. The table is binding. Primary Tech skim with Commands. -->
 
 ### `{{TypeName}}`
 
@@ -56,7 +58,7 @@ export interface {{TypeName}} {
 
 ## Commands
 
-<!-- include when: a command or use-case is added or changed -->
+<!-- include when: a command or use-case is added or changed. Primary Tech skim with Types and fields. -->
 
 | Name | Lands in | Validates | Mutates |
 | ---- | -------- | --------- | ------- |

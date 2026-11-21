@@ -10,9 +10,9 @@ Three phases — maps and cite-once first (work split items 1–2), then README 
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Section maps and cite-once | Medium | automated | — | — |
-| **2** | Not started | README seed lean | Low | automated | 1 | 3 |
-| **3** | Not started | Stage emit parity | Low | automated | 1 | 2 |
+| **1** | Done | Section maps and cite-once | Medium | automated | — | — |
+| **2** | Done | README seed lean | Low | automated | 1 | 3 |
+| **3** | Done | Stage emit parity | Low | automated | 1 | 2 |
 
 ## Phase 1 — Section maps and cite-once
 
@@ -70,28 +70,28 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Design map is nameable and stakeholder-first**
+- [x] **A1.1 — Design map is nameable and stakeholder-first**
   - Journey: Stakeholder skims Design without restated Tech, steps 1–2
   - Check: agent
   - Given `skills/spec/templates/spec.md` after this phase
   - When a reviewer names the Design Section map and skim order
   - Then Screen depth is merged into journeys (or one adjacent block), Progress / Depth / Doc index stay absent from Design emit, and TL;DR → problem → goals → journeys lead without Tech-owned tables in the primary skim
 
-- [ ] **A1.2 — Tech and plan cite Design instead of restating**
+- [x] **A1.2 — Tech and plan cite Design instead of restating**
   - Journey: Implementer opens Tech and plan without re-reading Design prose, steps 1–3
   - Check: agent
   - Given logic, contracts, ui, and plan templates after this phase
   - When author notes describe goals, journeys, layout, or wires
   - Then they cite Design (or UI sibling where UI owns detail), and plan acceptance Trace uses Journey / behaviour list form without pasting full Design prose
 
-- [ ] **A1.3 — Cite-once is in writing style**
+- [x] **A1.3 — Cite-once is in writing style**
   - Journey: Implementer opens Tech and plan without re-reading Design prose, step 2
   - Check: agent
   - Given `skills/spec/writing-style.md` after this phase
   - When an author would re-author a settled Design fact in Tech or plan
   - Then writing style forbids that by default and requires a cite to the owning doc (full ID or path)
 
-- [ ] **A1.4 — Epic seed stays seed-sized**
+- [x] **A1.4 — Epic seed stays seed-sized**
   - Journey: — (R4 (epic seed size))
   - Check: agent
   - Given `skills/spec/templates/epic.md` after this phase
@@ -100,9 +100,9 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] Every surviving template in Touched paths has its Section map applied (keep / merge / cite / drop visible in seed or author notes)
-- [ ] Writing style includes cite-once; epic template bounds seed vs child
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Every surviving template in Touched paths has its Section map applied (keep / merge / cite / drop visible in seed or author notes)
+- [x] Writing style includes cite-once; epic template bounds seed vs child
 
 ### Gates
 
@@ -115,10 +115,10 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `sh skills/spec/scripts/validate spec_docs/lean-template-structure/` → exit 0 (pass). A1.1 — Design Section map + Screen depth merge + no Progress/Depth/Doc index on emit; evidence `skills/spec/templates/spec.md`. A1.2 — logic/contracts/ui/plan cite Design (UI sibling where needed); plan Trace forbids full journey/expected-behaviour dump; evidence `skills/spec/templates/business-logic.md`, `contracts.md`, `ui.md`, `implementation-plan.md`. A1.3 — Cite-once section forbids parallel restatement; evidence `skills/spec/writing-style.md` › Cite-once. A1.4 — Suggested specs seed bounded by R4 (epic seed size); evidence `skills/spec/templates/epic.md` › Suggested specs.
+- Deviations: —
+- Follow-ups: Phase 2 owns README seed lean; phase 3 owns stage emit name/order parity if any rename needs it.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — README seed lean
@@ -156,14 +156,14 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — New project gets a short seed**
+- [x] **A2.1 — New project gets a short seed**
   - Journey: New project bootstraps from a short README seed, steps 1–3
   - Check: agent
   - Given `skills/spec/templates/spec-docs-readme.md` after this phase
   - When someone copies or regenerates from the seed
   - Then they get role/path overview + Project conventions placeholders, not a second full process guide, and the seed states (or keeps clear) that the skill wins on conflict
 
-- [ ] **A2.2 — Live README aligned without wiping conventions**
+- [x] **A2.2 — Live README aligned without wiping conventions**
   - Journey: New project bootstraps from a short README seed, step 1
   - Check: agent
   - Given `spec_docs/README.md` after this phase
@@ -172,8 +172,8 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] Project docs / other markdown updated per Documenting changes (`spec-docs-readme.md` + live `spec_docs/README.md`)
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Project docs / other markdown updated per Documenting changes (`spec-docs-readme.md` + live `spec_docs/README.md`)
 
 ### Gates
 
@@ -186,10 +186,10 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `sh skills/spec/scripts/validate spec_docs/lean-template-structure/` → exit 0 (pass). A2.1 — seed keeps role/path table + Project conventions placeholders; How to use / Reading lean (Depth/Kind one-liners + skill-wins); no status-vocabulary dump; evidence `skills/spec/templates/spec-docs-readme.md`. A2.2 — live process copy matches lean seed shape; filled Project conventions preserved (Work items prose, Verify tiers validate commands, Documenting changes, Other commands); evidence `spec_docs/README.md`.
+- Deviations: —
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 3 — Stage emit parity
@@ -224,14 +224,14 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Acceptance scenarios
 
-- [ ] **A3.1 — Stage emit names match maps**
+- [x] **A3.1 — Stage emit names match maps**
   - Journey: Stakeholder skims Design without restated Tech, goes wrong (gate scaffolding)
   - Check: agent
   - Given stages after this phase and the Section maps from phase 1
   - When a stage emits or cites a section this child remapped
   - Then the stage uses the new name/order, and no Present? / Depth or phase-packet lean was invented
 
-- [ ] **A3.2 — No-op when nothing renamed**
+- [x] **A3.2 — No-op when nothing renamed**
   - Journey: —
   - Check: agent
   - Given phase 1 left stage-cited names unchanged
@@ -240,8 +240,8 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] Every stage that named a remapped section matches the map, or Close-out documents skip
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Every stage that named a remapped section matches the map, or Close-out documents skip
 
 ### Gates
 
@@ -254,10 +254,10 @@ Epic suggested-spec → seed bullets + Outcomes only
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `sh skills/spec/scripts/validate spec_docs/lean-template-structure/` → exit 0 (pass). A3.1 — remapped Screen depth → under User journeys (no peer `## Screen depth`); plan Trace cite (no full journey / Expected behaviour dump); tech UI emit bar cites Design journeys; evidence `skills/spec/stages/create-spec.md`, `plan.md`, `tech-specs.md`. No Present?/Depth wiring or implement phase-packet lean. A3.2 — skip (paths checked, no remapped section names cited): `implement.md`, `audit.md`, `explore.md`, `fill-conventions.md`, `linear-sync.md`.
+- Deviations: —
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
 
 ## Risks

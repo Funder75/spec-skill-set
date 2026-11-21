@@ -6,6 +6,8 @@ epic: n/a
 
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the spec doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
 
+<!-- Section map (Design): keep TL;DR, Source, Problem, Goals, Non-goals, Users; keep User journeys and merge Screen depth into them (bullets under a journey or one short adjacent block); keep Simple wire / Companion (optional under journeys); keep Constraints, Notes, Concerns, Proposed solution, Capabilities, Touched paths, Work split, Glossary, Technical notes (folded), Decisions, Open questions; drop Progress / Depth / Doc index from this emit (they live on <slug>.gate.md). Skim: TL;DR → problem → goals → journeys lead. Same-concern headings in this file → merge (D4); cross-doc facts → cite owner. -->
+
 <!-- This doc is the stakeholder Design overview. TL;DR, problem, goals, journeys, and UI intent lead. Kind and epic (when applicable) are plain body lines. Do not emit Progress, Depth, or a Doc index here — those live on <slug>.gate.md after the first Progress write. Tech docs translate accepted behaviour. Code sketches, per-field type tables, and component props belong in tech siblings or Technical notes (folded), not here. UI tech detail usually folds; emit {{feature-slug}}.ui.md only when the promote emit bar is met. A long {{feature-slug}}.spec.md is fine; a hard-to-skim one is not. Emitted filename is {{feature-slug}}.spec.md (R1 (filename pattern)). -->
 
 # {{Feature title}}
@@ -100,7 +102,7 @@ Source: {{…}}
 <!-- Kind: feature — required. One subsection per journey. Steps are from the user's side, with no code names. A feature with no user-facing flow replaces this section with one line: "n/a — {{why}}".
      Kind: bugfix — omit this whole section (not an n/a stub). Behaviour lists + Root cause replace it. -->
 
-<!-- UI-primary feature (any goal needs a user-visible change, including copy-only): also cover screen depth in journeys or an adjacent short subsection — layout regions, main interactions, empty and error states, and glance versus control when both exist. Optional simple wires (ASCII or markdown layout) may sit inline when UI-shaped; they stay advisory and MUST NOT appear in Done when, Gates, or acceptance. Do not paste Chalk HTML, images, or Figma markup here — companions stay files or links Design only refers to. Component props and binding tables belong in Technical notes (folded) by default, or in a rare {{feature-slug}}.ui.md when the promote emit bar is met — not as a second Design pass. Scale layout detail to the change; still name empty or error states when they apply. Skip for bugfix. -->
+<!-- Screen depth merges here (not a peer dump). UI-primary feature (any goal needs a user-visible change, including copy-only): fold layout regions, main interactions, empty/error states, and glance versus control into the journey steps, or as one short adjacent block under this heading — do not leave a second empty same-concern heading. Optional simple wires (ASCII or markdown layout) and Companion refs may sit under journeys when UI-shaped; they stay advisory and MUST NOT appear in Done when, Gates, or acceptance. Do not paste Chalk HTML, images, or Figma markup here — companions stay files or links Design only refers to. Component props and binding tables belong in Technical notes (folded) by default, or in a rare {{feature-slug}}.ui.md when the promote emit bar is met — not as a second Design pass. Scale layout detail to the change; still name empty or error states when they apply. Skip for bugfix. -->
 
 ### {{Journey title}}
 
@@ -118,9 +120,7 @@ Goes wrong when:
 
 Covers: {{G1 (short name), …}}
 
-<!-- include when: UI-primary. Optional short block next to journeys; omit for non-UI features. -->
-
-### Screen depth (UI-primary)
+<!-- include when: UI-primary and screen depth is not already folded into the journey steps above. One short adjacent block only — omit for non-UI features. Do not invent a second parallel Screen depth section elsewhere. -->
 
 - **Layout regions:** {{…}}
 - **Main interactions:** {{…}}
@@ -128,8 +128,6 @@ Covers: {{G1 (short name), …}}
 - **Glance vs control:** {{… or "n/a — only one surface"}}
 
 <!-- include when: UI-shaped and a simple wire helps. Advisory ASCII or markdown layout only. Omit when unused. -->
-
-### Simple wire (optional)
 
 ```text
 {{ASCII or markdown layout}}

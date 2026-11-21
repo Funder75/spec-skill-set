@@ -34,6 +34,13 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 - A bare `G1` or `S3` in prose is a defect. Acceptance scenarios (`A2.1`) and audit findings (`C1`, `W1`, `O1`) keep their short form.
 - Never reuse a number. A rename updates every citation in the folder; search for `G1 (`.
 
+## Cite-once
+
+- A settled fact lives in one owning doc. Do not re-author it across Design, Tech, and plan by default.
+- A second doc that still needs the fact cites the owner with a full ID form or path (for example `see G1 (short name)`, a journey title, or `./feature-slug.spec.md › Expected behaviour`).
+- Epic suggested-spec seed versus child Design: keep the seed seed-sized — see R4 (epic seed size) and `templates/epic.md` Suggested specs. Do not paste full child journeys, behaviour lists, or plan-ready acceptance into the epic.
+- Per-template keep / merge / cite / drop maps live in the logic Section maps and in each template's author notes. Do not duplicate those maps here as a second doctrine.
+
 ## Examples
 
 Bad:

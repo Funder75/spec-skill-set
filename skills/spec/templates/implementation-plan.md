@@ -1,5 +1,7 @@
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the plan. {{…}} is fill-in. Follow writing-style.md in the skill folder. Seed basename implementation-plan.md stays on disk (R6). Emitted filename is {{feature-slug}}.plan.md (G3 (plan extension), R5 (plan body authority)). Phase status lives in this markdown body only — no Cursor YAML todos frontmatter. When Depth is lite, this plan is typically a single phase. -->
 
+<!-- Section map (Plan): keep Pre-flight (when Close human or Ask-before); keep Progress overview (agent-first lead), Prerequisites; keep Phase Goal, Covers, Read first, Tier, Close, Not in this phase, Deliverables, Approach; keep Sub-tasks when needed; keep Acceptance scenarios with cite → Design via Trace (do not paste full journey / expected-behaviour prose); keep Done when, Gates, Ask-before, Close-out; keep Follow-ups, Risks, Decisions when used; drop full Design journey / expected-behaviour dump. Skim: Progress overview → phase Goal / Deliverables / Done when / Gates. -->
+
 # {{Feature title}} — implementation plan
 
 Phases for [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md).
@@ -97,15 +99,15 @@ flowchart LR
 
 ### Acceptance scenarios
 
-<!-- required. Binding. Behaviour only. Read Kind from {{feature-slug}}.spec.md (missing → feature). Feature / missing Kind: Journey title + step, or "Journey: —" when it checks a rule with no journey step. Bugfix: Trace 1:1 to one Current / Expected / Unchanged behaviour item (name the list and item); at least one scenario in the plan has Regression: yes. Check is automated, agent, or human, and the same word appears in Gates. Prefer agent for visual or copy the implementer can observe; keep auth, secrets, stored-data, and migrations human. Pass state is the title checkbox; Gates stays owner-only (no tick column). -->
+<!-- required. Binding. Behaviour only. Cite Design — do not paste full Design journey prose or Expected behaviour paragraphs. Read Kind from {{feature-slug}}.spec.md (missing → feature). Feature / missing Kind: Trace with Journey title + step, or "Journey: —" when it checks a rule with no journey step. Bugfix: Trace 1:1 to one named Current / Expected / Unchanged behaviour item (list name + item); at least one scenario in the plan has Regression: yes. Given / When / Then stay short binding observables that cite Design behaviour rather than re-authoring it. Check is automated, agent, or human, and the same word appears in Gates. Prefer agent for visual or copy the implementer can observe; keep auth, secrets, stored-data, and migrations human. Pass state is the title checkbox; Gates stays owner-only (no tick column). -->
 
 - [ ] **A{{n}}.1 — {{short title}}**
   - Journey: {{journey title}}, step {{n}}
-  <!-- bugfix instead of Journey: use Trace + Regression, e.g. Trace: Expected behaviour › "When … the system shall …" and Regression: yes -->
+  <!-- bugfix instead of Journey: Trace: Expected behaviour › item name (cite Design; do not paste the full paragraph) · Regression: yes when applicable -->
   - Check: {{automated / agent / human}}
   - Given {{precondition}}
   - When {{action}}
-  - Then {{observable result}}
+  - Then {{short observable — cite Design behaviour; do not restate the Design paragraph}}
 
 ### Done when
 

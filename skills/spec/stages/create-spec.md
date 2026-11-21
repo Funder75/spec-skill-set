@@ -239,20 +239,15 @@ Scope, goals, non-goals, edges, constraints, and touched paths stay. No file-lev
 
 **Depth: lite** — Binding goals, edges, real constraints, and touched paths stay. For feature: journeys (or n/a) — R7 (lite skim path). For bugfix: the three behaviour lists and Root cause instead of journeys / Work split. Prefer short sections. Do not pad. Still decide every behaviour a reviewer must accept, or record a **Q** item. Do not leave behaviour to discover at a later promote (there is no separate tech promote).
 
-### UI-primary screen depth
+### UI-primary screen depth (under User journeys)
 
 A feature is **UI-primary** when any goal needs a user-visible change, including copy-only.
 
-When the feature is UI-primary, the written `<slug>.spec.md` **MUST** cover:
-
-- Layout regions
-- Main interactions
-- Empty and error states
-- Glance versus control when both exist
+When the feature is UI-primary, the written `<slug>.spec.md` **MUST** cover layout regions, main interactions, empty and error states, and glance versus control when both exist — folded into **User journeys** steps, or as one short adjacent block under that heading. MUST NOT emit a peer `## Screen depth` section (same concern as journeys; merge, do not leave a second empty heading).
 
 Scale how much layout detail you write to the size of the change. Still name empty or error states when they apply.
 
-**MAY:** Put an optional simple wire (ASCII or markdown layout) inline in Design when the work is UI-shaped (R6 (simple wires allowed)). Simple wires stay advisory. They MUST NOT appear in Done when, Gates, or acceptance.
+**MAY:** Put an optional simple wire (ASCII or markdown layout) and companion refs under **User journeys** when the work is UI-shaped (R6 (simple wires allowed)). Simple wires stay advisory. They MUST NOT appear in Done when, Gates, or acceptance.
 
 **MUST NOT:** Put component props in `<slug>.spec.md`. Component props and binding UI detail belong in `<slug>.ui.md` at promote when Depth is full. For lite / standard, fold UI notes under **Technical notes › UI** when needed. Do not paste Chalk HTML, image bytes, or Figma (or equal) markup into Design — those stay companion files or links Design only refers to (R7 (companions by reference)). See Chalk wireframe below.
 
@@ -285,7 +280,7 @@ Replace every `{{…}}` placeholder. Strip every HTML comment. Number goals `G1 
 
 **Notes** hold context that needs no action. **Concerns** hold items that need a decision or a change, each with what goes wrong if left.
 
-Omit **Glossary**, **Capabilities**, **Decisions**, **Open questions**, **Notes**, **Concerns**, **Technical notes**, **Simple wire**, and **Layout note** when they would be empty. Create MUST NOT invent filler prose for omitted sections. Create MUST NOT emit Progress, Depth, or a Doc index on Design.
+Omit **Glossary**, **Capabilities**, **Decisions**, **Open questions**, **Notes**, **Concerns**, and **Technical notes** when they would be empty. Under **User journeys**, omit unused screen-depth bullets, simple wire, and companion refs. Create MUST NOT invent filler prose for omitted sections. Create MUST NOT emit Progress, Depth, a Doc index, or a peer `## Screen depth` on Design.
 
 **Constraints by Depth:**
 
