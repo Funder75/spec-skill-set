@@ -6,7 +6,7 @@ epic: n/a
 
 # Workflow template review
 
-**Progress:** design
+**Progress:** plan
 **Depth:** full
 **Kind:** feature
 **Depends on:** —
@@ -23,14 +23,14 @@ epic: n/a
 | Doc | Read for | Present? |
 | --- | -------- | -------- |
 | This file (`workflow-template-review.spec.md`) | Scope, goals, journeys, constraints, work split | yes |
-| workflow-template-review.logic.md | Rules, workflows, state transitions | pending |
-| workflow-template-review.contracts.md | Types, API contracts, state ownership, storage | pending |
-| workflow-template-review.ui.md | Layout, interaction, states, copy | pending |
-| workflow-template-review.plan.md | Phases and phase status | pending |
+| [workflow-template-review.logic.md](./workflow-template-review.logic.md) | Rules, workflows, findings, recommendations, backlog | yes |
+| workflow-template-review.contracts.md | Types, API contracts, state ownership, storage | not needed |
+| workflow-template-review.ui.md | Layout, interaction, states, copy | not needed |
+| [workflow-template-review.plan.md](./workflow-template-review.plan.md) | Phases and phase status | yes |
 
 ## Source
 
-> Chat: "analyse how we can improve workflow - another look at templates" (investigation, not implementation). Goals for stakeholder-first design, UI pre-tech, easier flow, less re-reading, visible flow plan, plus corpus findings. Reference archives: smart-home, combat-system-app, ems-frontend, lumen. Direction: Design / Tech / Implementation with audience-by-gate (D4), optional wireframes (D5), emit flags at promote (D6/D10), plan A+B closeness (D7), flow at tech create (D8), Design readonly after promote (D9), diff-only change awareness (D11), agent-note callouts vs subsections (D12). Related loose ideas in `spec_docs/todos.md` (stakeholder-readable specs; UI wireframes in epics/specs).
+> Chat: "analyse how we can improve workflow - another look at templates" (investigation, not implementation). Goals for stakeholder-first design, UI pre-tech, easier flow, less re-reading, visible flow plan, plus corpus findings. Reference archives: smart-home, combat-system-app, ems-frontend, lumen. Direction: Design / Tech / Implementation with D4 (audience by gate), D5 (wireframes optional), D6 (emit at promote) and D10 (emit flags), D7 (plan code closeness), D8 (flow at tech create), D9 (design readonly after promote), D11 (diff only), D12 (agent note shape). Related loose ideas in `spec_docs/todos.md` (stakeholder-readable specs; UI wireframes in epics/specs).
 
 ## Problem and current behaviour
 
@@ -187,8 +187,8 @@ Covers: G1 (stakeholder design), G2 (ui pre-tech), G5 (visible flow)
 ## Notes
 
 - **Reference corpus (read-only).** smart-home, combat-system-app, ems-frontend, lumen `spec_docs` — cite paths in findings; do not modify those repos from this folder.
-- **Audience by gate (D4).** Design = human-friendly only; Tech = human + agent; plan = mainly agent (reversed). Agent-note shape is D12 (agent note shape).
-- **Emit flags = Doc index Present?.** Already `yes` / `folded → …` / `not needed` / `pending` — D10 (emit flags) drops the Depth line and treats that column as the sibling contract.
+- **Audience by gate.** See D4 (audience by gate): Design = human-friendly only; Tech = human + agent; plan = mainly agent (reversed). Agent-note shape is D12 (agent note shape).
+- **Emit flags = Doc index Present?.** Already `yes` / `folded → …` / `not needed` / `pending` — see D10 (emit flags): drops the Depth line and treats that column as the sibling contract.
 - **Todos overlap.** Stakeholder-readable specs and integrated wireframes in `spec_docs/todos.md` are absorbed by G1 (stakeholder design) and G2 (ui pre-tech); remove those loose lines when this folder exists.
 
 ## Concerns
@@ -226,9 +226,9 @@ End with ordered follow-up specs/tasks. Do not implement template changes in thi
 ## Work split
 
 1. **Corpus synthesis.** Covers G8 (corpus backlog). Outcome: cited findings on redundancy, flow, audience mix, UI timing. Main surface: this folder's analysis sections / later tech notes.
-2. **Design redux proposal.** Covers G1 (stakeholder design), G2 (ui pre-tech), G5 (visible flow), G6 (audience split). Outcome: recommended Design shape under D4/D5/D9; residual opens closed or deferred. Main surface: design recommendation.
-3. **Tech gate proposal.** Covers G3 (easier workflow), G4 (less reread), G6 (audience split). Outcome: how Tech avoids restatement; diff-only awareness (D11); agent-note shape (D12); sibling emit via Doc index at promote (D6/D10). Main surface: tech recommendation.
-4. **Implementation plan proposal.** Covers G7 (ai implementation), G4 (less reread). Outcome: AI-facing plan under D7; audience reversed per D4. Main surface: plan recommendation.
+2. **Design redux proposal.** Covers G1 (stakeholder design), G2 (ui pre-tech), G5 (visible flow), G6 (audience split). Outcome: recommended Design shape under D4 (audience by gate), D5 (wireframes optional), D9 (design readonly after promote); residual opens closed or deferred. Main surface: design recommendation.
+3. **Tech gate proposal.** Covers G3 (easier workflow), G4 (less reread), G6 (audience split). Outcome: how Tech avoids restatement; diff-only awareness (D11 (diff only)); agent-note shape (D12 (agent note shape)); sibling emit via Doc index at promote (D6 (emit at promote), D10 (emit flags)). Main surface: tech recommendation.
+4. **Implementation plan proposal.** Covers G7 (ai implementation), G4 (less reread). Outcome: AI-facing plan under D7 (plan code closeness); audience reversed per D4 (audience by gate). Main surface: plan recommendation.
 5. **Ordered backlog.** Covers G8 (corpus backlog). Outcome: follow-up specs/tasks list ready for create. Main surface: backlog section; no skill edits.
 
 ## Glossary
@@ -281,13 +281,13 @@ End with ordered follow-up specs/tasks. Do not implement template changes in thi
 ### D7 (plan code closeness) — Land-in paths + ordered steps; short sketches OK
 
 - **Date:** 2026-11-21 · **Area:** plan
-- **Why:** Agents need land-in detail without Superpowers-scale dumps. Combines former Q4 options A and B.
+- **Why:** Agents need land-in detail without Superpowers-scale dumps. Combines the land-in-paths option and the ordered-steps option from clarify.
 - **Rejected:** Large code blocks in the plan; phase briefs only with all code detail deferred to the implement session
 
 ### D8 (flow at tech create) — Flow diagram/checklist generated when creating tech docs
 
 - **Date:** 2026-11-21 · **Area:** flow
-- **Why:** Visible start-to-finish flow should appear with tech create (former Q5 option B), not only as Design prose or Progress/`next` copy.
+- **Why:** Visible start-to-finish flow should appear with tech create (generate-at-tech-create option), not only as Design prose or Progress/`next` copy.
 - **Rejected:** Relying only on a Design section updated by hand; relying only on Progress + `/spec next` without a generated flow artifact
 
 ### D9 (design readonly after promote) — Non-tech Design stays fairly readonly after Tech exists
@@ -299,18 +299,18 @@ End with ordered follow-up specs/tasks. Do not implement template changes in thi
 ### D10 (emit flags) — Drop Depth; Doc index Present? is the sibling contract
 
 - **Date:** 2026-11-21 · **Area:** depth
-- **Why:** Depth label ≠ file shape in the corpus. The Doc index already carries explicit emit state (`yes` / `folded → …` / `not needed` / `pending`). One coarse Depth enum adds a second, weaker signal. Former Q3 option B.
-- **Rejected:** Enforcing Depth → sibling rules harder (Q3-A); keeping Depth and documenting exceptions only (Q3-C); inventing a parallel flag set beside Doc index
+- **Why:** Depth label ≠ file shape in the corpus. The Doc index already carries explicit emit state (`yes` / `folded → …` / `not needed` / `pending`). One coarse Depth enum adds a second, weaker signal. Chosen over stricter Depth enforcement or exception docs.
+- **Rejected:** Enforcing Depth-to-sibling rules harder; keeping Depth and documenting exceptions only; inventing a parallel flag set beside Doc index
 
 ### D11 (diff only) — Diff is the only default "what changed" surface
 
 - **Date:** 2026-11-21 · **Area:** change-awareness
-- **Why:** Change logs fight a lean workflow. Diff reading is enough; no second pointer or changelog layer. Former Q6 option A.
-- **Rejected:** Diff + short pointer (Q6-B); inventing another lean signal in this investigation (Q6-C)
+- **Why:** Change logs fight a lean workflow. Diff reading is enough; no second pointer or changelog layer.
+- **Rejected:** Diff plus a short pointer; inventing another lean signal in this investigation
 
 ### D12 (agent note shape) — Short callouts; heavy nested content in agent subsections
 
 - **Date:** 2026-11-21 · **Area:** audience
-- **Why:** Callouts/`>` work for short agent notes. Logic tables and fences nest poorly inside them. Promote heavy nested content (especially tables) to a dedicated agent subsection instead of forcing it into a callout. Combines former Q7 options A and C.
-- **Rejected:** Folded HTML/`details` as the default (Q7-B); forcing all agent content into callouts; always using subsections even for one-line notes
+- **Why:** Callouts/`>` work for short agent notes. Logic tables and fences nest poorly inside them. Promote heavy nested content (especially tables) to a dedicated agent subsection instead of forcing it into a callout. Combines short-callout and heavy-subsection options from clarify.
+- **Rejected:** Folded HTML/`details` as the default; forcing all agent content into callouts; always using subsections even for one-line notes
 
