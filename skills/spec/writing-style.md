@@ -4,7 +4,9 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 
 ## Reader
 
-A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act.
+**Design (`<slug>.spec.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text.
+
+**Tech docs, plan, and audit:** A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act.
 
 ## Sentences and paragraphs
 

@@ -6,15 +6,14 @@ epic: n/a
 
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the spec doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
 
-<!-- This doc is written and reviewed before any tech doc. It is elaborate: goals, journeys, edge cases, constraints, and the decisions a reviewer must accept. Tech docs translate it. Code sketches, per-field type tables, and component props belong in the tech docs, not here. A long {{feature-slug}}.spec.md is fine; a hard-to-skim one is not. Emitted filename is {{feature-slug}}.spec.md (R1 (filename pattern)). -->
+<!-- This doc is the stakeholder Design overview. TL;DR, problem, goals, journeys, and UI intent lead. Kind and epic (when applicable) are plain body lines. Do not emit Progress, Depth, or a Doc index here — those live on <slug>.gate.md after the first Progress write. Tech docs translate accepted behaviour. Code sketches, per-field type tables, and component props belong in the tech docs, not here. A long {{feature-slug}}.spec.md is fine; a hard-to-skim one is not. Emitted filename is {{feature-slug}}.spec.md (R1 (filename pattern)). -->
 
 # {{Feature title}}
 
-**Progress:** design
-<!-- Depth: full | standard | lite. Chosen at create after Analysis. Missing on older folders → treat as full. lite folds tech and writes a thin plan in the same create session. -->
-**Depth:** {{full | standard | lite}}
 <!-- Kind: feature | bugfix. Chosen at create (explicit as bugfix|feature, one recommend ask on D5 cues, else feature). Missing on older folders → treat as feature. Do not rewrite older folders only to add Kind. -->
 **Kind:** {{feature | bugfix}}
+<!-- include when: this folder is a child of an epic (frontmatter epic is a slug). Plain body link; omit the line when n/a. -->
+**Epic:** {{`spec_docs/<epic-slug>/<epic-slug>.epic.md`, or omit this line}}
 **Depends on:** {{`spec_docs/<slug>`, a named external deliverable, or "—"}}
 
 ## TL;DR
@@ -25,18 +24,6 @@ epic: n/a
 - **Why:** {{…}}
 - **v1 includes:** {{…}}
 - **v1 excludes:** {{…}}
-
-## Doc index
-
-<!-- required. Present? is one of: yes · folded → [Technical notes › Rules](#rules) · not needed · pending. Link the doc name only when Present? is yes. -->
-
-| Doc | Read for | Present? |
-| --- | -------- | -------- |
-| This file (`{{feature-slug}}.spec.md`) | Scope, goals, journeys or behaviour lists, constraints, work split (feature) | yes |
-| {{feature-slug}}.logic.md | Rules, workflows, state transitions | pending |
-| {{feature-slug}}.contracts.md | Types, API contracts, state ownership, storage | pending |
-| {{feature-slug}}.ui.md | Layout, interaction, states, copy | pending |
-| {{feature-slug}}.plan.md | Phases and phase status | pending |
 
 ## Source
 
@@ -113,7 +100,7 @@ Source: {{…}}
 <!-- Kind: feature — required. One subsection per journey. Steps are from the user's side, with no code names. A feature with no user-facing flow replaces this section with one line: "n/a — {{why}}".
      Kind: bugfix — omit this whole section (not an n/a stub). Behaviour lists + Root cause replace it. -->
 
-<!-- UI-primary feature (any goal needs a user-visible change, including copy-only): also cover screen depth in journeys or an adjacent short subsection — layout regions, main interactions, empty and error states, and glance versus control when both exist. Do not put component props or wireframes here; those belong in {{feature-slug}}.ui.md at promote. Scale layout detail to the change; still name empty or error states when they apply. Skip for bugfix. -->
+<!-- UI-primary feature (any goal needs a user-visible change, including copy-only): also cover screen depth in journeys or an adjacent short subsection — layout regions, main interactions, empty and error states, and glance versus control when both exist. Optional simple wires (ASCII or markdown layout) may sit inline when UI-shaped; they stay advisory and MUST NOT appear in Done when, Gates, or acceptance. Do not paste Chalk HTML, images, or Figma markup here — companions stay files or links Design only refers to. Component props belong in {{feature-slug}}.ui.md at promote. Scale layout detail to the change; still name empty or error states when they apply. Skip for bugfix. -->
 
 ### {{Journey title}}
 
@@ -139,6 +126,18 @@ Covers: {{G1 (short name), …}}
 - **Main interactions:** {{…}}
 - **Empty / error:** {{…}}
 - **Glance vs control:** {{… or "n/a — only one surface"}}
+
+<!-- include when: UI-shaped and a simple wire helps. Advisory ASCII or markdown layout only. Omit when unused. -->
+
+### Simple wire (optional)
+
+```text
+{{ASCII or markdown layout}}
+```
+
+<!-- include when: a Chalk HTML, image, or Figma (or equal) companion exists. Reference only — do not paste companion markup. -->
+
+- **Companion:** {{path or link}}
 
 ## Constraints
 

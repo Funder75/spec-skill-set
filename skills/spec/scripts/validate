@@ -32,6 +32,7 @@ SLUG=$(basename "${FOLDER%/}")
 SPEC="${FOLDER}${SLUG}.spec.md"
 PLAN="${FOLDER}${SLUG}.plan.md"
 EPIC="${FOLDER}${SLUG}.epic.md"
+GATE="${FOLDER}${SLUG}.gate.md"
 SPEC_DOCS=$(dirname "${FOLDER%/}")
 # An archived child lives under spec_docs/archive/<slug>/. Its epic is still a sibling of archive.
 if [ "$(basename "$SPEC_DOCS")" = "archive" ]; then
@@ -785,20 +786,57 @@ check_child_folder_links() {
   fi
 }
 
-# --- Epic file, or design overview + Progress ---
+# --- Epic file, or design overview + Progress (lean Design / gate / historical) ---
+# R10 (validate lean gate): lean Design without Progress OK when no gate; require
+# Progress on the gate when present; reject Progress/Depth on Design under new
+# rules (gate present); historical Progress-on-Design (Progress on Design, no
+# gate) remains accepted. Gate must not require phase status or Present?.
+count_progress_lines() {
+  # $1 = file
+  c=$(grep -cE '^\*\*Progress:\*\*' "$1" 2>/dev/null || true)
+  c=$(echo "$c" | tr -d '[:space:]')
+  echo "${c:-0}"
+}
+
+count_depth_lines() {
+  # $1 = file
+  c=$(grep -cE '^\*\*Depth:\*\*' "$1" 2>/dev/null || true)
+  c=$(echo "$c" | tr -d '[:space:]')
+  echo "${c:-0}"
+}
+
 if [ -f "$EPIC" ]; then
   check_epic_folder
 else
   if [ ! -f "$SPEC" ]; then
     emit "${SPEC}: missing design overview (expected ${SLUG}.spec.md)"
   else
-    progress_count=$(grep -cE '^\*\*Progress:\*\*' "$SPEC" 2>/dev/null || true)
-    progress_count=$(echo "$progress_count" | tr -d '[:space:]')
-    progress_count=${progress_count:-0}
-    if [ "$progress_count" -eq 0 ]; then
-      emit "${SPEC}: missing Progress line"
-    elif [ "$progress_count" -gt 1 ]; then
-      emit "${SPEC}: duplicated Progress line (${progress_count} times)"
+    spec_progress_count=$(count_progress_lines "$SPEC")
+    spec_depth_count=$(count_depth_lines "$SPEC")
+    if [ -f "$GATE" ]; then
+      # New rules: Progress lives on the gate; Design must stay lean.
+      gate_progress_count=$(count_progress_lines "$GATE")
+      if [ "$gate_progress_count" -eq 0 ]; then
+        emit "${GATE}: missing Progress line"
+      elif [ "$gate_progress_count" -gt 1 ]; then
+        emit "${GATE}: duplicated Progress line (${gate_progress_count} times)"
+      fi
+      if [ "$spec_progress_count" -gt 0 ]; then
+        emit "${SPEC}: Progress line not allowed on Design when ${SLUG}.gate.md exists"
+      fi
+      if [ "$spec_depth_count" -gt 0 ]; then
+        emit "${SPEC}: Depth line not allowed on Design when ${SLUG}.gate.md exists"
+      fi
+      # No phase status or Doc index / Present? required on the gate (D8, D14).
+    else
+      # No gate: lean Design (no Progress) OK, or historical Progress-on-Design.
+      if [ "$spec_progress_count" -gt 1 ]; then
+        emit "${SPEC}: duplicated Progress line (${spec_progress_count} times)"
+      fi
+      # spec_progress_count 0 → lean Design, inferred design (R4 / R10).
+      # spec_progress_count 1 → historical Progress-on-Design compatibility.
+      # Depth on Design without a gate is allowed for historical folders only;
+      # lean new emits omit Depth (not rejected here without a gate).
     fi
   fi
 fi

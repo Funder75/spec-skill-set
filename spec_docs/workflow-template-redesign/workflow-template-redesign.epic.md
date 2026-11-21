@@ -96,6 +96,7 @@ Source: workflow-template-review › G7 (ai implementation), D7 (plan code close
 
 **Slug:** stakeholder-first-design-gate
 **Depends on:** —
+**Status:** done
 
 - **What:** Reshape the Design template and create stage so non-technicals skim scope, journeys, and UI intent first — including optional wireframes in Design.
 - **Why:** Today one document mixes stakeholder decisions with agent routing and implementer paths; UI visuals land at inconsistent gates.

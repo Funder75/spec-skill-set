@@ -1,10 +1,10 @@
 # Create spec
 
-Write or resume `spec_docs/<slug>/<slug>.spec.md` (R1 (filename pattern), R3 (new names only)). For **Depth: lite**, also write a thin `<slug>.plan.md` in the same session after one approval. For **standard** and **full**, do not create tech siblings or a plan in this action. Do not rename existing bare siblings (R4 (no auto migrate)).
+Write or resume lean `spec_docs/<slug>/<slug>.spec.md` (R1 (filename pattern), R3 (new names only)). For **Depth: lite**, also write a thin `<slug>.plan.md` and `<slug>.gate.md` (`**Progress:** plan`) in the same session after one approval (D15 (lite gate at plan)). For **standard** and **full**, do not create tech siblings, a plan, or a gate in this action. Do not rename existing bare siblings (R4 (no auto migrate)).
 
 `create epic` does not use that path. It writes only `spec_docs/<slug>/<slug>.epic.md` from [templates/epic.md](../templates/epic.md) (R1 (epic file)). No `<slug>.spec.md`, no tech sibling, and no plan. See Write branch by Kind › Kind: epic.
 
-`/spec create spec for` an epic file writes one child `<child>.spec.md` at `Progress: design` from one suggested spec, with frontmatter `epic` and **Source** pointing back at the epic, and updates only that section. It writes no plan and no tech sibling, even at lite. See Create spec for an epic.
+`/spec create spec for` an epic file writes one child lean `<child>.spec.md` from one suggested spec, with frontmatter `epic` and **Source** pointing back at the epic, and updates only that section. It writes no plan, no gate, and no tech sibling, even at lite. Stages infer design while the gate is absent. See Create spec for an epic.
 
 ## Bootstrap
 
@@ -33,11 +33,11 @@ Run these gates in order, before Investigate. Each stop writes nothing: no child
 4. **Wait (R9 (task wait)).** When **Depends on** names a task (a target that is not an `S` id), reply with Wait: name each such task, then ask the author to say when those tasks are done. Stop. Other suggested specs in that line do not cause a wait. For a new section, use the Depends on the author gave.
 5. **Later turn.** Continue only when a later message says every named task is done. A message that does not say so, or names only some of them, gets the Wait reply again for the tasks still not confirmed, and stops again. Do not record that a task is done anywhere: not in the epic, the suggested spec, the child, Notes, Source, or Open questions. Do not remove or edit the task.
 
-After the gates clear, run the feature or bugfix path for `<child>`: Investigate, Analysis, Kind resolution, Depth round, Clarify, Approach round, and Chat design approval. Record the settled Kind and Depth lines on the child. The slug is the section's **Slug**. Do not ask v1 scope or out of scope again when that section's four bullets already state them. Ask only a gap the section does not cover. Then write, with these differences:
+After the gates clear, run the feature or bugfix path for `<child>`: Investigate, Analysis, Kind resolution, Depth round, Clarify, Approach round, and Chat design approval. Record settled `**Kind:**` and a plain `**Epic:**` body link on the child. Depth still settles for routing; do not write Depth or Progress onto Design. The slug is the section's **Slug**. Do not ask v1 scope or out of scope again when that section's four bullets already state them. Ask only a gap the section does not cover. Then write, with these differences:
 
-- **One child (R10 (one child)).** Write `spec_docs/<child>/<child>.spec.md` from [templates/spec.md](../templates/spec.md) at `Progress: design`, also at lite. Do not write `<child>.plan.md` or a tech sibling in that turn. A lite child's thin plan waits for a later turn under [SKILL.md](../SKILL.md) › Stage detection.
+- **One child (R10 (one child)).** Write lean `spec_docs/<child>/<child>.spec.md` from [templates/spec.md](../templates/spec.md) (no Progress, Depth, or Doc index), also at lite. Do not write `<child>.plan.md`, `<child>.gate.md`, or a tech sibling in that turn. A lite child's thin plan and gate wait for a later turn under [SKILL.md](../SKILL.md) › Stage detection.
 - **Seed.** Copy the section's four bullets into the child TL;DR. Each outcome bullet becomes a child goal, in order, numbered `G1 (short name)` onward. That goal's Source line is `Source: <epic-slug> › S1 (short name)`, using this section's real id and name. Use the section's other prose for the problem, edges, and constraints. Do not drop an outcome. Do not paste the epic's other specs into the child.
-- **Child pointer (R5 (child pointer)).** Set frontmatter `epic` to the epic slug, not a path. In **Source**, name the epic file and this section: `spec_docs/<epic-slug>/<epic-slug>.epic.md › S1 (short name)`, using the real id and name. Set the body `**Depends on:**` line by translating the section's Depends on: replace each full `S` id with that spec's slug, and copy each task name unchanged. Join targets with a comma and a space. A lone `—` stays `—`. Do not add the epic folder as a Depends on target. A later `/spec linear sync` on this child nests the Tracker Spec under the epic (R26 (epic child parent)).
+- **Child pointer (R5 (child pointer)).** Set frontmatter `epic` to the epic slug, not a path. Emit body `**Epic:**` as a plain link to `spec_docs/<epic-slug>/<epic-slug>.epic.md`. In **Source**, name the epic file and this section: `spec_docs/<epic-slug>/<epic-slug>.epic.md › S1 (short name)`, using the real id and name. Set the body `**Depends on:**` line by translating the section's Depends on: replace each full `S` id with that spec's slug, and copy each task name unchanged. Join targets with a comma and a space. A lone `—` stays `—`. Do not add the epic folder as a Depends on target. A later `/spec linear sync` on this child nests the Tracker Spec under the epic (R26 (epic child parent)).
 - **Goal source (R14 (goal source)).** A child goal taken from an epic goal, rather than from a suggested-spec outcome, uses the Source line `Source: <epic-slug> › G1 (short name)`, with that goal's real ID and name. The epic has no standing rules to cite (D14 (no standing rules)).
 - **No task copy.** Do not copy a task into the child's Open questions (G8 (epic tasks)).
 - **One section.** In the same write, add the new suggested spec, or update only the named section when the author changed its seed or Depends on. A changed Depends on runs the Wait gate again before the write. The new id is the next integer after the highest `S` number already in the file, or `S1` when Suggested specs is `none`. Never reuse a number. When the body is `none`, replace it with the section. Leave every other suggested spec and every task unchanged. Do not create any other folder.
@@ -193,18 +193,18 @@ If a section is rejected, revise that section in chat and ask again. Do not crea
 
 **create epic:** Do not follow this section's `<slug>.spec.md` steps, Depth shaping, UI-primary rules, or the lite plan. Follow Kind: epic below, then Link-back's epic case, then Stop's epic case.
 
-Only after Chat design approval, or after the assumptions path recorded unsettled items. Create `spec_docs/<slug>/` and write `<slug>.spec.md` from [templates/spec.md](../templates/spec.md), filled to review-ready quality. Set `**Depth:**` and `**Kind:**` to the settled values. Path is `spec_docs/<slug>/<slug>.spec.md` — never bare `spec.md` (G1 (slug prefix), R3 (new names only)). Feature and bugfix only.
+Only after Chat design approval, or after the assumptions path recorded unsettled items. Create `spec_docs/<slug>/` and write lean `<slug>.spec.md` from [templates/spec.md](../templates/spec.md), filled to review-ready quality. Set `**Kind:**` to the settled value; when the folder is an epic child, also emit a plain `**Epic:**` body link. Depth still settles in the Depth round for routing (lite vs standard/full) — do **not** write `**Depth:**`, `**Progress:**`, or a Doc index onto Design (R1 (no gate lines), D5 (no depth on design)). Path is `spec_docs/<slug>/<slug>.spec.md` — never bare `spec.md` (G1 (slug prefix), R3 (new names only)). Feature and bugfix only.
 
-- **standard / full:** Set `Progress: design`. Do not write tech siblings or a plan here.
-- **lite:** Set doc index rows for logic / contracts / ui to `folded →` **Technical notes** anchors or `not needed`. Fill **Technical notes (folded)** when folding. Never emit `<slug>.logic.md`, `<slug>.contracts.md`, or `<slug>.ui.md`. After the spec file is ready, write the thin plan (below) and set `Progress: plan`. A child of an epic skips the thin plan in that turn and stays at `Progress: design` (R10 (one child)).
+- **standard / full:** Do not write tech siblings, a plan, or `<slug>.gate.md` here (R2 (no pre-tech gate)). Stages infer design while the gate is absent.
+- **lite:** Fill **Technical notes (folded)** when folding. Never emit `<slug>.logic.md`, `<slug>.contracts.md`, or `<slug>.ui.md`. After the spec file is ready, write the thin plan (below) and create `<slug>.gate.md` with Kind, epic when applicable, Depth, and `**Progress:** plan` (D15 (lite gate at plan)). A child of an epic skips the thin plan and gate in that turn; Design stays lean with no Progress/Depth lines (R10 (one child)).
 
-Follow [writing-style.md](../writing-style.md).
+Follow [writing-style.md](../writing-style.md). Design text targets a non-technical primary reader (R8 (design reader)).
 
 ### Write branch by Kind
 
 **Kind: epic** (`create epic` only):
 
-Write only `spec_docs/<slug>/<slug>.epic.md` from [templates/epic.md](../templates/epic.md). That write is the only file created in the new folder. Do not write `<slug>.spec.md`, a tech sibling (`<slug>.logic.md`, `<slug>.contracts.md`, `<slug>.ui.md`), or `<slug>.plan.md`. Do not create a folder for a task. If `spec_docs/<slug>/` already exists, resume it under Slug. Do not place `<slug>.epic.md` in a folder that already has `<slug>.spec.md`. Fill the template sections only. Do not copy journeys, a work split, a doc index, or standing rules from [templates/spec.md](../templates/spec.md).
+Write only `spec_docs/<slug>/<slug>.epic.md` from [templates/epic.md](../templates/epic.md). That write is the only file created in the new folder. Do not write `<slug>.spec.md`, a tech sibling (`<slug>.logic.md`, `<slug>.contracts.md`, `<slug>.ui.md`), `<slug>.plan.md`, or `<slug>.gate.md`. Do not create a folder for a task. If `spec_docs/<slug>/` already exists, resume it under Slug. Do not place `<slug>.epic.md` in a folder that already has `<slug>.spec.md`. Fill the template sections only. Do not copy journeys, a work split, a doc index, or standing rules from [templates/spec.md](../templates/spec.md). When the epic is UI-shaped, MAY include the optional **Layout note** (short layout, simple wire, or companion reference) — omit when unused (R9 (epic layout note)).
 
 Body: `**Kind:** epic`. Omit `**Progress:**`, `**Depth:**`, and a file-level `**Depends on:**`. When the input is a work-item id, set frontmatter `work_item` to that id and leave every other frontmatter key `n/a` until Linear returns a value. Otherwise every frontmatter key stays `n/a`, including `linear_project` and `linear_project_url`. Do not put those ids in the body. The id may be written in the Source note. Do not ask Epic shape or Issue body here.
 
@@ -252,13 +252,15 @@ When the feature is UI-primary, the written `<slug>.spec.md` **MUST** cover:
 
 Scale how much layout detail you write to the size of the change. Still name empty or error states when they apply.
 
-**MUST NOT:** Put component props or wireframes in `<slug>.spec.md`. Component props and binding UI detail belong in `<slug>.ui.md` at promote when Depth is full. For lite / standard, fold UI notes under **Technical notes › UI** or mark `not needed`. An optional Chalk HTML companion is separate — see Chalk wireframe below; never paste its markup into `<slug>.spec.md`.
+**MAY:** Put an optional simple wire (ASCII or markdown layout) inline in Design when the work is UI-shaped (R6 (simple wires allowed)). Simple wires stay advisory. They MUST NOT appear in Done when, Gates, or acceptance.
+
+**MUST NOT:** Put component props in `<slug>.spec.md`. Component props and binding UI detail belong in `<slug>.ui.md` at promote when Depth is full. For lite / standard, fold UI notes under **Technical notes › UI** when needed. Do not paste Chalk HTML, image bytes, or Figma (or equal) markup into Design — those stay companion files or links Design only refers to (R7 (companions by reference)). See Chalk wireframe below.
 
 Non-UI **features** keep journeys as `n/a` with a reason, as above. **Bugfix** omits journeys entirely (see Write branch by Kind).
 
 ### Chalk wireframe (UI-primary)
 
-Advisory visual companion only. Binding layout regions, interactions, empty/error states, and copy stay in `<slug>.spec.md` (and later `<slug>.ui.md`). Never cite the wireframe in Done when, Gates, or acceptance.
+Advisory visual companion only. Binding layout regions, interactions, empty/error states, and copy stay in `<slug>.spec.md` (and later `<slug>.ui.md`). Never cite the wireframe in Done when, Gates, or acceptance. Image and Figma (or equal) companions follow the same rule: offer or link externally; Design only refers to them.
 
 **Offer once** — after Self-review, in its own message (before or as part of Stop's review ask), when all of these hold:
 
@@ -267,12 +269,13 @@ Advisory visual companion only. Binding layout regions, interactions, empty/erro
 - Depth is not a copy-only lite change with no layout fork (skip when the only UI change is strings and screen depth has no layout regions to show).
 - This folder has not already been offered a wireframe in this create (no / skip / ignore counts as offered — do not ask again).
 
-Offer text shape: UI-primary — want a Chalk wireframe (`<slug>.wire.html`) with default / empty / error side by side? Advisory only; binding stays in the markdown.
+Offer text shape: UI-primary — want a Chalk wireframe (`<slug>.wire.html`) with default / empty / error side by side? Advisory only; binding stays in the markdown; Design will only reference the companion.
 
 **On yes:**
 
 1. Read [`assets/chalk/VOCAB.md`](../assets/chalk/VOCAB.md) (skill-relative; same skill-root as `stages/`).
 2. Write `spec_docs/<slug>/<slug>.wire.html`: complete HTML; `<link rel="stylesheet" href="https://unpkg.com/chalk-css@0.2.0/chalk.css">` (pin must match [`assets/chalk/VERSION`](../assets/chalk/VERSION)); only `wf-*` classes from VOCAB; inline style only for `width` / `min-height`; black and white; show default, empty, and error side by side (or labeled sections) from settled screen-depth text. Do not invent answers to Open questions. Do not write custom CSS. Do not copy `chalk.css` into the folder.
+3. In Design, add a short companion reference (path or link) only. Do **not** paste the HTML into `<slug>.spec.md`.
 
 **On no / skip / ignore:** write nothing. Do not offer again for that folder.
 
@@ -282,7 +285,7 @@ Replace every `{{…}}` placeholder. Strip every HTML comment. Number goals `G1 
 
 **Notes** hold context that needs no action. **Concerns** hold items that need a decision or a change, each with what goes wrong if left.
 
-Omit **Glossary**, **Capabilities**, **Decisions**, **Open questions**, **Notes**, **Concerns**, and **Technical notes** when they would be empty. Doc index and other agent scaffolding MAY remain when this skill requires them. Create MUST NOT invent filler prose for omitted sections.
+Omit **Glossary**, **Capabilities**, **Decisions**, **Open questions**, **Notes**, **Concerns**, **Technical notes**, **Simple wire**, and **Layout note** when they would be empty. Create MUST NOT invent filler prose for omitted sections. Create MUST NOT emit Progress, Depth, or a Doc index on Design.
 
 **Constraints by Depth:**
 
@@ -297,15 +300,15 @@ Feature and bugfix only: when the input was a Linear work-item id and fetch succ
 
 ### Lite: thin plan in the same session
 
-When Depth is lite, after `<slug>.spec.md` is written (doc index folded / `not needed`, Technical notes filled as needed):
+When Depth is lite, after lean `<slug>.spec.md` is written (Technical notes filled as needed; no Progress, Depth, or Doc index on Design):
 
 1. Start from the seed [templates/implementation-plan.md](../templates/implementation-plan.md) directly (R6 (template seeds stay)) — for a typical 1-phase lite plan this seed plus [design-quality.md](../design-quality.md) › Phase tier and Phase close is enough; opening the full [plan.md](plan.md) › What to write is only needed for a lite plan with more than one phase.
 2. Emit a thin `<slug>.plan.md` — typically **one** phase, filling the template's phase block (Goal, Covers, Read first, Deliverables, Acceptance scenarios, Done when, Gates). Prefer Tier **Low** unless a deciding factor clearly raises it (see [design-quality.md](../design-quality.md) › Phase tier). Set **Close** and **Gates** (see [design-quality.md](../design-quality.md) › Phase close); prefer **Close** `automated` unless a person must check the result. **Read first** points at **Technical notes** anchors (or the spec) as needed. Scenario Trace follows Kind: feature / missing Kind → `Journey: …` or `Journey: —`; **Kind: bugfix** → 1:1 **Trace** to a behaviour-list item, and at least one scenario marked **Regression: yes** (same rules as [plan.md](plan.md) › What to write).
 3. Walk [plan.md](plan.md) › Ready to implement, including the **Open questions** / **Blocks** scan, before moving on. A question may remain only if its **Blocks** line does not include phase 1.
-4. Set `Progress: plan` and mark `<slug>.plan.md` Present? `yes` in the doc index.
+4. Write `<slug>.gate.md` with `**Kind:**` (settled), a plain epic body line when applicable, `**Depth:**` (settled lite), and `**Progress:** plan` (D15 (lite gate at plan)). Do **not** write Progress or Depth onto Design.
 5. Run the plan stage's Linear hooks when write-back is allowed: Progress → Tracker Spec, and Tracker Phase create / update / cancel ([plan.md](plan.md) › Update / Tracker Phases). Do not invent a second sync path.
 
-**MUST NOT:** Emit tech sibling files for lite. Embed the plan inside `<slug>.spec.md`.
+**MUST NOT:** Emit tech sibling files for lite. Embed the plan inside `<slug>.spec.md`. Create `<slug>.gate.md` on standard/full before Tech promote (R2 (no pre-tech gate)).
 
 ### Link-back after Work item
 
@@ -328,9 +331,9 @@ For lite, run Link-back after the spec exists; Progress → Tracker Spec for `pl
 
 ## Self-review
 
-**create epic:** Run the validate script on this folder and fix every finding. If the script fails to launch, confirm the shape by hand: the only new file is `<slug>.epic.md`, Kind is epic, Progress and Depth are absent, suggested specs are numbered sections or the body is `none`, and a task has no folder. Do not apply the judgment list below. Those checks assume `<slug>.spec.md`, Progress, and Depth. Do not add a design overview, a Progress line, or a Depth line.
+**create epic:** Run the validate script on this folder and fix every finding. If the script fails to launch, confirm the shape by hand: the only new file is `<slug>.epic.md`, Kind is epic, Progress and Depth are absent, suggested specs are numbered sections or the body is `none`, and a task has no folder. Do not apply the judgment list below. Those checks assume `<slug>.spec.md`. Do not add a design overview, a Progress line, or a Depth line.
 
-After writing `<slug>.spec.md` (and the lite plan, when applicable) and before asking for file review:
+After writing lean `<slug>.spec.md` (and the lite plan + gate, when applicable) and before asking for file review:
 
 1. Resolve the validate script at `<skill-root>/scripts/validate` (skill-root is the directory that contains `SKILL.md` and `stages/`). Run it on `spec_docs/<slug>/`. A person may run the same path by hand.
 2. **Script ran** (exit 0 or a findings exit). Fix every finding. Do not skip the script because it reported findings. Then only check judgment items below.
@@ -338,9 +341,10 @@ After writing `<slug>.spec.md` (and the lite plan, when applicable) and before a
 
 **Judgment (always, after a successful script run or during manual fallback):**
 
-1. Contradictions between goals, non-goals, journeys (feature) or behaviour lists (bugfix), and decisions. `Kind` is set.
+1. Contradictions between goals, non-goals, journeys (feature) or behaviour lists (bugfix), and decisions. `Kind` is set on Design. Design has no Progress, Depth, or Doc index lines.
 2. Scope leaks into **Non-goals** (or the reverse).
-3. `Depth` is set. For lite: doc index has no `pending` tech rows, no tech sibling files, and `<slug>.plan.md` exists with `Progress: plan`. A lite child of an epic instead has no `<child>.plan.md` and stays at `Progress: design`. Each plan phase has **Close** (`automated` or `human`) in the overview and on the phase, and a **Gates** table.
+3. Depth settled for routing. For lite (non-child): no tech sibling files; `<slug>.plan.md` exists; `<slug>.gate.md` exists with Kind, Depth, and `**Progress:** plan`; Design still has no Progress or Depth. A lite child of an epic instead has no `<child>.plan.md` and no gate, and stays inferred design. Each plan phase has **Close** (`automated` or `human`) in the overview and on the phase, and a **Gates** table.
+4. Standard/full create did not write `<slug>.gate.md`.
 
 **Manual mechanical review (fallback only — when the script failed to run):**
 
@@ -359,14 +363,14 @@ Do not create branches, worktrees, or commits unless the user explicitly asks in
 
 **create epic:** Stop after the epic file is written. The next step is `/spec create spec for` a suggested spec, or doing a task by hand or in a chat. Do not start a task. Do not offer tech, plan, implement, or archive. Do not write a plan or tech siblings. The Depth stops below do not apply.
 
-**Create spec for an epic:** Stop after one child is written at `Progress: design` and its one suggested spec is written. Present the child for review. Run Chalk wireframe › Offer once when the child is UI-primary. Do not write a plan or tech siblings, even at lite. Do not promote, implement, or pick another spec. The Depth stops below do not apply in this turn. A lite child's thin plan comes from a later `/spec next`.
+**Create spec for an epic:** Stop after one lean child is written (no Progress/Depth/Doc index; no gate) and its one suggested spec is written. Present the child for review. Run Chalk wireframe › Offer once when the child is UI-primary. Do not write a plan, gate, or tech siblings, even at lite. Do not promote, implement, or pick another spec. The Depth stops below do not apply in this turn. A lite child's thin plan and gate come from a later `/spec next`.
 
 **Depth: lite (R8 (one lite approval), D1 (plan stays)):**
 
-- Thin `<slug>.plan.md` was already written in this session. Do not embed it in `<slug>.spec.md`.
+- Thin `<slug>.plan.md` and `<slug>.gate.md` (`**Progress:** plan`) were already written in this session. Do not embed the plan in `<slug>.spec.md`. Do not write Progress or Depth onto Design.
 - Run Chalk wireframe › Offer once when the feature is UI-primary (skip copy-only lite with no layout fork).
-- **Simple lite** — single Low (or clearly Low) phase with **Close** `automated`: next offer is implement. Do not ask humans to re-read the plan as a second design gate. Mention that both files exist; do not require a separate plan-review approval.
+- **Simple lite** — single Low (or clearly Low) phase with **Close** `automated`: next offer is implement. Do not ask humans to re-read the plan as a second design gate. Mention that Design, plan, and gate exist; do not require a separate plan-review approval.
 - **Harder lite** — multi-phase, Tier above Low, or **Close** `human`: present the plan once for review, then next offer is implement.
 - Never offer promote-to-tech for lite. Iterate on the existing files until they implement or ask to change Depth.
 
-**Depth: standard / full** — Present the spec and ask the user to review it. Run Chalk wireframe › Offer once when the feature is UI-primary. Iterate on `<slug>.spec.md` alone until they promote (the wireframe HTML is not a sibling doc). Do not add tech sibling docs during this loop. Design review before promote remains required.
+**Depth: standard / full** — Present the lean Design and ask the user to review it. Run Chalk wireframe › Offer once when the feature is UI-primary. Iterate on `<slug>.spec.md` alone until they promote (the wireframe HTML is not a sibling doc; no gate yet). Do not add tech sibling docs or `<slug>.gate.md` during this loop. Design review before promote remains required.

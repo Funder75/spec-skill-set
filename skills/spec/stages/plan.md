@@ -6,9 +6,10 @@ Write `spec_docs/<slug>/<slug>.plan.md` from the reviewed spec and tech docs (G3
 
 - **Epic folder.** When `spec_docs/<slug>/<slug>.epic.md` is present, stop here, before the checks below (R4 (refuse gates)). Reply with [SKILL.md](../SKILL.md) › Stage detection › Refusal, naming each suggested spec and the task names, or none. Do not write a plan, run Standard fold, set Progress, or change the folder. A child slug is its own folder and is not stopped here.
 - The user asked to promote to an implementation plan, or confirmed that step after `/spec next`.
-- Read `Depth` from `<slug>.spec.md` (missing → treat as `full`).
-- **Depth: lite** — Create already wrote the thin plan. If `<slug>.plan.md` exists, resume or edit it only; do not regenerate from scratch without asking. If it is missing (interrupted create), write the thin 1-phase plan now, ensure tech rows are folded / `not needed`, and set `Progress: plan`.
-- **Depth: standard** — `Progress` should be `tech` with doc index rows folded or `not needed` (no pressure for siblings). If still `design`, run [tech-specs.md](tech-specs.md) › **Standard fold** first in this session, then write the plan — do not leave tech as `pending` and do not inline a second, weaker fold procedure here. Prefer few phases.
+- Read `Depth` from `<slug>.gate.md` when that file exists; else from `<slug>.spec.md` when it still has Depth (historical); else the settled create value (missing → treat as `full`).
+- Resolve Progress per [SKILL.md](../SKILL.md) › Stage detection (gate → historical Design Progress → inferred design).
+- **Depth: lite** — Create already wrote the thin plan and gate. If `<slug>.plan.md` exists, resume or edit it only; do not regenerate from scratch without asking. If it is missing (interrupted create), write the thin 1-phase plan now, ensure tech rows are folded / `not needed`, and set `Progress: plan` on `<slug>.gate.md` (create the gate if missing — D15 (lite gate at plan)). Do not write Progress onto Design.
+- **Depth: standard** — `Progress` should be `tech` with doc index rows folded or `not needed` when a Doc index exists (no pressure for siblings). If still `design`, run [tech-specs.md](tech-specs.md) › **Standard fold** first in this session, then write the plan — do not leave tech as `pending` and do not inline a second, weaker fold procedure here. Prefer few phases.
 - **Depth: full** (or missing) — `Progress` is `tech`. If it is still `design`, ask whether to write tech specs first. Do not skip that gate.
 - `<slug>.spec.md` has no `{{…}}` left and no `[SUGGESTION:`. If a suggestion is still there, the user has not accepted it — stop and ask.
 - Read [design-quality.md](../design-quality.md) before drafting. Do not read it on other actions.
@@ -101,9 +102,17 @@ After the plan is written (and before Stop), resolve `<skill-root>/scripts/valid
 - **Script ran** (exit 0 or findings). Fix every finding. Do not skip because of findings. Then continue with judgment readiness only (design-quality gaps above).
 - **Script failed to run** (missing, not executable, or shell launch error — not a findings exit). Fall back to manual mechanical checks: placeholders, HTML comments, `[SUGGESTION:`, bare ID citations, overview **Close** vs phase **Close**, scenario **Check** vs **Gates**, bare basenames. Do not treat a findings exit as fallback.
 
-## Update `<slug>.spec.md`
+## Update folder Progress
 
-Do not rewrite the spec. Add `<slug>.plan.md` to the doc index. Set `Progress: plan` only when the current value is `design` or `tech` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `implementing` or `archived` keeps its Progress value even when this stage edits the plan.
+Do not rewrite Design for Progress, Depth, or Doc index (R5 (design readonly gate)). When Design already has a Doc index (historical), add `<slug>.plan.md` to that index. Do **not** invent a Doc index on lean Design.
+
+Set `Progress: plan` only when the current value is `design` or `tech` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `implementing` or `archived` keeps its Progress value even when this stage edits the plan.
+
+**Progress home (R5 (design readonly gate)):**
+
+- When `<slug>.gate.md` exists → update `**Progress:**` on the gate only.
+- When the gate is missing and Design has no Progress line (lean) → create `<slug>.gate.md` with Kind (from Design), epic when applicable, Depth (settled / missing → `full`), and `**Progress:** plan` (same field set as D15 (lite gate at plan) / D4 (promote sidecar)). Do not write Progress onto Design.
+- When the gate is missing and Design still has Progress (historical Progress-on-Design compatibility) → update the Design Progress line; do not invent a gate.
 
 When `Progress` changes to `plan` (this promote) or any later gate change lands from this stage’s path, run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)). Update **only** the Tracker Spec by its stored frontmatter `work_item` id. On a real Progress delta, append a progress-log comment; no-op → none (R13 (progress log)). MUST NOT run full explicit sync for a routine gate change. `work_item: n/a` (or missing) → skip (R22 (reference gate)). MCP / map missing → warn once; skip write-back (R1 (conventions gate), R21 (mcp session)). Linear MUST NOT drive Progress (G7 (repo canonical)).
 

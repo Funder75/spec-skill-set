@@ -5,7 +5,8 @@ Planning documents for this repo. One folder per feature spec. The spec workflow
 | Path | Role |
 | ---- | ---- |
 | `<slug>/` | Active spec or epic. Start at `<slug>.spec.md`, or at `<slug>.epic.md` for an epic |
-| `<slug>/<slug>.spec.md` | Scope, gates, and the coarse work split (or bugfix behaviour lists). Body lines: `Progress` (gate), `Depth` (full / standard / lite), and `Kind` (feature / bugfix; missing → feature). Linear FKs (`work_item`, URLs) live in YAML frontmatter |
+| `<slug>/<slug>.spec.md` | Stakeholder Design overview (scope, journeys / behaviour lists, Kind; epic link when a child). Lean new emits omit Progress, Depth, and Doc index. Linear FKs (`work_item`, URLs) live in YAML frontmatter |
+| `<slug>/<slug>.gate.md` | Folder gate after the first Progress write: Kind, epic when applicable, `Progress`, and `Depth`. Created at Tech promote (standard/full) or when lite sets `Progress: plan`. No phase status; no Doc index / Present? yet |
 | `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line and no Depth line. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
 | `<slug>/<slug>.logic.md` | Rules, workflows, state transitions (when needed) |
 | `<slug>/<slug>.contracts.md` | Types, API contracts, state ownership, storage (when needed) |
@@ -17,26 +18,26 @@ Planning documents for this repo. One folder per feature spec. The spec workflow
 
 ## How to use
 
-`Depth` in `<slug>.spec.md` chooses how many documents and review gates you walk:
+`Depth` on `<slug>.gate.md` (after the first Progress write) chooses how many documents and review gates you walk. Older folders may still carry Depth on Design until migrated.
 
 | Depth | Path |
 | ----- | ---- |
-| **lite** | One approval → `<slug>.spec.md` with tech folded or `not needed` + thin `<slug>.plan.md` (`Progress: plan`). Then implement. Say `create … as lite` to skip the Depth ask. |
-| **standard** | Design → fold tech / `not needed` (`Progress: tech`) → thin plan → implement. |
-| **full** | Design → tech siblings when needed → plan → implement (default for older folders with no Depth line). |
+| **lite** | One approval → lean Design + thin `<slug>.plan.md` + `<slug>.gate.md` (`Progress: plan`). Then implement. Say `create … as lite` to skip the Depth ask. |
+| **standard** | Lean Design → fold tech / `not needed` (gate `Progress: tech`) → thin plan → implement. |
+| **full** | Lean Design → tech siblings when needed → plan → implement (default when Depth is missing). |
 
-`Kind` in `<slug>.spec.md` is `feature` (default) or `bugfix`. Say `create … as bugfix` (alone or with a Depth) to set Kind without a recommend ask. Lite is recommended for many bugs, not required. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split. Older folders without Kind are treated as feature.
+`Kind` in `<slug>.spec.md` is `feature` (default) or `bugfix` (also copied onto the gate after first Progress write). Say `create … as bugfix` (alone or with a Depth) to set Kind without a recommend ask. Lite is recommended for many bugs, not required. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split. Older folders without Kind are treated as feature.
 
 `create epic` writes `<slug>.epic.md` only. Each suggested spec is a numbered section such as `S1 (short name)`. `/spec create spec for` an epic file adds one child from that section: the child's frontmatter `epic` and **Source** point back at the epic, and that section gets `**Status:** created`. Archiving the child sets that section's Status to `done`. Tasks that are not specs are done by hand or in a chat. They do not get a folder. `/spec next` on an epic (and a refuse of implement or promote on that epic) names each suggested section's Status from the epic (`created`, `done`, or absent). `/spec linear sync` asks whether the epic is a new Linear project or an issue, then pushes that choice. A project is not also created as an issue. Syncing a child whose `epic` is set nests its Tracker Spec as a sub-issue of the epic issue, or under the epic's Linear project. Tracker text is not pulled back.
 
 Full path:
 
-1. **Spec design** — `<slug>.spec.md` only (`Progress: design`). Iterate here.
-2. **Technical specs** — `<slug>.logic.md`, `<slug>.contracts.md`, and `<slug>.ui.md` when that concern needs its own file. Older folders may still have bare `data.md` until a person renames; after rename it is `<slug>.data.md` (same doc as contracts). Otherwise the notes stay in `<slug>.spec.md` under **Technical notes** (`Progress: tech`).
-3. **Implementation plan** — `<slug>.plan.md`: phases, Done when, phase status, and **Close** (`automated` or `human`) (`Progress: plan`).
-4. **Implement** one phase at a time (`Progress: implementing`). When the work is done, move the folder to `archive/` (`Progress: archived`).
+1. **Spec design** — lean `<slug>.spec.md` only (no gate yet; stages infer design). Iterate here.
+2. **Technical specs** — `<slug>.logic.md`, `<slug>.contracts.md`, and `<slug>.ui.md` when that concern needs its own file. Older folders may still have bare `data.md` until a person renames; after rename it is `<slug>.data.md` (same doc as contracts). Otherwise the notes stay in `<slug>.spec.md` under **Technical notes**. First Tech promote creates `<slug>.gate.md` with `Progress: tech`.
+3. **Implementation plan** — `<slug>.plan.md`: phases, Done when, phase status, and **Close** (`automated` or `human`) (gate `Progress: plan`).
+4. **Implement** one phase at a time (gate `Progress: implementing`). When the work is done, move the folder to `archive/` (gate `Progress: archived`).
 
-`Progress` in `<slug>.spec.md` is the gate: `design`, `tech`, `plan`, `implementing`, or `archived`. Phase status (`Not started` through `Done`, plus `Awaiting sign-off`, `Deferred`, and `Blocked`) lives only in `<slug>.plan.md`.
+`Progress` lives on `<slug>.gate.md` after the first Progress write: `design` (inferred while the gate is absent), `tech`, `plan`, `implementing`, or `archived`. Design stays lean. Older folders may still carry Progress on Design with no gate (compatibility until migration). Phase status (`Not started` through `Done`, plus `Awaiting sign-off`, `Deferred`, and `Blocked`) lives only in `<slug>.plan.md`.
 
 Invoke the **spec** skill with `/spec`. Examples: create a spec from a note or a work item (optionally `as lite`, `as bugfix`, or both), `/spec next`, promote to tech specs, promote to an implementation plan, implement the next phase, audit or review a spec, archive, sync with Linear.
 

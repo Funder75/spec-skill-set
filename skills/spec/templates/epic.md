@@ -29,6 +29,12 @@ linear_project_url: n/a
 
 > {{…}}
 
+## Layout note (UI-shaped)
+
+<!-- include when: the epic is UI-shaped. Optional and advisory only (R9 (epic layout note)). A short layout note, a simple ASCII/markdown wire, or a companion path/link. Do not paste Chalk HTML, image bytes, or Figma markup. Omit this whole section when unused. -->
+
+{{Short layout note, simple wire, or companion reference}}
+
 ## Goals and acceptance criteria
 
 <!-- required. Binding. One subsection per outcome. The name in parentheses is 2–4 lowercase words and is used in every citation. Children cite a goal in full form. There is no standing-rules section. Source is a short note, or —. -->

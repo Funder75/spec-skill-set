@@ -46,11 +46,11 @@ Create-spec runs dialogue and chat approval before writing the design file. You 
 
 `spec_docs/` holds one folder per unit of work. A feature or bugfix folder is one implementable spec. An epic folder groups child specs and tasks; implementation stays on the children. Active work lives under `spec_docs/<slug>/`. Finished work moves to `spec_docs/archive/<slug>/`.
 
-A feature or bugfix folder starts at `<slug>.spec.md` (scope and gates). An epic folder starts at `<slug>.epic.md`. Sibling files cover tech notes and the plan when a spec needs them. For UI-primary features, create may also offer an optional Chalk wireframe (`<slug>.wire.html`, styles from pinned chalk-css CDN) — advisory only; binding UI text stays in the markdown. Gates, Depth paths, Kind, markers, and **Project conventions** live in [`spec_docs/README.md`](spec_docs/README.md).
+A feature or bugfix folder starts at lean `<slug>.spec.md` (stakeholder Design). After the first Progress write, `<slug>.gate.md` holds Progress and Depth. An epic folder starts at `<slug>.epic.md`. Sibling files cover tech notes and the plan when a spec needs them. For UI-primary features, create may also offer an optional Chalk wireframe (`<slug>.wire.html`, styles from pinned chalk-css CDN) — advisory only; binding UI text stays in the markdown. Gates, Depth paths, Kind, markers, and **Project conventions** live in [`spec_docs/README.md`](spec_docs/README.md).
 
 ### Kind
 
-Every implementable spec (`<slug>.spec.md`) carries `Kind: feature | bugfix` next to Progress and Depth. Missing Kind on an older folder means `feature`. A third kind, epic, lives in `<slug>.epic.md`. See [Epic](#epic).
+Every implementable spec (`<slug>.spec.md`) carries `Kind: feature | bugfix` as a plain Design body line (also copied onto the gate after first Progress write). Missing Kind on an older folder means `feature`. A third kind, epic, lives in `<slug>.epic.md`. See [Epic](#epic).
 
 | Kind | Design shape | When to use |
 | ---- | ------------ | ----------- |
@@ -63,11 +63,11 @@ Say `create … as bugfix` (alone or with a Depth) to set Kind without a recomme
 
 Use an epic when one implementable spec would be too large, or when some of the work should stay outside a spec. Say `create epic`, with a name or a note. The skill writes `spec_docs/<slug>/<slug>.epic.md` only: no `<slug>.spec.md`, no tech siblings, and no plan. That file carries `Kind: epic` and omits Depth and Progress. Explore does not offer an epic, so say `create epic` yourself.
 
-The epic lists suggested specs. Each one is its own section, with a number and a name such as `S3 (invoice export)`, a slug, and enough description to promote into a real spec. `Depends on` sits in that section. It names other suggested specs in full form, or a task, or `—` when the spec can start alone. There is no dependency table. Optional `**Status:**` on a section is `created` after `/spec create spec for`, then `done` when that child is archived. New seeds omit Status. Child Progress (`design` through `archived`) still lives only on the child spec. The epic itself still has no Progress line.
+The epic lists suggested specs. Each one is its own section, with a number and a name such as `S3 (invoice export)`, a slug, and enough description to promote into a real spec. `Depends on` sits in that section. It names other suggested specs in full form, or a task, or `—` when the spec can start alone. There is no dependency table. Optional `**Status:**` on a section is `created` after `/spec create spec for`, then `done` when that child is archived. New seeds omit Status. Child Progress (`design` through `archived`) lives on the child's `<slug>.gate.md` after the first Progress write (inferred design while the gate is absent). The epic itself still has no Progress line.
 
 | Piece | What it is | How you do it |
 | ----- | ---------- | ------------- |
-| **Suggested spec** | A child slug, different from the epic slug. The folder may not exist yet. The section is the seed: what, why, v1 scope, and the outcomes that become goals. | Select the epic file and say `/spec create spec for` that file, naming `S3 (invoice export)` or its slug. The skill writes one ordinary spec at Progress design, sets frontmatter `epic` to the epic slug, names the epic in **Source**, copies dependencies as slugs, and sets that section's Status to `created`. Promote and implement the child on its own. A later `/spec linear sync` on that child nests its Tracker Spec under the epic (sub-issue or project). |
+| **Suggested spec** | A child slug, different from the epic slug. The folder may not exist yet. The section is the seed: what, why, v1 scope, and the outcomes that become goals. | Select the epic file and say `/spec create spec for` that file, naming `S3 (invoice export)` or its slug. The skill writes one lean Design at inferred design (no gate), sets frontmatter `epic` to the epic slug, names the epic in **Source**, copies dependencies as slugs, and sets that section's Status to `created`. Promote and implement the child on its own. A later `/spec linear sync` on that child nests its Tracker Spec under the epic (sub-issue or project). |
 | **Task** | A short name under Tasks. No folder. The work may be analysis, an open question, research, elaboration, or similar. | Do it yourself, or open a chat and refer to the task by name. The skill does not open a stage, does not create a folder, and does not record that the task is done. The task stays after the work is done; you may edit the text. |
 
 `/spec next` on an epic names the suggested specs and each section's Status from the epic (`created`, `done`, or absent). It does not look up child Progress folders for that list. When a spec depends on a task, it names each such task first, then tells you to create or open a child spec, or to do a task. It does not start the task, and it does not offer tech, plan, implement, or archive.
@@ -80,25 +80,25 @@ Epic sync is one way, repo to Linear. `/spec linear sync` on an epic asks whethe
 
 ### Depth
 
-`Depth` (`lite` / `standard` / `full`) chooses how many documents and review gates a feature or bugfix walks — not a second skill. An epic has no Depth line. Missing Depth on an older spec means `full`. Say `create … as lite` (or `as standard` / `as full`) to skip the Depth ask. Unsure whether you need a folder at all? Start with `/spec explore`.
+`Depth` (`lite` / `standard` / `full`) chooses how many documents and review gates a feature or bugfix walks — not a second skill. It lives on `<slug>.gate.md` after the first Progress write. An epic has no Depth line. Missing Depth means `full`. Say `create … as lite` (or `as standard` / `as full`) to skip the Depth ask. Unsure whether you need a folder at all? Start with `/spec explore`.
 
 | Depth | Path |
 | ----- | ---- |
-| **lite** | One chat approval covers design + thin `<slug>.plan.md` in the same create session (`Progress: plan`). Empty optional sections stay omitted; tech folds into **Technical notes** or `not needed` (no tech siblings). Simple Low + Close `automated` → next offer is implement (no second plan-review gate). |
-| **standard** | Design → fold tech / `not needed` (`Progress: tech`) → thin plan → implement. Separate promote to plan; few phases. Tech siblings are unusual. |
-| **full** | Design → tech siblings when the emit bar is met → full plan → implement. Default for older folders with no Depth line. |
+| **lite** | One chat approval covers lean Design + thin `<slug>.plan.md` + `<slug>.gate.md` (`Progress: plan`) in the same create session. Empty optional sections stay omitted; tech folds into **Technical notes** or `not needed` (no tech siblings). Simple Low + Close `automated` → next offer is implement (no second plan-review gate). |
+| **standard** | Lean Design → fold tech / `not needed` (gate `Progress: tech`) → thin plan → implement. Separate promote to plan; few phases. Tech siblings are unusual. |
+| **full** | Lean Design → tech siblings when the emit bar is met → full plan → implement. Default when Depth is missing. |
 
-A child written with `/spec create spec for` an epic file stops at Progress design even when its Depth is lite. The thin plan waits for a later turn. See [Epic](#epic).
+A child written with `/spec create spec for` an epic file stops at inferred design (no gate) even when its Depth is lite. The thin plan and gate wait for a later turn. See [Epic](#epic).
 
 ### Write and iterate
 
-Feature and bugfix folders walk the same loop the skill enforces (lite collapses design + thin plan into one create session). An epic stays on its suggested specs. Each child walks the loop on its own:
+Feature and bugfix folders walk the same loop the skill enforces (lite collapses design + thin plan + gate into one create session). An epic stays on its suggested specs. Each child walks the loop on its own:
 
-1. **Design** — Create and iterate `<slug>.spec.md` until the shape is accepted (journeys / Work split for feature; behaviour lists + Root cause for bugfix). On UI-primary features, create offers once a Chalk HTML wireframe for layout / empty / error — skip if you do not want it.
-2. **Tech** — Add or fold technical notes when the work needs them (`Progress: tech`). Skipped as a separate step on lite.
-3. **Plan** — Write `<slug>.plan.md` with phases, Done when, and a **Close** of `automated` or `human` on each phase (`Progress: plan`).
-4. **Implement** — One phase (or one combinable group) at a time (`Progress: implementing`).
-5. **Archive** — Move the folder under `archive/` when the work is done.
+1. **Design** — Create and iterate lean `<slug>.spec.md` until the shape is accepted (journeys / Work split for feature; behaviour lists + Root cause for bugfix). No gate yet; stages infer design. On UI-primary features, create offers once a Chalk HTML wireframe for layout / empty / error — skip if you do not want it.
+2. **Tech** — Add or fold technical notes when the work needs them; first promote creates `<slug>.gate.md` with `Progress: tech`. Skipped as a separate step on lite.
+3. **Plan** — Write `<slug>.plan.md` with phases, Done when, and a **Close** of `automated` or `human` on each phase (gate `Progress: plan`).
+4. **Implement** — One phase (or one combinable group) at a time (gate `Progress: implementing`).
+5. **Archive** — Move the folder under `archive/` when the work is done (gate `Progress: archived`).
 
 More detail is in [`spec_docs/README.md`](spec_docs/README.md).
 
