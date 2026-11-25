@@ -249,7 +249,7 @@ Likely touched paths: `skills/spec/stages/tech-specs.md`, `skills/spec/writing-s
 
 **Slug:** tiered-agent-notes
 **Depends on:** S4 (promotion contract)
-**Status:** created
+**Status:** done
 
 - **What:** Standardize agent notes: short callouts for brief notes; dedicated subsections for nested tables or fences.
 - **Why:** Logic tables and fences nest poorly inside callouts; one-size agent markup hurts skim.
