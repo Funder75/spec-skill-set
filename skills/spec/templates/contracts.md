@@ -4,6 +4,8 @@
 
 <!-- Seed basename contracts.md stays on disk (R6). Emitted filename is {{feature-slug}}.contracts.md. Write this after reading each module in {{feature-slug}}.spec.md Touched paths. Each type, command, and contract names the file it is expected to change, and the existing symbol when there is one. A new symbol names the file it will be added to, following that package's folder layout. Follow the patterns already in those files. Field tables are binding; paths and sketches are advisory. MUST NOT restate Design goals, journeys, non-goals, layout intent, or wires — cite Design instead (`see G1 (short name)`, journey title, or path). Keep this sibling's job: types, commands, storage. MUST NOT absorb UI tech detail as a substitute for {{feature-slug}}.ui.md — cite the UI sibling when that detail lives there. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
 
+<!-- Agent notes tier (writing-style.md › Agent notes): brief agent-only notes use > **Agent — …:** callouts (D2 (callout family)); nest tables or fences under ### Agent — {{topic}} instead (D1 (subsection label)); MUST NOT default to HTML/details; MUST NOT rename human-primary Types / Commands into Agent subsections (R4 (human sections)). -->
+
 # {{Feature title}} — contracts
 
 > Created because: {{one line}}

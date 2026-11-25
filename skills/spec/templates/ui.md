@@ -4,6 +4,8 @@
 
 <!-- Seed basename ui.md stays on disk (R6). Emitted filename is {{feature-slug}}.ui.md. Emit only when the UI sibling emit bar is met (binding interaction/state tables plus component paths beyond Design screen depth); otherwise fold into Technical notes or mark not needed. Write this after reading each module in {{feature-slug}}.spec.md Touched paths. This sibling is tech-only: components, routes or IA, binding interactions and states, i18n keys, implementable a11y. Cite Design (or a Design-owned companion such as ./{{feature-slug}}.wire.html) for layout intent and wires — do not re-author them here. Do not restate journey tables or Design-owned layout prose. Do not reintroduce journey/layout/wire dump sections. Each surface names the component file it is expected to change, and the existing component when there is one. Follow the patterns already in those files. Interactions and states are binding; paths are advisory. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
 
+<!-- Agent notes tier (writing-style.md › Agent notes): brief agent-only notes use > **Agent — …:** callouts (D2 (callout family)); nest tables or fences under ### Agent — {{topic}} instead (D1 (subsection label)); MUST NOT default to HTML/details; MUST NOT rename human-primary Surfaces into Agent subsections (R4 (human sections)). -->
+
 # {{Feature title}} — UI
 
 > Created because: {{one line — implementable UI detail beyond Design screen depth}}

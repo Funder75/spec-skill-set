@@ -48,6 +48,15 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 - **Diff only (D1 (diff only)).** For Tech siblings and folded Technical notes, authors and agents MUST use the diff as the default change awareness. MUST NOT invent another lean “what changed” pointer beyond the diff by default (R3 (no second pointer)).
 - **No second surface.** Do not add a Changelog, History, or restated “what changed” note that duplicates the diff. Point readers at the diff instead.
 
+## Agent notes
+
+**In short:** Brief agent notes use Agent-named callouts. Nested tables or fences use Agent subsections.
+
+- **Short callouts (R1 (short callout), D2 (callout family)).** Brief agent-only notes in Tech MUST use a markdown `>` callout whose bold lead names Agent (for example `> **Agent:** …` or `> **Agent — Preserve:** …`). A callout that does not name Agent is not an agent callout.
+- **Heavy out (R2 (heavy out), D1 (subsection label)).** A table or fenced block for agents MUST NOT nest inside a callout. It MUST live under `### Agent — {{topic}}` (or an equal fixed label).
+- **No details default (R3 (no details default)).** Folded HTML/`details` MUST NOT be the default agent surface.
+- **Human sections (R4 (human sections)).** Human-primary Tech sections (Rules, Types, Surfaces) MUST NOT be renamed into Agent subsections solely to satisfy the tier.
+
 ## Examples
 
 Bad:

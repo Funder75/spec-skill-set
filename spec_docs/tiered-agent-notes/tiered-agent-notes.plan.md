@@ -8,7 +8,7 @@ Phases for [tiered-agent-notes.spec.md](./tiered-agent-notes.spec.md).
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Agent-note tier guidance | Low | automated | — | — |
+| **1** | Done | Agent-note tier guidance | Low | automated | — | — |
 
 ## Phase 1 — Agent-note tier guidance
 
@@ -55,21 +55,21 @@ logic / contracts / ui seeds → Agent — Preserve stays >; heavy nesting uses 
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Brief notes use short Agent-named callouts**
+- [x] **A1.1 — Brief notes use short Agent-named callouts**
   - Journey: —
   - Check: agent
   - Given `skills/spec/writing-style.md` and the three tech seeds after this phase
   - When a maintainer looks up how brief agent-only notes appear in Tech
   - Then writing style and seeds agree that brief notes use a `>` callout whose bold lead names Agent (for example `> **Agent — Preserve:**`), so the callout is visibly an agent callout (G1 (short callouts), R1 (short callout), D2 (callout family))
 
-- [ ] **A1.2 — Heavy nesting uses Agent subsections**
+- [x] **A1.2 — Heavy nesting uses Agent subsections**
   - Journey: —
   - Check: agent
   - Given the same files after this phase
   - When an agent table or fenced block would nest inside a callout
   - Then guidance requires `### Agent — {{topic}}` (or equal fixed label) and forbids nesting that content in a callout (G2 (heavy subsections), R2 (heavy out), D1 (subsection label))
 
-- [ ] **A1.3 — Human skim is not forced through agent nesting**
+- [x] **A1.3 — Human skim is not forced through agent nesting**
   - Journey: —
   - Check: agent
   - Given the writing-style Agent notes section and the three seeds after this phase
@@ -78,7 +78,7 @@ logic / contracts / ui seeds → Agent — Preserve stays >; heavy nesting uses 
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
 
 ### Gates
 
@@ -92,7 +92,11 @@ logic / contracts / ui seeds → Agent — Preserve stays >; heavy nesting uses 
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - Low verify: pass — `/bin/sh skills/spec/scripts/validate spec_docs/tiered-agent-notes/` (exit 0) after Close-out ID-form fix
+  - A1.1: pass — writing-style Agent notes + seeds use Agent-named callouts (`skills/spec/writing-style.md` › Agent notes; `skills/spec/templates/business-logic.md` › `> **Agent — Preserve:**`; contracts/ui author-guidance comments)
+  - A1.2: pass — writing-style R2 (heavy out) + logic seed comment show `### Agent — {{topic}}` for nested tables/fences; forbids nesting in callouts
+  - A1.3: pass — Rules/Types/Surfaces stay unlabeled Agent; R3 (no details default) / R4 (human sections) forbid HTML/`details` default and renaming human-primary sections
+- Deviations: review fail #1 — bare `R2`/`R3`/`R4` in Close-out broke validate; fixed to full forms (2026-11-25)
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —

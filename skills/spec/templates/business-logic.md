@@ -4,6 +4,8 @@
 
 <!-- Seed basename business-logic.md stays on disk (R6). Emitted filename is {{feature-slug}}.logic.md (R2 (short roles only)). Write this after reading each module in {{feature-slug}}.spec.md Touched paths. Each rule names the file it is expected to change, and the existing symbol when there is one. Each workflow step and error case names the function that handles it, when that function exists or is about to be added. Rules are binding; paths are advisory. MUST NOT restate Design goals, journeys, non-goals, layout intent, or wires — cite Design instead (`see G1 (short name)`, journey title, or path). Keep this sibling's job: rules, workflows, states. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. -->
 
+<!-- Agent notes tier (writing-style.md › Agent notes): brief agent-only notes use > **Agent — …:** callouts (D2 (callout family)); nest tables or fences under ### Agent — {{topic}} instead (D1 (subsection label)); MUST NOT default to HTML/details; MUST NOT rename human-primary Rules into Agent subsections (R4 (human sections)). -->
+
 # {{Feature title}} — business logic
 
 > Created because: {{one line — for example "6 validation rules and a 3-state transition"}}
@@ -26,7 +28,16 @@ Rules for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.sp
 
 - {{The system MUST …}}
 
-> **Preserve:** {{existing behaviour this rule must not break. Omit the callout when there is nothing to preserve.}}
+> **Agent — Preserve:** {{existing behaviour this rule must not break. Omit the callout when there is nothing to preserve.}}
+
+<!-- When an agent table or fence would nest in a callout, use a subsection instead of stuffing it in >:
+
+### Agent — {{topic}}
+
+| … | … |
+| - | - |
+| … | … |
+-->
 
 ## Actors and entry points
 
