@@ -270,6 +270,7 @@ Likely touched paths: `skills/spec/templates/business-logic.md`, `skills/spec/te
 
 **Slug:** code-close-implementation-plan
 **Depends on:** S4 (promotion contract)
+**Status:** created
 
 - **What:** Make the Implementation plan mainly agent-facing: land-in paths, ordered steps, short sketches allowed.
 - **Why:** Plans are heavy for humans while still not close enough to code for agents.

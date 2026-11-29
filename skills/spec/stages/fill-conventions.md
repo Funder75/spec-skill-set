@@ -15,7 +15,7 @@ Write only **Project conventions** in that tree’s `README.md` (the README unde
 **In short:** One explained question per turn. Leave placeholders when unsure. Chat answers win. Write once at the end.
 
 1. Ask exactly **one** question per turn while answers are still needed for the interview.
-2. Each question includes a short **why it matters** in plain language. Prefer multiple choice when options are clear.
+2. Each question includes a short **why it matters** in plain language. Prefer multiple choice when options are clear — present those via AskQuestion (see [SKILL.md](../SKILL.md) › Fixed-choice asks), not as typed `A`/`B`/`1`/`2` replies. Keep freeform answers in normal chat.
 3. Every question allows **leave as placeholder / skip**. Unanswered fields stay `{{…}}` (or the None / empty-list shapes below).
 4. Chat answers win over drafts. Never invent secrets, tokens, private URLs, or Linear states not returned by Linear MCP or named by the user.
 5. Do not search the repo to invent conventions, except the **Before Q11 — Project skim** below (suggest-only Stack notes). For every other group, draft only from obvious project facts the user already confirmed, or from Linear MCP when this stage says to. Never silent-write from a skim.
