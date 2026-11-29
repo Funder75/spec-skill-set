@@ -44,9 +44,9 @@ Create-spec runs dialogue and chat approval before writing the design file. You 
 
 ### What `spec_docs/` is for
 
-`spec_docs/` holds one folder per unit of work. A feature or bugfix folder is one implementable spec. An epic folder groups child specs and tasks; implementation stays on the children. Active work lives under `spec_docs/<slug>/`. Finished work moves to `spec_docs/archive/<slug>/`.
+`spec_docs/` holds one folder per unit of work. A feature or bugfix folder is one implementable spec. An epic folder groups child specs and tasks; implementation stays on the children. A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create — not inferred from Touched paths. Active work lives under that tree’s `…/spec_docs/<slug>/`. Finished work moves to that tree’s `archive/<slug>/`. When only root exists, today’s `spec_docs/<slug>/` path is unchanged.
 
-A feature or bugfix folder starts at lean `<slug>.spec.md` (stakeholder Design). After the first Progress write, `<slug>.gate.md` holds Progress and Depth. An epic folder starts at `<slug>.epic.md`. Sibling files cover tech notes and the plan when a spec needs them. For UI-primary features, create may also offer an optional Chalk wireframe (`<slug>.wire.html`, styles from pinned chalk-css CDN) — advisory only; binding UI text stays in the markdown. Gates, Depth paths, Kind, markers, and **Project conventions** live in [`spec_docs/README.md`](spec_docs/README.md).
+A feature or bugfix folder starts at lean `<slug>.spec.md` (stakeholder Design). After the first Progress write, `<slug>.gate.md` holds Progress and Depth. An epic folder starts at `<slug>.epic.md`. Sibling files cover tech notes and the plan when a spec needs them. For UI-primary features, create may also offer an optional Chalk wireframe (`<slug>.wire.html`, styles from pinned chalk-css CDN) — advisory only; binding UI text stays in the markdown. Gates, Depth paths, Kind, markers, and **Project conventions** live in that tree’s README (this repo: [`spec_docs/README.md`](spec_docs/README.md)).
 
 ### Kind
 

@@ -2,9 +2,13 @@
 
 Shared interview, called two ways: by Bootstrap on opt-in after the README copy, and directly by the `fill conventions` / `set up conventions` route in [SKILL.md](../SKILL.md) › Infer, otherwise ask — at any time, not only at first bootstrap. Do not invent a third fill path.
 
-**Direct entry.** If `spec_docs/README.md` does not exist yet, run [SKILL.md](../SKILL.md) › Bootstrap step 1 (copy the template, add `spec_docs/archive/.gitkeep`) first, then start this interview — skip the opt-in ask below; asking to fill conventions already is the opt-in. If the README exists, re-run the interview on request: re-ask every group (answers already filled may be confirmed with one reply of "keep" per group instead of restating them), and overwrite only the fields the user answers.
+**Which tree.** Fill or bootstrap the README for the author-chosen (or confirmed) `spec_docs` tree — not hard-coded root only. When several trees exist and the target is unclear, ask which tree before writing. When Bootstrap already resolved home, use that tree.
 
-Write only **Project conventions** in `spec_docs/README.md`. Strip HTML author comments as the template intends. Do not edit other README sections or the template on disk.
+**Direct entry.** If that tree’s `README.md` does not exist yet, run [SKILL.md](../SKILL.md) › Bootstrap step 1 for that tree (copy the template, add that tree’s `archive/.gitkeep`) first, then start this interview — skip the opt-in ask below; asking to fill conventions already is the opt-in. If the README exists, re-run the interview on request: re-ask every group (answers already filled may be confirmed with one reply of "keep" per group instead of restating them), and overwrite only the fields the user answers.
+
+Write only **Project conventions** in that tree’s `README.md` (the README under interview). Strip HTML author comments as the template intends. Do not edit other README sections or the template on disk. MUST NOT rewrite another tree’s conventions as a side effect (R5 (conventions by touch)).
+
+**Multi-tree lookup (for other stages).** Create, plan, implement, and tech-specs resolve Project conventions by Convention lookup ([create-spec.md](create-spec.md) › Convention lookup, R5 (conventions by touch)): home → each covering package-tree README for Touched paths → root for empty placeholders. This stage only fills one tree; it does not perform that cross-tree read/write.
 
 ## Rules
 
@@ -258,7 +262,7 @@ One turn covers Policy and the three location bullets (plus the optional prose l
 
 After the interview (or early done):
 
-1. Apply answers into **Project conventions** only in `spec_docs/README.md`.
+1. Apply answers into **Project conventions** only in the chosen tree’s `README.md` (the tree under interview). Do not write another tree’s README.
 2. Strip HTML author comments in that section as the template intends.
 3. Unanswered items stay `{{…}}` except: None tracker → no-tracker prose; Complexity hotspots none → empty list under the heading; Documenting changes may use explicit `none` per bullet or for Policy (do not treat `none` as an unresolved placeholder).
 4. Do not invent facts that contradict answers already given.

@@ -51,8 +51,9 @@ Source: chat › 2026-11-29 reframing
 
 - Create records a home tree the author names (or clearly accepts). Touched paths do not decide home.
 - A folder may live under a package tree even when Touched paths span other packages. It may live at root even when Touched paths sit in one package.
-- If home is unclear, the agent asks once. A soft default (for example cwd or a single obvious tree) is allowed only when the author can reject it. The chosen home is durable for later stages.
-- Bootstrap may create the chosen tree’s `spec_docs` when missing.
+- When the author omits home and only the root tree is relevant, root is the default. No extra home ask.
+- When more than one tree is relevant (several trees exist, or a package tree is a plausible home), the agent asks for confirmation before writing. Soft defaults are allowed only when the author can reject them.
+- The chosen home is durable for later stages. Bootstrap may create the chosen tree’s `spec_docs` when missing.
 
 ### G3 (path identity) — Folders are identified by full repo-relative path
 
@@ -74,8 +75,8 @@ Source: todos › Handle mono repos better; chat › 2026-11-29 reframing
 
 - Create and implement read Project conventions from the home tree’s README.
 - They also read each existing package-tree README that covers a Touched path (when that path sits under the package that owns that tree).
-- Empty placeholders may fall back to the root README.
-- When filled values disagree, the agent asks. It does not merge silently.
+- Package conventions apply to work under that package. They are not competing winners for one global pick.
+- Empty placeholders may fall back to the root README for the same field.
 - Touched paths remain the scope of code under change. They are not a home formula.
 
 ## Non-goals
@@ -107,7 +108,7 @@ End state: Home is where the author put it. Conventions for verify and stack not
 
 Goes wrong when:
 
-- Home was never recorded and a later session guesses from cwd — G2 (free home)
+- Several trees were relevant and create wrote without confirmation — G2 (free home)
 - A touched service has its own README facts, but stages only read home — G5 (conventions by touch)
 
 ### Author picks root
@@ -136,7 +137,7 @@ End state: Colocated under A by preference. B’s service facts are not ignored.
 
 Goes wrong when:
 
-- Filled A and B values disagree and the agent merges without asking — G5 (conventions by touch)
+- Stages read only home (or only one package) and skip the other package’s conventions for its Touched paths — G5 (conventions by touch)
 
 ## Constraints
 
@@ -150,7 +151,7 @@ Goes wrong when:
 
 ## Concerns
 
-- **Convention conflicts.** Home, touched package trees, and root can disagree on verify or stack facts. If left: silent merge or wrong command. Mitigate with ask-on-conflict under G5 (conventions by touch).
+- **Skipped package conventions.** Cross-package Touched paths need each covering package README. If left: work on package B runs with only A or root verify. Mitigate with scoped reads under G5 (conventions by touch).
 - **Missing package README.** A Touched path sits under a package with no `spec_docs` yet. If left: only home and root apply. That is acceptable in v1; fill-conventions can add a package tree later.
 
 ## Proposed solution
@@ -159,13 +160,13 @@ Goes wrong when:
 
 Allow nested trees next to the root tree. At create, record the chosen home and bootstrap that tree if needed. Treat the repo-relative `…/spec_docs/<slug>/` path as the durable id everywhere the skill resumes, cites, archives, or syncs.
 
-Keep slug checks inside one tree. For Project conventions, collect home, then package trees implied by Touched paths, then root for empty placeholders; ask on conflict. Keep epic and child folders in the same tree (author still chooses which tree).
+Keep slug checks inside one tree. For Project conventions, read home, then each package tree that covers a Touched path, then root for empty placeholders. Keep each package’s facts scoped to that package’s paths. Keep epic and child folders in the same tree (author still chooses which tree).
 
 ### Capabilities (v1)
 
-- **Home choice.** Record the active `spec_docs` root for a folder; ask when unclear.
+- **Home choice.** Record the active `spec_docs` root for a folder; root default when omitted and only root is relevant; confirm when several trees are relevant.
 - **Path-qualified references.** Prefer full paths in stage text and emitted links when more than one tree exists.
-- **Convention lookup.** Home plus touched package trees, root fallback, ask on conflict.
+- **Convention lookup.** Home plus touched package trees (scoped to those packages), root fallback for empty placeholders.
 
 ## Touched paths
 
@@ -191,15 +192,15 @@ Keep slug checks inside one tree. For Project conventions, collect home, then pa
 - **Home tree:** The `spec_docs` directory that owns a given slug folder for create and later stages. Chosen by the author.
 - **Package tree:** A `spec_docs` directory under a package or service, not at the repo root.
 - **Path-qualified identity:** The repo-relative path to `…/spec_docs/<slug>/`, including which tree.
-- **Conventions by touch:** Reading Project conventions from home and from package trees that cover Touched paths, with root as gap-fill.
+- **Conventions by touch:** Reading Project conventions from home and from package trees that cover Touched paths. Each package’s facts apply to that package’s paths. Root fills empty placeholders.
 
 ## Decisions
 
 ### D1 (free home) — Author chooses home; path is the identity
 
 - **Date:** 2026-11-29 · **Area:** process
-- **Why:** Home and scope are different. Authors may colocate or keep work at root for reasons the skill should not second-guess. Bare slugs still conflict across trees, so full path remains the id.
-- **Rejected:** Auto-home from Touched paths (old hybrid home rule); nearest-cwd only; explicit-root only; package-boundary detection for placement; global slug registry (Approach B); root-only views (Approach C)
+- **Why:** Home and scope are different. Authors may colocate or keep work at root for reasons the skill should not second-guess. Bare slugs still conflict across trees, so full path remains the id. Root is the default when home is omitted and only root is relevant; confirm when several trees are relevant.
+- **Rejected:** Auto-home from Touched paths (old hybrid home rule); nearest-cwd only with no confirmation when several trees exist; explicit-root only; package-boundary detection for placement; global slug registry (Approach B); root-only views (Approach C)
 
 ### D2 (same-tree epic) — Epic and children share one tree in v1
 
@@ -216,5 +217,5 @@ Keep slug checks inside one tree. For Project conventions, collect home, then pa
 ### D4 (conventions by touch) — Read conventions from home and touched trees
 
 - **Date:** 2026-11-29 · **Area:** process
-- **Why:** Service READMEs hold service-only verify and stack facts. A folder’s home alone is not enough when Touched paths cross packages or when home is root.
-- **Rejected:** Home-only README; home-then-root inherit without reading touched package trees; silent merge on conflict
+- **Why:** Service READMEs hold service-only verify and stack facts. A folder’s home alone is not enough when Touched paths cross packages or when home is root. Package A’s rules apply to package A paths; package B’s to B.
+- **Rejected:** Home-only README; home-then-root inherit without reading touched package trees; pick-one-winner across packages when values differ

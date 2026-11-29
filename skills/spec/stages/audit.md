@@ -12,8 +12,8 @@ Optional scope, when the user gives it: docs only, implementation only, one phas
 
 ## Workflow
 
-1. Resolve `spec_docs/<slug>/` from the title or slug. Do not open `spec_docs/archive/` unless they asked for an archived audit. If the slug is unclear, ask.
-2. Resolve `<skill-root>/scripts/validate` (skill-root is the directory that contains `SKILL.md` and `stages/`) and run it on that folder. A person may run the same path by hand.
+1. Resolve the folder by full repo-relative path `…/spec_docs/<slug>/` (R3 (path identity)). When only one tree exists, root `spec_docs/<slug>/` is that path. When the author gives only a bare slug and more than one tree has that folder, ask which full path before opening — do not silently pick root. Do not open that tree’s `archive/` unless they asked for an archived audit (archive path is under the same tree as the folder). If the slug is unclear, ask.
+2. Resolve `<skill-root>/scripts/validate` (skill-root is the directory that contains `SKILL.md` and `stages/`) and run it on that resolved full path. A person may run the same path by hand.
    - **Script ran** (exit 0 or findings). Carry every script finding into the report (or note clean). Do not skip the script because it reported findings. Continue with judgment checklist items only for what the script cannot check.
    - **Script failed to run** (missing, not executable, or shell launch error — not a findings exit). Fall back to today's checklist mechanical cues. Do not treat a findings exit as fallback.
 3. Read the `Progress` and `Depth` lines (missing Depth → treat as `full`), then `<slug>.spec.md`, then D1 siblings that exist (`<slug>.logic.md`, `<slug>.contracts.md`, `<slug>.ui.md`, `<slug>.plan.md`, and `<slug>.data.md` when present — see [SKILL.md](../SKILL.md) › Spec docs), then the plan's progress overview and the phases in scope (R3 (new names only)). Do not dual-read bare basenames or prompt to migrate (R4 (no auto migrate)).

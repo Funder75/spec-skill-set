@@ -4,6 +4,11 @@
 # Exit 0 = clean. Non-zero = findings printed one per line.
 # Missing folder / bad argv → exit 2 (launch-style failure for stages).
 # An epic folder is checked from <slug>.epic.md and does not need <slug>.spec.md.
+#
+# R4 (per tree slugs): slug and sibling checks are scoped to THIS folder's
+# home tree only (SPEC_DOCS = dirname of the folder, walking up past archive/).
+# Do NOT add a global cross-tree slug registry — the same slug in another
+# tree is allowed and must not be treated as a collision here.
 
 set -eu
 
@@ -33,6 +38,7 @@ SPEC="${FOLDER}${SLUG}.spec.md"
 PLAN="${FOLDER}${SLUG}.plan.md"
 EPIC="${FOLDER}${SLUG}.epic.md"
 GATE="${FOLDER}${SLUG}.gate.md"
+# Tree scope (R4 (per tree slugs)): owning spec_docs tree only — not other trees.
 SPEC_DOCS=$(dirname "${FOLDER%/}")
 # An archived child lives under spec_docs/archive/<slug>/. Its epic is still a sibling of archive.
 if [ "$(basename "$SPEC_DOCS")" = "archive" ]; then

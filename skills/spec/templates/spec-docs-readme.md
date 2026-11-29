@@ -2,6 +2,8 @@
 
 Planning documents for this repo. One folder per feature spec. The spec workflow skill reads **Project conventions** below when it needs a project fact. It does not use the rest of this file as its process.
 
+A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create — not inferred from Touched paths. Folder identity is the full repo-relative path under that tree. Slug uniqueness is per tree (active + that tree’s `archive/`); the same slug in another tree is fine.
+
 | Path | Role |
 | ---- | ---- |
 | `<slug>/` | Active spec or epic. Start at `<slug>.spec.md`, or at `<slug>.epic.md` for an epic |
@@ -20,6 +22,8 @@ Planning documents for this repo. One folder per feature spec. The spec workflow
 ## How to use
 
 When this file and the **spec** skill disagree on process, the skill wins.
+
+Paths below are relative to **this** `spec_docs` tree. When only this tree exists, that is the usual root layout. When several trees exist, cite folders by their full repo-relative path.
 
 For new work, sibling emit state is **Present?** on `<slug>.gate.md` (with Progress): `yes`, `folded → …`, `not needed`, or `pending` for logic, contracts, and UI. Lean Design omits Progress, Depth, Present?, and Doc index. Promote records Present? after author approval; a lean packet records folded / not needed when the gate first appears. Do not pick lite / standard / full as the sibling contract for new folders. Older folders may still carry Depth; stages dual-read it when Present? is absent.
 
@@ -43,6 +47,10 @@ IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule, 
 
 <!--
 The skill reads this section when it needs a project fact. If a subsection is still {{…}}, the skill asks.
+Convention lookup (multi-tree): home tree README first → each package-tree README that
+covers a Touched path (that package’s facts apply to that package’s paths; no global
+winner) → root README only to fill empty {{…}} placeholders. Fill-conventions writes
+only the README under interview; it does not rewrite another tree as a side effect.
 -->
 
 ### Work items

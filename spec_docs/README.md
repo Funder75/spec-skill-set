@@ -2,6 +2,8 @@
 
 Planning documents for this repo. One folder per feature spec. The spec workflow skill reads **Project conventions** below when it needs a project fact. It does not use the rest of this file as its process.
 
+A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create — not inferred from Touched paths. Folder identity is the full repo-relative path under that tree. Slug uniqueness is per tree (active + that tree’s `archive/`); the same slug in another tree is fine.
+
 For a short first-read overview (folder role, write loop, tips), see the [project README](../README.md).
 
 | Path | Role |
@@ -22,6 +24,8 @@ For a short first-read overview (folder role, write loop, tips), see the [projec
 
 When this file and the **spec** skill disagree on process, the skill wins.
 
+Paths in the table above are relative to **this** `spec_docs` tree. When only root exists, that is the usual layout. When several trees exist, cite folders by their full repo-relative path (`…/spec_docs/<slug>/`). At create, home defaults to root when omitted and only root is relevant; confirm when several trees are relevant.
+
 For new work, sibling emit state is **Present?** on `<slug>.gate.md` (with Progress): `yes`, `folded → …`, `not needed`, or `pending` for logic, contracts, and UI. Lean Design omits Progress, Depth, Present?, and Doc index. Promote records Present? after author approval; a lean packet records folded / not needed when the gate first appears. Do not pick lite / standard / full as the sibling contract for new folders. Older folders may still carry Depth; stages dual-read it when Present? is absent.
 
 `Kind` in `<slug>.spec.md` is `feature` (default) or `bugfix` (also copied onto the gate after first Progress write). Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split.
@@ -41,6 +45,8 @@ Binding: goals, rules, deliverables, acceptance scenarios, Done when, Close, Gat
 IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule, **D** decision, **Q** open question, **S** suggested spec, **A2.1** acceptance scenario, **C1 / W1 / O1** audit findings. Search `G1 (` to find citations (a plain `G1` also hits `G10`).
 
 ## Project conventions
+
+Create, plan, and implement read **Project conventions** from the home tree first, then each package-tree README that covers a Touched path (that package’s facts apply to work under that package — no global winner), then the root README only to fill empty `{{…}}` placeholders. Fill-conventions writes only the README under interview.
 
 ### Work items
 
@@ -77,7 +83,7 @@ The skill reads this when filling `<slug>.contracts.md` and `<slug>.ui.md`.
 - **Policy:** always when behaviour changes
 - **Project docs:** `README.md` and related paths
 - **Code docs:** none
-- **Other markdown:** `spec_docs/README.md`, `skills/spec/templates/spec-docs-readme.md` when status lists or implement behaviour change
+- **Other markdown:** `spec_docs/README.md`, `skills/spec/templates/spec-docs-readme.md` when status lists, implement behaviour, multi-tree / free-home path wording, or conventions-by-touch wording change
 
 ### Other commands
 

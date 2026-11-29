@@ -63,17 +63,17 @@ Create-spec link-back and routine hooks do not ask and do not write this descrip
 
 ### Epic sync
 
-When `spec_docs/<slug>/<slug>.epic.md` exists, run this instead of the numbered steps below. One way, repo to Linear. Never copy Linear description or comments into `<slug>.epic.md`.
+When `<slug>.epic.md` exists under the resolved folder path `…/spec_docs/<slug>/`, run this instead of the numbered steps below. One way, repo to Linear. Never copy Linear description or comments into `<slug>.epic.md`.
 
 1. Read **Preconditions**. Team is required when a project or a Tracker Spec must be created. The conventions Linear project is required only when creating a Tracker Spec and conventions put issues under a project. A Progress state map is not required.
 2. Run **Epic shape** when it applies. If both `work_item` and `linear_project` are real ids, finish that ask before the next step.
 3. **Project.** When the shape answer is project, or `linear_project` is a real id or `pending` while `work_item` is `n/a`:
    - Do not create a Tracker Spec.
    - If `linear_project` is `n/a` or missing: ask for a missing team. Write `linear_project: pending` and save `<slug>.epic.md`, then `save_project` with `name` from the epic title and `addTeams` from the conventions team. Set the project `description` only when the Issue body answer was Full, Abstract, or Custom. Do not write this id into **Project conventions**. After Linear returns the id and URL, write `linear_project` and `linear_project_url`, replacing `pending`.
-   - If `linear_project` is `pending`: ask before retrying. The one narrow lookup is projects on the conventions team whose comment names `spec_docs/<slug>/` (not a title search).
+   - If `linear_project` is `pending`: ask before retrying. The one narrow lookup is projects on the conventions team whose comment names the full repo-relative folder path `…/spec_docs/<slug>/` (not a title search; R3 (path identity)).
    - If Linear rejects the id: ask how to repair (new create vs corrected id). Do not title-search.
    - If the id is valid: update the project name when the epic title differs. Write the project description only when the Issue body answer was Full, Abstract, or Custom.
-   - When the id is real and `linear_project_url` is `n/a`, and this sync's Issue body answer was not Skip: `save_comment` with `projectId` set to that id and the italic link-back line `*Repo canonical: spec_docs/<slug>/*` ([linear-sync/link-document.md](linear-sync/link-document.md) › Link-back). Append `links` only when a real URI exists. Then write the returned URL into `linear_project_url`. No issue label. On Skip, do not post that comment (R2 (no body rewrite)).
+   - When the id is real and `linear_project_url` is `n/a`, and this sync's Issue body answer was not Skip: `save_comment` with `projectId` set to that id and the italic link-back line `*Repo canonical: …/spec_docs/<slug>/*` (full repo-relative folder path under the home tree; when only one tree exists, `spec_docs/<slug>/` — R3 (path identity); [linear-sync/link-document.md](linear-sync/link-document.md) › Link-back). Append `links` only when a real URI exists. Then write the returned URL into `linear_project_url`. No issue label. On Skip, do not post that comment (R2 (no body rewrite)).
    - No Tracker Phases. No progress-log comment. Do not create child-spec Tracker Specs from this epic sync; each child files itself under **Epic child parent** when that child is synced. Stop this epic sync here.
 4. **Issue.** When the shape answer is issue, or `work_item` is already a real id: run **Issue body**, then the same create, pending, and invalid-id rules as step 2 under Steps, reading and writing frontmatter on `<slug>.epic.md`. On Full, Abstract, or Custom, set or replace the issue description as Issue body says. On Skip, do not rewrite the description and do not run link-back (R2 (no body rewrite)). Do not set Linear state from Progress. Do not create a Linear project. Do not create child-spec Tracker Specs here; each child sync applies **Epic child parent**.
 5. **No Tracker Phases.** An epic has no plan. Skip phase create and update.
@@ -82,7 +82,7 @@ When `spec_docs/<slug>/<slug>.epic.md` exists, run this instead of the numbered 
 
 ### Epic child parent (R26 (epic child parent))
 
-When syncing a feature or bugfix whose frontmatter `epic` is a real slug (not `n/a`), nest its Tracker Spec under that epic's Linear object. Read `spec_docs/<epic-slug>/<epic-slug>.epic.md` frontmatter. Do not title-search. Do not invent a parent.
+When syncing a feature or bugfix whose frontmatter `epic` is a real slug (not `n/a`), nest its Tracker Spec under that epic's Linear object. Read the epic under the child’s home tree only: that tree’s `…/spec_docs/<epic-slug>/<epic-slug>.epic.md` (R6 (same tree epic)). Do not search every tree. Do not title-search. Do not invent a parent.
 
 | Epic frontmatter | On child Tracker Spec create / repair |
 | ---------------- | ------------------------------------- |

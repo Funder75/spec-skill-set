@@ -18,7 +18,7 @@ First successful link after create-spec sets frontmatter `work_item` and write-b
 
 ### Steps
 
-1. `save_comment` on the Tracker Spec: body is the italic line `*Repo canonical: spec_docs/<slug>/*` (path text only, wrapped in single asterisks).
+1. `save_comment` on the Tracker Spec: body is the italic line `*Repo canonical: …/spec_docs/<slug>/*` — the full repo-relative folder path under the home tree (R3 (path identity)). When only one tree exists, `spec_docs/<slug>/` is that path. Path text only, wrapped in single asterisks.
 2. If conventions define a design-stage label: `save_issue` with `addLabels` for that label only (not a full label replace).
 3. Append Linear `links` only when a real URI exists (hosted remote or equivalent). NEVER invent a bare-path link such as `spec_docs/foo/`.
 4. After Linear returns the Tracker Spec URL, write it into the overview file's frontmatter as `tracker_spec_url` (`<slug>.spec.md`, or `<slug>.epic.md` when the folder is an epic). Do not invent the URL beforehand.

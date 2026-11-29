@@ -8,7 +8,7 @@ Rules for **mono-repo-spec-docs**. [mono-repo-spec-docs.spec.md](./mono-repo-spe
 
 - Home is the author-chosen `spec_docs` tree that contains the folder; the folder’s repo-relative path is the durable id.
 - Slug uniqueness stays inside one tree (active + that tree’s `archive/`).
-- Create and implement read conventions from home, then touched package trees, then root for empty placeholders — ask on filled conflicts.
+- Create and implement read conventions from home, then each touched package tree for that package’s paths, then root for empty placeholders.
 
 ## Rules
 
@@ -27,13 +27,14 @@ Rules for **mono-repo-spec-docs**. [mono-repo-spec-docs.spec.md](./mono-repo-spe
 
 - At create, the agent MUST record a home tree the author names or clearly accepts — see G2 (free home) and D1 (free home).
 - Home MUST be the `spec_docs` directory that will contain the new folder. Touched paths MUST NOT decide home.
-- When home is unclear, the agent MUST ask once. A soft default (cwd nearest tree, or the only tree present) is allowed only when the author can reject it.
+- When the author omits home and only the root tree is relevant, the agent MUST use root as home with no extra home ask — see R1 (multi tree).
+- When more than one tree is relevant, the agent MUST ask for confirmation before writing. A soft default is allowed only when the author can reject it.
 - Bootstrap MUST create the chosen tree’s `spec_docs` (README seed + `archive/.gitkeep`) when that tree is missing.
 - Later stages MUST treat the folder’s location under that tree as durable home. The agent MUST NOT store a separate home field that can disagree with the path.
 
 ### R3 (path identity)
 
-**Lands in:** `skills/spec/SKILL.md`; `skills/spec/stages/*.md` (resume, archive, epic/child links); `skills/spec/stages/linear-sync.md` and link-back hooks; `skills/spec/stages/create-spec.md` › Link-back
+**Lands in:** `skills/spec/SKILL.md`; `skills/spec/stages/create-spec.md`; `skills/spec/stages/audit.md`; `skills/spec/stages/tech-specs.md`; `skills/spec/stages/plan.md`; `skills/spec/stages/implement.md` (open/resume); `skills/spec/stages/fill-conventions.md`; `skills/spec/stages/explore.md`; `skills/spec/stages/linear-sync.md` and link-back hooks (path-qualified comments); archive destination under R4 (per tree slugs)
 
 - Resume, citations, archive destinations, epic and child body links, Source paths, and tracker link-back MUST use the full repo-relative path under the home tree when more than one tree exists — see G3 (path identity).
 - Two folders with the same slug in different trees MUST be treated as different folders.
@@ -55,8 +56,8 @@ Rules for **mono-repo-spec-docs**. [mono-repo-spec-docs.spec.md](./mono-repo-spe
 
 - Create, plan, and implement MUST read Project conventions from the home tree’s README first — see G5 (conventions by touch) and D4 (conventions by touch).
 - They MUST also read each existing package-tree README that covers a Touched path (path sits under the package directory that owns that tree).
+- Facts from a package-tree README MUST apply to work under that package. The agent MUST NOT pick one package’s conventions as a global winner over another’s.
 - Empty `{{…}}` placeholders MAY fall back to the root README for the same field.
-- When filled values disagree across those READMEs, the agent MUST ask. It MUST NOT merge silently.
 - Fill-conventions MUST write only the README the author is filling (per-tree interview). It MUST NOT rewrite another tree’s conventions as a side effect.
 - Touched paths remain code scope only. They MUST NOT become a home formula.
 
@@ -93,14 +94,14 @@ sequenceDiagram
     participant Folder as slug folder
 
     Author->>Create: create intent
-    Create->>Author: home ask or rejectable soft default
-    Author->>Create: accept or name home
+    Create->>Author: confirm when several trees relevant
+    Author->>Create: name, accept, or omit (root default)
     Create->>Tree: bootstrap README + archive if missing
     Create->>Tree: slug unique in tree + archive
     Create->>Folder: write under home tree path
 ```
 
-1. Resolve home per R2 (free home) — `skills/spec/stages/create-spec.md`.
+1. Resolve home per R2 (free home) — root default when omitted and only root is relevant; confirm when several trees are relevant (`skills/spec/stages/create-spec.md`).
 2. Bootstrap the chosen tree when missing — same stage › Bootstrap (path-qualified).
 3. Enforce R4 (per tree slugs) for the new slug inside that tree only.
 4. Write Design (and lean packet pieces when applicable) under the home path.
@@ -108,7 +109,7 @@ sequenceDiagram
 
 ### Convention lookup
 
-**In short:** Home README → touched package READMEs → root for empty placeholders → ask on filled conflict.
+**In short:** Home README → each touched package README for that package’s paths → root for empty placeholders.
 
 ```mermaid
 sequenceDiagram
@@ -116,31 +117,27 @@ sequenceDiagram
     participant Home as home README
     participant Pkg as touched package READMEs
     participant Root as root README
-    participant Author
 
     Stage->>Home: read Project conventions
     Stage->>Pkg: read each covering package tree
     Stage->>Root: fill empty placeholders only
-    alt filled values disagree
-        Stage->>Author: ask which value wins
-    else consistent or root-only gaps
-        Stage->>Stage: use resolved facts
-    end
+    Stage->>Stage: apply each package’s facts to that package’s paths
 ```
 
 1. Read home tree Project conventions — R5 (conventions by touch).
 2. For each Touched path, if an ancestor package owns a `spec_docs/README.md`, read that Project conventions block.
-3. For fields still empty placeholders, read the same field from the root README when it exists.
-4. On conflicting filled values, stop and ask — do not merge.
-5. Use the resolved facts for work-item fetch, verify tiers, stack notes, documenting changes, and other commands.
+3. Apply each package README to work under that package. Do not pick one package as a global winner over another.
+4. For fields still empty placeholders, read the same field from the root README when it exists.
+5. Use those facts for work-item fetch, verify tiers, stack notes, documenting changes, and other commands.
 
 ## Conditions and error cases
 
 | Rule | Condition | Behaviour | Handled by | User message |
 | ---- | --------- | --------- | ---------- | ------------ |
-| R2 (free home) | Home unclear; no accept | Ask once; soft default only if rejectable | create-spec | Which `spec_docs` tree is home? |
+| R2 (free home) | Home omitted; only root relevant | Use root; no extra home ask | create-spec | — |
+| R2 (free home) | Several trees relevant; home not confirmed | Ask for confirmation; soft default only if rejectable | create-spec | Which `spec_docs` tree is home? |
 | R4 (per tree slugs) | Slug exists in home tree or its archive | Refuse create / refuse archive overwrite | create-spec; validate; implement archive | Slug already used in this tree |
-| R5 (conventions by touch) | Filled README values disagree | Ask; do not merge | create / plan / implement | Which conventions win for …? |
+| R5 (conventions by touch) | Touched paths under A and B with both READMEs | Read A for A paths and B for B paths | create / plan / implement | — |
 | R5 (conventions by touch) | Touched package has no tree yet | Continue with home + root only | create / plan / implement | — |
 | R6 (same tree epic) | Author wants child in another tree | Refuse; keep same-tree rule | create-spec-for | Child must share the epic’s tree |
 | R3 (path identity) | Bare slug alone with multiple trees | Prefer full path; ask if resume target ambiguous | stage detection / resume | Which folder path? |
