@@ -173,6 +173,8 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 
 ### Approach (guiding vs pasteable)
 
+Stay under the **Superpowers ceiling**: short sketches only (about 5–15 lines); no pasteable full modules or Superpowers-scale dumps.
+
 | Bad | Good |
 | --- | ---- |
 | Approach lists only `src/a.ts` then `src/b.ts` with no shape | Approach names those paths, then a short signature or sketch for the ambiguous edge |

@@ -85,9 +85,9 @@ flowchart LR
 
 **Approach** (advisory):
 
-<!-- include when: the steps are not obvious from the deliverables. The implementer may deviate and records it in Close-out. -->
+<!-- required each phase. Ordered steps with real land-in source paths. Deliverables alone MUST NOT replace Approach. Short sketches (about 5–15 lines), signatures, or do/do-not pairs only when shape is ambiguous. MUST NOT paste full modules or Superpowers-scale dumps — stay under the Superpowers ceiling. The implementer may deviate and records it in Close-out. -->
 
-1. {{step with real source paths}}
+1. {{ordered step with real land-in path}}
 
 ### Sub-tasks
 

@@ -8,7 +8,7 @@ Phases for [code-close-implementation-plan.spec.md](./code-close-implementation-
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Plan closeness guidance | Low | automated | — | — |
+| **1** | Done | Plan closeness guidance | Low | automated | — | — |
 
 ## Phase 1 — Plan closeness guidance
 
@@ -59,28 +59,28 @@ design-quality → name Superpowers ceiling next to 5–15 line bound
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Approach required with land-in paths**
+- [x] **A1.1 — Approach required with land-in paths**
   - Journey: —
   - Check: agent
   - Given `skills/spec/templates/implementation-plan.md` and `skills/spec/stages/plan.md` after this phase
   - When an author writes a new implementation plan phase
   - Then Approach is required with ordered steps and real land-in paths, and Deliverables alone MUST NOT replace it (G1 (required land-in), R1 (approach required), D2 (approach always))
 
-- [ ] **A1.2 — Sketch bounds under Superpowers ceiling**
+- [x] **A1.2 — Sketch bounds under Superpowers ceiling**
   - Journey: —
   - Check: agent
   - Given the plan template, plan stage, and design-quality after this phase
   - When guiding code appears in Approach
   - Then short sketches (about 5–15 lines) are allowed when shape is ambiguous, pasteable full modules are forbidden, and the Superpowers ceiling is named — by guidance only, not validate (G2 (sketch bounds), R2 (sketch short), R3 (superpowers ceiling), R4 (guidance only), D1 (guidance only))
 
-- [ ] **A1.3 — No new default person stops**
+- [x] **A1.3 — No new default person stops**
   - Journey: —
   - Check: agent
   - Given `skills/spec/stages/plan.md` after this phase
   - When plan guidance lists person stops
   - Then it MUST NOT add default stops beyond Pre-flight, Ask-before, and Close `human` (G3 (human stops), R5 (human stops))
 
-- [ ] **A1.4 — Agents are primary plan readers**
+- [x] **A1.4 — Agents are primary plan readers**
   - Journey: —
   - Check: agent
   - Given `skills/spec/writing-style.md` and `skills/spec/stages/plan.md` after this phase
@@ -89,8 +89,8 @@ design-quality → name Superpowers ceiling next to 5–15 line bound
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
-- [ ] Project docs updated per Documenting changes (`README.md` plan one-liner)
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Project docs updated per Documenting changes (`README.md` plan one-liner)
 
 ### Gates
 
@@ -105,7 +105,13 @@ design-quality → name Superpowers ceiling next to 5–15 line bound
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - Low verify: pass — `/bin/sh skills/spec/scripts/validate spec_docs/code-close-implementation-plan/` (exit 0)
+  - A1.1: Approach required with land-in paths — `skills/spec/templates/implementation-plan.md` (Approach comment: required each phase; land-in paths); `skills/spec/stages/plan.md` › Approach contract MUST include Approach every phase; Deliverables MUST NOT replace
+  - A1.2: Sketch bounds / Superpowers ceiling — template forbids pasteable modules and names Superpowers ceiling; `plan.md` MUST NOT ship pasteable modules; `design-quality.md` › Approach names Superpowers ceiling beside 5–15 line bound; no validate fence-size rule added
+  - A1.3: No new default person stops — `plan.md` › Approach contract MUST NOT add default stops beyond Pre-flight, Ask-before, and Close `human`
+  - A1.4: Agent-primary plan readers — `writing-style.md` › Reader (Plan primary = agent); `plan.md` › Approach contract states agents primary, humans skim order and landing points
+  - Documenting changes: `README.md` plan one-liner now requires Approach with land-in paths and bans pasteable modules
+- Deviations: —
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —

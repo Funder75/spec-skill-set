@@ -33,7 +33,7 @@ Each phase uses the same block:
 | **Read first** | Links to the tech-doc sections this phase needs. The implementer reads only these |
 | **Not in this phase** | Adjacent work the implementer must leave alone |
 | **Deliverables** | Concrete files: `extend`, `new`, or `remove`. `new` needs a one-line reason. Prefer `extend` |
-| **Approach** (advisory) | Ordered steps with real source paths, plus guiding code, do/do-not examples, and code-design notes when shape would otherwise be ambiguous. Omit when deliverables alone are enough |
+| **Approach** (advisory) | Required each phase. Ordered steps with real land-in paths; short guiding code only when shape is ambiguous. Deliverables alone MUST NOT replace Approach |
 | **Acceptance scenarios** | `A<phase>.<n>` list items with a title-line markdown checkbox, Given / When / Then, each with a Kind-aware Trace (below) and **Check** `automated`, `agent`, or `human`. Behaviour only |
 | **Tier** | Label plus a one-line reason naming the deciding factor. See [Phase tier](../design-quality.md#phase-tier) |
 | **Close** | `automated` or `human`, in the progress overview and on the phase. See [Phase close](../design-quality.md#phase-close) |
@@ -77,17 +77,19 @@ Rules:
 
 ### Approach contract
 
-**Approach** stays advisory. **Done when**, acceptance scenarios, **Close**, and **Gates** stay the binding check.
+**Approach** stays advisory. **Done when**, acceptance scenarios, **Close**, and **Gates** stay the binding check. Agents are the primary plan readers; humans skim execution order and landing points.
 
 **MUST:**
 
-- Cite real source paths and order when Approach is present.
+- Include **Approach** on every phase with ordered steps and real land-in paths. Deliverables alone MUST NOT replace Approach.
 - When shape would otherwise be ambiguous, include guiding code (short signatures, sketches, or snippets), do/do-not examples, and code-design notes so an implementer has little room to invent a different shape.
-- Keep guiding code short: show shape, not a drop-in file.
+- Keep guiding code short (about 5–15 lines when a fence is used): show shape, not a drop-in file. Stay under the Superpowers ceiling.
 
 **MUST NOT:**
 
-- Ship pasteable full implementation blocks meant to be copied into the repo without further design.
+- Ship pasteable full modules meant to be copied into the repo without further design, or Superpowers-scale dumps.
+- Add a validate fence-size check for plan code blocks (reject large blocks by guidance only).
+- Add default person stops beyond Pre-flight, Ask-before, and Close `human`.
 - Require TDD unless **Project conventions** say so (bugfix red-before-green on the regression scenario is not a global TDD policy).
 - Default phases to 2–5 minute micro-steps.
 - Add Cursor YAML `todos` (or other Plan Mode frontmatter) as a second status store (R5 (plan body authority)).
