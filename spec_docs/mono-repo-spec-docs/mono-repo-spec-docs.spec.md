@@ -11,23 +11,23 @@ epic: n/a
 
 ## TL;DR
 
-- **What:** Allow more than one `spec_docs` tree in a monorepo, with clear home and identity rules
-- **Why:** Authors often want specs next to one service, while many features still span packages
-- **v1 includes:** Hybrid home, path-qualified identity, per-tree slugs, conventions inherit, same-tree epics
-- **v1 excludes:** Global slug registry, service views without trees, cross-tree status, auto-migrate
+- **What:** Allow more than one `spec_docs` tree; the author chooses where a folder lives; conventions follow the code that is touched
+- **Why:** Specs may sit next to a service or at root by preference. Service READMEs hold service-only facts that create and implement still need
+- **v1 includes:** Free home, path-qualified identity, per-tree slugs, conventions from home plus touched trees, same-tree epics
+- **v1 excludes:** Auto-picking home from Touched paths, global slug registry, service views without trees, cross-tree status, auto-migrate
 
 ## Source
 
-> `spec_docs/todos.md` line 13 (Better mono repo support) and section Handle mono repos better. Chat chose Approach A (hybrid home + path-qualified identity) on 2026-11-25. Design-only packet.
+> `spec_docs/todos.md` line 13 (Better mono repo support) and section Handle mono repos better. Chat first chose Approach A (hybrid home + path-qualified identity) on 2026-11-25. Chat reframed on 2026-11-29: home is author-chosen; Touched paths are scope; the hard problem is multi-tree conventions. Design-only packet.
 
 ## Problem and current behaviour
 
-**In short:** The skill assumes one repo-root `spec_docs/`. Nested trees are undefined, so service-local work and cross-package work both risk the wrong home.
+**In short:** The skill assumes one repo-root `spec_docs/` and one README. Nested trees are undefined. Service-only conventions never apply when the folder lives elsewhere.
 
 - **Single root.** Bootstrap, create, and conventions always target repo-root `spec_docs/README.md`.
 - **Bare paths.** Stages cite `spec_docs/<slug>/` with no tree prefix. That breaks when two trees exist.
-- **Nearest-tree fails.** Many features touch more than one package. Picking home from cwd alone mis-places them.
-- **Conventions clash.** Other commands and verify rows can be service-specific, but only one README is read.
+- **Home is forced.** Scope and home are conflated. An author cannot keep a cross-package spec under one service, or a one-service spec at root, without fighting the skill.
+- **One README.** Verify rows, stack notes, and other commands can be service-specific, but only the root README is read.
 
 | Path | What it does today |
 | ---- | ------------------ |
@@ -45,13 +45,14 @@ Source: todos › Better mono repo support
 - A monorepo may keep a root tree and one or more package trees at the same time.
 - The skill does not require deleting the root tree to use a package tree.
 
-### G2 (home rule) — Create picks a home tree from Touched paths
+### G2 (free home) — The author chooses the home tree
 
-Source: chat › Approach A
+Source: chat › 2026-11-29 reframing
 
-- When every Touched path sits in one package, home is that package’s `spec_docs` tree (create it if needed).
-- When Touched paths span two or more packages, or hit shared or root code, home is the repo-root `spec_docs` tree.
-- An author may override home. The override is recorded as a Decision on that folder.
+- Create records a home tree the author names (or clearly accepts). Touched paths do not decide home.
+- A folder may live under a package tree even when Touched paths span other packages. It may live at root even when Touched paths sit in one package.
+- If home is unclear, the agent asks once. A soft default (for example cwd or a single obvious tree) is allowed only when the author can reject it. The chosen home is durable for later stages.
+- Bootstrap may create the chosen tree’s `spec_docs` when missing.
 
 ### G3 (path identity) — Folders are identified by full repo-relative path
 
@@ -67,16 +68,19 @@ Source: chat › Approach A
 - A slug must be unique within its home tree and that tree’s `archive/`.
 - The same slug may exist in another tree without blocking create.
 
-### G5 (conventions inherit) — Home conventions win; root fills gaps
+### G5 (conventions by touch) — Conventions follow home and Touched paths
 
-Source: todos › Handle mono repos better
+Source: todos › Handle mono repos better; chat › 2026-11-29 reframing
 
-- Stages read Project conventions from the home tree’s README first.
-- Missing placeholders may inherit from the root README.
-- When both are filled and disagree, the agent asks. It does not merge silently.
+- Create and implement read Project conventions from the home tree’s README.
+- They also read each existing package-tree README that covers a Touched path (when that path sits under the package that owns that tree).
+- Empty placeholders may fall back to the root README.
+- When filled values disagree, the agent asks. It does not merge silently.
+- Touched paths remain the scope of code under change. They are not a home formula.
 
 ## Non-goals
 
+- Auto-picking home from Touched paths or package-boundary detection (rejected under D1 (free home))
 - Global slug registry across every tree (Approach B)
 - Service “views” that keep all folders only under root (Approach C)
 - `/spec status` (or equal) that lists every tree (later)
@@ -91,48 +95,48 @@ Source: todos › Handle mono repos better
 
 ## User journeys
 
-### Service-local create
+### Author picks a package tree
 
-Starting point: An author works on a change that only touches one package.
+Starting point: An author wants the folder next to a service.
 
-1. They start create with Touched paths inside that package.
-2. The skill sets home to that package’s `spec_docs` tree.
-3. Spec files land there even if the repo root already has `spec_docs`.
+1. They start create and name (or accept) that package’s `spec_docs` as home.
+2. They list Touched paths for the code in scope — one package or several.
+3. Spec files land under that package tree. Later stages keep that full path.
 
-End state: The new folder lives under the package tree. Root tree is unchanged.
-
-Goes wrong when:
-
-- Touched paths were incomplete and the change was really cross-package — G2 (home rule) and Q1 (package boundary)
-- The author needed root anyway — override Decision under G2 (home rule)
-
-### Cross-package create
-
-Starting point: An author works on a change that spans two or more packages.
-
-1. They start create with Touched paths across packages (or shared / root).
-2. The skill sets home to the repo-root `spec_docs` tree.
-3. Spec files land at root. Path identity stays unambiguous for later stages.
-
-End state: One root folder owns the cross-cutting work. Package trees are not used as home.
+End state: Home is where the author put it. Conventions for verify and stack notes still come from home plus any package trees those Touched paths cover.
 
 Goes wrong when:
 
-- The author forces a package tree for cross-cutting work without recording why — G2 (home rule) override must be a Decision
+- Home was never recorded and a later session guesses from cwd — G2 (free home)
+- A touched service has its own README facts, but stages only read home — G5 (conventions by touch)
 
-### Author override
+### Author picks root
 
-Starting point: Home rule would pick tree A; the author wants tree B.
+Starting point: An author wants the folder at repo-root `spec_docs`, for any scope.
 
-1. They name the override during create.
-2. The skill records a Decision and writes under tree B.
-3. Later stages keep using that full path.
+1. They start create and name (or accept) the root tree as home.
+2. Touched paths may sit in one package or many.
+3. Spec files land at root. Path identity stays unambiguous.
 
-End state: Home is explicit. Resume and archive do not guess from cwd alone.
+End state: Root owns the folder. Service-specific conventions still apply when Touched paths sit under packages that have their own READMEs.
 
 Goes wrong when:
 
-- Override is spoken once and never recorded — G2 (home rule)
+- Implement runs only root verify and misses a service verify row — G5 (conventions by touch)
+
+### Cross-package work under one service tree
+
+Starting point: A change spans two packages; the author still wants the folder under service A.
+
+1. They choose A’s `spec_docs` as home.
+2. Touched paths list code under A and B.
+3. Create and implement read A’s conventions, B’s when B has a tree README, and root for gaps.
+
+End state: Colocated under A by preference. B’s service facts are not ignored.
+
+Goes wrong when:
+
+- Filled A and B values disagree and the agent merges without asking — G5 (conventions by touch)
 
 ## Constraints
 
@@ -141,59 +145,61 @@ Goes wrong when:
 
 ## Notes
 
-- **ADR hybrid.** Similar monorepo ADR practice: local trees for local scope; root for cross-cutting; path is the namespace.
-- **Other commands.** Service-specific verify and tool rows are a main reason package trees need their own conventions.
+- **Free home, shared identity.** Many trees may exist. Path is the namespace. Scope (Touched paths) and home are separate.
+- **Other commands.** Service-specific verify and tool rows are why package trees need their own conventions, and why stages must read more than home alone.
 
 ## Concerns
 
-- **Package boundary.** Without a clear “one package” test, G2 (home rule) misfires. See Q1 (package boundary). If left: home flips between root and the wrong package.
+- **Convention conflicts.** Home, touched package trees, and root can disagree on verify or stack facts. If left: silent merge or wrong command. Mitigate with ask-on-conflict under G5 (conventions by touch).
+- **Missing package README.** A Touched path sits under a package with no `spec_docs` yet. If left: only home and root apply. That is acceptable in v1; fill-conventions can add a package tree later.
 
 ## Proposed solution
 
-**In short:** Keep multiple real `spec_docs` trees. Choose home from scope. Identify every folder by full path.
+**In short:** Keep multiple real `spec_docs` trees. Let the author choose home. Identify every folder by full path. Read conventions from home and from trees that cover Touched paths.
 
-Allow nested trees next to the root tree. At create, apply the home rule from Touched paths, with an explicit override path. Treat the repo-relative `…/spec_docs/<slug>/` path as the durable id everywhere the skill resumes, cites, archives, or syncs.
+Allow nested trees next to the root tree. At create, record the chosen home and bootstrap that tree if needed. Treat the repo-relative `…/spec_docs/<slug>/` path as the durable id everywhere the skill resumes, cites, archives, or syncs.
 
-Keep slug checks inside one tree. Read conventions from home first and inherit only empty root placeholders. Keep epic and child folders in the same tree; put cross-package epics at root.
+Keep slug checks inside one tree. For Project conventions, collect home, then package trees implied by Touched paths, then root for empty placeholders; ask on conflict. Keep epic and child folders in the same tree (author still chooses which tree).
 
 ### Capabilities (v1)
 
-- **Home resolution.** Derive or override the active `spec_docs` root for a folder.
+- **Home choice.** Record the active `spec_docs` root for a folder; ask when unclear.
 - **Path-qualified references.** Prefer full paths in stage text and emitted links when more than one tree exists.
-- **Convention lookup.** Home-first, root-fallback, ask on conflict.
+- **Convention lookup.** Home plus touched package trees, root fallback, ask on conflict.
 
 ## Touched paths
 
 | Path | Area | Change |
 | ---- | ---- | ------ |
-| `skills/spec/SKILL.md` | process | Multi-tree doctrine, identity, home |
-| `skills/spec/stages/create-spec.md` | process | Bootstrap and home at create |
-| `skills/spec/stages/*.md` | process | Path-qualified resume, archive, sync |
-| `skills/spec/stages/fill-conventions.md` | process | Home-first inherit; conflict ask |
+| `skills/spec/SKILL.md` | process | Multi-tree doctrine, free home, identity |
+| `skills/spec/stages/create-spec.md` | process | Bootstrap chosen home; do not infer home from Touched paths |
+| `skills/spec/stages/*.md` | process | Path-qualified resume, archive, sync; conventions by touch |
+| `skills/spec/stages/fill-conventions.md` | process | Per-tree fill; multi-tree lookup notes |
 | `skills/spec/scripts/validate` | tooling | Per-tree slug rules; path awareness |
-| `skills/spec/templates/spec-docs-readme.md` | docs | Multi-tree / inherit notes |
+| `skills/spec/templates/spec-docs-readme.md` | docs | Multi-tree / conventions-by-touch notes |
 | `spec_docs/README.md` | docs | Align when conventions wording changes |
 
 ## Work split
 
 1. **Doctrine.** Covers G1 (multi tree), G3 (path identity). Outcome: skill text states multi-tree rules and full-path identity. Main surface: process docs.
-2. **Home and bootstrap.** Covers G2 (home rule). Outcome: create and bootstrap pick or create the right tree. Main surface: create stage.
-3. **Conventions and validate.** Covers G4 (per-tree slugs), G5 (conventions inherit). Outcome: inherit/conflict rules and per-tree slug checks. Main surface: conventions + validate.
+2. **Home and bootstrap.** Covers G2 (free home). Outcome: create records chosen home and bootstraps that tree. Main surface: create stage.
+3. **Conventions and validate.** Covers G4 (per-tree slugs), G5 (conventions by touch). Outcome: multi-tree convention lookup and per-tree slug checks. Main surface: conventions + validate + implement.
 4. **Cross-links.** Covers G3 (path identity) for epic/child and tracker. Outcome: same-tree epic rule and path-qualified link-back. Main surface: linear-sync and implement archive.
 
 ## Glossary
 
-- **Home tree:** The `spec_docs` directory that owns a given slug folder for create and later stages.
+- **Home tree:** The `spec_docs` directory that owns a given slug folder for create and later stages. Chosen by the author.
 - **Package tree:** A `spec_docs` directory under a package or service, not at the repo root.
 - **Path-qualified identity:** The repo-relative path to `…/spec_docs/<slug>/`, including which tree.
+- **Conventions by touch:** Reading Project conventions from home and from package trees that cover Touched paths, with root as gap-fill.
 
 ## Decisions
 
-### D1 (hybrid home) — Use hybrid home plus path-qualified identity
+### D1 (free home) — Author chooses home; path is the identity
 
-- **Date:** 2026-11-25 · **Area:** process
-- **Why:** Cross-package work needs a root home; service-local work needs colocation; bare slugs conflict across trees.
-- **Rejected:** Nearest-cwd only; explicit-root only; service-package detection alone; global slug registry (Approach B); root-only views (Approach C)
+- **Date:** 2026-11-29 · **Area:** process
+- **Why:** Home and scope are different. Authors may colocate or keep work at root for reasons the skill should not second-guess. Bare slugs still conflict across trees, so full path remains the id.
+- **Rejected:** Auto-home from Touched paths (old hybrid home rule); nearest-cwd only; explicit-root only; package-boundary detection for placement; global slug registry (Approach B); root-only views (Approach C)
 
 ### D2 (same-tree epic) — Epic and children share one tree in v1
 
@@ -207,12 +213,8 @@ Keep slug checks inside one tree. Read conventions from home first and inherit o
 - **Why:** Rules span many stages; sibling emit should wait for promote.
 - **Rejected:** Lean packet in the create session
 
-## Open questions
+### D4 (conventions by touch) — Read conventions from home and touched trees
 
-### Q1 (package boundary) — How does v1 detect “one package” for the home rule?
-
-- **Priority:** high · **Blocks:** tech / plan for G2 (home rule) · **Owner:** author
-- **Options:**
-  - **A.** Nearest workspace member manifest (`package.json`, `pyproject.toml`, or equal) that contains the Touched paths
-  - **B.** A package list in root Project conventions
-  - **C.** Author names the package on create when paths are under `packages/` or `services/` (no auto-detect)
+- **Date:** 2026-11-29 · **Area:** process
+- **Why:** Service READMEs hold service-only verify and stack facts. A folder’s home alone is not enough when Touched paths cross packages or when home is root.
+- **Rejected:** Home-only README; home-then-root inherit without reading touched package trees; silent merge on conflict
