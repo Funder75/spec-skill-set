@@ -10,7 +10,6 @@ Once promoted to a spec - we should remove it entirely from here.
 - Better collabotae tools
 - UI wireframes should be a more integrated part of epics and spec's
 - Spec and epic doc should be readable by stakeholders, ui designers and Product owners - it should be iterated by non techies before promoting.
-- Better mono repo support
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
 
@@ -83,8 +82,4 @@ Superpowers' own guidance says to use this form only for **discipline** failures
 **Borrowed from:** BMAD retrospective and Superpowers finishing-a-branch.
 
 After converge (above), ask one question: "Anything to add to **Project conventions**?" Examples are a missing verify command, a new hotspot, or a principle. If the answer is yes, route to `fill-conventions.md`. This makes each finished spec improve the next one.
-
-## Handle mono repos better
-
-Especially for "Q13 — Other commands", can be very service specific.
 

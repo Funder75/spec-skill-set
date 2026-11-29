@@ -39,6 +39,7 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 - A settled fact lives in one owning doc. Do not re-author it across Design, Tech, and plan by default.
 - A second doc that still needs the fact cites the owner with a full ID form or path (for example `see G1 (short name)`, a journey title, or `./feature-slug.spec.md › Expected behaviour`).
 - Epic suggested-spec seed versus child Design: keep the seed seed-sized — see R4 (epic seed size) and `templates/epic.md` Suggested specs. Do not paste full child journeys, behaviour lists, or plan-ready acceptance into the epic.
+- Do not attach a new standalone spec to an existing epic, or add a suggested-spec section, unless the author explicitly asks to expand or create-spec-for an already listed `S` — see R11 (no auto epic expand).
 - Per-template keep / merge / cite / drop maps live in the logic Section maps and in each template's author notes. Do not duplicate those maps here as a second doctrine.
 
 ## Tech change awareness
