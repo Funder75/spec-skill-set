@@ -1,7 +1,7 @@
 # Epic folder suffix — gate
 
 **Kind:** feature
-**Progress:** plan
+**Progress:** archived
 
 ## Flow
 
@@ -9,9 +9,9 @@ Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stay
 
 - [x] **Design** — Scope accepted; Design stays the human baseline.
 - **n/a** **Tech** — No separate Tech promote (Present? folded / not needed).
-- [x] **Plan** — Implementation plan written _(current)_.
-- [ ] **Implementing** — Phases in progress.
-- [ ] **Archive** — Folder moved when work is finished.
+- [x] **Plan** — Implementation plan written.
+- [x] **Implementing** — Phases finished.
+- [x] **Archive** — Folder moved when work is finished _(current)_.
 
 ## Present?
 

@@ -8,7 +8,7 @@ Phases for [epic-folder-suffix.spec.md](./epic-folder-suffix.spec.md).
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Slug rules and validate ban | Low | automated | — | — |
+| **1** | Done | Slug rules and validate ban | Low | automated | — | — |
 
 ## Phase 1 — Slug rules and validate ban
 
@@ -45,21 +45,21 @@ Phases for [epic-folder-suffix.spec.md](./epic-folder-suffix.spec.md).
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — New epic slug ends with `-epic`**
+- [x] **A1.1 — New epic slug ends with `-epic`**
   - Journey: Author creates a new epic, steps 1–3
   - Check: agent
   - Given create-spec Slug rules after this phase
   - When an author runs `create epic` and settles a folder slug
   - Then the slug ends with `-epic`, the file is `spec_docs/<slug>/<slug>.epic.md`, and word count stays two to four including `epic`
 
-- [ ] **A1.2 — Feature cannot use `-epic`**
+- [x] **A1.2 — Feature cannot use `-epic`**
   - Journey: Author creates a new epic, goes wrong when feature reuses ending
   - Check: agent
   - Given create-spec and validate after this phase
   - When a feature or bugfix slug ends with `-epic`
   - Then create rejects or avoids it, and validate emits for that non-epic folder
 
-- [ ] **A1.3 — Legacy epic stays silent**
+- [x] **A1.3 — Legacy epic stays silent**
   - Journey: Author opens an older epic folder, steps 1–3
   - Check: agent
   - Given an epic folder whose slug lacks `-epic` (for example `workflow-template-redesign`)
@@ -68,9 +68,9 @@ Phases for [epic-folder-suffix.spec.md](./epic-folder-suffix.spec.md).
 
 ### Done when
 
-- [ ] Deliverables above match R1 (epic suffix)–R5 (pointers)
-- [ ] `skills/spec/scripts/validate` on `spec_docs/epic-folder-suffix/` and on `spec_docs/workflow-template-redesign/` exits clean for suffix rules (legacy silent)
-- [ ] No auto-rename of existing epic folders
+- [x] Deliverables above match R1 (epic suffix)–R5 (pointers)
+- [x] `skills/spec/scripts/validate` on `spec_docs/epic-folder-suffix/` and on `spec_docs/workflow-template-redesign/` exits clean for suffix rules (legacy silent)
+- [x] No auto-rename of existing epic folders
 
 ### Gates
 
@@ -84,4 +84,12 @@ Phases for [epic-folder-suffix.spec.md](./epic-folder-suffix.spec.md).
 
 ### Close-out
 
-- [ ] Record deviations, if any
+- Verified:
+  - Low verify: pass — `/bin/sh skills/spec/scripts/validate spec_docs/epic-folder-suffix/` (exit 0)
+  - A1.1: pass — `skills/spec/stages/create-spec.md` › Slug requires `-epic` on create epic; full slug 2–4 words including `epic`; file stays `<slug>.epic.md` (R1 (epic suffix), R2 (word count), R5 (pointers)); mirrored in `skills/spec/SKILL.md` and `skills/spec/templates/epic.md`
+  - A1.2: pass — create-spec › Slug bans `-epic` for feature/bugfix; validate emits `non-epic folder slug must not end with -epic` on a temp `ban-test-epic/` folder (exit 1)
+  - A1.3: pass — validate on `spec_docs/workflow-template-redesign/` produces no `end with -epic` emit (legacy silent); no folder rename in this phase (R4 (legacy silent)). Pre-existing bare-citation findings unrelated to suffix remain.
+- Deviations: Done when “exits clean” on the legacy epic means clean for suffix rules; that folder still has unrelated bare-citation findings.
+- Follow-ups: —
+- Blocked: —
+- Ran while awaiting: —

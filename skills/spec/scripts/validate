@@ -844,6 +844,16 @@ check_gate_present_tokens() {
   done
 }
 
+# R3 (feature ban): non-epic folders must not end with -epic.
+# R4 (legacy silent): epic folders missing -epic are not flagged.
+case "$SLUG" in
+  *-epic)
+    if [ ! -f "$EPIC" ]; then
+      emit "${FOLDER}: non-epic folder slug must not end with -epic"
+    fi
+    ;;
+esac
+
 if [ -f "$EPIC" ]; then
   check_epic_folder
 else

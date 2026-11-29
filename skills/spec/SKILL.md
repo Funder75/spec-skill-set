@@ -81,7 +81,7 @@ Kind resolution at create: see [stages/create-spec.md](stages/create-spec.md) �
 | Implementation plan | `<slug>.plan.md` |
 | Legacy data (same doc as contracts) | `<slug>.data.md` — only when that folder already used `data.md` and a person renamed it |
 
-An epic folder uses the epic overview instead of `<slug>.spec.md`. Create does not emit a plan or tech siblings for it (D2 (epic filename)).
+An epic folder uses the epic overview instead of `<slug>.spec.md`. Create does not emit a plan or tech siblings for it (D2 (epic filename)). New epic folder slugs end with `-epic` ([stages/create-spec.md](stages/create-spec.md) › Slug); older folders without that suffix stay valid and are not auto-renamed.
 
 New work creates, reads, and updates only these names (G4 (skill resolves), R3 (new names only)). Do not dual-read or dual-write bare basenames. Do not auto-rename existing bare folders (R4 (no auto migrate)). A reader that finds a bare basename where this map expects a slug-prefixed name (for example `implementation-plan.md` instead of `<slug>.plan.md`) MUST NOT treat it as the file it needs: stop and tell the user to rename it to the D1 name first, then continue. The one documented exception is bare `data.md` (row above): a folder may keep that name unrenamed, read as the contracts-equivalent doc, because it is a single optional sibling, not a second status store. A stage file MUST NOT add any other "or bare …" fallback. Template *seed* files under `templates/` keep unprefixed basenames (R6 (template seeds stay)); only emitted path text uses the map above (R7 (skill surface complete)).
 

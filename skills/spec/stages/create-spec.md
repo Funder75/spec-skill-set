@@ -121,7 +121,11 @@ Record the chosen packet path (design-only or lean packet) for Write / Stop. Do 
 
 Kebab-case, two to four words, unique under `spec_docs/`, including `spec_docs/archive/` — a slug already used by an archived spec is not available again, so an archive move never collides with a new folder of the same name. If `spec_docs/<slug>/` already exists, resume that folder. Do not create a parallel folder or wipe content without asking. Confirm the slug when it is inferred from a work-item title.
 
-**Child of an epic (R6 (slug collision)).** Under create spec for, the child slug MUST differ from the epic slug, and `spec_docs/<child>/` and `spec_docs/archive/<child>/` MUST NOT exist. Otherwise do not create the child and do not resume that folder. Reply with Collision: name the slug that is already used, and say the child was not created. A create that targets an existing folder by name, rather than a new child of an epic, still resumes it as above.
+**create epic (R1 (epic suffix), R2 (word count)).** The folder slug MUST end with `-epic`. Count words on the full slug including the final `epic` segment (still two to four words), so the base before `-epic` is one to three words. The file remains `spec_docs/<slug>/<slug>.epic.md`. Do not auto-rename an older epic folder that lacks the suffix (R4 (legacy silent)). Child frontmatter `epic`, body `**Epic:**` links, Source paths, and archive Status updates use that full slug, including `-epic` when present (R5 (pointers)).
+
+**Feature and bugfix (R3 (feature ban)).** The folder slug MUST NOT end with `-epic`. If the author proposes one that does, reject it and ask for another slug.
+
+**Child of an epic (R6 (slug collision)).** Under create spec for, the child slug MUST differ from the epic slug, and `spec_docs/<child>/` and `spec_docs/archive/<child>/` MUST NOT exist. Otherwise do not create the child and do not resume that folder. Reply with Collision: name the slug that is already used, and say the child was not created. A create that targets an existing folder by name, rather than a new child of an epic, still resumes it as above. The child slug follows the feature/bugfix ban above (MUST NOT end with `-epic`).
 
 ## Clarify before writing
 
