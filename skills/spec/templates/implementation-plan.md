@@ -51,7 +51,7 @@ flowchart LR
 
 ## Phase {{n}} — {{name}}
 
-<!-- required. Repeat this block for every phase. Same sections each time. Goal, Read first, Deliverables, Done when, Tier, Close, Gates, and Ask-before feed the serial-SDD phase brief. -->
+<!-- required. Repeat this block for every phase. Same sections each time. Control fields (slug, phase id, unit name, Covers, Read first, Tier, Close, Gates, Ask-before, scoped paths, stop-after) feed the serial-SDD phase brief inline; Goal, Deliverables, Done when, and Approach are plan-path cites in that brief — do not expect the brief to paste Design prose. -->
 
 **Tracker phase:** n/a
 
@@ -63,7 +63,7 @@ flowchart LR
 
 **Read first:**
 
-<!-- The tech-doc sections this phase needs, each as a link to its heading. The implementer reads these, {{feature-slug}}.spec.md, and this phase — nothing else from the tech docs. -->
+<!-- The tech-doc sections or Design Technical notes anchors this phase needs, each as a link to its heading. Default implement read set is this phase + these links + the Open-questions Blocks scan — not the whole Design every phase. Cite Design here (or in Covers / Trace / Blocks) when the unit must open it; do not restate accepted Design prose in the plan. -->
 
 - {{[{{feature-slug}}.contracts.md › TypeName](./{{feature-slug}}.contracts.md#typename)}}
 
@@ -131,7 +131,7 @@ flowchart LR
 
 ### Close-out
 
-<!-- The implementer fills this at Reviewing, Done, or Blocked. Leave the ordinary result lines blank until then. Ran while awaiting is durable scheduler state: start it at —; while this phase is Awaiting sign-off, the runner appends each dispatch-unit phase id that starts, without duplicates. Fill Blocked only when status is Blocked: reason, date, and the last failing command. Bugfix + Regression: yes on a scenario → Verified MUST include red-before-green for that scenario: red (named command or repro failed without the fix); green (same check passed with the fix). Green-only for that scenario is a defect. Does not force TDD for every phase. -->
+<!-- The implementer fills this at Reviewing, Done, or Blocked. Leave the ordinary result lines blank until then. For automated and agent Gates, prefer path or artifact ref plus a one-line result; keep a redacted excerpt for verify failures, Blocked evidence, and when no artifact path exists. Ran while awaiting is durable scheduler state: start it at —; while this phase is Awaiting sign-off, the runner appends each dispatch-unit phase id that starts, without duplicates. Fill Blocked only when status is Blocked: reason, date, and the last failing command. Bugfix + Regression: yes on a scenario → Verified MUST include red-before-green for that scenario: red (named command or repro failed without the fix); green (same check passed with the fix). Green-only for that scenario is a defect. Does not force TDD for every phase. -->
 
 - Verified:
 - Deviations:

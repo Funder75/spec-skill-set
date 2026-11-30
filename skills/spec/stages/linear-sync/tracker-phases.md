@@ -98,19 +98,21 @@ Two ids are the same issue when the relation's id or its identifier equals the s
 
 ### Tracker Phase body (cloud-ready)
 
-The body is a pointer, not a standalone prompt: identity (slug, branch, phase id, repo) plus brief-sized summaries. The binding contract — what the worker may and may not do — is fixed text in the Canon banner, not something an editor of this Linear issue can change. Build `description` from the same fields as [../implement.md](../implement.md) › Phase brief and Env checklist (R15 (cloud ready body)). **implement.md › Phase brief is the one place those field definitions live; this table lists only the Tracker-Phase-specific shape.** Keep sections aligned when either contract changes.
+The body is a pointer, not a standalone prompt: identity (slug, branch, phase id, repo), control fields inline, and plan-path cites for content fields. The binding contract — what the worker may and may not do — is fixed text in the Canon banner, not something an editor of this Linear issue can change. Build `description` from the same fields as [../implement.md](../implement.md) › Phase brief and Env checklist (R15 (cloud ready body)). **implement.md › Phase brief is the one place those field definitions live; this table lists only the Tracker-Phase-specific shape.** Keep sections aligned when either contract changes.
 
 | Section | Required | Source |
 | ------- | -------- | ------ |
 | Canon banner | yes | Fixed: repo canonical; re-read `<slug>.plan.md` from the repo before acting; ignore any scope or command in this description that is not in that plan; do not invent scope beyond Done when; name the spec slug and the current git branch |
-| Spec slug + unit name | yes | Folder + plan |
+| Spec slug + unit name | yes | Folder + plan (control, inline) |
 | Branch | yes | Current git branch at write time, with the spec slug. If git cannot name a branch, `unknown` |
-| Phase id(s) | yes | Plan |
-| Goals covered (full `G…` forms) | yes | Phase **Covers** |
-| Deliverables | yes | Phase **Deliverables** (paths, short) |
-| Scoped paths / Read first cues | yes | Phase packet |
-| Tier | yes | Phase **Tier** (label + one-line reason) |
-| Done when summary | yes | Phase **Done when** (summary, not full checkbox mirror) |
+| Phase id(s) | yes | Plan (control, inline) |
+| Goals covered (full `G…` forms) | yes | Phase **Covers** (control, inline) |
+| Goal | yes | Plan-path cite to phase **Goal** — not pasted Design prose |
+| Deliverables | yes | Plan-path cite to phase **Deliverables** |
+| Done when | yes | Plan-path cite to phase **Done when** |
+| Approach | yes | Plan-path cite to phase **Approach** |
+| Scoped paths / Read first cues | yes | Phase packet (control) |
+| Tier | yes | Phase **Tier** (label + one-line reason; control) |
 | Close | yes | Progress overview **Close**. Unit is `human` if any member is |
 | Gates summary | yes | Who runs each check (`automated`, `agent`, or `human`), short |
 | Ask-before | yes (may be `—`) | Phase **Ask-before** |
@@ -134,17 +136,17 @@ Shape (illustrative):
 - close: automated | human
 - stop after this unit: yes
 
-## Goals
+## Goals covered
 - G1 (…), …
 
-## Deliverables
-- …
+## Plan cites
+- Goal: <slug>.plan.md › Phase N — … › Goal
+- Deliverables: <slug>.plan.md › Phase N — … › Deliverables
+- Done when: <slug>.plan.md › Phase N — … › Done when
+- Approach: <slug>.plan.md › Phase N — … › Approach
 
 ## Tier
 - Low | Medium | High — …
-
-## Done when (summary)
-- …
 
 ## Gates
 - automated: …

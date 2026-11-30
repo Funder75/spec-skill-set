@@ -8,7 +8,7 @@ Execute one phase (or one sub-task, or one combinable group) of `<slug>.plan.md`
 
 1. Open the folder by its full repo-relative path `…/spec_docs/<slug>/` (R3 (path identity)). When only one tree exists, root `spec_docs/<slug>/` is that path. When the author gives only a bare slug and more than one tree has that folder, ask which full path before opening. If it is under that tree’s `archive/`, stop unless they asked for a doc correction. Archive › Epic parent Status resolves the parent only under this child’s home tree (R6 (same tree epic)).
 2. Resolve Progress per [SKILL.md](../SKILL.md) › Stage detection (gate → historical Design Progress → inferred design). Progress is `plan` or `implementing`, and `<slug>.plan.md` exists with no `{{…}}` and no `[SUGGESTION:`. If not, stop and name the missing gate.
-3. Read `<slug>.spec.md`, the plan's **progress overview**, and the **active phase** section. Read only the tech-doc sections that phase lists under **Read first**, not whole docs. Prefer Present? on the gate for sibling emit state when present. Dual-read historical Depth from the gate (or Design) only when Present? is absent (R6 (depth dual-read)).
+3. Default read set: the plan's **progress overview**, the **active phase**, the tech-doc sections that phase lists under **Read first** (not whole tech docs), and the Open-questions **Blocks** scan (Phase selection step 4). Do **not** require the whole Design every phase. Open `<slug>.spec.md` beyond that Blocks scan only when Read first, Covers, scenario Trace, or Blocks cite it. Prefer Present? on the gate for sibling emit state when present. Dual-read historical Depth from the gate (or Design) only when Present? is absent (R6 (depth dual-read)).
 4. When this unit needs verify, stack, or other project facts, resolve **Project conventions** via [create-spec.md](create-spec.md) › Convention lookup (R5 (conventions by touch), D4 (conventions by touch)): home tree README first → each covering package-tree README for Touched paths (apply each package’s facts to that package’s paths; no global winner) → root for empty `{{…}}` only.
 
 On the first phase that leaves **Not started**, set `Progress: implementing` on the Progress home: `<slug>.gate.md` when present; else Design when it still has Progress (historical Progress-on-Design compatibility). When the home is the gate, refresh `## Flow` in the **same write** so checkmarks mirror `implementing` (R2 (refresh on progress)): Design and Plan checked; Tech checked **or** keep existing Tech **n/a**; Implementing open _(current)_; Archive open. Do not invent Flow on historical Design-only Progress. Do not rewrite Design for Progress, Depth, Present?, or Doc index when the gate exists (R5 (design readonly gate)). When that Progress change lands, run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed — Tracker Spec only; not a full sync (R11 (status mirror), R12 (selective tracker writes)).
@@ -50,30 +50,32 @@ If the rating turns out wrong, update the label in the progress overview and the
 
 ### Phase brief
 
-**In short:** Before each dispatch, the parent builds a chat-only phase brief from the active phase packet. Cloud adds an env checklist. The worker reads the brief and **Read first** only — not the full plan. Tracker Phase bodies in Linear reuse these same fields ([linear-sync/tracker-phases.md](linear-sync/tracker-phases.md) › Tracker Phase body).
+**In short:** Before each dispatch, the parent builds a chat-only phase brief: control fields in the body, content fields as plan-path cites (including Approach). Cloud adds an env checklist. The worker follows those cites and **Read first** — not the full plan. Tracker Phase bodies in Linear reuse these same fields ([linear-sync/tracker-phases.md](linear-sync/tracker-phases.md) › Tracker Phase body).
 
 Before dispatching an implementer (local subagent or cloud paste), the parent MUST assemble a phase brief that covers at least:
 
-| Field | Required |
-| ----- | -------- |
-| Spec slug | yes |
-| Phase id(s) | yes |
-| Unit name | yes |
-| Goals covered (full `G…` forms) | yes |
-| Read first | yes |
-| Deliverables | yes |
-| Done when | yes |
-| Tier (Low / Medium / High) | yes |
-| Close (`automated` or `human`) | yes |
-| Gates | yes |
-| Ask-before | yes (may be `—`) |
-| Scoped paths | yes |
-| Stop after this unit | yes |
-| Non-goals for this unit | no |
+| Field | Required | In brief |
+| ----- | -------- | -------- |
+| Spec slug | yes | control (inline) |
+| Phase id(s) | yes | control (inline) |
+| Unit name | yes | control (inline) |
+| Goals covered (full `G…` forms) | yes | control (inline from **Covers**) |
+| Read first | yes | control (links) |
+| Goal | yes | plan-path cite (phase **Goal** heading or anchor) |
+| Deliverables | yes | plan-path cite |
+| Done when | yes | plan-path cite |
+| Approach | yes | plan-path cite (phase **Approach** heading) |
+| Tier (Low / Medium / High) | yes | control (inline) |
+| Close (`automated` or `human`) | yes | control (inline) |
+| Gates | yes | control (inline) |
+| Ask-before | yes (may be `—`) | control (inline) |
+| Scoped paths | yes | control (inline) |
+| Stop after this unit | yes | control (inline) |
+| Non-goals for this unit | no | optional cite or omit |
 
-Build the brief from the active phase packet (**Goal**, **Covers**, **Read first**, **Deliverables**, **Done when**, **Tier**, **Close**, **Gates**, **Not in this phase**, **Ask-before** from the plan plus this stage's Ask before, and scoped paths from deliverables / **Read first**). For a combinable unit, **Close** in the brief is `human` if any member is `human`. Include an explicit **stop after this unit** instruction so the worker does not start the next phase.
+**Control fields** stay in the brief body so the worker can dispatch without opening the plan first. **Goal**, **Deliverables**, **Done when**, and **Approach** MUST be plan-path cites (phase heading or anchors) — MUST NOT paste Design prose or restate those plan sections in the brief. Build cites from the active phase packet; also use **Covers**, **Read first**, **Tier**, **Close**, **Gates**, **Not in this phase**, **Ask-before** (plan plus this stage's Ask before), and scoped paths from deliverables / **Read first**. For a combinable unit, **Close** in the brief is `human` if any member is `human`. Include an explicit **stop after this unit** instruction so the worker does not start the next phase.
 
-The brief is chat-only (or paste text for cloud). The parent MUST NOT write a durable brief file under the spec folder. The implementer MUST NOT be required to read the full plan or unrelated phases — only the brief and the linked **Read first** sections.
+The brief is chat-only (or paste text for cloud). The parent MUST NOT write a durable brief file under the spec folder. The implementer MUST NOT be required to read the full plan or unrelated phases — only the brief, its path cites, and the linked **Read first** sections.
 
 #### Env checklist (cloud companion)
 
@@ -114,9 +116,9 @@ Do not auto-assign Cursor.
 - Before writing code: name the existing file to extend. A new file, module, or abstraction needs a one-line reason (reused by two or more callers, the existing file would become unwieldy, or a real lifecycle boundary). No new packages without asking.
 - Smallest correct change. Do not start later phases.
 - Do not add a second implementation of something that already exists nearby.
-- Run the **Gates** rows owned `automated` or `agent`: the default commands in **Verify tiers** for this phase's tier (via Convention lookup; when Touched paths span packages, each package’s verify row applies to work under that package — no global winner), plus any stronger command named in **Done when**, plus in-session observation for `agent` rows. If **Verify tiers** is still the placeholder after lookup, ask. If the tier row is the explicit value `none` (no command by design), that is not a placeholder: the phase's **Close** must be `human`, or its **Gates** row must name review-observable evidence instead of a command — a `none` row with **Close** `automated` and no named evidence is a defect; stop and ask. Ask before running any command that is not already listed in **Verify tiers** or **Other commands** resolved by Convention lookup, or that pipes to a shell, fetches over the network, or touches paths outside the repo — name the command first and get a go-ahead. Record commands and the automated / agent scenarios under **Close-out** as pass or fail plus a redacted excerpt. For each passed `agent` row, Close-out MUST name the check and point at evidence (path or artifact ref plus a short note); MUST NOT inline screenshot binaries or large blobs in the plan. Leave **Gates** rows owned `human` unchecked. When an automated or agent Gates row for a scenario passes, set that scenario's title checkbox to checked. Leave human scenario title ticks unchecked until the person accepts that check (batched or named). Do not treat a human scenario as passed because the review subagent was satisfied. Record any deviation from advisory text under **Close-out** too.
+- Run the **Gates** rows owned `automated` or `agent`: the default commands in **Verify tiers** for this phase's tier (via Convention lookup; when Touched paths span packages, each package’s verify row applies to work under that package — no global winner), plus any stronger command named in **Done when**, plus in-session observation for `agent` rows. If **Verify tiers** is still the placeholder after lookup, ask. If the tier row is the explicit value `none` (no command by design), that is not a placeholder: the phase's **Close** must be `human`, or its **Gates** row must name review-observable evidence instead of a command — a `none` row with **Close** `automated` and no named evidence is a defect; stop and ask. Ask before running any command that is not already listed in **Verify tiers** or **Other commands** resolved by Convention lookup, or that pipes to a shell, fetches over the network, or touches paths outside the repo — name the command first and get a go-ahead. For automated and agent **Gates** evidence under **Close-out**, prefer a path or artifact ref plus a one-line result (pass or fail). Keep a redacted excerpt when the command fails, when filling **Blocked**, or when no artifact path exists. For each passed `agent` row, Close-out MUST name the check and point at evidence (path or artifact ref plus a short note); MUST NOT inline screenshot binaries or large blobs in the plan. Leave **Gates** rows owned `human` unchecked. When an automated or agent Gates row for a scenario passes, set that scenario's title checkbox to checked. Leave human scenario title ticks unchecked until the person accepts that check (batched or named). Do not treat a human scenario as passed because the review subagent was satisfied. Record any deviation from advisory text under **Close-out** too.
 - **Verify failure budget.** On a failing verify command, fix and re-run up to 2 more times (3 attempts total) in the same session. If it still fails, stop work on that unit: set status `Blocked`, and fill the Close-out **Blocked** line with the reason, the date, and the last failing command, plus a short output summary (the error, not the full log) and which files were touched so far. Record that result as pass or fail plus a redacted excerpt. The parent returns to Phase selection so an independent ready unit may run; if none is ready, stop and name the parked unit. Do not mark `Reviewing` over a failing required command, and do not leave `Started` with no record of the failure.
-- **No secret values.** Close-out records pass or fail and a redacted excerpt. Never paste tokens, passwords, keys, or secret-file contents.
+- **No secret values.** Close-out records path-first evidence (or pass/fail plus a redacted excerpt when required above). Never paste tokens, passwords, keys, or secret-file contents.
 - An out-of-scope finding goes under **Follow-ups** (added, phase, task, destination). Do not fix it in this phase.
 - After verify, the worker MUST update the plan on its checkout: Done-when checkboxes, **Close-out**, and status to `Reviewing`. The worker MUST NOT mark `Done`. Report-only to the parent (no plan edit) does not count as finished (R6 (worker writeback), D9 (done timing)).
 - **Regression Close-out (bugfix).** When the phase has a scenario marked **Regression: yes** (typical for `Kind: bugfix`), Reviewing / Done **Close-out** MUST record red-before-green for that scenario: the check failed without the fix and passed with it (command, manual repro, or equivalent). Green-only evidence for that scenario is a defect — do not mark `Reviewing` until it is recorded. This applies to the regression scenario only; it does not force TDD for every phase.

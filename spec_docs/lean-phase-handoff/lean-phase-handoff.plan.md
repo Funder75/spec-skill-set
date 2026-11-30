@@ -8,7 +8,7 @@ Phases for [lean-phase-handoff.spec.md](./lean-phase-handoff.spec.md).
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Implement dispatch lean | Low | automated | — | — |
+| **1** | Done | Implement dispatch lean | Low | automated | — | — |
 
 ## Phase 1 — Implement dispatch lean
 
@@ -60,28 +60,28 @@ SKILL + plan template + plan.md + tracker-phases → same change
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Default read set cites Design**
+- [x] **A1.1 — Default read set cites Design**
   - Journey: —
   - Check: agent
   - Given `skills/spec/stages/implement.md` and `skills/spec/SKILL.md` after this phase
   - When an implement unit starts
   - Then the default read set is the active phase, Read first, and the Open-questions Blocks scan — not the whole Design every phase — and Design opens only when cited (G1 (cite design), R1 (cite design))
 
-- [ ] **A1.2 — Brief path-cites content including Approach**
+- [x] **A1.2 — Brief path-cites content including Approach**
   - Journey: —
   - Check: agent
   - Given `skills/spec/stages/implement.md` › Phase brief after this phase
   - When the parent builds a phase brief
   - Then control fields stay in the brief body, and Goal, Deliverables, Done when, and Approach are plan-path cites — not pasted Design prose (G1 (cite design), G2 (lean packet), R2 (control brief), R3 (approach cite))
 
-- [ ] **A1.3 — Close-out prefers path-first evidence**
+- [x] **A1.3 — Close-out prefers path-first evidence**
   - Journey: —
   - Check: agent
   - Given implement Close-out guidance and the plan template Close-out notes after this phase
   - When an automated or agent Gates row is evidenced
   - Then Close-out prefers a path or artifact ref plus a one-line result, and redacted excerpts remain for failures, Blocked evidence, and when no artifact path exists (G2 (lean packet), R4 (path-first close-out))
 
-- [ ] **A1.4 — Tracker Phase body stays in brief parity**
+- [x] **A1.4 — Tracker Phase body stays in brief parity**
   - Journey: —
   - Check: agent
   - Given `skills/spec/stages/linear-sync/tracker-phases.md` › Tracker Phase body after this phase
@@ -90,7 +90,7 @@ SKILL + plan template + plan.md + tracker-phases → same change
 
 ### Done when
 
-- [ ] Tier verify passes (Project conventions in `spec_docs/README.md`)
+- [x] Tier verify passes (Project conventions in `spec_docs/README.md`)
 
 ### Gates
 
@@ -104,7 +104,12 @@ SKILL + plan template + plan.md + tracker-phases → same change
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - Low verify: pass — `/bin/sh skills/spec/scripts/validate spec_docs/lean-phase-handoff/` (exit 0)
+  - A1.1: pass — `skills/spec/stages/implement.md` › Preconditions step 3 + `skills/spec/SKILL.md` › Read only what this turn needs §3 (cite-Design default read set)
+  - A1.2: pass — `skills/spec/stages/implement.md` › Phase brief table (Goal / Deliverables / Done when / Approach = plan-path cite; control fields inline)
+  - A1.3: pass — `skills/spec/stages/implement.md` › Session checklist Close-out + `skills/spec/templates/implementation-plan.md` › Close-out author note (path-first; excerpts for fail / Blocked / no artifact)
+  - A1.4: pass — `skills/spec/stages/linear-sync/tracker-phases.md` › Tracker Phase body (Goal / Deliverables / Done when / Approach path cites + Plan cites shape)
+- Deviations: —
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
