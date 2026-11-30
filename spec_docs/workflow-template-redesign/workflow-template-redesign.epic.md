@@ -291,6 +291,7 @@ Likely touched paths: `skills/spec/templates/implementation-plan.md`, `skills/sp
 
 **Slug:** lean-phase-handoff
 **Depends on:** S8 (code-close plan)
+**Status:** created
 
 - **What:** Slim implement-time phase packets so agents do not re-read settled Design context by default.
 - **Why:** Phase packets still repeat context after `reduce-spec-bloat` and `fewer-human-stops`; Close-out text grows.
