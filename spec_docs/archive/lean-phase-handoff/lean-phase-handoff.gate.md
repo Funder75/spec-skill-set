@@ -2,7 +2,7 @@
 
 **Kind:** feature
 **Epic:** `spec_docs/workflow-template-redesign/workflow-template-redesign.epic.md`
-**Progress:** implementing
+**Progress:** archived
 
 ## Flow
 
@@ -11,8 +11,8 @@ Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stay
 - [x] **Design** — Scope accepted; Design stays the human baseline.
 - [x] **Tech** — Technical docs and Present? settled.
 - [x] **Plan** — Implementation plan written.
-- [ ] **Implementing** — Phases in progress _(current)_.
-- [ ] **Archive** — Folder moved when work is finished.
+- [x] **Implementing** — Phases in progress.
+- [x] **Archive** — Folder moved when work is finished.
 
 ## Present?
 
