@@ -39,9 +39,9 @@ User asked for explicit create/repair (Infer routes here). Not a side effect of 
 
 ### Asks
 
-Only explicit sync asks these. On an epic, ask Epic shape first. Ask Issue body when the target is or will be an issue or project. Present each closed set via AskQuestion (see [SKILL.md](../SKILL.md) › Fixed-choice asks). Wait for each answer. Do not infer it, and do not store it. The next explicit sync asks again.
+Only explicit sync asks these. On an epic, ask Epic shape first. Ask Issue body when the target is or will be an issue or project. Present each closed set via Fixed-choice asks (see [SKILL.md](../SKILL.md) › Fixed-choice asks). Wait for each answer. Do not infer it, and do not store it. The next explicit sync asks again.
 
-**Epic shape (R24 (epic shape)).** Only when `<slug>.epic.md` exists and both `work_item` and `linear_project` are `n/a` or missing. Ask once via AskQuestion: a new Linear project, or a Linear issue.
+**Epic shape (R24 (epic shape)).** Only when `<slug>.epic.md` exists and both `work_item` and `linear_project` are `n/a` or missing. Ask once via Fixed-choice asks: a new Linear project, or a Linear issue.
 
 - **Project.** Create the project. Do not create an issue. Leave `work_item` and `tracker_spec_url` at `n/a`. Then ask Issue body (the project description).
 - **Issue.** Create or update the Tracker Spec. Do not create a project. Leave `linear_project` and `linear_project_url` at `n/a`. Then ask Issue body.
@@ -50,7 +50,7 @@ Only explicit sync asks these. On an epic, ask Epic shape first. Ask Issue body 
 - `pending` on either key is the repair ask under Epic sync, not this shape ask.
 - If both keys are real ids, warn once and ask which link to keep. Create nothing until they answer. Clear the rejected key back to `n/a`. Do not delete the Linear object.
 
-**Issue body (R25 (issue body ask)).** Feature, bugfix, and any epic: ask once via AskQuestion how to set the Linear description. The target is the issue description, or the project description when the epic is a Linear project. Offer exactly these four choices. Wait for the answer. Do not infer it, and do not store it.
+**Issue body (R25 (issue body ask)).** Feature, bugfix, and any epic: ask once via Fixed-choice asks how to set the Linear description. The target is the issue description, or the project description when the epic is a Linear project. Offer exactly these four choices. Wait for the answer. Do not infer it, and do not store it.
 
 - **Full.** `description` is one canon line (`*Repo canonical. Do not edit binding content in Linear. Synced from slug <slug> on branch <branch>.*`, see [linear-sync/link-document.md](linear-sync/link-document.md) › Description) plus the overview file after its YAML frontmatter: `<slug>.spec.md`, or `<slug>.epic.md` when the folder is an epic. Not the tech siblings and not the plan. Omit secret values (R19 (no secrets)).
 - **Abstract.** The same canon line, then the `#` title and the `## TL;DR` section (the four bullets) from that overview file. Not goals, suggested specs, tech siblings, or the plan. Omit secret values (R19 (no secrets)).

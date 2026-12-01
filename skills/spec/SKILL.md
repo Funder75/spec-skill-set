@@ -114,11 +114,13 @@ If the message is only `spec`, `/spec`, or `/spec help` — no slug and no actio
 
 ## Fixed-choice asks
 
-When a question has a closed set of options, use the **AskQuestion** tool (ask questions tool). Do not present those choices as numbered lists in plain chat for the user to type (`1` / `2` / …). Put the recommended option first and label it `(Recommended)` when one is preferred. At most one freeform escape option when the list might be incomplete, preferably `Something else (I will type it)`.
+When a question has a closed set of options, prefer the **AskQuestion** tool (ask questions tool) **when it is available in this session**. Put the recommended option first and label it `(Recommended)` when one is preferred. At most one freeform escape option when the list might be incomplete, preferably `Something else (I will type it)`.
 
 Fixed-choice moments include: `/spec next` continue, bootstrap conventions opt-in, home-tree confirm, Kind recommend, packet path / no-folder, approach pick, Present? propose, archive confirm, Linear Epic shape / Issue body / conflict choices, and fill-conventions multiple-choice groups.
 
-Keep freeform clarifying questions in normal chat (one per turn when a stage requires that). If AskQuestion is unavailable or the user skips, ask the same choices in short prose.
+Keep freeform clarifying questions in normal chat (one per turn when a stage requires that).
+
+**Fallback (required):** If AskQuestion is missing, fails, or the user skips it, present the **same** choices in chat as a short lettered or numbered list (`A` / `B` / `C` or `1` / `2` / `3`). Tell the user they may reply with only that letter or number. Do not force a full-sentence reply. Do not drop the labels and ask in unlabeled prose alone.
 
 ## Infer, otherwise ask
 
@@ -133,7 +135,7 @@ Explicit verbs skip the "what next?" question. Read the matching stage file and 
 | fill conventions / set up conventions / update project conventions | Interview and write **Project conventions** in the chosen tree’s README, independent of bootstrap. Creates that README first if missing | [stages/fill-conventions.md](stages/fill-conventions.md) |
 | promote to tech specs | Technical docs only. Propose Present?; create `<slug>.gate.md` with `Progress: tech` and Present? when lean Design has no gate. No-op when lean-packet Present? already folded / not needed (or historical `Depth: lite` with Present? absent) | [stages/tech-specs.md](stages/tech-specs.md) |
 | promote to implementation plan | Plan only. Gate skip follows Present? / Progress; dual-read historical Depth when Present? absent (see [stages/plan.md](stages/plan.md)) | [stages/plan.md](stages/plan.md) |
-| next | If `<slug>.epic.md` exists, treat the folder as an epic before any Progress check and describe the suggested specs with each section's Status from the epic (Stage detection). Do not offer tech, plan, implement, or archive. Otherwise resolve Progress (gate → historical Design → inferred design), read Present? when present (else dual-read Depth), name the next gate, and ask to continue via AskQuestion (Fixed-choice asks). Do not open a stage file until they confirm | — |
+| next | If `<slug>.epic.md` exists, treat the folder as an epic before any Progress check and describe the suggested specs with each section's Status from the epic (Stage detection). Do not offer tech, plan, implement, or archive. Otherwise resolve Progress (gate → historical Design → inferred design), read Present? when present (else dual-read Depth), name the next gate, and ask to continue (Fixed-choice asks). Do not open a stage file until they confirm | — |
 | implement / continue | One phase, or one combinable group | [stages/implement.md](stages/implement.md) |
 | archive | Move the folder after explicit confirmation | [stages/implement.md](stages/implement.md) |
 | audit / review spec | Read-only report in chat | [stages/audit.md](stages/audit.md) |
@@ -141,7 +143,7 @@ Explicit verbs skip the "what next?" question. Read the matching stage file and 
 
 Match intent, not exact word order: any clear ask to sync this slug with Linear routes to that stage. Do not treat “sync with Linear” as an unknown named stage.
 
-Ambiguous or conflicting requests: ask (AskQuestion when the options are closed; otherwise freeform chat).
+Ambiguous or conflicting requests: ask (Fixed-choice asks when the options are closed; otherwise freeform chat).
 
 If the folder’s full path `…/spec_docs/<slug>/` already exists, resume it. Do not create a second folder. When only one tree exists, root `spec_docs/<slug>/` is that path. When the author gives only a bare slug and more than one tree has that folder, ask which full path before resuming (R3 (path identity)). Confirm the slug when it is inferred from a work-item title.
 
@@ -193,7 +195,7 @@ Bootstrap targets the **chosen home tree** — the `spec_docs` directory that wi
 If that tree’s `README.md` does not exist (whether or not the tree directory or sibling folders already exist):
 
 1. Copy [templates/spec-docs-readme.md](templates/spec-docs-readme.md) to that tree’s `README.md` (creating the tree if needed) and add that tree’s `archive/.gitkeep` if missing.
-2. Ask via AskQuestion whether to fill **Project conventions** now (options: fill now / skip for now). Say the interview covers work items (tracker), verify tiers, complexity hotspots, stack notes, documenting changes, and other commands — one explained question at a time, and any answer may stay a placeholder. Complete this ask (and any opt-in interview) before Investigate, Clarify, or other stage work from the original `/spec` intent.
+2. Ask whether to fill **Project conventions** now (Fixed-choice asks; options: fill now / skip for now). Say the interview covers work items (tracker), verify tiers, complexity hotspots, stack notes, documenting changes, and other commands — one explained question at a time, and any answer may stay a placeholder. Complete this ask (and any opt-in interview) before Investigate, Clarify, or other stage work from the original `/spec` intent.
 3. On explicit no, ignore, or a reply that continues the original action with no yes and no convention answers: leave the README unchanged and resume the original intent. Do not search the repo to fill conventions.
 4. On explicit yes, or a reply that already answers interview questions: treat as opt-in. Run [stages/fill-conventions.md](stages/fill-conventions.md) for that tree. Do not invent a second fill path. Then resume the original intent.
 

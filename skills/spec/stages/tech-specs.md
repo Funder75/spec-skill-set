@@ -41,7 +41,7 @@ Each emitted sibling MUST open with `> Created because: …` naming the bar row 
 
 ### Propose Present? (R1 (propose present), R7 (proposal quality), D4 (propose approve))
 
-**In short:** Analyse → propose Present? rows with emit-bar reasons → wait (approve/edit via AskQuestion when the choice is closed) → write. Do not write siblings, folds, or the gate Present? table before the author settles the proposal.
+**In short:** Analyse → propose Present? rows with emit-bar reasons → wait (approve/edit via Fixed-choice asks when the choice is closed) → write. Do not write siblings, folds, or the gate Present? table before the author settles the proposal.
 
 1. Analyse Design against the **Sibling emit bar** for the S2 (tech portfolio) set: logic, contracts, and UI. The emit bar is analysis input only — do not invent new sibling roles.
 2. Propose a concrete Present? value for each of those roles, plus a short reason that names which emit-bar clause applied (or why fold / not needed). Allowed tokens: `yes`, `folded → …` (anchor or equal), `not needed`, `pending` ([SKILL.md](../SKILL.md) › Present?).

@@ -22,7 +22,7 @@ Do not rename existing bare siblings (R4 (no auto migrate)).
 If that tree’s `README.md` does not exist:
 
 1. Copy [templates/spec-docs-readme.md](../templates/spec-docs-readme.md) to that tree’s `README.md` (creating the tree if needed) and add that tree’s `archive/.gitkeep` if missing.
-2. Ask via AskQuestion whether to fill **Project conventions** now (options: fill now / skip for now). Say the interview covers work items (tracker), verify tiers, complexity hotspots, stack notes, documenting changes, and other commands — one explained question at a time, and any answer may stay a placeholder. Complete this ask (and any opt-in interview) before Investigate, Clarify, or other stage work from the original `/spec` intent.
+2. Ask whether to fill **Project conventions** now (Fixed-choice asks; options: fill now / skip for now). Say the interview covers work items (tracker), verify tiers, complexity hotspots, stack notes, documenting changes, and other commands — one explained question at a time, and any answer may stay a placeholder. Complete this ask (and any opt-in interview) before Investigate, Clarify, or other stage work from the original `/spec` intent.
 3. On explicit no, ignore, or a reply that continues the original action with no yes and no convention answers: leave the README unchanged and resume the original intent. Do not search the repo to fill conventions.
 4. On explicit yes, or a reply that already answers interview questions: treat as opt-in. Run [fill-conventions.md](fill-conventions.md) for that tree. Do not invent a second fill path. Then resume the original intent.
 
@@ -112,7 +112,7 @@ Settle Kind before Clarify (see [SKILL.md](../SKILL.md) › Kind). Set `Kind: fe
 **create epic:** Record `Kind: epic` and skip the feature or bugfix ask below. Do not run steps 1–3. Do not ask Progress. Do not apply `as bugfix` or `as feature` to this verb. Missing Kind on an older `<slug>.spec.md` still means feature. Do not rewrite older folders to add Kind.
 
 1. **Explicit flag** — When the user said `as bugfix` or `as feature`, record that Kind and skip the recommend ask.
-2. **Unset + bug-like** — When Kind is unset and the input looks like a bug under D5 (bug heuristic) cue words or intent (for example: bug, fix, regression, broken, fails when, stack trace), recommend `Kind: bugfix` once via AskQuestion (yes / no; recommended first). Decline leaves Kind as `feature`. Do not silently default unset Kind to bugfix.
+2. **Unset + bug-like** — When Kind is unset and the input looks like a bug under D5 (bug heuristic) cue words or intent (for example: bug, fix, regression, broken, fails when, stack trace), recommend `Kind: bugfix` once via Fixed-choice asks (yes / no; recommended first). Decline leaves Kind as `feature`. Do not silently default unset Kind to bugfix.
 3. **Else** — Kind defaults to `feature` with no Kind round.
 
 A failing test or error log alone, without those cues, is not enough to recommend bugfix.
@@ -127,7 +127,7 @@ Run after Analysis and before Clarify. Choose design-only versus lean packet fro
 
 **No Depth round.** MUST NOT recommend or ask lite / standard / full. MUST NOT write Depth onto Design or the gate.
 
-**No folder (R4 (below lite skip) intent, without a Depth label):** When Analysis prefers the lean packet (or the ask looks smaller), also offer **no folder** via AskQuestion (with the packet-path options) and say the ask may not need a `spec_docs/` folder. If the user picks no folder, stop — do not create `…/spec_docs/<slug>/` under any tree. The user may still insist on a folder.
+**No folder (R4 (below lite skip) intent, without a Depth label):** When Analysis prefers the lean packet (or the ask looks smaller), also offer **no folder** via Fixed-choice asks (with the packet-path options) and say the ask may not need a `spec_docs/` folder. If the user picks no folder, stop — do not create `…/spec_docs/<slug>/` under any tree. The user may still insist on a folder.
 
 Record the chosen packet path (design-only or lean packet) for Write / Stop. Do not write `<slug>.spec.md` until Kind is settled and the packet path is known (or they chose no folder).
 
@@ -185,7 +185,7 @@ Run after Clarify is complete. Finish this round before Chat design approval. Sk
 **When there is a real design fork:**
 
 - Propose two or three approaches with trade-offs and a recommendation.
-- Present the pick via AskQuestion (recommended first; include a freeform escape when needed). Wait for the user to pick or adjust before Chat design approval.
+- Present the pick via Fixed-choice asks (recommended first; include a freeform escape when needed). Wait for the user to pick or adjust before Chat design approval.
 - Even for the lean packet: run this round when a real fork exists.
 
 **When there is no meaningful fork:**

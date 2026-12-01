@@ -74,7 +74,7 @@ When a Linear prose conflict with a mirrored surface is **known** (human report 
 
 ### Choices (v1)
 
-Offer exactly these options via AskQuestion (D20 (conflict choices); see [SKILL.md](../../SKILL.md) › Fixed-choice asks):
+Offer exactly these options via Fixed-choice asks (D20 (conflict choices); see [SKILL.md](../../SKILL.md) › Fixed-choice asks):
 
 1. **Regenerate.** Rebuild Full or Abstract from `<slug>.spec.md`, or from `<slug>.epic.md` when the folder is an epic. On Custom, ask again for the description text and replace with that answer. This applies only in an explicit sync whose Issue body answer was Full, Abstract, or Custom (R25 (issue body ask)). Leave Linear status and comments alone.
 2. **Skip this regenerate.** Leave Linear prose as-is this run; status-only and progress comments may continue.
