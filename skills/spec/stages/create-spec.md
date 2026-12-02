@@ -333,12 +333,16 @@ When the lean packet applies, after lean quiet `<slug>.spec.md` is written (Tech
 ```text
 ## Flow
 
-Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stays canonical.
+Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stays canonical. See this tree’s `README.md` for the lifecycle sequence diagram.
 
 - [x] **Design** — Scope accepted; Design stays the human baseline.
-- **n/a** **Tech** — No separate Tech promote (Present? folded / not needed).
+⬇︎ _human gate_
+- **n/a** **Tech docs** — No separate Tech promote (Present? folded / not needed).
+⬇︎ _human gate_
 - [ ] **Plan** — Implementation plan written _(current)_.
+⬇︎ _ai or human gate_
 - [ ] **Implementing** — Phases in progress.
+⬇︎ _human gate_
 - [ ] **Archive** — Folder moved when work is finished.
 
 ## Present?

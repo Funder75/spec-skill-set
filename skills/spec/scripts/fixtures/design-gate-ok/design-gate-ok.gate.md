@@ -15,12 +15,16 @@ progress: design
 
 ## Flow
 
-Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stays canonical.
+Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stays canonical. See this tree’s `README.md` for the lifecycle sequence diagram.
 
 - [x] **Design** — Scope accepted; Design stays the human baseline _(current)_.
-- [ ] **Tech** — Technical docs and Present? settled.
+⬇︎ _human gate_
+- [ ] **Tech docs** — Technical docs and Present? settled.
+⬇︎ _human gate_
 - [ ] **Plan** — Implementation plan written.
+⬇︎ _ai or human gate_
 - [ ] **Implementing** — Phases in progress.
+⬇︎ _human gate_
 - [ ] **Archive** — Folder moved when work is finished.
 
 ## Present?

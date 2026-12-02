@@ -12,6 +12,7 @@ progress: design
      (Source) + Flow + Present? placeholders. Omit ## Phases and phase_status until a plan exists (R5 (progressive phases), D8 (progressive gate)).
      Frontmatter is the write home for kind / epic / depends_on / work_item / tracker_spec_url / progress / phase_status (D10 (frontmatter write home)).
      Present? and Phases stay body tables. Flow mirrors progress; progress stays canonical.
+     ## Flow is a vertical checklist with gate-labeled connectors between stages; the sequence diagram lives in spec_docs README (and spec-docs-readme template).
      Plan-or-later emit: add phase_status map in frontmatter and ## Phases body table (no Status column — D6 (phase columns)).
      Status values: Not started · Started · Reviewing · Awaiting sign-off · Done · Deferred · Blocked.
      Example phase_status (plan+ only; omit at design/tech):
@@ -34,14 +35,20 @@ progress: design
 
 ## Flow
 
-<!-- required. Stakeholder glance; checkmarks mirror frontmatter progress. Do not read Flow to choose the next offer. -->
+<!-- required. Stakeholder glance; checkboxes mirror frontmatter progress. Do not read Flow to choose the next offer.
+     Stage rows are GFM task-list items (or Tech docs **n/a** on lean). Connector lines are bare (not list items) so they sit between checkboxes without competing for the bullet slot.
+     Connector labels stay fixed (_human gate_ / _ai or human gate_); only checkboxes and _(current)_ track Progress. -->
 
-Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stays canonical.
+Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stays canonical. See this tree’s `README.md` for the lifecycle sequence diagram.
 
 - [x] **Design** — Scope accepted; Design stays the human baseline _(current)_.
-- [ ] **Tech** — Technical docs and Present? settled.
+⬇︎ _human gate_
+- [ ] **Tech docs** — Technical docs and Present? settled.
+⬇︎ _human gate_
 - [ ] **Plan** — Implementation plan written.
+⬇︎ _ai or human gate_
 - [ ] **Implementing** — Phases in progress.
+⬇︎ _human gate_
 - [ ] **Archive** — Folder moved when work is finished.
 
 ## Present?

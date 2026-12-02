@@ -20,6 +20,24 @@ For a short first-read overview (folder role, write loop, tips), see the [projec
 | `<slug>/<slug>.data.md` | Legacy data doc (same as contracts) after a hand rename of bare `data.md` |
 | `archive/<slug>/` | Finished specs |
 
+## Folder lifecycle
+
+Coarse stages sit across the top; each labeled arrow is the gate on that transition (human review, or AI or human). Provenance sits in `<slug>.gate.md` › **Source**, before Design. **Tech specs** may be skipped on a lean packet (Design → Impl. plan); per-folder **Flow** checklists carry that.
+
+```mermaid
+sequenceDiagram
+  participant D as Design spec
+  participant T as Tech specs
+  participant P as Impl. plan
+  participant I as Implementing
+  participant A as Archive
+
+  D->>T: Human gate
+  T->>P: Human gate
+  P->>I: AI or human gate
+  I->>A: Human gate
+```
+
 ## How to use
 
 When this file and the **spec** skill disagree on process, the skill wins.
