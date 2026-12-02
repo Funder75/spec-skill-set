@@ -14,7 +14,7 @@ One skill for the spec workflow. Never edit this skill, its stages, or its templ
 
 1. This file.
 2. The one stage file for the action you are about to run (paths below, relative to this skill).
-3. The spec folder the user named. During implementation, default read set is the plan's **progress overview**, the **active phase**, **Read first** tech sections only, and the Open-questions **Blocks** scan — not the whole Design every phase, not the whole plan, and not every sibling. Open Design beyond that scan only when Read first, Covers, scenario Trace, or Blocks cite it ([stages/implement.md](stages/implement.md) › Preconditions).
+3. The spec folder the user named. During implementation, default read set is gate **Phases** + `phase_status` when present (else the plan **progress overview** for historical dual-read), the **active phase** packet, **Read first** tech sections only, and the Open-questions **Blocks** scan — not the whole Design every phase, not the whole plan, and not every sibling. Open Design beyond that scan only when Read first, Covers, scenario Trace, or Blocks cite it ([stages/implement.md](stages/implement.md) › Preconditions).
 4. **Project conventions** only when this action needs a project fact (where a work item comes from, which command verifies a phase). Resolve them by **Convention lookup** (R5 (conventions by touch), D4 (conventions by touch)): home tree README first → each existing package-tree README that covers a Touched path (apply that package’s facts to work under that package; do not pick one package as a global winner) → root README only to fill empty `{{…}}` placeholders. If a needed field is still a placeholder after that, ask, and offer to save the answer into the relevant tree’s **Project conventions** via [stages/fill-conventions.md](stages/fill-conventions.md) so later sessions do not hit the same placeholder. Do not load the rest of those READMEs as process. Do not search the repo for conventions beyond this lookup, except the pre-Q11 Stack notes skim inside that fill-conventions stage.
 5. [writing-style.md](writing-style.md) before any action that writes doc text or an audit report. It wins where it differs from this skill's own sentences.
 6. [design-quality.md](design-quality.md) while writing or revising an implementation plan, and during an audit that applies phase tier, close, or sizing checks.
@@ -25,41 +25,45 @@ Subagents only for serial implement under [stages/implement.md](stages/implement
 
 ## Progress
 
-Folder Progress lives on `<slug>.gate.md` after the first Progress write (Tech promote, or when the gate first appears for a lean packet). Values:
+Folder Progress lives on `<slug>.gate.md` — prefer frontmatter `progress` on the new control-plane shape; dual-read body `**Progress:**` on historical gates. Ordinary create writes the gate with Design at `progress: design` (R1 (gate at design), D3 (gate at design)). Lean packet may write `progress: plan` in the same session. Values:
 
-`Progress: design | tech | plan | implementing | archived`
+`progress: design | tech | plan | implementing | archived`
 
-Before the gate exists, lean Design has no Progress line; Stage detection infers `design` when `<slug>.spec.md` exists and `<slug>.gate.md` does not (R4 (infer design)). **Historical Progress-on-Design compatibility:** older folders may still carry `**Progress:**` on `<slug>.spec.md` with no gate — read and update that Design line until a later migration; do not rewrite the corpus.
+**create-spec-for delay:** a child written with `/spec create spec for` still has no gate in that turn; Stage detection infers `design` when `<slug>.spec.md` exists and `<slug>.gate.md` does not (R2 (child gate delay), R4 (infer design)). Do **not** infer design from a missing gate for ordinary new folders that should already have one. **Historical Progress-on-Design compatibility:** older folders may still carry `**Progress:**` on `<slug>.spec.md` with no gate — read and update that Design line until a later migration; do not rewrite the corpus.
 
-Instructions that say `Progress:` mean the bold body line on the Progress home (gate when present; else Design when it still has Progress). Replace it in place. Do not append a second Progress line. Do not write Progress onto lean Design after the gate exists (R5 (design readonly gate)).
+Instructions that say `Progress:` / `progress` mean the Progress home (gate frontmatter when present; else body Progress on a historical gate; else Design when it still has Progress). Patch the write home in place. Do not append a second Progress line. Do not write Progress onto lean Design after the gate exists (R5 (design readonly gate)).
 
-Set it only when a gate is crossed. Writes are monotonic: set `Progress` only when the current value is earlier than the target in the `design < tech < plan < implementing < archived` order; editing an earlier doc at a later gate (allowed below) does not move `Progress` backward. Phase status lives only in that folder's `<slug>.plan.md` (G3 (plan extension)).
+Set it only when a gate is crossed. Writes are monotonic: set `progress` only when the current value is earlier than the target in the `design < tech < plan < implementing < archived` order; editing an earlier doc at a later gate (allowed below) does not move Progress backward.
 
-An epic has no Progress line (D10 (no epic progress)). Do not add one. When `<slug>.epic.md` is present, do not use a missing Progress line to choose a gate. Stage detection matches that file first.
+**Phase status (G4 (single status home), R6 (status gate only)):** For new work, per-phase Status lives only in gate frontmatter `phase_status` once body `## Phases` exists (plan-or-later — R5 (progressive phases), D8 (progressive gate)). The body Phases table holds Phase, Name, Tier, Close, Depends on, Combinable with, and Tracker phase — **no** Status column (D6 (phase columns), D10 (frontmatter write home)). Implement patches `phase_status` only; it MUST NOT mirror Status onto the plan as a second source of truth. **Historical dual-read:** folders that still keep the progress overview only on the plan remain readable until touched (R8 (dual-read history), D5 (no corpus rewrite)); do not rewrite archive.
+
+An epic has no Progress line and no gate (D10 (no epic progress), R9 (epics gateless)). Do not add one. When `<slug>.epic.md` is present, do not use a missing Progress line to choose a gate. Stage detection matches that file first.
 
 ## Present?
 
-For new work, sibling emit state lives on `<slug>.gate.md` as **Present?** (next to Progress). Allowed tokens: `yes`, `folded → …` (anchor or equal), `not needed`, `pending`. After promote — or when the gate first appears for a lean packet — record Present? for logic, contracts, and UI. Folded tech points at Design Technical notes (or equal) via Present?. Lean Design MUST NOT carry Progress, Depth, Present?, or Doc index.
+For new work, sibling emit state lives on `<slug>.gate.md` as body **Present?** (Progress is frontmatter). Allowed tokens: `yes`, `folded → …` (anchor or equal), `not needed`, `pending`. Ordinary create may seed Present? as `pending`. After promote — or when the lean packet first settles Present? — record Present? for logic, contracts, and UI. Folded tech points at Design Technical notes (or equal) via Present?. Quiet Design MUST NOT carry Kind, Epic, Depends on, Source, tracker FK YAML, Progress, Depth, Present?, or Doc index (R3 (quiet design)).
 
-New folders MUST NOT write a Depth line on Design or on the gate under the recommended model. Do not pick lite / standard / full as the sibling contract for new work. Always emit `<slug>.plan.md` for feature and bugfix (implement and Linear require it). An epic has no Present? table and does not emit a plan.
+New folders MUST NOT write a Depth line on Design or on the gate under the recommended model. Do not pick lite / standard / full as the sibling contract for new work. Always emit `<slug>.plan.md` for feature and bugfix (implement and Linear require it). An epic has no Present? table, no gate, and does not emit a plan.
 
-A child written by create spec for an epic stops at inferred design (no gate). Its thin plan and gate wait for a later turn (R10 (one child)). Ordinary create stays standalone: do not expand or attach to an existing epic unless the user explicitly asks (R11 (no auto epic expand)).
+A child written by create spec for an epic stops at inferred design (no gate). Its thin plan and control-plane gate wait for a later turn (R2 (child gate delay), R10 (one child)). Ordinary create stays standalone: do not expand or attach to an existing epic unless the user explicitly asks (R11 (no auto epic expand)).
 
 **Historical Depth (dual-read only):** Older folders may still carry `Depth: full | standard | lite` on the gate or Design. When Present? is absent, stages dual-read that Depth for routing (R6 (depth dual-read)). When Present? is present, ignore Depth as the sibling contract. Do not rewrite the corpus to strip Depth (D5 (compat only)).
 
 ## Kind
 
-Each `<slug>.spec.md` carries what kind of work the folder is (plain body line). After the gate exists, Kind is also copied onto the gate (D7 (redundancy ok)):
+New work stores Kind on `<slug>.gate.md` frontmatter `kind` (D9 (metadata on gate), D10 (frontmatter write home)). Quiet Design does not carry a Kind body line.
 
-`Kind: feature | bugfix`
+`kind: feature | bugfix`
 
-An epic is not that file. `<slug>.epic.md` carries `Kind: epic` and omits Progress, Depth, and Present? (D6 (omit depth), D10 (no epic progress)). It also omits a file-level Depends on. Each suggested spec is its own section, numbered `S1 (short name)`, with its own Depends on. Tasks stay under `## Tasks`.
+**Historical Kind-on-Design:** older folders may still carry `**Kind:**` on Design (and a body Kind copy on the gate). Dual-read until touched; do not corpus-rewrite.
 
-Missing Kind on an older folder → treat as `feature`. That rule applies to an older `<slug>.spec.md`. A folder that has `<slug>.epic.md` is an epic, not a missing-Kind feature. Set Kind once at create; change it only when the user asks. Create MUST NOT rewrite older folders only to add Kind.
+An epic is not that file. `<slug>.epic.md` carries `Kind: epic` and omits Progress, Depth, Present?, and a gate (D6 (omit depth), D10 (no epic progress), R9 (epics gateless)). It also omits a file-level Depends on. Each suggested spec is its own section, numbered `S1 (short name)`, with its own Depends on. Tasks stay under `## Tasks`.
+
+Missing Kind on an older folder → treat as `feature`. That rule applies to an older Design or gate without `kind`. A folder that has `<slug>.epic.md` is an epic, not a missing-Kind feature. Set Kind once at create; change it only when the user asks. Create MUST NOT rewrite older folders only to add Kind.
 
 - **feature** (default) — today's shape: **User journeys** and **Work split** stay required.
 - **bugfix** — omit **User journeys** and **Work split**; emit **Current behaviour**, **Expected behaviour**, **Unchanged behaviour**, and **Root cause** (cite Investigate-opened modules only). Sibling emit follows Present? on the gate, same as feature.
-- **epic** — `<slug>.epic.md` only. Not an implementable spec. No Present? / Depth round and no Progress line. Create writes that file from [stages/create-spec.md](stages/create-spec.md) › Write branch by Kind.
+- **epic** — `<slug>.epic.md` only. Not an implementable spec. No Present? / Depth round, no Progress line, and no gate. Create writes that file from [stages/create-spec.md](stages/create-spec.md) › Write branch by Kind.
 
 Kind resolution at create: see [stages/create-spec.md](stages/create-spec.md) › Kind resolution.
 
@@ -77,14 +81,14 @@ Kind resolution at create: see [stages/create-spec.md](stages/create-spec.md) �
 
 | Role | Emitted filename |
 | ---- | ---------------- |
-| Design overview | `<slug>.spec.md` — lean Design stays free of Progress, Depth, Present?, and Doc index |
-| Folder gate | `<slug>.gate.md` — Kind, epic when applicable, Progress (canonical folder gate; `/spec next` and stage detection read Progress, not Flow), Present? (`yes` / `folded → …` / `not needed` / `pending` for logic, contracts, UI), and `## Flow` (stakeholder glance; checkmarks mirror Progress only); emit state lives on the gate (D1 (gate present)); created at Tech promote or when the gate first appears for a lean packet (D12 (gate filename)); no phase status; no Doc index on Design. Historical gates may still carry Depth (dual-read when Present? absent) |
+| Design overview | `<slug>.spec.md` — quiet stakeholder Design (TL;DR / problem / goals / journeys); no Kind / Epic / Depends / Source headers, no tracker FK YAML, no Progress / Depth / Present? / Doc index (R3 (quiet design)) |
+| Folder gate | `<slug>.gate.md` — control plane from [templates/gate.md](templates/gate.md) (R10 (gate template seed)): frontmatter `kind` / `epic` / `depends_on` / tracker FKs / `progress` (canonical; `/spec next` and stage detection read Progress, not Flow) and `phase_status` once Phases exist; body Source, `## Flow` (stakeholder glance), Present? (`yes` / `folded → …` / `not needed` / `pending`), and plan-or-later `## Phases` (no Status column — D6 (phase columns)); ordinary create writes it with Design at `progress: design` (D3 (gate at design)); tech refreshes Present? / Flow / Progress only (no Phases yet); plan first-writes Phases + `phase_status` (R5 (progressive phases)). Historical gates may still use body Progress / Depth; plan-overview-only folders dual-read until touched (R8 (dual-read history)) |
 
 | Epic overview | `<slug>.epic.md` |
 | Business rules | `<slug>.logic.md` |
 | Types / API / storage | `<slug>.contracts.md` |
 | UI (optional, tech-only) | `<slug>.ui.md` — emit only when the UI sibling emit bar is met; otherwise fold into **Technical notes** or `not needed` |
-| Implementation plan | `<slug>.plan.md` |
+| Implementation plan | `<slug>.plan.md` — phase packets (Goal through Close-out). Per-phase Status for new work is gate `phase_status`, not a second plan status board. Historical plan-overview Status remains dual-readable until touched |
 | Legacy data (same doc as contracts) | `<slug>.data.md` — only when that folder already used `data.md` and a person renamed it |
 
 An epic folder uses the epic overview instead of `<slug>.spec.md`. Create does not emit a plan or tech siblings for it (D2 (epic filename)). New epic folder slugs end with `-epic` ([stages/create-spec.md](stages/create-spec.md) › Slug); older folders without that suffix stay valid and are not auto-renamed.
@@ -131,10 +135,10 @@ Explicit verbs skip the "what next?" question. Read the matching stage file and 
 | explore / `/spec explore` / should this be a spec / do I need a folder | Read-only: restate ask, optional approaches, exactly one outcome (no spec / folder+slug / spike). Writes nothing under `spec_docs/` | [stages/explore.md](stages/explore.md) |
 | `create epic` | Write the epic file. No Depth, no Present?, and no Progress. Do not write `<slug>.spec.md`. Match this row before the create row below | [stages/create-spec.md](stages/create-spec.md) |
 | `/spec create spec for` an epic file | One child lean `<child>.spec.md` from an **existing** suggested spec, at inferred design (no gate). No plan, no gate, and no tech sibling — even when a lean packet would otherwise apply. Adding a new suggested-spec section needs an explicit expand/add-to-epic ask (R11 (no auto epic expand)). Match this row before the create row below | [stages/create-spec.md](stages/create-spec.md) › Create spec for an epic |
-| create spec from … / name it … / create … as bugfix\|feature | Write or resume lean standalone `<slug>.spec.md` (`epic: n/a`; no Epic body line; do not edit any epic). Lean packet (all tech folded / not needed + thin plan) also writes thin plan and gate at `Progress: plan` with Present? (no Depth). Design-only stops at inferred design. Not `create epic` or create spec for an epic file (rows above). Explicit `as bugfix` or `as feature` sets Kind without the recommend ask. Do **not** treat `as lite\|standard\|full` as Depth persistence. Do **not** attach to an existing epic unless the user asked (R11 (no auto epic expand)) | [stages/create-spec.md](stages/create-spec.md) |
+| create spec from … / name it … / create … as bugfix\|feature | Write or resume lean quiet standalone `<slug>.spec.md` plus `<slug>.gate.md` from the gate template (`epic: n/a` on the gate; do not edit any epic). Design-only: gate at `progress: design` (Info + Progress keys; no Phases). Lean packet (all tech folded / not needed + thin plan) also writes thin plan and gate at `progress: plan` with Present? (no Depth). Not `create epic` or create spec for an epic file (rows above). Explicit `as bugfix` or `as feature` sets Kind without the recommend ask. Do **not** treat `as lite\|standard\|full` as Depth persistence. Do **not** attach to an existing epic unless the user asked (R11 (no auto epic expand)) | [stages/create-spec.md](stages/create-spec.md) |
 | fill conventions / set up conventions / update project conventions | Interview and write **Project conventions** in the chosen tree’s README, independent of bootstrap. Creates that README first if missing | [stages/fill-conventions.md](stages/fill-conventions.md) |
-| promote to tech specs | Technical docs only. Propose Present?; create `<slug>.gate.md` with `Progress: tech` and Present? when lean Design has no gate. No-op when lean-packet Present? already folded / not needed (or historical `Depth: lite` with Present? absent) | [stages/tech-specs.md](stages/tech-specs.md) |
-| promote to implementation plan | Plan only. Gate skip follows Present? / Progress; dual-read historical Depth when Present? absent (see [stages/plan.md](stages/plan.md)) | [stages/plan.md](stages/plan.md) |
+| promote to tech specs | Technical docs only. Propose Present?; refresh gate Present? / Flow / frontmatter `progress: tech` (create gate from template only when still missing — create-spec-for delay). MUST NOT invent Phases. No-op when lean-packet Present? already folded / not needed (or historical `Depth: lite` with Present? absent) | [stages/tech-specs.md](stages/tech-specs.md) |
+| promote to implementation plan | Plan only. First-writes gate body Phases (no Status) + `phase_status`; gate skip follows Present? / Progress; dual-read historical Depth when Present? absent (see [stages/plan.md](stages/plan.md)) | [stages/plan.md](stages/plan.md) |
 | next | If `<slug>.epic.md` exists, treat the folder as an epic before any Progress check and describe the suggested specs with each section's Status from the epic (Stage detection). Do not offer tech, plan, implement, or archive. Otherwise resolve Progress (gate → historical Design → inferred design), read Present? when present (else dual-read Depth), name the next gate, and ask to continue (Fixed-choice asks). Do not open a stage file until they confirm | — |
 | implement / continue | One phase, or one combinable group | [stages/implement.md](stages/implement.md) |
 | archive | Move the folder after explicit confirmation | [stages/implement.md](stages/implement.md) |
@@ -155,11 +159,11 @@ Editing an earlier doc is allowed at any later gate. If scope, non-goals, or glo
 
 First match. When `<slug>.epic.md` exists under the resolved folder path, use the epic match below before any Progress check. Do not require `<slug>.spec.md` and do not read a Progress line.
 
-**Resolve Progress and sibling contract (R4 (infer design)) — after epic checks, before the Progress-value bullets:**
+**Resolve Progress and sibling contract (R4 (infer design), D3 (gate at design)) — after epic checks, before the Progress-value bullets:**
 
-1. If `<slug>.gate.md` exists → read `**Progress:**` from the gate. Do not read Progress from Design. Do **not** read `## Flow` to choose the next offer (Flow is glance-only; Progress stays canonical). If the gate has **Present?**, use Present? + Progress for new-work routing and do **not** use Depth as the sibling contract. If Present? is absent, dual-read `**Depth:**` when present (R6 (depth dual-read)).
+1. If `<slug>.gate.md` exists → read frontmatter `progress` when present; else dual-read body `**Progress:**`. Do not read Progress from Design. Do **not** read `## Flow` to choose the next offer (Flow is glance-only; Progress stays canonical). If the gate has **Present?**, use Present? + Progress for new-work routing and do **not** use Depth as the sibling contract. If Present? is absent, dual-read `**Depth:**` when present (R6 (depth dual-read)).
 2. Else if `<slug>.spec.md` has a `**Progress:**` line → **historical Progress-on-Design compatibility:** read Progress (and Depth when present) from Design. Do not invent a gate.
-3. Else if `<slug>.spec.md` exists and `<slug>.gate.md` does not → treat Progress as `design` (lean Design; gate not created yet). New work has no Depth; offer promote to tech specs (design-only). A lean packet already writes the gate at first Progress with Present? (R5 (lean packet)).
+3. Else if `<slug>.spec.md` exists and `<slug>.gate.md` does not → treat Progress as `design` only for **create-spec-for children** (R2 (child gate delay)) or interrupted creates still missing a gate. Do **not** treat a missing gate as the normal ordinary-create path (ordinary create writes the gate with Design). New work has no Depth; offer promote to tech specs (or finish lean packet) so the later gate write uses the control-plane shape.
 
 Then match from that Progress value (Present? when present; else Depth when Present? absent). `/spec next` uses this Progress resolution only — never Flow ticks:
 

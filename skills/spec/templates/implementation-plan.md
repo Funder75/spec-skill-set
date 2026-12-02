@@ -1,12 +1,12 @@
-<!-- Author guidance is in HTML comments. Strip every HTML comment when writing the plan. {{…}} is fill-in. Follow writing-style.md in the skill folder. Seed basename implementation-plan.md stays on disk (R6). Emitted filename is {{feature-slug}}.plan.md (G3 (plan extension), R5 (plan body authority)). Phase status lives in this markdown body only — no Cursor YAML todos frontmatter. When Depth is lite, this plan is typically a single phase. -->
+<!-- Author guidance is in HTML comments. Strip every HTML comment when writing the plan. {{…}} is fill-in. Follow writing-style.md in the skill folder. Seed basename implementation-plan.md stays on disk (R6). Emitted filename is {{feature-slug}}.plan.md (G3 (plan extension), R5 (plan body authority), D1 (keep plan name)). This file is implementation packets only (G3 (implementation packets), R7 (packets on plan)). Per-phase Status lives on {{feature-slug}}.gate.md frontmatter phase_status — not in this overview. Do not add Cursor YAML todos frontmatter. When Depth is lite, this plan is typically a single phase. -->
 
-<!-- Section map (Plan): keep Pre-flight (when Close human or Ask-before); keep Progress overview (agent-first lead), Prerequisites; keep Phase Goal, Covers, Read first, Tier, Close, Not in this phase, Deliverables, Approach; keep Sub-tasks when needed; keep Acceptance scenarios with cite → Design via Trace (do not paste full journey / expected-behaviour prose); keep Done when, Gates, Ask-before, Close-out; keep Follow-ups, Risks, Decisions when used; drop full Design journey / expected-behaviour dump. Skim: Progress overview → phase Goal / Deliverables / Done when / Gates. -->
+<!-- Section map (Plan): keep Pre-flight (when Close human or Ask-before); keep Progress overview as a structural packet index (no Status column — status on gate); keep Prerequisites; keep Phase Goal, Covers, Read first, Tier, Close, Not in this phase, Deliverables, Approach; keep Sub-tasks when needed; keep Acceptance scenarios with cite → Design via Trace (do not paste full journey / expected-behaviour prose); keep Done when, Gates, Ask-before, Close-out; keep Follow-ups, Risks, Decisions when used; drop full Design journey / expected-behaviour dump. Skim: gate Phases + phase_status for where work stands; plan packets for Goal / Deliverables / Done when / Gates. -->
 
 # {{Feature title}} — implementation plan
 
 Phases for [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md).
 
-**Status values:** `Not started` · `Started` · `Reviewing` · `Awaiting sign-off` · `Done` · `Deferred` · `Blocked`
+Per-phase Status lives on [{{feature-slug}}.gate.md](./{{feature-slug}}.gate.md) (`phase_status`). Values: `Not started` · `Started` · `Reviewing` · `Awaiting sign-off` · `Done` · `Deferred` · `Blocked`
 
 ## Pre-flight
 
@@ -18,23 +18,23 @@ Phases for [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md).
 
 ## Progress overview
 
-<!-- required. Depends on and Combinable with are the order gate. — means none. Goal text stays in the phase, not here. A Depends on cell may list phase ids. To require person accept before a later phase may start, append the needs-sign-off suffix on that id: 1 (needs sign-off). Absent suffix → Awaiting sign-off on the target still satisfies the dependency. -->
+<!-- Structural packet index only (R7 (packets on plan), G3 (implementation packets)). No Status column — Status is gate phase_status. Tier, Close, Depends on, and Combinable with here must match the gate body ## Phases table when that table exists (plan write refreshes both). Depends on and Combinable with are the order gate. — means none. Goal text stays in the phase, not here. A Depends on cell may list phase ids. To require person accept before a later phase may start, append the needs-sign-off suffix on that id: 1 (needs sign-off). Absent suffix → Awaiting sign-off on the target still satisfies the dependency. -->
 
-<!-- Tier: Low / Medium / High from Phase tier in the spec skill's design-quality.md. Rate the hardest factor in this phase, not the feature and not the file count. The label here matches the phase block. -->
+<!-- Tier: Low / Medium / High from Phase tier in the spec skill's design-quality.md. Rate the hardest factor in this phase, not the feature and not the file count. The label here matches the phase block and the gate Phases row. -->
 
-<!-- Close: automated or human only (not agent), from Phase close in design-quality.md. automated = verify and the one agent review can mark Done with no person. human = after that review, move to Awaiting sign-off until a person accepts. Owner agent on Check/Gates counts as automated for Close. The cell matches the phase Close line. A combinable group is human if any member is human. -->
+<!-- Close: automated or human only (not agent), from Phase close in design-quality.md. automated = verify and the one agent review can mark Done with no person. human = after that review, move to Awaiting sign-off until a person accepts. Owner agent on Check/Gates counts as automated for Close. The cell matches the phase Close line and the gate Phases Close cell. A combinable group is human if any member is human. -->
 
-| Phase | Status | Name | Tier | Close | Depends on | Combinable with |
-| ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | {{name}} | {{Low / Medium / High}} | {{automated / human}} | — | — |
-| **2** | Not started | {{name}} | {{…}} | {{automated / human}} | 1 | 3 |
-| **3** | Not started | {{name}} | {{…}} | {{automated / human}} | 1 (needs sign-off) | 2 |
+| Phase | Name | Tier | Close | Depends on | Combinable with |
+| ----- | ---- | ---- | ----- | ---------- | --------------- |
+| **1** | {{name}} | {{Low / Medium / High}} | {{automated / human}} | — | — |
+| **2** | {{name}} | {{…}} | {{automated / human}} | 1 | 3 |
+| **3** | {{name}} | {{…}} | {{automated / human}} | 1 (needs sign-off) | 2 |
 
 <!-- include when: more than about five phases. One line, for example "6 phases — migration needs a backfill-verify step before enforcing NOT NULL." -->
 
 {{reason}}
 
-<!-- include when: more than four phases. The table above is the source of truth. Solid arrow = required order. Dashed link = combinable siblings. -->
+<!-- include when: more than four phases. The gate ## Phases table is the structural source of truth when present; this overview mirrors it for packet readers. Solid arrow = required order. Dashed link = combinable siblings. -->
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
 
 **Tracker phase:** n/a
 
-<!-- Filled after Linear returns an id (or stays n/a). pending appears briefly while a create call is in flight — see linear-sync/tracker-phases.md. Combinable phases in one dispatch unit share the same value. -->
+<!-- Cite of the gate Phases Tracker phase cell. Filled after Linear returns an id (or stays n/a). pending appears briefly while a create call is in flight — see linear-sync/tracker-phases.md. Combinable phases in one dispatch unit share the same value. Packets MUST NOT become a second id store. -->
 
 **Goal:** {{one outcome — what exists when this phase is complete}}
 
@@ -71,7 +71,7 @@ flowchart LR
 
 **Close:** {{automated / human}}
 
-<!-- Matches the progress overview. human when any Gates owner is human. automated when every owner is automated or agent. -->
+<!-- Matches the progress overview and the gate Phases Close cell. human when any Gates owner is human. automated when every owner is automated or agent. -->
 
 **Not in this phase:** {{adjacent work the implementer must leave alone}}
 
@@ -131,7 +131,7 @@ flowchart LR
 
 ### Close-out
 
-<!-- The implementer fills this at Reviewing, Done, or Blocked. Leave the ordinary result lines blank until then. For automated and agent Gates, prefer path or artifact ref plus a one-line result; keep a redacted excerpt for verify failures, Blocked evidence, and when no artifact path exists. Ran while awaiting is durable scheduler state: start it at —; while this phase is Awaiting sign-off, the runner appends each dispatch-unit phase id that starts, without duplicates. Fill Blocked only when status is Blocked: reason, date, and the last failing command. Bugfix + Regression: yes on a scenario → Verified MUST include red-before-green for that scenario: red (named command or repro failed without the fix); green (same check passed with the fix). Green-only for that scenario is a defect. Does not force TDD for every phase. -->
+<!-- The implementer fills this at Reviewing, Done, or Blocked. Leave the ordinary result lines blank until then. For automated and agent Gates, prefer path or artifact ref plus a one-line result; keep a redacted excerpt for verify failures, Blocked evidence, and when no artifact path exists. Ran while awaiting is durable scheduler state: start it at —; while this phase is Awaiting sign-off, the runner appends each dispatch-unit phase id that starts, without duplicates. Fill Blocked only when status is Blocked: reason, date, and the last failing command. Bugfix + Regression: yes on a scenario → Verified MUST include red-before-green for that scenario: red (named command or repro failed without the fix); green (same check passed with the fix). Green-only for that scenario is a defect. Does not force TDD for every phase. Status transitions write gate phase_status only — do not mirror Status onto this overview. -->
 
 - Verified:
 - Deviations:

@@ -6,16 +6,16 @@ Part of the shared Linear write-back doctrine — see [../linear-sync.md](../lin
 
 ### Guards (every call)
 
-1. **Unlinked / `n/a`.** Routine status write needs a stored id (R22 (reference gate)): Tracker Spec updates need frontmatter `work_item: <id>`; Tracker Phase updates need `Tracker phase: <id>`. Skip that field when the value is `n/a` (or missing); do not create tracker work as a side effect.
+1. **Unlinked / `n/a`.** Routine status write needs a stored id (R22 (reference gate)): Tracker Spec updates need Store frontmatter `work_item: <id>` (gate for feature/bugfix; epic file for epics; dual-read historical Design when no gate); Tracker Phase updates need `Tracker phase: <id>`. Skip that field when the value is `n/a` (or missing); do not create tracker work as a side effect.
 2. **MCP / conventions.** Linear MCP unusable → warn once and skip write-back. A required state map (Progress → Tracker Spec, or phase status → Tracker Phase) missing → warn once and skip the state/label write that needs it; do not invent maps (R1 (conventions gate), R21 (mcp session)). A phase-status transition may still run the relation-only Blockers pass because it uses only the plan and stored Tracker Phase ids.
 3. **Selective only.** Update only the affected object by stored id. MUST NOT run full Explicit sync from a gate, phase-status, or archive hook (R8 (direct and selective update), R12 (selective tracker writes)).
 
 ### Progress → Tracker Spec
 
-When `Progress` in `<slug>.spec.md` changes (promote, implement start, archive) and write-back is allowed:
+When folder Progress changes on the Progress home — prefer `<slug>.gate.md` frontmatter `progress` (body `**Progress:**` dual-read on historical gates); else historical Design Progress when no gate — (promote, implement start, archive) and write-back is allowed:
 
 1. Map the new Progress value to Tracker Spec state and labels via conventions **Tracker Spec Progress → state/label map**.
-2. `save_issue` update that Tracker Spec id only (`state` / `addLabels` / `removeLabels` as the map requires). Prefer label add/remove over a full label replace.
+2. `save_issue` update that Tracker Spec id only (`state` / `addLabels` / `removeLabels` as the map requires). Prefer label add/remove over a full label replace. Read the Tracker Spec id from Store frontmatter on the gate (not quiet Design).
 3. If Progress actually changed (not a no-op re-apply), post a progress-log comment (below).
 4. Do not touch Tracker Phases on a Progress-only event.
 

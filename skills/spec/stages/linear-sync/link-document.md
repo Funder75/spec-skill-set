@@ -2,17 +2,19 @@
 
 Part of the shared Linear write-back doctrine — see [../linear-sync.md](../linear-sync.md) for Preconditions, Store, and the hook index. create-spec and explicit sync call this file.
 
-**Epic folder.** When `<slug>.epic.md` is present, every frontmatter read and write in this file uses that file instead of `<slug>.spec.md`. Do not create Tracker Phases. Do not map Progress. Do not pull Linear prose into the epic.
+**Epic folder.** When `<slug>.epic.md` is present, every frontmatter read and write in this file uses that file. Do not create Tracker Phases. Do not map Progress. Do not pull Linear prose into the epic.
+
+**Feature / bugfix Store.** Prefer `<slug>.gate.md` frontmatter for `work_item` / `tracker_spec_url` (R4 (frontmatter write home)). Dual-read historical `<slug>.spec.md` frontmatter only when the gate is absent or still lacks those keys.
 
 ## Link-back
 
-First successful link after create-spec sets frontmatter `work_item` and write-back is allowed (G1 (create from linear), R3 (first link back)).
+First successful link after create-spec sets Store frontmatter `work_item` and write-back is allowed (G1 (create from linear), R3 (first link back)).
 
-**In short:** Comment with the repo path; optional real URL `links` and design label; store the returned URL in frontmatter `tracker_spec_url`. Never rewrite the issue description. Explicit sync may already have set that description when the Issue body answer was Full, Abstract, or Custom (R25 (issue body ask)); this section still does not.
+**In short:** Comment with the repo path; optional real URL `links` and design label; store the returned URL in Store frontmatter `tracker_spec_url` (gate for feature/bugfix). Never rewrite the issue description. Explicit sync may already have set that description when the Issue body answer was Full, Abstract, or Custom (R25 (issue body ask)); this section still does not.
 
 ### When
 
-- Frontmatter `work_item` is set to a real id (not `n/a`).
+- Store frontmatter `work_item` is set to a real id (not `n/a`).
 - Preconditions pass for write-back.
 - This explicit sync's Issue body answer was not Skip. Skip writes no description and no link-back (R2 (no body rewrite)). Create-spec does not ask Issue body and still runs this section.
 
@@ -21,12 +23,12 @@ First successful link after create-spec sets frontmatter `work_item` and write-b
 1. `save_comment` on the Tracker Spec: body is the italic line `*Repo canonical: …/spec_docs/<slug>/*` — the full repo-relative folder path under the home tree (R3 (path identity)). When only one tree exists, `spec_docs/<slug>/` is that path. Path text only, wrapped in single asterisks.
 2. If conventions define a design-stage label: `save_issue` with `addLabels` for that label only (not a full label replace).
 3. Append Linear `links` only when a real URI exists (hosted remote or equivalent). NEVER invent a bare-path link such as `spec_docs/foo/`.
-4. After Linear returns the Tracker Spec URL, write it into the overview file's frontmatter as `tracker_spec_url` (`<slug>.spec.md`, or `<slug>.epic.md` when the folder is an epic). Do not invent the URL beforehand.
+4. After Linear returns the Tracker Spec URL, write it into Store frontmatter as `tracker_spec_url` (`<slug>.gate.md` for feature/bugfix; `<slug>.epic.md` when the folder is an epic; historical `<slug>.spec.md` only when dual-reading). Do not invent the URL beforehand. Do not write tracker FKs onto quiet Design.
 
 ### MUST NOT
 
 - Set Tracker Spec `description` to the full spec or binding AC from the repo (R2 (no body rewrite)).
-- Paste the raw Linear payload into `<slug>.spec.md` or `<slug>.epic.md`. Feature and bugfix create maps acceptance criteria onto goals’ `Source:` lines once; that stays in create-spec. Epic create does not.
+- Paste the raw Linear payload into `<slug>.spec.md`, `<slug>.gate.md`, or `<slug>.epic.md`. Feature and bugfix create maps acceptance criteria onto goals’ `Source:` lines once; that stays in create-spec. Epic create does not.
 - Invent team, project, or half-links when conventions or MCP are missing.
 
 ## Description

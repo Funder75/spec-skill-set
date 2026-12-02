@@ -4,11 +4,13 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 
 ## Reader
 
-**Design (`<slug>.spec.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text.
+**Design (`<slug>.spec.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text. Quiet Design opens on title and TL;DR; routing chrome (Kind, Source, tracker ids) lives on the gate, so a stakeholder skim does not need the control plane.
+
+**Gate (`<slug>.gate.md`):** Control-plane glance for authors and agents — folder Progress, Flow, Present?, and (once a plan exists) body Phases plus frontmatter `phase_status`. Open the gate to answer “what is this folder and where are we?” without reading packets.
 
 **Tech docs and audit:** A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act.
 
-**Plan (`<slug>.plan.md`):** Primary reader is an agent executing a phase. Humans skim execution order and landing points only.
+**Plan (`<slug>.plan.md`):** Primary reader is an agent executing a phase. The plan holds implementation packets (Goal through Close-out), not the status board. Humans skim packet landing points; phase Status and order glance live on the gate Phases / `phase_status`.
 
 ## Sentences and paragraphs
 

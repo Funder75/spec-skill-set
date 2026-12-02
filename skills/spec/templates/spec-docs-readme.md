@@ -7,14 +7,14 @@ A repo may have more than one `spec_docs` tree (repo root and package trees). Ho
 | Path | Role |
 | ---- | ---- |
 | `<slug>/` | Active spec or epic. Start at `<slug>.spec.md`, or at `<slug>.epic.md` for an epic |
-| `<slug>/<slug>.spec.md` | Stakeholder Design overview (scope, journeys / behaviour lists, Kind; epic link when a child). Lean new emits omit Progress, Depth, Present?, and Doc index. Linear FKs (`work_item`, URLs) live in YAML frontmatter |
-| `<slug>/<slug>.gate.md` | Folder gate after the first Progress write: Kind, epic when applicable, `Progress` (canonical; drives `/spec next`), Present? (`yes` / `folded → …` / `not needed` / `pending` for logic, contracts, UI), and `## Flow` (stakeholder glance; checkmarks mirror Progress only). Emit state lives on the gate. Created at Tech promote or when the gate first appears for a lean packet. No phase status. Design stays free of Progress, Depth, Present?, Flow, and Doc index. Older gates may still carry Depth (dual-read when Present? is absent) |
+| `<slug>/<slug>.spec.md` | Quiet stakeholder Design (scope, journeys / behaviour lists). New emits open on title and TL;DR — no Kind / Epic / Depends / Source headers, no tracker FK YAML, and no Progress / Depth / Present? / Doc index |
+| `<slug>/<slug>.gate.md` | Folder control plane from `templates/gate.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` (canonical; drives `/spec next`) and `phase_status` once Phases exist. Body holds Source, `## Flow`, Present? (`yes` / `folded → …` / `not needed` / `pending`), and plan-or-later `## Phases` (no Status column). Ordinary create writes the gate with Design at `progress: design` (Info + Progress keys; no Phases yet). Tech refreshes Present? / Flow / Progress only. Plan first-writes Phases + `phase_status`. create-spec-for children still delay the gate. Epics stay gateless. Older gates may still use body Progress / Depth; plan-overview-only folders dual-read until touched |
 
 | `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line, no Depth line, and no Present? table. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
 | `<slug>/<slug>.logic.md` | Rules, workflows, state transitions (when needed) |
 | `<slug>/<slug>.contracts.md` | Types, API contracts, state ownership, storage (when needed) |
 | `<slug>/<slug>.ui.md` | Optional tech-only UI sibling (components, binding interactions/states, i18n, a11y). Fold into Technical notes by default; emit only when the promote emit bar is met |
-| `<slug>/<slug>.plan.md` | Phases and the only phase status. Always emitted; for a lean packet, written in the same create session as a thin 1-phase plan |
+| `<slug>/<slug>.plan.md` | Implementation packets only (Goal through Close-out). Keep the `.plan.md` name. Progress overview is a structural packet index with no Status column for new work — per-phase Status is gate `phase_status`, and order / Close / Depends live on gate body Phases. Always emitted; for a lean packet, written in the same create session as a thin 1-phase plan |
 | `<slug>/<slug>.wire.html` | Optional Chalk wireframe (advisory). Offered once at create for UI-primary features. Styles via pinned chalk-css CDN |
 | `<slug>/<slug>.data.md` | Legacy data doc (same as contracts) after a hand rename of bare `data.md` |
 | `archive/<slug>/` | Finished specs |
@@ -25,9 +25,9 @@ When this file and the **spec** skill disagree on process, the skill wins.
 
 Paths below are relative to **this** `spec_docs` tree. When only this tree exists, that is the usual root layout. When several trees exist, cite folders by their full repo-relative path.
 
-For new work, sibling emit state is **Present?** on `<slug>.gate.md` (with Progress): `yes`, `folded → …`, `not needed`, or `pending` for logic, contracts, and UI. Lean Design omits Progress, Depth, Present?, and Doc index. Promote records Present? after author approval; a lean packet records folded / not needed when the gate first appears. Do not pick lite / standard / full as the sibling contract for new folders. Older folders may still carry Depth; stages dual-read it when Present? is absent.
+For new work, sibling emit state is **Present?** on `<slug>.gate.md` (Progress is frontmatter): `yes`, `folded → …`, `not needed`, or `pending` for logic, contracts, and UI. Quiet Design omits routing chrome and Progress / Depth / Present? / Doc index. Promote records Present? after author approval; ordinary create may seed `pending`; a lean packet records folded / not needed when settling Present?. Do not pick lite / standard / full as the sibling contract for new folders. Older folders may still carry Depth; stages dual-read it when Present? is absent.
 
-`Kind` in `<slug>.spec.md` is `feature` (default) or `bugfix` (also copied onto the gate after first Progress write). Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split.
+`kind` on the gate is `feature` (default) or `bugfix`. Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split. Older folders may still carry Kind on Design (dual-read).
 
 Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress.
 

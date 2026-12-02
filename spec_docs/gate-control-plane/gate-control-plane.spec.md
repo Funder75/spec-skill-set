@@ -1,13 +1,4 @@
----
-work_item: n/a
-tracker_spec_url: n/a
-epic: n/a
----
-
 # Gate control plane
-
-**Kind:** feature
-**Depends on:** —
 
 ## TL;DR
 
@@ -15,10 +6,6 @@ epic: n/a
 - **Why:** Kind, tracker links, epic pointers, Source, and phase status are noise on Design and the plan; authors and agents need one place to orient
 - **v1 includes:** Gate template with progressive sections; gate at Design write with Info + Progress; Phases only when the plan exists; gate YAML frontmatter for Kind / epic / Depends on, tracker ids, Progress, and per-phase status only; Present? and Phases table stay in the body (Status column removed from the table); metadata collapse off Design onto the gate; quiet Design; plan packets without a status overview; dual-read for older folders; epics stay without a gate
 - **v1 excludes:** Lead with Approach / TL;DR→Approach reorder; a Design Meta footer; rewriting archived folders; epic gates; a cross-folder status command; Approach, scenarios, or Close-out on the gate; renaming the plan file
-
-## Source
-
-> Chat analysis of Alternative A (full control-plane gate), plus prior gate sidecar work under `spec_docs/archive/stakeholder-first-design-gate/`. Metadata collapse taken from Cursor plan `spec_template_reorder` (Lead with Approach deferred). Settled in create: design-only packet, Approach A (keep `.plan.md` name; phase status on gate only). Later settled: gate YAML frontmatter as write home for identity, tracker ids, Progress, and per-phase Status only; Present? stays body (`see D10 (frontmatter write home)`).
 
 ## Problem and current behaviour
 

@@ -2,17 +2,17 @@
 
 Phases for [gate-control-plane.spec.md](./gate-control-plane.spec.md).
 
-**Status values:** `Not started` · `Started` · `Reviewing` · `Awaiting sign-off` · `Done` · `Deferred` · `Blocked`
+Per-phase Status lives on [gate-control-plane.gate.md](./gate-control-plane.gate.md) (`phase_status`). Values: `Not started` · `Started` · `Reviewing` · `Awaiting sign-off` · `Done` · `Deferred` · `Blocked`
 
 ## Progress overview
 
-Matches Work split: one phase per outcome; docs and fixtures stay on the phase that owns the behaviour.
+Structural packet index only (matches Work split). Status is gate `phase_status`, not this table.
 
-| Phase | Status | Name | Tier | Close | Depends on | Combinable with |
-| ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Gate template and Info | High | automated | — | — |
-| **2** | Not started | Phases index | High | automated | 1 | — |
-| **3** | Not started | Packets and docs | Medium | automated | 2 | — |
+| Phase | Name | Tier | Close | Depends on | Combinable with |
+| ----- | ---- | ---- | ----- | ---------- | --------------- |
+| **1** | Gate template and Info | High | automated | — | — |
+| **2** | Phases index | High | automated | 1 | — |
+| **3** | Packets and docs | Medium | automated | 2 | — |
 
 ## Phase 1 — Gate template and Info
 
@@ -63,35 +63,35 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Ordinary create writes gate with Design**
+- [x] **A1.1 — Ordinary create writes gate with Design**
   - Journey: Create with an immediate gate, step 3
   - Check: automated
   - Given an ordinary feature or bugfix create is approved
   - When create writes the folder
   - Then lean Design and a gate from `templates/gate.md` exist in the same turn, with Progress keys and no Phases
 
-- [ ] **A1.2 — Design has no routing chrome**
+- [x] **A1.2 — Design has no routing chrome**
   - Journey: Create with an immediate gate, step 2
   - Check: automated
   - Given a new Design emit from the revised template
   - When the file is inspected
   - Then it has no Kind / Epic / Depends header cluster, no tracker FK YAML, and no top-of-doc Source section
 
-- [ ] **A1.3 — create-spec-for child still delays the gate**
+- [x] **A1.3 — create-spec-for child still delays the gate**
   - Journey: Create with an immediate gate, step 3
   - Check: automated
   - Given `/spec create spec for` on an epic suggested spec
   - When that turn finishes
   - Then only lean child Design exists — no gate, plan, or tech sibling
 
-- [ ] **A1.4 — Stakeholder Design stays readable alone**
+- [x] **A1.4 — Stakeholder Design stays readable alone**
   - Journey: Stakeholder accepts Design without the gate, step 1
   - Check: agent
   - Given a new Design file after this phase
   - When a reviewer opens Design only
   - Then TL;DR, problem, goals, and journeys are reachable without Kind, Source, or tracker urls above the fold
 
-- [ ] **A1.5 — Tech promote does not invent Phases**
+- [x] **A1.5 — Tech promote does not invent Phases**
   - Journey: Promote, plan, and run a phase, step 1
   - Check: automated
   - Given a folder at Progress `design` with a gate and no plan
@@ -100,9 +100,9 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Done when
 
-- [ ] `design-gate-ok` fixture validates clean under the revised script (`/bin/sh skills/spec/scripts/validate` on that fixture path)
-- [ ] Project docs / other markdown updated per Documenting changes for gate-at-design and quiet Design
-- [ ] This folder’s Design/gate stay on today’s shape; validating `spec_docs/gate-control-plane/` waits for a later migration step
+- [x] `design-gate-ok` fixture validates clean under the revised script (`/bin/sh skills/spec/scripts/validate` on that fixture path)
+- [x] Project docs / other markdown updated per Documenting changes for gate-at-design and quiet Design
+- [x] This folder’s Design/gate stay on today’s shape; validating `spec_docs/gate-control-plane/` waits for a later migration step
 
 ### Gates
 
@@ -116,10 +116,10 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/design-gate-ok/` → exit 0 (also present-gate-ok + historical-depth-ok exit 0). A1.1: `templates/gate.md` + fixture gate `progress: design` with no `## Phases` / `phase_status`; create-spec ordinary path writes gate with Design. A1.2: `templates/spec.md` and `skills/spec/scripts/fixtures/design-gate-ok/design-gate-ok.spec.md` lack Kind/Epic/Depends/Source/tracker YAML. A1.3: `stages/create-spec.md` R2 (child gate delay) still forbids child gate/plan/tech that turn. A1.5: `stages/tech-specs.md` MUST NOT invent Phases; validate accepts design-stage missing Phases. A1.4 (agent): opened `skills/spec/scripts/fixtures/design-gate-ok/design-gate-ok.spec.md` — TL;DR, Problem, goals, and journeys are reachable above the fold with no Kind, Source, or tracker urls.
+- Deviations: —
+- Follow-ups: Phase 2 — body Phases + `phase_status`; migrate this folder’s Design/gate before folder-level validate; lean-packet plan write may still need Phases emit in Phase 2.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Phases index
@@ -168,28 +168,28 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Plan write adds Phases without Status**
+- [x] **A2.1 — Plan write adds Phases without Status**
   - Journey: Promote, plan, and run a phase, step 2
   - Check: automated
   - Given a folder ready for plan promote
   - When the plan is written
   - Then the gate gains a body Phases table with no Status column and a matching `phase_status` map
 
-- [ ] **A2.2 — Implement patches frontmatter only**
+- [x] **A2.2 — Implement patches frontmatter only**
   - Journey: Promote, plan, and run a phase, step 3
   - Check: automated
   - Given Phases exist on the gate
   - When a phase leaves Not started
   - Then `phase_status` updates and the plan is not a status mirror
 
-- [ ] **A2.3 — Linear reads phase ids from the Phases table**
+- [x] **A2.3 — Linear reads phase ids from the Phases table**
   - Journey: Promote, plan, and run a phase, step 4
   - Check: automated
   - Given Tracker Phase hooks run for a linked folder
   - When ids or Depends on are read
   - Then the body Phases table is the source, not the packet
 
-- [ ] **A2.4 — Older plan-overview folders still dual-read**
+- [x] **A2.4 — Older plan-overview folders still dual-read**
   - Journey: —
   - Check: automated
   - Given a folder that still keeps the progress overview only on the plan
@@ -198,9 +198,9 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-control-plane/`)
-- [ ] `plan-gate-ok` fixture validates clean; historical fixtures stay dual-readable
-- [ ] Project docs / other markdown updated per Documenting changes for Phases-on-gate
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-control-plane/`)
+- [x] `plan-gate-ok` fixture validates clean; historical fixtures stay dual-readable
+- [x] Project docs / other markdown updated per Documenting changes for Phases-on-gate
 
 ### Gates
 
@@ -213,10 +213,10 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/gate-control-plane/` → exit 0. Also `plan-gate-ok`, `present-gate-ok`, `historical-depth-ok`, `design-gate-ok` → exit 0. A2.1: `stages/plan.md` › Gate Phases on plan write; `templates/gate.md` plan-or-later notes; `fixtures/plan-gate-ok/` has `## Phases` without Status + matching `phase_status`; this folder’s gate migrated the same way. A2.2: `stages/implement.md` patches `phase_status` only when Phases exist; MUST NOT mirror Status onto the plan. A2.3: `stages/linear-sync/tracker-phases.md` reads Depends on / Tracker phase ids from gate body Phases (packet cite only). A2.4: `historical-depth-ok` stays at tech without Phases rewrite; validate dual-reads plan-overview-only folders when `## Phases` is absent (`check_gate_phases`). Review-fail fix: `stages/create-spec.md` Write lean path, lean-packet step 4, Self-review packet checklist, Stop lean packet, and MUST NOT now require body `## Phases` (no Status) + matching `phase_status` on non-child lean emit (aligned with overview L8 / R5 (progressive phases)); create-spec-for child gate delay unchanged. Re-validate after that fix → exit 0 on this folder + fixtures.
+- Deviations: Plan progress overview Status column kept for Close/Depends validate until Phase 3 packet-only strip — authority for new work is gate `phase_status`.
+- Follow-ups: Phase 3 — packet-only plan template; strip plan overview status authority; design-quality / writing-style cite gate Phases.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 3 — Packets and docs
@@ -256,14 +256,14 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Acceptance scenarios
 
-- [ ] **A3.1 — Plan template is packets, not the status board**
+- [x] **A3.1 — Plan template is packets, not the status board**
   - Journey: Promote, plan, and run a phase, step 2
   - Check: automated
   - Given the revised implementation-plan template
   - When a new plan is emitted
   - Then phase packets remain and the plan does not own the progress overview as status source of truth
 
-- [ ] **A3.2 — Helper docs cite gate Phases**
+- [x] **A3.2 — Helper docs cite gate Phases**
   - Journey: —
   - Check: agent
   - Given design-quality and writing-style after this phase
@@ -272,8 +272,8 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-control-plane/`)
-- [ ] Project docs / other markdown updated per Documenting changes for packet-only plan role
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-control-plane/`)
+- [x] Project docs / other markdown updated per Documenting changes for packet-only plan role
 
 ### Gates
 
@@ -287,10 +287,10 @@ Matches Work split: one phase per outcome; docs and fixtures stay on the phase t
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/gate-control-plane/` → exit 0. Also `plan-gate-ok`, `present-gate-ok`, `design-gate-ok`, `historical-depth-ok` → exit 0. A3.1: `templates/implementation-plan.md` Progress overview has no Status column; packets keep Goal through Close-out; `.plan.md` name kept (`see` D1 (keep plan name)); `stages/plan.md` opens as packets-only with status on gate Phases / `phase_status`; this folder’s overview and `plan-gate-ok` fixture stripped Status to match. Validate overview parser dual-reads Status-present (historical) and Status-absent (packet-only), filling status from gate `phase_status` when the overview omits it. A3.2 (agent): `design-quality.md` cites gate Phases for Tier / Close / Depends / sizing SoT; `writing-style.md` Reader names Gate as control-plane glance and Plan as packets (not status board), plus quiet Design skim. README surfaces (`README.md`, `spec_docs/README.md`, `templates/spec-docs-readme.md`) say plan role is packets and status lives on the gate. Failure-mode skim: Promote journey “status edited on the plan” / G3 (implementation packets) covered by packet-only template + R7 (packets on plan) stage prose.
+- Deviations: Companion `scripts/validate` overview-column parse so Close/Depends checks survive Status-column strip (not listed in Deliverables; required to keep Medium verify green).
+- Follow-ups: Residual historical fixtures (`present-gate-ok`) may still show a Status column for dual-read — optional cleanup later. Stage emit paths already packet-oriented from P2; no further emit work in this unit.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Risks

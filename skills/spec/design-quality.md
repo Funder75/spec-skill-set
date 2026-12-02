@@ -20,8 +20,8 @@ Before handing the folder to an implement session:
 | **Read first** | Each phase links the tech-doc sections it needs, not whole docs |
 | **Failure modes** | Empty, error, and permission (or an explicit "n/a") where the work touches users or stored data |
 | **Phase sizing** | As few phases as safely possible; verify for the phase tier passes at the end; split only for a real reason — see [Phase sizing](#phase-sizing) |
-| **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone, and the overview label matches the phase block — see [Phase tier](#phase-tier) |
-| **Close** | Overview **Close** is `automated` or `human` and matches the phase line. Every scenario **Check** appears in **Gates**. `automated` only when every owner is `automated` or `agent` — see [Phase close](#phase-close) |
+| **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone, and the gate Phases / plan overview label matches the phase block — see [Phase tier](#phase-tier) |
+| **Close** | Gate Phases **Close** (and the plan overview cell) is `automated` or `human` and matches the phase line. Every scenario **Check** appears in **Gates**. `automated` only when every owner is `automated` or `agent` — see [Phase close](#phase-close) |
 | **Non-goals are real** | Out-of-scope names concrete deferrals |
 | **Concrete paths** | Deliverables name real modules discovered while exploring |
 | **New files justified** | Every proposed new doc or module has a one-line reason. Default is extend |
@@ -49,9 +49,9 @@ Multi-phase serial implement expects a brief-sized phase packet (linked **Read f
 - The suggested approach has several tightly coupled steps.
 - It feels tidier to use one phase per file or per layer when those layers always ship together.
 
-A typical spec lands in **2–5 phases**. More than that needs a one-line reason in the progress overview. No reason is a finding for an audit.
+A typical spec lands in **2–5 phases**. More than that needs a one-line reason under the gate body **Phases** table (and the plan packet-index overview that mirrors it). No reason is a finding for an audit.
 
-Name true siblings in **Combinable with** so a later implement session can combine them. **Depends on** is the order gate. Add a Mermaid graph only when there are more than four phases; the progress table stays the source of truth.
+Name true siblings in **Combinable with** so a later implement session can combine them. **Depends on** is the order gate. Add a Mermaid graph only when there are more than four phases; the gate **Phases** table is the structural source of truth when present (plan overview Status is not — see R7 (packets on plan)).
 
 Place human-checked work as late as **Depends on** allows. A migration, auth, or secrets phase that a later automated phase does not need can sit after that automated work, so person sign-off does not stall independent units.
 
@@ -107,7 +107,7 @@ The tier selects the default row in **Verify tiers**. A phase that needs a stron
 
 **Close** says whether this phase can finish with no person. Tier is how hard the work is. Close is who must sign off.
 
-The progress overview **Close** column and the phase **Close** line use the same word.
+The gate Phases **Close** cell, the plan overview **Close** cell, and the phase **Close** line use the same word.
 
 - **automated.** The implementer runs the **Verify tiers** command and the scenario checks owned `automated` or `agent`. The parent runs one review subagent. On pass, the parent marks `Done` and may start the next ready unit.
 - **human.** The same agent verify and review run first. On pass, status moves to `Awaiting sign-off` until a person accepts. The runner may start other ready units meanwhile.
@@ -128,7 +128,7 @@ The progress overview **Close** column and the phase **Close** line use the same
 
 ### Needs-sign-off on Depends on
 
-When a later phase must wait for person accept of an earlier **Close** `human` phase, mark that dependency in the progress overview **Depends on** cell with the suffix on the phase id: `1 (needs sign-off)`. Do not add a new column.
+When a later phase must wait for person accept of an earlier **Close** `human` phase, mark that dependency in the gate Phases **Depends on** cell (and the matching plan overview cell) with the suffix on the phase id: `1 (needs sign-off)`. Do not add a new column.
 
 - **Default needs-sign-off** when the earlier phase is a migration, stored-data change, auth, or secrets work — later phases that truly need that accept should wait.
 - **Default unmarked** when the earlier phase is visual or copy still owned `human` — `Awaiting sign-off` on that phase can still satisfy **Depends on**, and sign-off can wait. Prefer owner `agent` for those checks when the agent can observe, so Close stays `automated` and no sign-off wait is needed.
@@ -161,7 +161,7 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 | --- | ---- |
 | Phase 1 schema, Phase 2 API, Phase 3 UI — always shipped and reviewed together | One phase: schema, API, and UI for the create flow |
 | One phase that also includes empty states and a full accessibility pass | Phase 1: schema and repository; Phase 2: command, validation, and the composer UI |
-| 7 phases, no reason | 7 phases — noted under the progress overview: migration needs a backfill check before enforcing NOT NULL |
+| 7 phases, no reason | 7 phases — noted under gate Phases / plan packet index: migration needs a backfill check before enforcing NOT NULL |
 
 ### Deliverables
 

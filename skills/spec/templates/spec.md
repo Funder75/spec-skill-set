@@ -1,22 +1,10 @@
----
-work_item: {{id, or "n/a"}}
-tracker_spec_url: n/a
-epic: n/a
----
-
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the spec doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
 
-<!-- Section map (Design): keep TL;DR, Source, Problem, Goals, Non-goals, Users; keep User journeys and merge Screen depth into them (bullets under a journey or one short adjacent block); keep Simple wire / Companion (optional under journeys); keep Constraints, Notes, Concerns, Proposed solution, Capabilities, Touched paths, Work split, Glossary, Technical notes (folded), Decisions, Open questions; drop Progress / Depth / Doc index from this emit (they live on <slug>.gate.md). Skim: TL;DR → problem → goals → journeys lead. Same-concern headings in this file → merge (D4); cross-doc facts → cite owner. -->
+<!-- Section map (Design): keep TL;DR, Problem, Goals, Non-goals, Users; keep User journeys and merge Screen depth into them (bullets under a journey or one short adjacent block); keep Simple wire / Companion (optional under journeys); keep Constraints, Notes, Concerns, Proposed solution, Capabilities, Touched paths, Work split, Glossary, Technical notes (folded), Decisions, Open questions; drop Kind / Epic / Depends on / Source / Progress / Depth / Doc index / tracker YAML from this emit (they live on <slug>.gate.md — quiet Design, R3 (quiet design), D9 (metadata on gate)). Skim: TL;DR → problem → goals → journeys lead. Same-concern headings in this file → merge (D4); cross-doc facts → cite owner. -->
 
-<!-- This doc is the stakeholder Design overview. TL;DR, problem, goals, journeys, and UI intent lead. Kind and epic (when applicable) are plain body lines. Do not emit Progress, Depth, or a Doc index here — those live on <slug>.gate.md after the first Progress write. Tech docs translate accepted behaviour. Code sketches, per-field type tables, and component props belong in tech siblings or Technical notes (folded), not here. UI tech detail usually folds; emit {{feature-slug}}.ui.md only when the promote emit bar is met. A long {{feature-slug}}.spec.md is fine; a hard-to-skim one is not. Emitted filename is {{feature-slug}}.spec.md (R1 (filename pattern)). -->
+<!-- This doc is the stakeholder Design overview. TL;DR, problem, goals, journeys, and UI intent lead. Do not emit Kind, Epic, Depends on, Source, Progress, Depth, Present?, Doc index, or tracker FK YAML here — those live on <slug>.gate.md (ordinary create writes the gate with Design; create-spec-for children delay the gate). Tech docs translate accepted behaviour. Code sketches, per-field type tables, and component props belong in tech siblings or Technical notes (folded), not here. UI tech detail usually folds; emit {{feature-slug}}.ui.md only when the promote emit bar is met. A long {{feature-slug}}.spec.md is fine; a hard-to-skim one is not. Emitted filename is {{feature-slug}}.spec.md (R1 (filename pattern)). -->
 
 # {{Feature title}}
-
-<!-- Kind: feature | bugfix. Chosen at create (explicit as bugfix|feature, one recommend ask on D5 cues, else feature). Missing on older folders → treat as feature. Do not rewrite older folders only to add Kind. -->
-**Kind:** {{feature | bugfix}}
-<!-- include when: this folder is a child of an epic (frontmatter epic is a slug). Plain body link; omit the line when n/a. -->
-**Epic:** {{`spec_docs/<epic-slug>/<epic-slug>.epic.md`, or omit this line}}
-**Depends on:** {{`spec_docs/<slug>`, a named external deliverable, or "—"}}
 
 ## TL;DR
 
@@ -26,12 +14,6 @@ epic: n/a
 - **Why:** {{…}}
 - **v1 includes:** {{…}}
 - **v1 excludes:** {{…}}
-
-## Source
-
-<!-- required. Where this came from: a short note, a document path, or a work-item title plus description. Not the raw work-item payload. Acceptance criteria go under the goals, not here. When this folder was created from an epic (frontmatter epic is a slug), name that epic file and suggested-spec id: spec_docs/<epic-slug>/<epic-slug>.epic.md › S1 (short name). -->
-
-> {{…}}
 
 ## Problem and current behaviour
 
@@ -47,7 +29,7 @@ epic: n/a
 | ---- | ------------------ |
 | `{{path}}` | {{about 10 words}} |
 
-<!-- Kind: bugfix only — emit the three binding lists and Root cause below (or as peer subsections under this heading). Omit User journeys and Work split entirely (not n/a stubs). Kind: feature — omit these lists; keep User journeys and Work split. -->
+<!-- Kind: bugfix only — emit the three binding lists and Root cause below (or as peer subsections under this heading). Omit User journeys and Work split entirely (not n/a stubs). Kind: feature — omit these lists; keep User journeys and Work split. Kind is settled at create and stored on the gate, not as a Design header. -->
 
 ### Current behaviour
 

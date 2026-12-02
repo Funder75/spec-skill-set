@@ -7,10 +7,36 @@ Once promoted to a spec - we should remove it entirely from here.
 ## Small to-do's (or features that needs elaboration)
 
 - Create update specs skill sub command: Add a skill version to specs gate, if lower than used, go through it and update to adhere to updated skill requirements. We may need a file that holds info on migration details (like renamed stuff etc)
+- Steer off the "one skill to rule them all" and go a into a direction of spec_promote, spec_implement, spec_bootstrap etc. - as this will give the user a clear view of possibilities as well as "auto spell" for less typing.
 - "Kind" should be part of the meta data of the markdown
 - Better collaboration tools
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
+
+## Rebrand: **Gated** (product + slash prefix)
+
+**Decision:** Product and plugin display name **Gated**. User-facing slash commands use the short prefix **`/gate-*`** (4 chars, autocomplete-friendly, aligns with `<slug>.gate.md` and gated design → tech → plan → implement → archive).
+
+**Why:** Distinct from generic "Spec" and repo name `spec-skill-set`; matches core promises — explicit stage gates (#2) and human vs automated **Close** / sign-off (#6). Avoids crowded names (`Cadence`, `Spine`, `Brief`, `Helm`, crypto **Gate** skills).
+
+**Direction (pairs with multi-command todo above):** Split the monolithic `/spec` skill into sibling skills under one plugin — e.g. `gate-explore`, `gate-create`, `gate-promote`, `gate-plan`, `gate-implement`, `gate-next`, `gate-archive`, `gate-audit`, `gate-linear-sync`, `gate-fill-conventions` (exact set TBD when promoted). Cursor skill ids: lowercase, kebab-case, hyphens only (no underscores).
+
+**Promotion scope (draft):**
+
+- `.cursor-plugin/plugin.json` — `displayName`, description, keywords; repo / marketplace id (e.g. `gated` vs keep GitHub repo name).
+- `skills/` tree — rename or duplicate `spec` → `gate-*` skills; shared stages/templates/helpers stay one copy or a thin shared package (decide at spec time).
+- README, CONTRIBUTING, install path (`/add-plugin …`), `scripts/update-user-spec-skill.sh`, fixtures and `validate` paths in docs.
+- In-skill and README user copy: `/spec` → `/gate-*`; optional transitional alias doc for one release.
+- `spec_docs/README.md` and templates — "invoke Gated" / "gate skills" where today says "spec skill"; **Project conventions** unchanged unless we rename the folder convention (default: keep `spec_docs/` path for compatibility).
+- Search ecosystem before ship: not confused with Gate.com `gate-skills` (crypto MCP) — positioning line: "Gated — repo-canonical spec workflow for Cursor."
+
+**Open before spec:**
+
+- One release with `/spec` deprecated alias vs hard cut.
+- Plugin repo rename on GitHub vs brand-only rename.
+- Whether `disable-model-invocation` stays on all gate skills or only on routing skill.
+
+Once promoted to a spec, remove this section from `todos.md`.
 
 ## `converge` before archive, plus an "As built" note
 

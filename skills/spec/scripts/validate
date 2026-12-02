@@ -794,13 +794,13 @@ check_child_folder_links() {
 
 # --- Epic file, or design overview + Progress (lean Design / gate / historical) ---
 # R10 (validate lean gate): lean Design without Progress OK when no gate; require
-# Progress on the gate when present; reject Progress/Depth/Present? on Design
-# under new rules (gate present); historical Progress-on-Design (Progress on
-# Design, no gate) remains accepted. Gate Present? is optional; when present,
-# tokens must be allowed. Historical Depth on the gate remains accepted (do
-# not require corpus Depth strip). Gate must not require phase status.
+# Progress on the gate when present (frontmatter progress preferred; body
+# **Progress:** dual-read); reject Progress/Depth/Present? on Design under new
+# rules (gate present); quiet Design checks when gate uses frontmatter progress;
+# accept missing Phases / phase_status at design or tech (or when no plan);
+# historical Progress-on-Design remains accepted. Gate Present? is optional.
 count_progress_lines() {
-  # $1 = file
+  # $1 = file — body **Progress:** only (historical)
   c=$(grep -cE '^\*\*Progress:\*\*' "$1" 2>/dev/null || true)
   c=$(echo "$c" | tr -d '[:space:]')
   echo "${c:-0}"
@@ -813,9 +813,338 @@ count_depth_lines() {
   echo "${c:-0}"
 }
 
+# First YAML frontmatter block only. Prints the value for key $2, or empty.
+frontmatter_value() {
+  # $1 = file, $2 = key
+  awk -v key="$2" '
+    BEGIN { in_fm = 0; done = 0 }
+    done { next }
+    NR == 1 && $0 == "---" { in_fm = 1; next }
+    in_fm && $0 == "---" { exit }
+    in_fm {
+      if ($0 ~ ("^" key ":[[:space:]]*")) {
+        sub("^" key ":[[:space:]]*", "")
+        gsub(/\r$/, "")
+        print
+        exit
+      }
+    }
+  ' "$1"
+}
+
+gate_progress_value() {
+  # $1 = gate file — prefer frontmatter progress; else body **Progress:**
+  fm=$(frontmatter_value "$1" "progress")
+  if [ -n "$fm" ]; then
+    printf '%s\n' "$fm"
+    return 0
+  fi
+  grep -E '^\*\*Progress:\*\*' "$1" 2>/dev/null | head -n 1 | sed -E 's/\r$//; s/^\*\*Progress:\*\*[[:space:]]*//; s/[[:space:]]*$//'
+}
+
+gate_has_frontmatter_progress() {
+  # $1 = gate file
+  fm=$(frontmatter_value "$1" "progress")
+  [ -n "$fm" ]
+}
+
 gate_has_present_section() {
   # $1 = gate file
   grep -qE '^## Present\?' "$1" 2>/dev/null
+}
+
+# Quiet Design (R3): when gate uses frontmatter progress, Design must not carry
+# Kind / Epic / Depends header cluster, top-of-doc ## Source, or tracker FK YAML.
+check_quiet_design() {
+  spec_file=$1
+  # Tracker FK YAML on Design
+  if [ -n "$(frontmatter_value "$spec_file" "work_item")" ] || [ -n "$(frontmatter_value "$spec_file" "tracker_spec_url")" ]; then
+    emit "${spec_file}: quiet Design must not carry tracker FK YAML (work_item / tracker_spec_url)"
+  fi
+  # Kind / Epic / Depends on body headers (above TL;DR / early in file)
+  if grep -qE '^\*\*Kind:\*\*' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: quiet Design must not carry Kind header (lives on gate)"
+  fi
+  if grep -qE '^\*\*Epic:\*\*' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: quiet Design must not carry Epic header (lives on gate)"
+  fi
+  if grep -qE '^\*\*Depends on:\*\*' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: quiet Design must not carry Depends on header (lives on gate)"
+  fi
+  # Top-of-doc ## Source (before ## Problem or ## Goals) — goal Source: lines are fine
+  if awk '
+    BEGIN { before_body = 1 }
+    /^## Problem/ || /^## Goals/ { exit }
+    /^## Source[[:space:]]*$/ { found = 1; exit }
+    END { exit found ? 0 : 1 }
+  ' "$spec_file"; then
+    emit "${spec_file}: quiet Design must not carry top-of-doc Source section (lives on gate)"
+  fi
+}
+
+# Progressive Phases (R5 / G6 / R8 / D6 / D8):
+# - design / tech (or no plan yet): ## Phases and phase_status MUST be absent
+# - plan / implementing / archived with a plan file: require ## Phases +
+#   phase_status (new shape), OR dual-read a plan progress overview with Status
+#   when ## Phases is still absent (historical plan-overview-only)
+# - When ## Phases exists: no Status column; phase_status keys must match rows
+gate_has_phases_section() {
+  grep -qE '^## Phases[[:space:]]*$' "$1" 2>/dev/null
+}
+
+gate_has_phase_status_key() {
+  # True when frontmatter declares phase_status (map may be empty / multi-line).
+  awk '
+    BEGIN { in_fm = 0 }
+    NR == 1 && $0 == "---" { in_fm = 1; next }
+    in_fm && $0 == "---" { exit }
+    in_fm && /^phase_status:[[:space:]]*/ { found = 1; exit }
+    END { exit found ? 0 : 1 }
+  ' "$1"
+}
+
+# Collect phase ids from body ## Phases table (first column), one per line.
+gate_phases_ids() {
+  awk '
+    BEGIN { in_phases = 0 }
+    /^## Phases[[:space:]]*$/ { in_phases = 1; next }
+    /^## / { if (in_phases) exit }
+    in_phases && /^\|/ {
+      line = $0
+      sub(/^\|[[:space:]]*/, "", line)
+      n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
+      if (n < 1) next
+      phase = cells[1]
+      gsub(/\*/, "", phase)
+      gsub(/[[:space:]]/, "", phase)
+      if (phase ~ /^-+$/) next
+      if (phase == "Phase") next
+      if (phase !~ /^[0-9]+$/) next
+      print phase
+    }
+  ' "$1"
+}
+
+# 0 when ## Phases header row includes a Status column.
+gate_phases_has_status_column() {
+  awk '
+    BEGIN { in_phases = 0 }
+    /^## Phases[[:space:]]*$/ { in_phases = 1; next }
+    /^## / { if (in_phases) exit }
+    in_phases && /^\|/ {
+      line = $0
+      sub(/^\|[[:space:]]*/, "", line)
+      n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
+      if (n < 1) next
+      first = cells[1]
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", first)
+      gsub(/\*/, "", first)
+      if (first ~ /^-+$/) next
+      if (first != "Phase") next
+      for (i = 1; i <= n; i++) {
+        h = cells[i]
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", h)
+        gsub(/\*/, "", h)
+        if (h == "Status") { found = 1; exit }
+      }
+      exit
+    }
+    END { exit found ? 0 : 1 }
+  ' "$1"
+}
+
+# Print phase_status map keys (quoted or bare), one per line.
+gate_phase_status_keys() {
+  awk '
+    BEGIN { in_fm = 0; in_map = 0 }
+    NR == 1 && $0 == "---" { in_fm = 1; next }
+    in_fm && $0 == "---" { exit }
+    in_fm && /^phase_status:[[:space:]]*$/ { in_map = 1; next }
+    in_fm && /^phase_status:[[:space:]]*.+/ { exit }
+    in_map {
+      if ($0 ~ /^[a-z_]+:/) exit
+      line = $0
+      sub(/^[[:space:]]*/, "", line)
+      if (line ~ /^[0-9]+:/ || line ~ /^"[0-9]+":/ || line ~ /^'\''[0-9]+'\'':/) {
+        key = line
+        sub(/:.*/, "", key)
+        gsub(/"/, "", key)
+        gsub(/'\''/, "", key)
+        print key
+      }
+    }
+  ' "$1"
+}
+
+# Print phase_status value for one phase id (empty when missing).
+gate_phase_status_for() {
+  awk -v want="$2" '
+    BEGIN { in_fm = 0; in_map = 0 }
+    NR == 1 && $0 == "---" { in_fm = 1; next }
+    in_fm && $0 == "---" { exit }
+    in_fm && /^phase_status:[[:space:]]*$/ { in_map = 1; next }
+    in_fm && /^phase_status:[[:space:]]*.+/ { exit }
+    in_map {
+      if ($0 ~ /^[a-z_]+:/) exit
+      line = $0
+      sub(/^[[:space:]]*/, "", line)
+      if (line ~ /^[0-9]+:/ || line ~ /^"[0-9]+":/ || line ~ /^'\''[0-9]+'\'':/) {
+        key = line
+        sub(/:.*/, "", key)
+        gsub(/"/, "", key)
+        gsub(/'\''/, "", key)
+        if (key != want) next
+        val = line
+        sub(/^[^:]*:[[:space:]]*/, "", val)
+        gsub(/"/, "", val)
+        gsub(/'\''/, "", val)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+        print val
+        exit
+      }
+    }
+  ' "$1"
+}
+
+# Print phase_status values that are not allowed, as "key=value" lines.
+gate_phase_status_bad_values() {
+  awk '
+    BEGIN { in_fm = 0; in_map = 0 }
+    NR == 1 && $0 == "---" { in_fm = 1; next }
+    in_fm && $0 == "---" { exit }
+    in_fm && /^phase_status:[[:space:]]*$/ { in_map = 1; next }
+    in_fm && /^phase_status:[[:space:]]*.+/ { exit }
+    in_map {
+      if ($0 ~ /^[a-z_]+:/) exit
+      line = $0
+      sub(/^[[:space:]]*/, "", line)
+      if (line ~ /^[0-9]+:/ || line ~ /^"[0-9]+":/ || line ~ /^'\''[0-9]+'\'':/) {
+        key = line
+        sub(/:.*/, "", key)
+        gsub(/"/, "", key)
+        gsub(/'\''/, "", key)
+        val = line
+        sub(/^[^:]*:[[:space:]]*/, "", val)
+        gsub(/"/, "", val)
+        gsub(/'\''/, "", val)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+        ok = 0
+        if (val == "Not started" || val == "Started" || val == "Reviewing") ok = 1
+        if (val == "Awaiting sign-off" || val == "Done" || val == "Deferred") ok = 1
+        if (val == "Blocked") ok = 1
+        if (!ok) print key "=" val
+      }
+    }
+  ' "$1"
+}
+
+plan_has_overview_status_rows() {
+  # True when plan Progress overview has at least one phase row with Status.
+  [ -f "$PLAN" ] || return 1
+  awk '
+    BEGIN { in_overview = 0 }
+    /^## Progress overview/ { in_overview = 1; next }
+    /^## / { if (in_overview) exit }
+    in_overview && /^\|/ {
+      line = $0
+      sub(/^\|[[:space:]]*/, "", line)
+      n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
+      if (n < 2) next
+      phase = cells[1]
+      gsub(/\*/, "", phase)
+      gsub(/[[:space:]]/, "", phase)
+      if (phase ~ /^-+$/) next
+      if (phase == "Phase") next
+      if (phase ~ /^[0-9]+$/) { found = 1; exit }
+    }
+    END { exit found ? 0 : 1 }
+  ' "$PLAN"
+}
+
+check_gate_phases() {
+  gate_file=$1
+  progress_val=$(gate_progress_value "$gate_file")
+  has_phases=0
+  has_ps=0
+  if gate_has_phases_section "$gate_file"; then
+    has_phases=1
+  fi
+  if gate_has_phase_status_key "$gate_file"; then
+    has_ps=1
+  fi
+
+  case "$progress_val" in
+    design|tech|"")
+      if [ "$has_phases" -eq 1 ]; then
+        emit "${gate_file}: ## Phases must not appear before plan (progress=${progress_val:-empty})"
+      fi
+      if [ "$has_ps" -eq 1 ]; then
+        emit "${gate_file}: phase_status must not appear before plan (progress=${progress_val:-empty})"
+      fi
+      return 0
+      ;;
+  esac
+
+  # plan / implementing / archived (and any other later value)
+  if [ ! -f "$PLAN" ]; then
+    # No plan yet: Phases still optional (interrupted lean packet / promote).
+    if [ "$has_phases" -eq 1 ] && [ "$has_ps" -eq 0 ]; then
+      emit "${gate_file}: ## Phases present but phase_status missing"
+    fi
+    if [ "$has_ps" -eq 1 ] && [ "$has_phases" -eq 0 ]; then
+      emit "${gate_file}: phase_status present but ## Phases missing"
+    fi
+    return 0
+  fi
+
+  if [ "$has_phases" -eq 0 ]; then
+    # Historical dual-read: plan progress overview only (R8).
+    if plan_has_overview_status_rows; then
+      if [ "$has_ps" -eq 1 ]; then
+        emit "${gate_file}: phase_status present but ## Phases missing"
+      fi
+      return 0
+    fi
+    emit "${gate_file}: missing ## Phases (required when progress is ${progress_val} and a plan exists); historical plan overview also absent"
+    return 0
+  fi
+
+  # New shape: Phases without Status column + matching phase_status.
+  if gate_phases_has_status_column "$gate_file"; then
+    emit "${gate_file}: ## Phases must not include a Status column (use phase_status)"
+  fi
+  if [ "$has_ps" -eq 0 ]; then
+    emit "${gate_file}: missing phase_status (required when ## Phases exists)"
+  else
+    # Key set must match Phases rows.
+    ids=$(gate_phases_ids "$gate_file" | sort -u)
+    keys=$(gate_phase_status_keys "$gate_file" | sort -u)
+    if [ -z "$ids" ]; then
+      emit "${gate_file}: ## Phases has no phase rows"
+    fi
+    while IFS= read -r id || [ -n "$id" ]; do
+      [ -n "$id" ] || continue
+      if ! printf '%s\n' "$keys" | grep -qx "$id"; then
+        emit "${gate_file}: phase_status missing key for phase ${id}"
+      fi
+    done <<EOF
+$ids
+EOF
+    while IFS= read -r key || [ -n "$key" ]; do
+      [ -n "$key" ] || continue
+      if ! printf '%s\n' "$ids" | grep -qx "$key"; then
+        emit "${gate_file}: phase_status has unknown phase key ${key}"
+      fi
+    done <<EOF
+$keys
+EOF
+    while IFS= read -r bad || [ -n "$bad" ]; do
+      [ -n "$bad" ] || continue
+      emit "${gate_file}: phase_status bad value (${bad})"
+    done <<EOF
+$(gate_phase_status_bad_values "$gate_file")
+EOF
+  fi
 }
 
 # When ## Present? exists on the gate, each Present? table cell must be an
@@ -870,11 +1199,14 @@ else
     spec_depth_count=$(count_depth_lines "$SPEC")
     if [ -f "$GATE" ]; then
       # New rules: Progress lives on the gate; Design must stay lean.
-      gate_progress_count=$(count_progress_lines "$GATE")
-      if [ "$gate_progress_count" -eq 0 ]; then
-        emit "${GATE}: missing Progress line"
-      elif [ "$gate_progress_count" -gt 1 ]; then
-        emit "${GATE}: duplicated Progress line (${gate_progress_count} times)"
+      gate_fm_progress=$(frontmatter_value "$GATE" "progress")
+      gate_body_progress_count=$(count_progress_lines "$GATE")
+      if [ -z "$gate_fm_progress" ] && [ "$gate_body_progress_count" -eq 0 ]; then
+        emit "${GATE}: missing Progress (frontmatter progress or body **Progress:**)"
+      elif [ -n "$gate_fm_progress" ] && [ "$gate_body_progress_count" -gt 0 ]; then
+        emit "${GATE}: Progress must not appear in both frontmatter and body"
+      elif [ -z "$gate_fm_progress" ] && [ "$gate_body_progress_count" -gt 1 ]; then
+        emit "${GATE}: duplicated Progress line (${gate_body_progress_count} times)"
       fi
       if [ "$spec_progress_count" -gt 0 ]; then
         emit "${SPEC}: Progress line not allowed on Design when ${SLUG}.gate.md exists"
@@ -884,14 +1216,20 @@ else
       fi
       # Present? optional on the gate; validate tokens when the section exists.
       # Historical Depth on the gate is accepted (compat dual-read; no strip).
-      # No phase status required on the gate (D8).
       check_gate_present_tokens "$GATE"
+      # Quiet Design when gate uses frontmatter progress (new control-plane shape).
+      if gate_has_frontmatter_progress "$GATE"; then
+        check_quiet_design "$SPEC"
+      fi
+      # Progressive Phases (R5 / G6 / R8): see check_gate_phases below.
+      check_gate_phases "$GATE"
     else
-      # No gate: lean Design (no Progress) OK, or historical Progress-on-Design.
+      # No gate: lean / quiet Design (no Progress) OK (create-spec-for delay),
+      # or historical Progress-on-Design.
       if [ "$spec_progress_count" -gt 1 ]; then
         emit "${SPEC}: duplicated Progress line (${spec_progress_count} times)"
       fi
-      # spec_progress_count 0 → lean Design, inferred design (R4 / R10).
+      # spec_progress_count 0 → lean Design, inferred design (R2 / R4 / R10).
       # spec_progress_count 1 → historical Progress-on-Design compatibility.
       # Depth on Design without a gate is allowed for historical folders only;
       # lean new emits omit Depth (not rejected here without a gate).
@@ -901,29 +1239,48 @@ fi
 
 # --- Plan Close mismatch + Gates↔Check + defer-human-gates plan shape ---
 if [ -f "$PLAN" ]; then
-  # Overview rows: phase\tstatus\tclose\tdepends (depends may be empty)
+  # Overview rows: phase\tstatus\tclose\tdepends (depends may be empty).
+  # Packet-only plans omit Status (R7 / G3); Close/Depends stay for order checks.
+  # Historical overviews keep Status — locate columns from the header row.
   awk '
-    BEGIN { in_overview = 0 }
+    BEGIN { in_overview = 0; status_col = 0; close_col = 0; depends_col = 0 }
     /^## Progress overview/ { in_overview = 1; next }
     /^## / { if (in_overview) in_overview = 0 }
     in_overview && /^\|/ {
       line = $0
       sub(/^\|[[:space:]]*/, "", line)
       n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
-      if (n < 5) next
+      if (n < 2) next
       phase = cells[1]
       gsub(/\*/, "", phase)
       gsub(/[[:space:]]/, "", phase)
       if (phase ~ /^-+$/) next
-      if (phase == "Phase") next
+      if (phase == "Phase") {
+        status_col = 0
+        close_col = 0
+        depends_col = 0
+        for (i = 1; i <= n; i++) {
+          h = cells[i]
+          gsub(/^[[:space:]]+|[[:space:]]+$/, "", h)
+          gsub(/\*/, "", h)
+          if (h == "Status") status_col = i
+          if (h == "Close") close_col = i
+          if (h == "Depends on") depends_col = i
+        }
+        next
+      }
       if (phase !~ /^[0-9]+$/) next
-      status = cells[2]
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", status)
-      close_val = cells[5]
+      if (close_col < 1 || close_col > n) next
+      status = ""
+      if (status_col >= 1 && status_col <= n) {
+        status = cells[status_col]
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", status)
+      }
+      close_val = cells[close_col]
       gsub(/[[:space:]]/, "", close_val)
       depends = ""
-      if (n >= 6) {
-        depends = cells[6]
+      if (depends_col >= 1 && depends_col <= n) {
+        depends = cells[depends_col]
         gsub(/^[[:space:]]+|[[:space:]]+$/, "", depends)
       }
       print phase "\t" status "\t" close_val "\t" depends
@@ -1185,7 +1542,8 @@ EOF
     done
   fi
 
-  # D6 (validator checks): status, Depends on marker, Pre-flight
+  # D6 (validator checks): status, Depends on marker, Pre-flight.
+  # Status may be empty on packet-only overviews — then use gate phase_status when present.
   has_human_close=0
   any_past_not_started=0
   while IFS= read -r row || [ -n "$row" ]; do
@@ -1195,14 +1553,20 @@ EOF
     oclose=$(printf '%s' "$row" | cut -f3)
     depends=$(printf '%s' "$row" | cut -f4)
 
-    case "$status" in
-      "Not started"|"Started"|"Reviewing"|"Awaiting sign-off"|"Done"|"Deferred"|"Blocked") ;;
-      *)
-        emit "${PLAN}: phase ${phase} unknown status (${status})"
-        ;;
-    esac
-    if [ "$status" != "Not started" ]; then
-      any_past_not_started=1
+    if [ -z "$status" ] && [ -f "$GATE" ] && gate_has_phase_status_key "$GATE"; then
+      status=$(gate_phase_status_for "$GATE" "$phase")
+    fi
+
+    if [ -n "$status" ]; then
+      case "$status" in
+        "Not started"|"Started"|"Reviewing"|"Awaiting sign-off"|"Done"|"Deferred"|"Blocked") ;;
+        *)
+          emit "${PLAN}: phase ${phase} unknown status (${status})"
+          ;;
+      esac
+      if [ "$status" != "Not started" ]; then
+        any_past_not_started=1
+      fi
     fi
     if [ "$oclose" = "human" ]; then
       has_human_close=1

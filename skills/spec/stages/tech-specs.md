@@ -116,24 +116,28 @@ Do not add a decisions or open-questions section to a tech doc. Record those in 
 
 Do not rewrite Design for Progress, Depth, Present?, or Doc index (R3 (promote creates gate), R5 (design readonly gate), R4 (gate present)). When Design already has a Doc index (historical folders), update Present? rows there: `Present?` is `yes` (and link the D1 name), `folded →` an anchor, `not needed`, or `pending`. Do **not** invent a Doc index or Present? on lean Design.
 
-**Progress home:** Prefer `<slug>.gate.md` when it exists. Otherwise, when Design still has a Progress line and no gate (historical Progress-on-Design compatibility), update that Design Progress line as today. New lean Design has no Progress line — create the gate instead (below). Never write Progress, Depth, or Present? onto lean Design.
+**Progress home:** Prefer `<slug>.gate.md` frontmatter `progress` when the gate exists (body `**Progress:**` remains dual-read for historical gates). Otherwise, when Design still has a Progress line and no gate (historical Progress-on-Design compatibility), update that Design Progress line as today. New quiet Design has no Progress line — ordinary create already wrote the gate; create-spec-for children still lack a gate until a later turn (R2 (child gate delay)). Never write Progress, Depth, or Present? onto lean Design.
 
-**Create or update `<slug>.gate.md` (R3 (promote creates gate), D4 (promote sidecar), D12 (gate filename), D1 (gate present), R4 (gate present)):**
+**Create or update `<slug>.gate.md` (R3 (promote creates gate), D4 (promote sidecar), D12 (gate filename), D1 (gate present), R4 (gate present), R5 (progressive phases)):**
 
-- When `<slug>.spec.md` exists, `<slug>.gate.md` is missing, and Design has no `**Progress:**` line, create the gate with:
-  - `**Kind:**` copied from Design (missing → `feature`)
-  - plain epic body line when Design has one (omit otherwise)
-  - `**Progress:** tech`
+- When `<slug>.spec.md` exists, `<slug>.gate.md` is missing, and Design has no `**Progress:**` line (create-spec-for delay or interrupted create), create the gate from [templates/gate.md](../templates/gate.md) with:
+  - frontmatter `kind` (settled / missing → `feature`), `epic` when applicable, `depends_on`, tracker keys as known, `progress: tech`
+  - body **Source** (from session provenance; include epic path when a child)
   - `## Flow` checklist above Present? (same write — R1 (emit on create), R4 (checklist shape)): Design checked; Tech open _(current)_; Plan, Implementing, and Archive open
   - Present? table for logic, contracts, and UI from the settled proposal (tokens: `yes`, `folded → …`, `not needed`, `pending`)
-  - MUST NOT write a `**Depth:**` line on a new gate
-- When the gate already exists, set `Progress: tech` only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `plan`, `implementing`, or `archived` keeps its Progress value even when this stage fills a late tech doc. Write or refresh the Present? table from the settled rows. When this write sets or keeps Progress on the gate, refresh `## Flow` in the same write to mirror that Progress (R2 (refresh on progress)); when first adding Flow, use the Progress-mirrored shape above Present?. Do not wipe Kind or epic. Do not add Depth to a gate that lacks it. Historical Depth on an older gate may remain (dual-read only) — do not strip it in this stage.
-- Gate body shape after promote (Flow above Present? on the gate; no phase status — D8 (gate only)):
+  - MUST NOT write a Depth line, `## Phases`, or `phase_status` (tech never invents Phases — G6 (progressive gate))
+- When the gate already exists, set frontmatter `progress: tech` (or body `**Progress:** tech` on a historical body-Progress gate) only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `plan`, `implementing`, or `archived` keeps its Progress value even when this stage fills a late tech doc. Write or refresh the Present? table from the settled rows. When this write sets or keeps Progress on the gate, refresh `## Flow` in the same write to mirror that Progress (R2 (refresh on progress)); when first adding Flow, use the Progress-mirrored shape above Present?. Do not wipe Kind or epic. Do not add Depth to a gate that lacks it. MUST NOT invent `## Phases` or `phase_status`. Historical Depth on an older gate may remain (dual-read only) — do not strip it in this stage.
+- Gate body shape after promote (Flow above Present?; frontmatter holds identity / Progress; no Phases yet):
 
 ```text
-**Kind:** feature
-**Progress:** tech
-**Epic:** `spec_docs/…`   # when applicable
+---
+kind: feature
+epic: n/a
+depends_on: "—"
+work_item: n/a
+tracker_spec_url: n/a
+progress: tech
+---
 
 ## Flow
 
@@ -156,6 +160,7 @@ Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stay
 
 
 - MUST NOT write `**Progress:**`, `**Depth:**`, Present?, or a Doc index back into Design.
+- MUST NOT invent Phases or `phase_status` at tech promote (R5 (progressive phases)).
 - Do **not** invent a gate for historical Progress-on-Design folders (Design already has Progress; corpus rewrite is out of scope). Stage detection and validate keep that compatibility path until a later migration.
 
 When this update changes `Progress` to `tech`, run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)). Update **only** the Tracker Spec by its stored frontmatter `work_item` id. On a real Progress delta, append a progress-log comment; no-op → none (R13 (progress log)). MUST NOT run full explicit sync for a routine gate change. `work_item: n/a` (or missing) → skip (R22 (reference gate)). MCP / map missing → warn once; skip write-back (R1 (conventions gate), R21 (mcp session)). Linear MUST NOT drive Progress (G7 (repo canonical)). If this stage rewrites TL;DR or goals on a linked folder, the Linear description is stale: tell the user to run `/spec linear sync` ([linear-sync/link-document.md](linear-sync/link-document.md) › Description › Refresh).

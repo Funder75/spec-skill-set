@@ -1,12 +1,10 @@
 # Present gate ok
 
-**Kind:** feature
-
 ## TL;DR
 
-- **What:** Fixture for validate Present? acceptance
-- **Why:** Phase 3 mechanical check
-- **v1 includes:** gate Present? tokens
+- **What:** Fixture for validate Present? acceptance at plan Progress
+- **Why:** Phase 2 mechanical check aligned with progressive Phases
+- **v1 includes:** gate Present? tokens; Phases without Status; `phase_status`
 - **v1 excludes:** corpus rewrite
 
 ## Goals and acceptance criteria

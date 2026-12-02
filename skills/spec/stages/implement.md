@@ -8,25 +8,27 @@ Execute one phase (or one sub-task, or one combinable group) of `<slug>.plan.md`
 
 1. Open the folder by its full repo-relative path `…/spec_docs/<slug>/` (R3 (path identity)). When only one tree exists, root `spec_docs/<slug>/` is that path. When the author gives only a bare slug and more than one tree has that folder, ask which full path before opening. If it is under that tree’s `archive/`, stop unless they asked for a doc correction. Archive › Epic parent Status resolves the parent only under this child’s home tree (R6 (same tree epic)).
 2. Resolve Progress per [SKILL.md](../SKILL.md) › Stage detection (gate → historical Design Progress → inferred design). Progress is `plan` or `implementing`, and `<slug>.plan.md` exists with no `{{…}}` and no `[SUGGESTION:`. If not, stop and name the missing gate.
-3. Default read set: the plan's **progress overview**, the **active phase**, the tech-doc sections that phase lists under **Read first** (not whole tech docs), and the Open-questions **Blocks** scan (Phase selection step 4). Do **not** require the whole Design every phase. Open `<slug>.spec.md` beyond that Blocks scan only when Read first, Covers, scenario Trace, or Blocks cite it. Prefer Present? on the gate for sibling emit state when present. Dual-read historical Depth from the gate (or Design) only when Present? is absent (R6 (depth dual-read)).
+3. Default read set: gate body **Phases** + frontmatter `phase_status` when present (single status home — G4 (single status home)); else the plan **progress overview** (historical dual-read — R8 (dual-read history)); the **active phase** packet; the tech-doc sections that phase lists under **Read first** (not whole tech docs); and the Open-questions **Blocks** scan (Phase selection step 4). Do **not** require the whole Design every phase. Open `<slug>.spec.md` beyond that Blocks scan only when Read first, Covers, scenario Trace, or Blocks cite it. Prefer Present? on the gate for sibling emit state when present. Dual-read historical Depth from the gate (or Design) only when Present? is absent (R6 (depth dual-read)).
 4. When this unit needs verify, stack, or other project facts, resolve **Project conventions** via [create-spec.md](create-spec.md) › Convention lookup (R5 (conventions by touch), D4 (conventions by touch)): home tree README first → each covering package-tree README for Touched paths (apply each package’s facts to that package’s paths; no global winner) → root for empty `{{…}}` only.
 
-On the first phase that leaves **Not started**, set `Progress: implementing` on the Progress home: `<slug>.gate.md` when present; else Design when it still has Progress (historical Progress-on-Design compatibility). When the home is the gate, refresh `## Flow` in the **same write** so checkmarks mirror `implementing` (R2 (refresh on progress)): Design and Plan checked; Tech checked **or** keep existing Tech **n/a**; Implementing open _(current)_; Archive open. Do not invent Flow on historical Design-only Progress. Do not rewrite Design for Progress, Depth, Present?, or Doc index when the gate exists (R5 (design readonly gate)). When that Progress change lands, run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed — Tracker Spec only; not a full sync (R11 (status mirror), R12 (selective tracker writes)).
+On the first phase that leaves **Not started**, set `Progress: implementing` on the Progress home: `<slug>.gate.md` when present (frontmatter `progress` preferred; body `**Progress:**` dual-read); else Design when it still has Progress (historical Progress-on-Design compatibility). When the home is the gate, refresh `## Flow` in the **same write** so checkmarks mirror `implementing` (R2 (refresh on progress)): Design and Plan checked; Tech checked **or** keep existing Tech **n/a**; Implementing open _(current)_; Archive open. Do not invent Flow on historical Design-only Progress. Do not rewrite Design for Progress, Depth, Present?, or Doc index when the gate exists (R5 (design readonly gate)). When that Progress change lands, run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed — Tracker Spec only; not a full sync (R11 (status mirror), R12 (selective tracker writes)).
 
 ## Phase selection
 
+**Status home:** Read and write per-phase Status from gate frontmatter `phase_status` when body `## Phases` exists (`see` R6 (status gate only), D2 (status gate only)). Otherwise dual-read the plan progress overview Status column until that folder is migrated (`see` R8 (dual-read history)). **Depends on** / **Close** / **Combinable with** / **Tier** / name / Tracker phase come from the gate body Phases table when present; else the plan overview (and packet `Tracker phase:` line for historical ids).
+
 1. If a phase is `Started` or `Reviewing` → continue that phase. If it is `Started` from a prior session (not one just set in this turn), first inspect the scoped working-tree changes for that phase's deliverables, read-only (for example `git status` / `git diff` on the paths the phase names), and record what you find (matches plan, partial, or unexpected) before continuing — do not assume the tree matches the plan's Close-out, which may be empty. `Blocked` and `Awaiting sign-off` are parked states, not automatic continue-targets, and do not occupy the active slot (R4 (active slot)).
 2. Else the first ready phase whose status is `Not started` and whose **Depends on** is satisfied (below). A blocked unit resumes only when the person explicitly names that phase or asks to resume the blocked unit; set it to `Started` before continuing it.
-3. **Depends on.** `—` means no dependency. Parse each token as a bare phase id or `<id> (needs sign-off)` (D4 (marker syntax)); any other shape is a defect — stop and name it. A token is satisfied when its target is `Done` or `Deferred`, or when the target is `Awaiting sign-off` and the token is unmarked (R5 (depends default)). A token is **not** satisfied when the target is `Blocked`, still open (`Not started` / `Started` / `Reviewing`), or `Awaiting sign-off` with the needs-sign-off mark — the dependent MUST NOT start until that clears (R5 (depends default), R7 (blocked dependents)). Name the blocking entry when stopping.
+3. **Depends on.** Prefer the gate Phases **Depends on** cell when present; else the plan overview. `—` means no dependency. Parse each token as a bare phase id or `<id> (needs sign-off)` (D4 (marker syntax)); any other shape is a defect — stop and name it. A token is satisfied when its target is `Done` or `Deferred`, or when the target is `Awaiting sign-off` and the token is unmarked (R5 (depends default)). A token is **not** satisfied when the target is `Blocked`, still open (`Not started` / `Started` / `Reviewing`), or `Awaiting sign-off` with the needs-sign-off mark — the dependent MUST NOT start until that clears (R5 (depends default), R7 (blocked dependents)). Name the blocking entry when stopping.
 4. Before starting the unit, scan `<slug>.spec.md` **Open questions** for a **Blocks** line naming this phase (by number) or naming a gate this unit would cross. If one exists and is unresolved, stop and name the question instead of starting.
 5. If **Combinable with** names the next siblings and the user wants one session, implement them together when the combined work still has one verifiable outcome.
 6. A `Blocked` phase is parked outside the active slot and stalls only phases that list it in **Depends on**. Independents whose Depends on is satisfied MAY start (subject to the one-active-unit rule) (R7 (blocked dependents)). Unmarked `Awaiting sign-off` does not block unmarked dependents. If no ready phase remains and any phase is still `Awaiting sign-off`, go to Stop and resume › Batched sign-off — do not invent work. If only blocked work remains, name it and stop; do not resume it without an explicit request.
 
-When starting an allowed phase, first inspect every phase currently `Awaiting sign-off`. In each such phase's **Close-out**, append the starting dispatch unit's phase id(s) to `Ran while awaiting`, comma-separated and without duplicates; if an older plan lacks that line, add it. This plan-body record is required even when the new unit is independent and even when Linear write-back is unavailable. Then set the selected unit to `Started`.
+When starting an allowed phase, first inspect every phase currently `Awaiting sign-off`. In each such phase's **Close-out**, append the starting dispatch unit's phase id(s) to `Ran while awaiting`, comma-separated and without duplicates; if an older plan lacks that line, add it. This plan-body record is required even when the new unit is independent and even when Linear write-back is unavailable. Then set the selected unit to `Started` on the status home (gate `phase_status` when Phases exist; else plan overview — R6 (status gate only)).
 
 Before writing code, tell the user the phase, its tier, the reason, its **Close**, and the exact verify / Done-when command(s) that will run, so they can switch model or effort, see whether a person must continue, and see what will execute before it runs. A combinable group uses the highest tier among its members. Its **Close** is `human` if any member is `human`; otherwise `automated`. A sub-task uses its phase's tier and **Close**. When the lean packet applies (or historical `Depth: lite` with Present? absent) and the phase has no explicit tier reason that raises it, prefer **Low**.
 
-Read **Close** from the progress overview. It must match the phase line. If **Close** is missing, or the two disagree, stop and ask. Do not treat a missing **Close** as `automated`.
+Read **Close** from the gate Phases table when present; else the progress overview. It must match the phase packet line. If **Close** is missing, or the two disagree, stop and ask. Do not treat a missing **Close** as `automated`.
 
 Match the session to the tier:
 
@@ -36,7 +38,7 @@ Match the session to the tier:
 
 Match the session to **Close**. Run the **Gates** rows owned `automated` or `agent`. Leave rows owned `human` unchecked. Do not treat a human check as passed because the review subagent was satisfied. For each `agent` row: observe in-session, record Close-out evidence (short note plus path or artifact ref), then mark passed. If required observation tools are unavailable, MUST NOT pass the row — stop and ask, or retag it `human` and record that under Close-out.
 
-If the rating turns out wrong, update the label in the progress overview and the phase block, and record the change under **Close-out** deviations. If the work needs a person and **Close** says `automated`, set **Close** to `human` in the overview and on the phase, and record it under **Close-out**. Do not change `human` to `automated` unless the user asks.
+If the rating turns out wrong, update the label on the gate Phases row (when present) and the phase block, and record the change under **Close-out** deviations. If the work needs a person and **Close** says `automated`, set **Close** to `human` on the gate Phases row (or historical overview) and on the phase, and record it under **Close-out**. Do not change `human` to `automated` unless the user asks.
 
 ## Serial SDD
 
@@ -86,7 +88,7 @@ When the user opted into a cloud agent for the unit, or the run already is a Cur
 | Verify runnable (yes / no + notes) | yes |
 | Secret names (never values) | yes (may be "none") |
 | Repo hooks only (cloud cannot assume `~/.cursor`) | yes |
-| Status write-back (worker edits the plan on its checkout) | yes |
+| Status write-back (worker patches gate `phase_status` when Phases exist; else plan overview on its checkout) | yes |
 | Stop after this unit | yes |
 | Integrate before next | yes |
 
@@ -120,7 +122,7 @@ Do not auto-assign Cursor.
 - **Verify failure budget.** On a failing verify command, fix and re-run up to 2 more times (3 attempts total) in the same session. If it still fails, stop work on that unit: set status `Blocked`, and fill the Close-out **Blocked** line with the reason, the date, and the last failing command, plus a short output summary (the error, not the full log) and which files were touched so far. Record that result as pass or fail plus a redacted excerpt. The parent returns to Phase selection so an independent ready unit may run; if none is ready, stop and name the parked unit. Do not mark `Reviewing` over a failing required command, and do not leave `Started` with no record of the failure.
 - **No secret values.** Close-out records path-first evidence (or pass/fail plus a redacted excerpt when required above). Never paste tokens, passwords, keys, or secret-file contents.
 - An out-of-scope finding goes under **Follow-ups** (added, phase, task, destination). Do not fix it in this phase.
-- After verify, the worker MUST update the plan on its checkout: Done-when checkboxes, **Close-out**, and status to `Reviewing`. The worker MUST NOT mark `Done`. Report-only to the parent (no plan edit) does not count as finished (R6 (worker writeback), D9 (done timing)).
+- After verify, the worker MUST update Done-when checkboxes and **Close-out** on the plan packet, and set status to `Reviewing` on the status home only: gate frontmatter `phase_status` when `## Phases` exists; else the plan overview Status cell (historical dual-read). MUST NOT mirror phase status onto the plan as a second source of truth when the gate owns it (`see` R6 (status gate only)). The worker MUST NOT mark `Done`. Report-only to the parent (no status/Close-out writeback) does not count as finished (R6 (worker writeback), D9 (done timing)).
 - **Regression Close-out (bugfix).** When the phase has a scenario marked **Regression: yes** (typical for `Kind: bugfix`), Reviewing / Done **Close-out** MUST record red-before-green for that scenario: the check failed without the fix and passed with it (command, manual repro, or equivalent). Green-only evidence for that scenario is a defect — do not mark `Reviewing` until it is recorded. This applies to the regression scenario only; it does not force TDD for every phase.
 - Tell the user how to verify, and name any **Gates** row still owned `human`. When the phase also has evidenced `agent` rows and **Close** is `human`, say those agent evidence refs will appear in the batched sign-off set.
 
@@ -128,7 +130,9 @@ If implementation shows `<slug>.spec.md` scope, non-goals, or glossary are wrong
 
 ## Phase status
 
-Use these values in the progress overview (and on sub-tasks if present):
+**Write home:** Patch gate frontmatter `phase_status` only when body `## Phases` exists (`see` R6 (status gate only), D2 (status gate only), D10 (frontmatter write home)). Do **not** mirror Status onto the plan overview for new work. Historical folders without gate Phases dual-read and update the plan progress overview Status column until touched (`see` R8 (dual-read history)). Sub-task Status cells (when present) stay on the plan packet.
+
+Use these values:
 
 | Status | When |
 | ------ | ---- |
@@ -150,13 +154,13 @@ Ask before: a new dependency, a fork that changes the approach, a security or da
 
 ### Tracker Phase status mirror
 
-When a phase (or combinable unit) status changes in the plan, run [linear-sync/status.md](linear-sync/status.md) › Phase status → Tracker Phase when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)).
+When a phase (or combinable unit) status changes on the status home (gate `phase_status` or historical plan overview), run [linear-sync/status.md](linear-sync/status.md) › Phase status → Tracker Phase when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)).
 
-- Update **only** that unit’s Tracker Phase by its stored id. Combined phases that share one id → one update, using the least-advanced member rule in [linear-sync/status.md](linear-sync/status.md) › Phase status → Tracker Phase.
+- Update **only** that unit’s Tracker Phase by its stored id (gate Phases **Tracker phase** column when present; else packet `Tracker phase:` line). Combined phases that share one id → one update, using the least-advanced member rule in [linear-sync/status.md](linear-sync/status.md) › Phase status → Tracker Phase.
 - On a real status delta, append a Tracker Spec progress-log comment; no-op → none (R13 (progress log)).
 - MUST NOT prompt to confirm Linear on every phase Done. MUST NOT run full `/spec linear sync` for a routine status change.
-- `Tracker phase: n/a` or frontmatter `work_item: n/a` (or missing) → skip that write (R22 (reference gate)). MCP / map missing → warn once; skip; continue implement (R1 (conventions gate), R21 (mcp session)).
-- Linear MUST NOT drive plan status or Progress (G7 (repo canonical)).
+- Tracker phase `n/a` or frontmatter `work_item: n/a` (or missing) → skip that write (R22 (reference gate)). MCP / map missing → warn once; skip; continue implement (R1 (conventions gate), R21 (mcp session)).
+- Linear MUST NOT drive phase status or Progress (G7 (repo canonical)).
 
 ## Review gate
 
