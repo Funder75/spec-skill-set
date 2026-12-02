@@ -4,8 +4,9 @@ Ideas for before moving into specs.
 
 Once promoted to a spec - we should remove it entirely from here.
 
-## Small to-do's (or features that needs elaboation)
+## Small to-do's (or features that needs elaboration)
 
+- Create update specs skill sub command: Add a skill version to specs gate, if lower than used, go through it and update to adhere to updated skill requirements. We may need a file that holds info on migration details (like renamed stuff etc)
 - "Kind" should be part of the meta data of the markdown
 - Better collaboration tools
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
