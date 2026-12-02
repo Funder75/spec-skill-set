@@ -4,7 +4,7 @@ epic: n/a
 depends_on: "—"
 work_item: n/a
 tracker_spec_url: n/a
-progress: implementing
+progress: archived
 phase_status:
   "1": Done
   "2": Done
@@ -24,8 +24,8 @@ Stakeholder glance of folder progress. Checkmarks mirror Progress; Progress stay
 - [x] **Design** — Scope accepted; Design stays the human baseline.
 - [x] **Tech** — Technical docs and Present? settled.
 - [x] **Plan** — Implementation plan written.
-- [ ] **Implementing** — Phases in progress _(current)_.
-- [ ] **Archive** — Folder moved when work is finished.
+- [x] **Implementing** — Phases in progress.
+- [x] **Archive** — Folder moved when work is finished.
 
 ## Present?
 
