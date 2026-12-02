@@ -4,24 +4,27 @@ epic: n/a
 depends_on: "—"
 work_item: n/a
 tracker_spec_url: n/a
-progress: design
+progress: plan
+phase_status:
+  "1": Not started
+  "2": Not started
 ---
 
 # Design proposal lead — gate
 
 ## Source
 
-> Cursor plan `spec_template_reorder` (Lead with Proposal remainder after gate-control-plane). Settled in chat: `## Proposal` with folded What/Why/includes/excludes intro; gate `## Code scope`; no Design Work split; no Design Meta. Converted from that plan into this folder.
+> Originated from chat planning for the stakeholder Design template reorder, then revised after `/spec audit` to fold in Out of scope placement, opened-modules cleanup, designer experience blocks, child-spec gate alignment, and forward-only stage rules (deferring old-folder migration to a future `/spec update` command).
 
 ## Flow
 
 Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stays canonical. See this tree’s `README.md` for the lifecycle sequence diagram.
 
-- [x] **Design** — Scope accepted; Design stays the human baseline _(current)_.
+- [x] **Design** — Scope accepted; Design stays the human baseline.
 ⬇︎ _human gate_
-- [ ] **Tech docs** — Technical docs and Present? settled.
+- [x] **Tech docs** — Technical docs and Present? settled.
 ⬇︎ _human gate_
-- [ ] **Plan** — Implementation plan written.
+- [ ] **Plan** — Implementation plan written _(current)_.
 ⬇︎ _ai or human gate_
 - [ ] **Implementing** — Phases in progress.
 ⬇︎ _human gate_
@@ -31,6 +34,14 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 
 | Doc | Present? | Reason |
 | --- | -------- | ------ |
-| logic | pending | dual-read and emit rules may fold or emit |
-| contracts | pending | Abstract / Code scope contracts may fold |
-| ui | not needed | no user-facing product UI |
+| logic | yes | Four emit rules across create, tech, plan, implement, audit, and Linear Abstract ([design-proposal-lead.logic.md](./design-proposal-lead.logic.md)) |
+| contracts | not needed | No new types, APIs, or storage beyond markdown templates |
+| ui | not needed | No user-facing product UI |
+| plan | yes | Two-phase implementation packets ([design-proposal-lead.plan.md](./design-proposal-lead.plan.md)) |
+
+## Phases
+
+| Phase | Name | Tier | Close | Depends on | Combinable with | Tracker phase |
+| ----- | ---- | ---- | ----- | ---------- | --------------- | ------------- |
+| **1** | Proposal-led Design emit | Medium | automated | — | — | n/a |
+| **2** | Gate Code scope and stages | High | automated | 1 | — | n/a |
