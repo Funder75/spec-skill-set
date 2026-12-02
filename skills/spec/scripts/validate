@@ -227,6 +227,28 @@ frontmatter_epic() {
   ' "$1"
 }
 
+# depends_on from the first frontmatter block only. Empty when the key is absent.
+frontmatter_depends_on() {
+  awk '
+    BEGIN { state = 0 }
+    state == 0 && /^---[[:space:]]*$/ { state = 1; next }
+    state == 1 && /^---[[:space:]]*$/ { exit }
+    state == 1 && /^depends_on:/ {
+      val = $0
+      sub(/^depends_on:[[:space:]]*/, "", val)
+      sub(/\r$/, "", val)
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+      # Strip optional surrounding quotes
+      if (val ~ /^".*"$/) {
+        sub(/^"/, "", val)
+        sub(/"$/, "", val)
+      }
+      print val
+      exit
+    }
+  ' "$1"
+}
+
 # Body value of the first Depends on line. Empty when the line is absent.
 body_depends_on() {
   awk '
@@ -239,6 +261,30 @@ body_depends_on() {
       exit
     }
   ' "$1"
+}
+
+# Prefer gate epic / depends_on; fall back to Design frontmatter epic + body Depends on
+# when no gate exists (older folders). $1 = design overview path.
+child_epic_ref() {
+  child_dir=$(dirname "$1")
+  child_slug=$(basename "$1" .spec.md)
+  child_gate="${child_dir}/${child_slug}.gate.md"
+  if [ -f "$child_gate" ]; then
+    frontmatter_epic "$child_gate"
+  else
+    frontmatter_epic "$1"
+  fi
+}
+
+child_depends_raw() {
+  child_dir=$(dirname "$1")
+  child_slug=$(basename "$1" .spec.md)
+  child_gate="${child_dir}/${child_slug}.gate.md"
+  if [ -f "$child_gate" ]; then
+    frontmatter_depends_on "$child_gate"
+  else
+    body_depends_on "$1"
+  fi
 }
 
 # 0 when a comma-separated Depends on value has an empty name.
@@ -594,15 +640,16 @@ check_listed_child() {
     emit "${child_spec}: frontmatter epic must be ${child_slug}"
     return
   fi
-  child_got=$(frontmatter_epic "$child_spec")
+  child_got=$(child_epic_ref "$child_spec")
   if [ "$child_got" != "$child_slug" ]; then
     emit "${child_spec}: frontmatter epic must be ${child_slug}"
   fi
-  child_have=$(canon_depends "$(body_depends_on "$child_spec")")
+  child_dep_raw=$(child_depends_raw "$child_spec")
+  child_have=$(canon_depends "$child_dep_raw")
   if [ "$child_have" != "$child_want" ]; then
     emit "${child_spec}: Depends on disagrees with the suggested spec"
   fi
-  if depends_has_empty_name "$(body_depends_on "$child_spec")"; then
+  if depends_has_empty_name "$child_dep_raw"; then
     emit "${child_spec}: Depends on has an empty name"
   fi
 }
@@ -758,12 +805,12 @@ check_epic_folder() {
 # Child folder whose frontmatter epic is set. Today's spec checks still apply.
 check_child_folder_links() {
   [ -f "$SPEC" ] || return 0
-  epic_ref=$(frontmatter_epic "$SPEC")
+  epic_ref=$(child_epic_ref "$SPEC")
   [ -n "$epic_ref" ] || return 0
   if [ "$epic_ref" = "n/a" ]; then
     return 0
   fi
-  child_raw=$(body_depends_on "$SPEC")
+  child_raw=$(child_depends_raw "$SPEC")
   child_have=$(canon_depends "$child_raw")
   case "$epic_ref" in
     */*|..|.*)
@@ -789,6 +836,40 @@ check_child_folder_links() {
   esac
   if depends_has_empty_name "$child_raw"; then
     emit "${SPEC}: Depends on has an empty name"
+  fi
+}
+
+# Proposal-led / Code-scope shape (D6): enforce new Design bans only when
+# Design has ## Proposal or the gate has ## Code scope, so older folders stay green.
+design_has_proposal() {
+  grep -qE '^## Proposal[[:space:]]*$' "$1" 2>/dev/null
+}
+
+gate_has_code_scope() {
+  [ -f "$1" ] && grep -qE '^## Code scope[[:space:]]*$' "$1" 2>/dev/null
+}
+
+check_proposal_led_design() {
+  # $1 = design overview, $2 = gate path (may be missing)
+  spec_file=$1
+  gate_file=$2
+  if ! design_has_proposal "$spec_file" && ! gate_has_code_scope "$gate_file"; then
+    return 0
+  fi
+  if grep -qE '^## TL;DR[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## TL;DR"
+  fi
+  if grep -qE '^## Proposed solution[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## Proposed solution"
+  fi
+  if grep -qE '^## Non-goals[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## Non-goals"
+  fi
+  if grep -qE '^## Touched paths[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## Touched paths"
+  fi
+  if grep -qE '^## Work split[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## Work split"
   fi
 }
 
@@ -1221,15 +1302,19 @@ else
       if gate_has_frontmatter_progress "$GATE"; then
         check_quiet_design "$SPEC"
       fi
+      # Proposal-led bans only when Proposal or gate Code scope is present (D6).
+      check_proposal_led_design "$SPEC" "$GATE"
       # Progressive Phases (R5 / G6 / R8): see check_gate_phases below.
       check_gate_phases "$GATE"
     else
-      # No gate: lean / quiet Design (no Progress) OK (create-spec-for delay),
+      # No gate: lean / quiet Design (no Progress) OK on older folders,
       # or historical Progress-on-Design.
       if [ "$spec_progress_count" -gt 1 ]; then
         emit "${SPEC}: duplicated Progress line (${spec_progress_count} times)"
       fi
-      # spec_progress_count 0 → lean Design, inferred design (R2 / R4 / R10).
+      # Proposal-led bans when Design already has ## Proposal (no gate yet).
+      check_proposal_led_design "$SPEC" ""
+      # spec_progress_count 0 → lean Design, inferred design (older / interrupted).
       # spec_progress_count 1 → historical Progress-on-Design compatibility.
       # Depth on Design without a gate is allowed for historical folders only;
       # lean new emits omit Depth (not rejected here without a gate).

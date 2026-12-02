@@ -8,7 +8,7 @@ Shared interview, called two ways: by Bootstrap on opt-in after the README copy,
 
 Write only **Project conventions** in that tree’s `README.md` (the README under interview). Strip HTML author comments as the template intends. Do not edit other README sections or the template on disk. MUST NOT rewrite another tree’s conventions as a side effect (R5 (conventions by touch)).
 
-**Multi-tree lookup (for other stages).** Create, plan, implement, and tech-specs resolve Project conventions by Convention lookup ([create-spec.md](create-spec.md) › Convention lookup, R5 (conventions by touch)): home → each covering package-tree README for Touched paths → root for empty placeholders. This stage only fills one tree; it does not perform that cross-tree read/write.
+**Multi-tree lookup (for other stages).** Create, plan, implement, and tech-specs resolve Project conventions by Convention lookup ([create-spec.md](create-spec.md) › Convention lookup, R5 (conventions by touch)): home → each covering package-tree README for gate `## Code scope` paths → root for empty placeholders. This stage only fills one tree; it does not perform that cross-tree read/write.
 
 ## Rules
 

@@ -18,7 +18,8 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Business rules home** | Multi-step rules are scattered, and `<slug>.logic.md` is missing with no `folded →` line pointing at **Technical notes › Rules** |
 | **Optional doc gap** | `<slug>.contracts.md` (or legacy `<slug>.data.md`, per [SKILL.md](SKILL.md) › Spec docs) or `<slug>.ui.md` is omitted, the doc index does not say `folded` or `not needed`, and the only detail is a plan snippet. Do **not** flag when Depth is `lite` or `standard` and the index already says `folded` or `not needed` |
 | **Failure modes** | User-facing flows lack empty, error, or permission handling, and there is no explicit n/a |
-| **Journeys** | **Feature / missing Kind:** `<slug>.spec.md` has no **User journeys** section and no n/a line, or a user-facing goal appears in no journey. **Kind: bugfix (explicit):** do not flag missing journeys or Work split; instead flag when any of Current / Expected / Unchanged behaviour is missing or empty |
+| **Journeys** | **Feature / missing Kind:** `<slug>.spec.md` has no **User journeys** section and no n/a line, or a user-facing goal appears in no journey. UI-primary features: flag when **Experience and states** is missing before numbered journey steps. **Kind: bugfix (explicit):** do not flag missing journeys or Work split; instead flag when any of Current / Expected / Unchanged behaviour is missing or empty |
+| **Proposal lead** | New Design missing `## Proposal` or `## Out of scope`, or still carrying `## TL;DR`, `## Proposed solution`, `## Non-goals`, or default Capabilities |
 | **Thin spec** | `<slug>.spec.md` leaves behaviour to be discovered at promote: missing edge cases, journeys (feature / missing Kind) or behaviour lists (bugfix), or decisions a reviewer must accept |
 | **Landing sites** | A tech-doc rule, type, or screen state names no file it is expected to change |
 | **Journey trace** | **Feature / missing Kind:** an acceptance scenario names no journey step and no `Journey: —`, or `<slug>.ui.md` skips a screen-touching journey step. **Kind: bugfix:** an acceptance scenario has no 1:1 Trace to a behaviour-list item, or the plan has no scenario marked Regression |
@@ -47,14 +48,14 @@ Do not copy this file into `spec_docs/<slug>/`.
 
 | Check | Flag when |
 | ----- | --------- |
-| **Scope** | Goals contradict non-goals, or a phase delivers a non-goal |
+| **Scope** | Goals contradict Out of scope, or a phase delivers an out-of-scope item |
 | **Rules** | `<slug>.logic.md` disagrees with `<slug>.contracts.md` |
 | **Persistence** | Schema in `<slug>.contracts.md` disagrees with the types in the same file |
 | **Tech doc decides** | A tech doc settles a behaviour `<slug>.spec.md` does not decide, instead of pointing at a **Q** item |
 | **UI vs rules** | `<slug>.ui.md` shows a flow the rules forbid |
 | **Plan vs siblings** | Deliverables contradict `<slug>.spec.md` or a resolved decision |
-| **Spec drift** | `<slug>.spec.md` scope, non-goals, or glossary no longer match a sibling |
-| **Work split vs phases** | **Feature / missing Kind:** the plan restates the work-split rationale instead of pointing at it by goal ID, or a phase **Covers** a goal the spec does not list and does not say why. **Kind: bugfix:** do not flag missing Work split; still flag a phase that **Covers** a goal the spec does not list without saying why |
+| **Spec drift** | `<slug>.spec.md` scope, Out of scope, or glossary no longer match a sibling |
+| **Covers vs goals** | A phase **Covers** a goal the spec does not list and does not say why. Keep goal-ID **Covers** traceability; do not expect a Design **Work split** |
 | **Glossary** | The same term means different things across files |
 | **Resolved vs Open** | A **D** item and a **Q** item contradict, or two **D** items contradict |
 | **Phase order** | A later phase assumes something an earlier phase deferred, and **Depends on** does not say so |
@@ -66,10 +67,10 @@ Do not copy this file into `spec_docs/<slug>/`.
 | Check | Flag when |
 | ----- | --------- |
 | **Sibling spec** | Two active specs claim the same v1 surface |
-| **Depends-on** | This spec assumes an outcome the other spec's non-goals exclude |
+| **Depends-on** | This spec assumes an outcome the other spec's Out of scope excludes |
 | **Project conventions** | The plan's verify steps contradict **Project conventions** in `spec_docs/README.md` |
 | **Archive** | An active folder repeats an archived spec and does not say it replaces it |
-| **Touched paths** | The spec changes a service or package that **Touched paths** does not list |
+| **Code scope** | The spec changes a service or package that gate `## Code scope` does not list |
 
 ---
 
@@ -109,7 +110,8 @@ Follow [writing-style.md](writing-style.md). Length alone is not a finding.
 | ----- | --------- |
 | **Long table cell** | A table cell holds more than one sentence |
 | **Bare ID** | A goal, rule, decision, or question is cited without its short name, for example `G3` instead of `G3 (room order)` |
-| **Hard to skim** | A TL;DR is not the required bullets or holds code names; a section over ~15 lines has no **In short:** line |
+| **Hard to skim** | Proposal **What** / **Why** are missing, hold code names, or are not plain-language one-liners; Design does not open on title and Proposal; a section over ~15 lines has no **In short:** line |
+| **Empty constraints** | **Constraints** pads with `n/a` rows, or the section is kept when no constraint applies |
 | **Shorthand** | An abbreviation is never spelled out, or the text uses invented shorthand or arrow chains |
 | **Notes vs concerns** | A note needs action, or a concern does not say what goes wrong if left |
 
@@ -124,7 +126,7 @@ Follow [writing-style.md](writing-style.md). Length alone is not a finding.
 | **Phase close** | **Close** `human` with no person check named, or **Close** `automated` on work the tier reason says only a person can verify. See [Phase close](design-quality.md#phase-close) |
 | **Phase merge** | Adjacent phases that always ship together and have no separate verify |
 | **Duplication** | The same deliverable in more than one phase or doc |
-| **Scope creep** | A phase builds something the non-goals exclude |
+| **Scope creep** | A phase builds something **Out of scope** excludes |
 | **Vague deliverables** | "Add a service" with no path |
 | **Stale risk** | A risk already handled by an earlier phase |
 | **Deferred work** | A `Deferred` phase with no note of what was dropped |
@@ -145,7 +147,7 @@ Optimizations are not blockers unless they hide a Critical or Warning issue.
 
 ## Reviewer habits
 
-1. Read `Progress`, `Depth`, and `Kind` first (missing Depth → `full`; missing Kind → `feature`). That decides how deep to go, which skipped-gate rules apply, and whether Journeys / Journey trace / Work split use the feature or bugfix branch. Do not open `spec_docs/archive/` unless asked.
+1. Read `Progress`, `Depth`, and `Kind` first (missing Depth → `full`; missing Kind → `feature`). That decides how deep to go, which skipped-gate rules apply, and whether Journeys / Journey trace use the feature or bugfix branch. Confirm Design opens on Proposal and Out of scope. Do not open `spec_docs/archive/` unless asked.
 2. Write the report in chat. Do not create a canvas or a report file.
 3. Build a traceability table when a plan exists.
 4. Cite a file and a section. Distinguish draft (`[SUGGESTION: …]`), decided (a **D** item), and blocked (a **Q** item, or `> **Open:** Q1 (short name)` pointing at one).

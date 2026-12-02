@@ -11,7 +11,13 @@ progress: design
 
 ## Source
 
-> Fixture seed for design-stage gate validation (Phase 1).
+> Fixture seed for design-stage gate validation with Code scope.
+
+## Code scope
+
+| Path | Area | Today | Change |
+| ---- | ---- | ----- | ------ |
+| this repo only | fixtures | design-gate-ok validate fixture | keep gate-at-design green |
 
 ## Flow
 

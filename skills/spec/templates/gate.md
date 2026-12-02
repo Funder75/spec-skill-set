@@ -33,6 +33,16 @@ progress: design
 
 > {{…}}
 
+## Code scope
+
+<!-- required on every feature/bugfix gate (design-stage seed onward). Repo-relative paths the agent may read and change.
+     Path / Area / Today / Change — or one row "this repo only." Code scope MUST NOT relocate author-chosen home tree.
+     Older untouched folders may omit this section until a future `/spec update` migration. -->
+
+| Path | Area | Today | Change |
+| ---- | ---- | ----- | ------ |
+| {{path, or "this repo only."}} | {{area}} | {{what it does today}} | {{what this work changes}} |
+
 ## Flow
 
 <!-- required. Stakeholder glance; checkboxes mirror frontmatter progress. Do not read Flow to choose the next offer.

@@ -13,7 +13,13 @@ phase_status:
 
 ## Source
 
-> Fixture seed for plan-stage gate Phases validation (Phase 2).
+> Fixture seed for plan-stage gate Phases validation with Code scope.
+
+## Code scope
+
+| Path | Area | Today | Change |
+| ---- | ---- | ----- | ------ |
+| this repo only | fixtures | plan-gate-ok validate fixture | keep Phases + phase_status green |
 
 ## Flow
 

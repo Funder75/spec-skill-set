@@ -56,42 +56,42 @@ Structural packet index only (matches Design Work split). Status is gate `phase_
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Stakeholder opens on Proposal**
+- [x] **A1.1 — Stakeholder opens on Proposal**
   - Journey: Stakeholder or designer reviews Design, step 1
   - Check: agent
   - Given the Design template after this phase
   - When a reviewer opens a new Design seed
   - Then title and `## Proposal` (What, Why, short prose) lead, with no TL;DR or Proposed solution heading
 
-- [ ] **A1.2 — Out of scope replaces Non-goals and exclusion bullets**
+- [x] **A1.2 — Out of scope replaces Non-goals and exclusion bullets**
   - Journey: Stakeholder or designer reviews Design, step 2
   - Check: agent
   - Given the Design template and create emit rules
   - When a new feature or bugfix Design is written
   - Then `## Out of scope` sits immediately under Proposal and `## Non-goals` is absent
 
-- [ ] **A1.3 — Designer sees Experience and states before journeys**
+- [x] **A1.3 — Designer sees Experience and states before journeys**
   - Journey: Stakeholder or designer reviews Design, step 3
   - Check: agent
   - Given a UI-primary feature Design
   - When User journeys opens
   - Then an Experience and states block is required before numbered journey steps
 
-- [ ] **A1.4 — Design has no Work split or code-path tables**
+- [x] **A1.4 — Design has no Work split or code-path tables**
   - Journey: Stakeholder or designer reviews Design, step 4
   - Check: agent
   - Given the Design template after this phase
   - When the seed is scanned for planning or code tables
   - Then Work split, Touched paths, and Path / What it does today are absent
 
-- [ ] **A1.5 — Epic child seeds Proposal from epic What and Why**
+- [x] **A1.5 — Epic child seeds Proposal from epic What and Why**
   - Journey: Author creates a standalone or epic-child spec, step 2
   - Check: agent
   - Given create-spec-for guidance after this phase
   - When a child Design is written from an epic suggested spec
   - Then epic What / Why land in child Proposal, excludes in Out of scope, and includes plus Outcomes in Goals
 
-- [ ] **A1.6 — Linear Abstract reads Proposal on specs**
+- [x] **A1.6 — Linear Abstract reads Proposal on specs**
   - Journey: Promoting, planning, and syncing Linear, step 3
   - Check: agent
   - Given linear-sync Abstract rules after this phase
@@ -100,9 +100,9 @@ Structural packet index only (matches Design Work split). Status is gate `phase_
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/design-proposal-lead/` from repo root)
-- [ ] Design template seed has no TL;DR, Proposed solution, Non-goals, Work split, or code-path tables
-- [ ] Project docs mention Proposal lead per Documenting changes (`README.md`)
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/design-proposal-lead/` from repo root)
+- [x] Design template seed has no TL;DR, Proposed solution, Non-goals, Work split, or code-path tables
+- [x] Project docs mention Proposal lead per Documenting changes (`README.md`)
 
 ### Gates
 
@@ -115,10 +115,10 @@ Structural packet index only (matches Design Work split). Status is gate `phase_
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/design-proposal-lead/` → pass (exit 0). Template bans: `skills/spec/templates/spec.md` opens `#` → `## Proposal` → `## Out of scope` with no `## TL;DR` / `## Proposed solution` / `## Non-goals` / `## Work split` / Touched paths headings. README Proposal lead: `README.md` › What `spec_docs/` is for. **A1.1** `skills/spec/templates/spec.md` — `# {{Feature title}}` / `## Proposal` / What+Why+prose; no TL;DR or Proposed solution heading. **A1.2** same file — `## Out of scope` immediately under Proposal; create omit list bans `## Non-goals` (`skills/spec/stages/create-spec.md` › Write). **A1.3** template `### Experience and states` before journey title; create `MUST open User journeys with … Experience and states … before numbered journey steps`. **A1.4** section map drops Work split, Touched paths, Path / What it does today; create MUST NOT emit those. **A1.5** create-spec-for Seed: What/Why → child Proposal; v1 excludes → Out of scope; v1 includes + Outcomes → Goals. **A1.6** `skills/spec/stages/linear-sync.md` + `link-document.md` Abstract: `.spec.md` → title+Proposal; `.epic.md` → title+TL;DR.
+- Deviations: — (Approach followed; Investigate still names “Touched paths” only as code-scope language pending Phase 2 gate Code scope rewire.)
+- Follow-ups: Phase 2 — gate Code scope, child-gate-at-create, plan invent-phases, validate/fixtures, downstream Touched-paths rewires, README Kind/Work-split overview lines.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Gate Code scope and stages
@@ -174,35 +174,35 @@ Structural packet index only (matches Design Work split). Status is gate `phase_
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Gate seed includes Code scope**
+- [x] **A2.1 — Gate seed includes Code scope**
   - Journey: Author creates a standalone or epic-child spec, step 3
   - Check: agent
   - Given the gate template after this phase
   - When a design-stage gate is written
   - Then `## Code scope` with Path, Area, Today, and Change is present
 
-- [ ] **A2.2 — Epic child gets a design-stage gate**
+- [x] **A2.2 — Epic child gets a design-stage gate**
   - Journey: Author creates a standalone or epic-child spec, steps 3–4
   - Check: agent
   - Given create-spec-for after this phase
   - When a child folder is created
   - Then the child has quiet Design plus a gate with Code scope and epic frontmatter, and no plan or tech siblings
 
-- [ ] **A2.3 — Downstream stages read gate Code scope**
+- [x] **A2.3 — Downstream stages read gate Code scope**
   - Journey: Promoting, planning, and syncing Linear, step 1
   - Check: agent
   - Given tech-specs, plan, implement, fill-conventions, and tech templates after this phase
   - When those stages resolve code paths
   - Then they cite gate `## Code scope`, not Design Touched paths
 
-- [ ] **A2.4 — Plan invents phases without Design Work split**
+- [x] **A2.4 — Plan invents phases without Design Work split**
   - Journey: Promoting, planning, and syncing Linear, step 2
   - Check: agent
   - Given plan stage and analysis-checklist after this phase
   - When a plan is written for a feature
   - Then phases come from Goals, journeys or behaviour lists, and Decisions, with no Work-split requirement
 
-- [ ] **A2.5 — Validate keeps older folders green**
+- [x] **A2.5 — Validate keeps older folders green**
   - Journey: — (D6 (defer migration))
   - Check: automated
   - Given validate after this phase and existing fixtures / archive-shaped folders
@@ -211,10 +211,10 @@ Structural packet index only (matches Design Work split). Status is gate `phase_
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/design-proposal-lead/` from repo root)
-- [ ] Active fixtures under `skills/spec/scripts/fixtures/` cover Proposal plus gate Code scope
-- [ ] Historical / archive-shaped fixtures still pass validate
-- [ ] Project docs updated per Documenting changes (`README.md`, `spec_docs/README.md`, `skills/spec/templates/spec-docs-readme.md`)
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/design-proposal-lead/` from repo root)
+- [x] Active fixtures under `skills/spec/scripts/fixtures/` cover Proposal plus gate Code scope
+- [x] Historical / archive-shaped fixtures still pass validate
+- [x] Project docs updated per Documenting changes (`README.md`, `spec_docs/README.md`, `skills/spec/templates/spec-docs-readme.md`)
 
 ### Gates
 
@@ -228,10 +228,10 @@ Structural packet index only (matches Design Work split). Status is gate `phase_
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/design-proposal-lead/` → pass (exit 0; re-ran after fixing the bare citation). Fixtures: `design-gate-ok`, `present-gate-ok`, `plan-gate-ok`, `historical-depth-ok` → all exit 0. **A2.1** `skills/spec/templates/gate.md` — `## Code scope` with Path/Area/Today/Change. **A2.2** `skills/spec/stages/create-spec.md` › Create spec for an epic — child Design + design-stage gate with epic/depends_on/Code scope; no plan/tech. **A2.3** tech-specs/plan/implement/fill-conventions + business-logic/contracts/ui templates cite gate `## Code scope`. **A2.4** `stages/plan.md` invents phases from Goals/journeys/Decisions; analysis-checklist **Covers vs goals** (no Work-split require). **A2.5** historical-depth-ok (no Proposal/Code scope) stays green; Proposal-led fixtures enforce bans. Failure modes checked: child epic from gate frontmatter; Design bans gated on Proposal or Code scope; no dual-read stage branches added (`see D6 (defer migration)`).
+- Deviations: —
+- Follow-ups: Future `/spec update` migration for older folders still on TL;DR / Touched paths (`see D6 (defer migration)`).
+- Blocked: —
 - Ran while awaiting: —
 
 ## Risks

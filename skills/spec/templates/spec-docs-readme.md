@@ -2,13 +2,13 @@
 
 Planning documents for this repo. One folder per feature spec. The spec workflow skill reads **Project conventions** below when it needs a project fact. It does not use the rest of this file as its process.
 
-A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create — not inferred from Touched paths. Folder identity is the full repo-relative path under that tree. Slug uniqueness is per tree (active + that tree’s `archive/`); the same slug in another tree is fine.
+A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create — not inferred from gate Code scope. Folder identity is the full repo-relative path under that tree. Slug uniqueness is per tree (active + that tree’s `archive/`); the same slug in another tree is fine.
 
 | Path | Role |
 | ---- | ---- |
 | `<slug>/` | Active spec or epic. Start at `<slug>.spec.md`, or at `<slug>.epic.md` for an epic |
-| `<slug>/<slug>.spec.md` | Quiet stakeholder Design (scope, journeys / behaviour lists). New emits open on title and TL;DR — no Kind / Epic / Depends / Source headers, no tracker FK YAML, and no Progress / Depth / Present? / Doc index |
-| `<slug>/<slug>.gate.md` | Folder control plane from `templates/gate.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` (canonical; drives `/spec next`) and `phase_status` once Phases exist. Body holds Source, `## Flow`, Present? (`yes` / `folded → …` / `not needed` / `pending`), and plan-or-later `## Phases` (no Status column). Ordinary create writes the gate with Design at `progress: design` (Info + Progress keys; no Phases yet). Tech refreshes Present? / Flow / Progress only. Plan first-writes Phases + `phase_status`. create-spec-for children still delay the gate. Epics stay gateless. Older gates may still use body Progress / Depth; plan-overview-only folders dual-read until touched |
+| `<slug>/<slug>.spec.md` | Quiet stakeholder Design (Proposal / Out of scope / goals / journeys or behaviour). New emits open on title and Proposal — no Kind / Epic / Depends / Source headers, no tracker FK YAML, no Progress / Depth / Present? / Doc index, no Work split or code-path tables |
+| `<slug>/<slug>.gate.md` | Folder control plane from `templates/gate.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` (canonical; drives `/spec next`) and `phase_status` once Phases exist. Body holds Source, `## Code scope`, `## Flow`, Present? (`yes` / `folded → …` / `not needed` / `pending`), and plan-or-later `## Phases` (no Status column). Every feature/bugfix create (standalone or epic child) writes the gate with Design at `progress: design` (Info + Progress keys + Code scope; no Phases yet). Tech refreshes Present? / Flow / Progress only. Plan first-writes Phases + `phase_status`. Epics stay gateless. Older gates may still use body Progress / Depth and omit Code scope until `/spec update`; plan-overview-only folders dual-read until touched |
 
 | `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line, no Depth line, and no Present? table. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
 | `<slug>/<slug>.logic.md` | Rules, workflows, state transitions (when needed) |
@@ -45,7 +45,7 @@ Paths below are relative to **this** `spec_docs` tree. When only this tree exist
 
 For new work, sibling emit state is **Present?** on `<slug>.gate.md` (Progress is frontmatter): `yes`, `folded → …`, `not needed`, or `pending` for logic, contracts, and UI. Quiet Design omits routing chrome and Progress / Depth / Present? / Doc index. Promote records Present? after author approval; ordinary create may seed `pending`; a lean packet records folded / not needed when settling Present?. Do not pick lite / standard / full as the sibling contract for new folders. Older folders may still carry Depth; stages dual-read it when Present? is absent.
 
-`kind` on the gate is `feature` (default) or `bugfix`. Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split. Older folders may still carry Kind on Design (dual-read).
+`kind` on the gate is `feature` (default) or `bugfix`. Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and a plain-language Cause instead of User journeys. Feature and bugfix Design both omit Work split — plan invents phases. Older folders may still carry Kind on Design (dual-read).
 
 Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress.
 
@@ -66,9 +66,9 @@ IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule, 
 <!--
 The skill reads this section when it needs a project fact. If a subsection is still {{…}}, the skill asks.
 Convention lookup (multi-tree): home tree README first → each package-tree README that
-covers a Touched path (that package’s facts apply to that package’s paths; no global
-winner) → root README only to fill empty {{…}} placeholders. Fill-conventions writes
-only the README under interview; it does not rewrite another tree as a side effect.
+covers a gate Code scope path (that package’s facts apply to that package’s paths; no
+global winner) → root README only to fill empty {{…}} placeholders. Fill-conventions
+writes only the README under interview; it does not rewrite another tree as a side effect.
 -->
 
 ### Work items

@@ -44,7 +44,7 @@ Always start with the canon line `*Repo canonical. Do not edit binding content i
 | Choice | Body after the canon line |
 | ------ | ------------------------- |
 | **Full** | The overview file after its YAML frontmatter: `<slug>.spec.md`, or `<slug>.epic.md` when the folder is an epic. An epic file already carries its suggested specs and tasks. Not the tech siblings and not the plan. |
-| **Abstract** | The `#` title and the `## TL;DR` section (the four bullets) from that overview file. Not goals, suggested specs, tech siblings, or the plan. |
+| **Abstract** | For `<slug>.spec.md`: the `#` title and `## Proposal` (**What**, **Why**, and short prose). For `<slug>.epic.md`: the `#` title and `## TL;DR` (the four bullets) until a later epic redesign. Not goals, Out of scope, suggested specs, tech siblings, or the plan. |
 | **Custom** | Exactly the text the user gave this sync. Do not invent prose. |
 | **Skip** | No description write, and no link-back (R2 (no body rewrite)). |
 
@@ -59,7 +59,7 @@ When an explicit sync's Issue body answer was Full, Abstract, or Custom:
 
 ### Refresh
 
-When TL;DR or goals change on a linked folder (on an epic, when suggested specs or tasks change), a Full or Abstract Linear description is now stale. A Custom body may also be stale. A new branch name makes the source line stale too. Routine stages do not write it, because the Issue body answer is not stored. Tell the user to run `/spec linear sync` to refresh it; that sync asks Issue body again. Progress-only and phase-status-only ticks do not trigger this.
+When `## Proposal`, `## Out of scope`, or `## Goals and acceptance criteria` change on a linked `<slug>.spec.md` (on an epic, when TL;DR, goals, suggested specs, or tasks change), a Full or Abstract Linear description is now stale. A Custom body may also be stale. A new branch name makes the source line stale too. Routine stages do not write it, because the Issue body answer is not stored. Tell the user to run `/spec linear sync` to refresh it; that sync asks Issue body again. Progress-only and phase-status-only ticks do not trigger this.
 
 ### MUST NOT (Description)
 

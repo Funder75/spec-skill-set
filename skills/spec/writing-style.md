@@ -4,7 +4,7 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 
 ## Reader
 
-**Design (`<slug>.spec.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text. Quiet Design opens on title and TL;DR; routing chrome (Kind, Source, tracker ids) lives on the gate, so a stakeholder skim does not need the control plane.
+**Design (`<slug>.spec.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text. Quiet Design opens on title and `## Proposal` (plain-language **What** and **Why**, then short prose); routing chrome (Kind, Source, tracker ids) lives on the gate, so a stakeholder skim does not need the control plane.
 
 **Gate (`<slug>.gate.md`):** Control-plane glance for authors and agents — folder Progress, Flow, Present?, and (once a plan exists) body Phases plus frontmatter `phase_status`. Open the gate to answer “what is this folder and where are we?” without reading packets.
 
@@ -22,6 +22,7 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 
 ## Skimming
 
+- Design skim opens on the title and `## Proposal`, then `## Out of scope` and Goals. Proposal **What** and **Why** are one plain-language line each with no code identifiers.
 - A section over about 15 lines opens with an **In short:** line.
 - Bullets that carry a separate point start with a bold lead-in: `- **Lead-in.** Detail.`
 - Omit an empty section. Do not write "None".

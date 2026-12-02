@@ -15,6 +15,12 @@ phase_status:
 
 > Fixture seed for Present? tokens at plan Progress with progressive Phases.
 
+## Code scope
+
+| Path | Area | Today | Change |
+| ---- | ---- | ----- | ------ |
+| this repo only | fixtures | present-gate-ok validate fixture | keep Present? + Phases green |
+
 ## Flow
 
 Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stays canonical. See this tree’s `README.md` for the lifecycle sequence diagram.
