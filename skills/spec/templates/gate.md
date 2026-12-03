@@ -63,13 +63,22 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 
 ## Present?
 
-<!-- optional at Design create (pending rows OK). Settled at tech promote or lean packet first write. Tokens: yes | folded → … | not needed | pending. Do not invent ## Phases here. -->
+<!-- optional at Design create (pending rows OK). Settled at tech promote or lean packet first write. Tokens: yes | folded → … | not needed | pending. Do not invent ## Phases here.
+     New gates: Doc column values are tech and ui only (R2 (present settlement)). Folded tech points at Design Technical notes › Technical (or equal), not a Rules/Contracts split.
+     > **Agent — Preserve:** Gates that already list logic / contracts / ui MUST keep those Doc values. Do not rewrite historical Present? tables during unrelated edits (R13 (historical dual-read)). -->
 
 | Doc | Present? | Reason |
 | --- | -------- | ------ |
-| logic | pending | {{…}} |
-| contracts | pending | {{…}} |
+| tech | pending | {{…}} |
 | ui | pending | {{…}} |
+
+<!-- Historical three-row Present? (dual-read only — do not emit on new gates):
+| Doc | Present? | Reason |
+| --- | -------- | ------ |
+| logic | … | … |
+| contracts | … | … |
+| ui | … | … |
+-->
 
 <!-- Plan-or-later only (R5 / D8): after ## Present?, emit ## Phases with D6 columns except Status.
      Do not include a Status column — status lives in frontmatter phase_status only (R6 / D2 / D10).

@@ -1,0 +1,139 @@
+<!-- Author guidance is in HTML comments. Strip every HTML comment when writing the doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
+
+<!-- Section map (Tech): keep Design cite; adapt zones — System footprint when ≥2 boundaries change; Shared / Generalised only when ≥2 slices share an item; Vertical Slices (multi-concern) or flat body (single-concern); optional Cross-cutting boundaries and rollout. Per-slice / flat local subsections only when used: Rules, Shapes, Interfaces, State or storage, Flows or states, Errors. MUST NOT require top TL;DR or emitted Created-because (R12 (no tech chrome), D5 (drop tech chrome)). Skim: Shared then one owning slice. Role is the unified tech sibling — emit as {{feature-slug}}.tech.md from this seed only (R14 (retire horizontal seeds)). -->
+
+<!-- Seed basename tech.md stays on disk (R6 (template seeds stay)). Emitted filename is {{feature-slug}}.tech.md. Write after reading each module in {{feature-slug}}.gate.md ## Code scope. Binding: additive rules, field tables, interface payloads, state ownership, flows, errors. Paths and code sketches are advisory. MUST NOT restate Design goals, journeys, Out of scope, layout intent, or wires — cite Design (`see G1 (short name)`, journey title, or path). MUST NOT create a rule solely to reword a goal or attach file paths (R7 (additive rules only)); a refinement uses `see G<n> (short name)` and states only the technical delta. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. Do not absorb UI tech detail as a substitute for {{feature-slug}}.ui.md — cite the UI sibling when UI owns the detail. -->
+
+<!-- Slicing (R3 (four cohesion tests), R4 (shared promotion), R5 (slice antipatterns), R6 (bad slice smells)): when Present? tech is yes and the surface splits beyond one concern, pick slice boundaries that pass all four cohesion tests; promote to Shared only when a second slice depends; about two to six slices when split; check Bad slice smells before finish. Single-concern features collapse to one flat vertical body (no forced SL wrappers). Flat R<m> (short name) stays valid for collapsed tech; multi-slice uses SL<n> (short name) headings, SL<n>/R<m> (short name) local rules, Shared/R<m> (short name) shared rules (R8 (scoped rule ids)). Every citation uses the full form. -->
+
+<!-- Agent notes tier (writing-style.md › Agent notes): brief agent-only notes use > **Agent — …:** callouts (D2 (callout family)); nest tables or fences under ### Agent — {{topic}} instead (D1 (subsection label)); MUST NOT default to HTML/details; MUST NOT rename human-primary Rules / Shapes into Agent subsections (R4 (human sections)). -->
+
+# {{Feature title}} — technical
+
+Technical surface for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md) owns scope, non-goals, glossary, journeys, layout intent, wires, and decisions; cite them in full form (`see D3 (short name)`). Do not restate those Design-owned facts here.
+
+Read **Stack notes for spec docs** in `spec_docs/README.md` before filling shapes, interfaces, or persistence.
+
+<!-- Zones below adapt: omit System footprint / Shared / Cross-cutting when unused. Multi-concern → ## SL<n> (short name) sections. Single-concern → flat body (same local subsections, no SL wrappers). Heading levels: document title #; zone / slice headings ##; local subsection wrappers ###; individual rules ####. Inclusive Read first ranges start at a slice ## and end before the next ##. -->
+
+## System footprint
+
+<!-- include when: ≥2 external / persistence / security / packaging boundaries change. Compact list; each row points at the owning slice. -->
+
+| Boundary | Change | Owning slice |
+| -------- | ------ | ------------ |
+| {{…}} | {{about 10 words}} | {{SL<n> (short name), or Shared}} |
+
+## Shared / Generalised
+
+<!-- include when: any type, helper, state atom, storage key, or invariant is used by ≥2 slices. Omit when empty (R4 (shared promotion)). -->
+
+### Rules
+
+<!-- include when: shared additive invariants exist. Binding. Full form Shared/R<m> (short name). -->
+
+#### Shared/R1 ({{short name}})
+
+**Lands in:** `{{path}}` › `{{existing symbol, or "new"}}`
+
+- {{The system MUST …}}
+
+> **Agent — Preserve:** {{existing behaviour this rule must not break. Omit the callout when there is nothing to preserve.}}
+
+### Shapes
+
+<!-- include when: shared types change. Field tables are binding; sketches advisory. -->
+
+### `{{TypeName}}`
+
+**Lands in:** `{{path}}` — {{extend `ExistingSymbol` / new}}
+
+{{purpose}}
+
+| Field | Type | Required | Validation | Source |
+| ----- | ---- | -------- | ---------- | ------ |
+| {{…}} | {{…}} | {{yes / no}} | {{rule, or —}} | {{user / API / derived}} |
+
+### Interfaces
+
+<!-- include when: shared commands / APIs / messages. -->
+
+### State or storage
+
+<!-- include when: shared ownership, keys, or lifecycle. -->
+
+## SL1 ({{short name}})
+
+<!-- Multi-concern: one ## SL<n> (short name) per slice. Single-concern: drop SL wrappers and use the same ### subsections as a flat body. Include only used local subsections. -->
+
+### Rules
+
+<!-- include when: this slice has additive domain invariants. Omit entirely when none (R7 (additive rules only)). Flat body may use #### R1 (short name) instead of SL…/R…. -->
+
+#### SL1/R1 ({{short name}})
+
+**Lands in:** `{{path}}` › `{{existing symbol, or "new"}}`
+
+- {{The system MUST … — technical delta only; cite see G<n> (short name) when refining a goal}}
+
+> **Agent — Preserve:** {{existing behaviour this rule must not break. Omit when unused.}}
+
+### Shapes
+
+<!-- include when: types or fields change in this slice. -->
+
+### `{{TypeName}}`
+
+**Lands in:** `{{path}}` — {{extend / new}}
+
+| Field | Type | Required | Validation | Source |
+| ----- | ---- | -------- | ---------- | ------ |
+| {{…}} | {{…}} | {{yes / no}} | {{…}} | {{…}} |
+
+<!-- include when: the shape would otherwise be ambiguous. Advisory. -->
+
+```ts
+export interface {{TypeName}} {
+  // {{fields}}
+}
+```
+
+### Interfaces
+
+<!-- include when: a command, API, or message is added or changed. Kind-tagged; payloads binding. -->
+
+### `{{Name}}`
+
+- **Kind:** {{command / API / message}} · **Lands in:** `{{path}}` › `{{symbol}}`
+- **Payload:** {{binding fields or table}}
+- **Side effects:** {{…}}
+
+### State or storage
+
+<!-- include when: this slice owns state, keys, or lifecycle. -->
+
+| State | Owner | Load | Refresh | Invalidate | Persisted? |
+| ----- | ----- | ---- | ------- | ---------- | ---------- |
+| {{…}} | `{{path}}` › `{{owner}}` | {{when}} | {{when, or —}} | {{when, or —}} | {{yes / no}} |
+
+### Flows or states
+
+<!-- include when: transitions are non-obvious. -->
+
+| From | Event | Guard | To | Side effect |
+| ---- | ----- | ----- | -- | ----------- |
+| {{…}} | {{…}} | {{… or —}} | {{…}} | {{… or —}} |
+
+### Errors
+
+<!-- include when: validations or error cases. Binding. -->
+
+| Condition | Behaviour | Handled by |
+| --------- | --------- | ---------- |
+| {{…}} | {{reject / allow / degrade}} | `{{path}}` › `{{fn}}` |
+
+## Cross-cutting boundaries and rollout
+
+<!-- include when: multi-slice schema, security, privileges, secrets, build/packaging, or compatibility. Feeds plan Pre-flight / human Close (R11 (crosscut to gates)). Secret names only — never secret values. -->
+
+- **{{Boundary}}.** {{what changes}} · **Maps to:** {{Pre-flight / Ask-before / human Close / Gates}}

@@ -21,20 +21,20 @@ Write `<slug>.plan.md` under the folder’s full path `…/spec_docs/<slug>/` fr
 
 ## What to write
 
-Follow [writing-style.md](../writing-style.md). Start from the seed [templates/implementation-plan.md](../templates/implementation-plan.md) (R6 (template seeds stay)); emit as `<slug>.plan.md` (packet-only seed — no Status column on the progress overview). Invent phases from Design **Goals and acceptance criteria**, **User journeys** (or bugfix behaviour lists), and settled Concerns or Decisions — never requiring a Design **Work split** (R3 (plan invents phases), D4 (no design work split)). Point at goals by ID in **Covers**. Read code paths from gate `## Code scope`. When the lean packet applies, or historical Depth is lite or standard (Present? absent), keep the plan thin (lean / lite: typically one phase).
+Follow [writing-style.md](../writing-style.md). Start from the seed [templates/implementation-plan.md](../templates/implementation-plan.md) (R6 (template seeds stay)); emit as `<slug>.plan.md` (packet-only seed — no Status column on the progress overview). Invent phases per [Phases from tech slices](#phases-from-tech-slices) when vertical tech is present; otherwise invent from Design **Goals and acceptance criteria**, **User journeys** (or bugfix behaviour lists), and settled Concerns or Decisions — never requiring a Design **Work split** (R3 (plan invents phases), D4 (no design work split), R9 (phases from slices)). Point at goals by ID in **Covers**. Read code paths from gate `## Code scope`. When the lean packet applies, or historical Depth is lite or standard (Present? absent), keep the plan thin (lean / lite: typically one phase).
 
 Each phase uses the same block:
 
 | Section | Content |
 | ------- | ------- |
-| **Goal** | One outcome |
-| **Covers** | Goal and rule IDs this phase satisfies, in full form |
+| **Goal** | One delivery increment — what exists when this phase is complete. MUST NOT paraphrase Design goals or tech rules (R9 (phases from slices)) |
+| **Covers** | Design goal IDs plus slices and additive rules this phase satisfies, in full form (including scoped `SL…/R…` / `Shared/R…` when vertical tech is present) |
 | **Tracker phase** | `<id> \| n/a` — default `n/a`; shared across a combinable unit |
-| **Read first** | Links to the tech-doc sections this phase needs. The implementer reads only these |
+| **Read first** | Links to the tech-doc sections this phase needs. The implementer reads only these. When vertical tech is present, link whole contiguous slices (**Shared** when needed, plus the target slice or slices) — R10 (contiguous read first) |
 | **Not in this phase** | Adjacent work the implementer must leave alone |
 | **Deliverables** | Binding path manifest only: `extend`, `new`, or `remove`. `new` needs a one-line reason. Prefer `extend`. No symbol intent, rule reminders, or sketches here |
-| **Approach** (advisory) | Required each phase. Ordered steps grouped by touched file; each block names symbol or behaviour intent plus one-line full-ID rule reminders. Short guiding sketches only when shape is ambiguous. Deliverables alone MUST NOT replace Approach |
-| **Acceptance scenarios** | `A<phase>.<n>` list items with a title-line markdown checkbox, Given / When / Then, each with a Kind-aware Trace (below) and **Check** `automated`, `agent`, or `human`. Behaviour only |
+| **Approach** (advisory) | Required each phase. Ordered steps grouped by touched file; each block names symbol or behaviour intent plus one-line full-ID rule reminders. Short guiding sketches only when shape is ambiguous. Deliverables alone MUST NOT replace Approach. MUST NOT re-paste shapes owned by a cited slice (R9 (phases from slices)) |
+| **Acceptance scenarios** | `A<phase>.<n>` list items with a title-line markdown checkbox, Given / When / Then, each with a Kind-aware Trace (below) and **Check** `automated`, `agent`, or `human`. Behaviour only. Dotted sub-phase ids use `A` + phase id + `.` + ordinal (for example phase `1.1` → `A1.1.1`) |
 | **Tier** | Label plus a one-line reason naming the deciding factor. See [Phase tier](../design-quality.md#phase-tier) |
 | **Close** | `automated` or `human`, on the phase packet, the progress overview cell, and the gate Phases Close cell. See [Phase close](../design-quality.md#phase-close) |
 | **Done when** | The tier's default verify first, plus any stronger command this phase needs, then phase-specific regressions. No scenario-range or lone scenario-id pass lines — those ticks live on the scenario titles. Who runs each line is **Gates** |
@@ -43,20 +43,33 @@ Each phase uses the same block:
 | **Close-out** | Leave result lines blank. Seed `Ran while awaiting: —`; implement updates it as durable cascade-reopen state |
 | **Sub-tasks** | Optional. Each sized for one implement session, with a Status cell |
 
+### Phases from tech slices
+
+When `<slug>.tech.md` is present with **Vertical Slices** (or a flat single-slice body), treat slices as planning inputs (R9 (phases from slices), D10 (slice phase cardinality)):
+
+1. Map slices to phases. Combine small or coupled slices by default — MUST NOT force one phase per slice.
+2. Split one slice across sessions only for verification or human-close boundaries. Use dotted sub-phase ids `N.M` (for example `1.1`, `1.2`) that still Cover that slice. Gate Phases cells and `phase_status` keys accept both integer `N` and dotted `N.M` (`PhaseId`).
+3. Attach **Shared** to the first phase that exercises it. MUST NOT invent an unverifiable Shared-only or types-only phase.
+4. Scan **Cross-cutting boundaries and rollout** into Pre-flight, Ask-before, Close `human`, or Gates as appropriate (R11 (crosscut to gates)) — see [Pre-flight collect](#pre-flight-collect).
+5. Write a delivery-increment **Goal**, **Covers** that cites Design goals plus slices/rules, contiguous **Read first**, and wiring-only **Approach**.
+
+**Historical / folded / not-needed fallback.** When the folder still has only `.logic.md` / `.contracts.md`, folded Technical notes, or Present? tech `not needed`, keep today’s invent rules from Design goals / journeys / decisions and today’s scattered Read first guidance (R9 (phases from slices), R13 (historical dual-read)). Do not invent slice phases from absent vertical tech.
+
 ### Pre-flight collect
 
 Before treating the plan as ready to implement (and before phase 1 may start):
 
 1. Scan every phase **Ask-before** and any foreseeable global stop the plan can predict (new dependency, new command, secret name, branch or cloud consent).
-2. Write each item as a row in the top-level **Pre-flight** section (before the packet-index progress overview): **Item**, **Kind**, **Answer**, **Asked from** (phase id or `global`). Omit the section only when every **Close** is `automated` and no foreseeable person input exists.
-3. Stop for the person's answers. Record them in **Answer**. Secret values MUST NOT be written — record the secret name only.
-4. Do not treat the plan as ready to implement, and do not start phase 1, while any Pre-flight **Answer** is blank.
+2. When `<slug>.tech.md` has **Cross-cutting boundaries and rollout**, map each item into Pre-flight, Ask-before, Close `human`, or Gates as appropriate (R11 (crosscut to gates)). Every cross-cutting migration, secret, authentication, or stored-data boundary MUST land in at least one Pre-flight row, ask-before stop, or human gate. A Pre-flight note MUST NOT replace a required human Close or Gates owner for those boundary kinds.
+3. Write each item as a row in the top-level **Pre-flight** section (before the packet-index progress overview): **Item**, **Kind**, **Answer**, **Asked from** (phase id or `global`). Omit the section only when every **Close** is `automated` and no foreseeable person input exists.
+4. Stop for the person's answers. Record them in **Answer**. Secret values MUST NOT be written — record the secret name only.
+5. Do not treat the plan as ready to implement, and do not start phase 1, while any Pre-flight **Answer** is blank.
 
 Unpredicted Ask-before stops in [implement.md](implement.md) still apply at run time. Point authors at [Phase close](../design-quality.md#phase-close) for when a **Depends on** cell needs the `1 (needs sign-off)` suffix, and at [Phase sizing](../design-quality.md#phase-sizing) for placing human-checked work late.
 
 Rules:
 
-- As few phases as safely possible. Split only when a phase would span unrelated surfaces, cannot pass verify midway, or is honestly easier to review in two passes. More than about five phases needs a one-line reason under the progress overview (and on the gate Phases glance). Detail: [design-quality.md](../design-quality.md).
+- As few phases as safely possible. Split only when a phase would span unrelated surfaces, cannot pass verify midway, or is honestly easier to review in two passes. More than about five phases needs a one-line reason under the progress overview (and on the gate Phases glance). Detail: [design-quality.md](../design-quality.md). When vertical tech is present, combine small or coupled slices by default; do not open with a Shared-only / types-only phase (R9 (phases from slices), D10 (slice phase cardinality)).
 - Phase size stays outcome-based. Do not default to 2–5 minute micro-steps.
 - Set each phase's **Tier** with [Phase tier](../design-quality.md#phase-tier). Rate this phase, not the feature, and not by file count. The label in the progress overview and gate Phases row matches the phase block. Read **Complexity hotspots** via Convention lookup when that subsection has filled bullets. If it is missing, empty, or still a placeholder after lookup, use the generic rubric and do not ask.
 - The tier selects the default commands in **Verify tiers** (via Convention lookup; when gate Code scope spans packages, each package’s verify row applies to work under that package — no global winner). If that subsection is still the placeholder after lookup, ask — offer to save the answer via [fill-conventions.md](fill-conventions.md) so later phases do not ask again. Do not invent a build pipeline. A phase that needs a stronger check names that command in **Done when** and keeps its tier. A **Done when** command must come from **Verify tiers** or **Other commands** resolved by Convention lookup; a command that is not already listed there is flagged in the phase (one line, "new command — confirm before running") so the implementer asks before the first run.
@@ -66,7 +79,7 @@ Rules:
 - Phases start at **Not started** in gate `phase_status` (new work). Do not put a Status column on the plan progress overview for new emits (`see` R7 (packets on plan), G3 (implementation packets)). Historical plan-overview-only folders dual-read Status from the overview until touched (`see` R8 (dual-read history)).
 - **Depends on** and **Combinable with** are the order gate — prefer the gate body `## Phases` table when present; else the plan progress overview (dual-read). `—` means none. **Close** in that same glance is who can finish the phase. A **Depends on** target that must wait for person accept uses the suffix `1 (needs sign-off)` on that phase id — see [Phase close](../design-quality.md#phase-close). A Mermaid graph is optional, and only when there are more than four phases; the gate `## Phases` table is the structural source of truth when present (the plan overview mirrors it for packet readers).
 - Collect predictable person inputs into **Pre-flight** and record answers before phase 1 may start — see [Pre-flight collect](#pre-flight-collect).
-- **Read first** links each tech-doc section or **Technical notes** anchor the phase needs, not whole docs. Do not restate them. Prefer citing Design (and plan phase headings) so implement handoff can path-cite Goal / Deliverables / Done when / Approach instead of pasting accepted Design prose into the phase brief ([implement.md](implement.md) › Phase brief).
+- **Read first** links each tech-doc section or **Technical notes** anchor the phase needs, not whole docs. Do not restate them. When sliced or flat vertical tech is present, link whole contiguous slices (**Shared** when needed, plus the target slice or slices) so serial implement can resolve inclusive line ranges (R10 (contiguous read first)). Historical or folded tech keeps today’s per-section Read first guidance until converted. Prefer citing Design (and plan phase headings) so implement handoff can path-cite Goal / Deliverables / Done when / Approach instead of pasting accepted Design prose into the phase brief ([implement.md](implement.md) › Phase brief).
 - **Handoff cites.** Emit every phase so the serial-SDD brief can keep control fields inline and treat **Goal**, **Deliverables**, **Done when**, and **Approach** as plan-path cites (phase heading or anchors). Include a required **Approach** heading as the Approach cite target. Do not write plan text that expects the brief to restate Design.
 - Each acceptance scenario opens with a markdown checkbox on the title line (`- [ ] **A…**` / `- [x] **A…**`), then a Kind-aware journey or list Trace and a **Check** of `automated`, `agent`, or `human`. **Check** and the **Gates** owner for that scenario use the same word. Trace cites Design — MUST NOT paste full Design journey prose or Expected behaviour paragraphs into the plan.
   - **Kind: feature** (or missing Kind): each scenario names the `<slug>.spec.md` journey step it checks (`Journey: …`), or `Journey: —` for a rule with no journey step. A journey step no scenario checks is a gap.
@@ -123,8 +136,8 @@ After the plan is written (and before Stop), resolve `<skill-root>/scripts/valid
 
 When this stage writes or refreshes the plan and a gate exists (or is created in this turn):
 
-1. Emit or refresh body `## Phases` with D6 (phase columns) columns **except Status**: Phase, Name, Tier, Close, Depends on, Combinable with, Tracker phase (`see` R5 (progressive phases), D6 (phase columns), D8 (progressive gate)).
-2. Emit or refresh frontmatter `phase_status` as a map of phase id → status. New rows start at `Not started`. Preserve existing statuses when refreshing an already-started map.
+1. Emit or refresh body `## Phases` with D6 (phase columns) columns **except Status**: Phase, Name, Tier, Close, Depends on, Combinable with, Tracker phase (`see` R5 (progressive phases), D6 (phase columns), D8 (progressive gate)). Phase cells MAY use dotted sub-phase ids `N.M` when one slice splits across sessions (`PhaseId`, D10 (slice phase cardinality)).
+2. Emit or refresh frontmatter `phase_status` as a map of phase id → status (integer `N` or dotted `N.M` keys). New rows start at `Not started`. Preserve existing statuses when refreshing an already-started map.
 3. **MUST NOT** put a Status column on the body Phases table (`see` D2 (status gate only), D10 (frontmatter write home)).
 4. Copy Tier / Close / Depends on / Combinable with / Name from the work split / plan packets. Tracker phase cells default to `n/a` until Linear returns an id (`see` [linear-sync/tracker-phases.md](linear-sync/tracker-phases.md)).
 5. Packets MAY cite the gate Phases row. Packets MUST NOT become a second Tracker Phase id store or a second status home (`see` R6 (status gate only)).

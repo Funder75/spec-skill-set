@@ -179,17 +179,12 @@ Stakeholder section ends here. Technical notes below are optional for implemente
 
 ## Technical notes (folded)
 
-<!-- include when: a tech doc was folded at promote-to-tech, or lite folded notes at create. Precede with the horizontal rule and stop cue above. One subsection per folded concern. Delete the subsections that were not folded. Omit the whole section when empty. Name the file each item lands in, as the tech-doc templates do. -->
+<!-- include when: a tech doc was folded at promote-to-tech, or lite folded notes at create. Precede with the horizontal rule and stop cue above. One subsection per folded concern. Delete the subsections that were not folded. Omit the whole section when empty. Name the file each item lands in, as the tech-doc templates do.
+     Fold homes for new work: Technical (standalone slice or flat tech layout — replaces separate Rules + Contracts) and UI (FoldedTechnicalNotes). Historical folders may still use Rules / Contracts / UI subsection names until convert. -->
 
-### Rules
+### Technical
 
-<!-- Binding. Use MUST, MUST NOT, SHOULD. -->
-
-- **R1 ({{short name}}).** {{…}}
-
-### Contracts
-
-<!-- Field tables are binding. Sketches are advisory. -->
+<!-- Binding additive rules, shapes, interfaces, state, flows, and errors when tech was folded. Use MUST, MUST NOT, SHOULD. Flat R<m> (short name) is fine here. Field tables are binding; sketches are advisory. -->
 
 {{…}}
 

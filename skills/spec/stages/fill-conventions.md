@@ -218,7 +218,7 @@ After Q10 is settled and before the Q11 ask, run a bounded read-only skim of thi
 
 After the project skim, present each bullet as **Suggested** (draft + evidence paths) or **Unknown**. User keeps, edits, or skips per bullet. Prefer multiple choice when two libraries compete. Same propose-then-confirm shape as Linear status maps (Q4/Q5).
 
-**Why:** Used when filling `<slug>.contracts.md` and `<slug>.ui.md`. Skip any bullet you do not know yet (`{{…}}`).
+**Why:** Used when filling `<slug>.tech.md` (and historical `<slug>.contracts.md` dual-read) and `<slug>.ui.md`. Skip any bullet you do not know yet (`{{…}}`).
 
 One turn covers all five. Fill what the user knows; leave the rest as placeholders. Do not split into five turns unless the user answers piecemeal across turns.
 

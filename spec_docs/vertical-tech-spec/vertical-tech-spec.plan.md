@@ -68,42 +68,42 @@ Per-phase Status lives on [vertical-tech-spec.gate.md](./vertical-tech-spec.gate
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Propose tech and ui Present?**
+- [x] **A1.1 — Propose tech and ui Present?**
   - Journey: Author promotes Design to a vertical technical spec, step 1
   - Check: agent
   - Given Design is accepted and the author runs promote to tech specs
   - When the stage proposes Present?
   - Then chat offers only `tech` and `ui` rows with emit-bar reasons (see G5 (workflow and role migration))
 
-- [ ] **A1.2 — Slice with cohesion and smells**
+- [x] **A1.2 — Slice with cohesion and smells**
   - Journey: Author promotes Design to a vertical technical spec, steps 2–3
   - Check: agent
   - Given Present? `tech` is `yes` and the surface splits beyond one concern
   - When the author finishes the draft review
   - Then boundaries use the four cohesion tests, Shared promotion, and Bad slice smells before planning (see G2 (slicing methodology))
 
-- [ ] **A1.3 — Zones and chrome**
+- [x] **A1.3 — Zones and chrome**
   - Journey: Author promotes Design to a vertical technical spec, step 4
   - Check: agent
   - Given a multi-concern emit from `templates/tech.md`
   - When the sibling is written
   - Then Shared / Slices / optional Cross-cutting and System footprint match `TechDocument`, with no required TL;DR or Created-because (see G1 (unified vertical template), D5 (drop tech chrome))
 
-- [ ] **A1.4 — Mid-flight single owning slice**
+- [x] **A1.4 — Mid-flight single owning slice**
   - Journey: Author iterates on a slice mid-flight, steps 1–2
   - Check: agent
   - Given an emitted vertical tech sibling
   - When one capability changes
   - Then rules, shapes, interfaces, storage, and errors for that capability live in one slice section (see G1 (unified vertical template))
 
-- [ ] **A1.5 — Historical dual-read and retired seeds**
+- [x] **A1.5 — Historical dual-read and retired seeds**
   - Journey: —
   - Check: agent
   - Given an existing folder with `.logic.md` / `.contracts.md`
   - When this phase completes
   - Then those folders stay valid, new emits use `<slug>.tech.md` only, and `business-logic.md` / `contracts.md` seeds are gone (see D8 (convert on consent), R14 (retire horizontal seeds))
 
-- [ ] **A1.6 — Role and fold docs**
+- [x] **A1.6 — Role and fold docs**
   - Journey: —
   - Check: agent
   - Given Documenting changes Policy is always-on for behaviour changes
@@ -112,11 +112,11 @@ Per-phase Status lives on [vertical-tech-spec.gate.md](./vertical-tech-spec.gate
 
 ### Done when
 
-- [ ] Tier verify passes: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/`
-- [ ] `templates/tech.md` exists; `templates/business-logic.md` and `templates/contracts.md` are absent
-- [ ] No stage path still points at the retired seeds
-- [ ] Project docs / other markdown updated per Documenting changes (role tables and Present? examples)
-- [ ] Historical fixture folders under `skills/spec/scripts/fixtures/` still validate green (no corpus rewrite)
+- [x] Tier verify passes: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/`
+- [x] `templates/tech.md` exists; `templates/business-logic.md` and `templates/contracts.md` are absent
+- [x] No stage path still points at the retired seeds
+- [x] Project docs / other markdown updated per Documenting changes (role tables and Present? examples)
+- [x] Historical fixture folders under `skills/spec/scripts/fixtures/` still validate green (no corpus rewrite)
 
 ### Gates
 
@@ -131,9 +131,18 @@ Per-phase Status lives on [vertical-tech-spec.gate.md](./vertical-tech-spec.gate
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - Tier verify (re-run after bare-ID fix): `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/` → exit 0
+  - Fixtures: `design-gate-ok`, `historical-depth-ok`, `plan-gate-ok`, `present-gate-ok` each validate → exit 0 (no corpus rewrite)
+  - Seeds: `skills/spec/templates/tech.md` present; `business-logic.md` / `contracts.md` absent; no `skills/spec` stage path cites `templates/business-logic.md` or `templates/contracts.md`
+  - **A1.1:** `stages/tech-specs.md` › Propose Present? analyses `tech` + `ui` only; gate seed rows `tech`/`ui` in `templates/gate.md`; create lean Present? `tech`/`ui` in `stages/create-spec.md`
+  - **A1.2:** `stages/tech-specs.md` › Slicing methodology — four cohesion tests, Shared promotion, Bad slice smells; mirrored in `templates/tech.md` author comments
+  - **A1.3:** `templates/tech.md` zones System footprint / Shared / SL… / Cross-cutting; HTML comments ban required TL;DR and Created-because; Writing in `tech-specs.md` scopes chrome drop to tech (UI keeps opener until D6 (defer ui template))
+  - **A1.4:** `templates/tech.md` per-slice local subsections (Rules, Shapes, Interfaces, State or storage, Flows or states, Errors) under one `## SL…` (or flat body); `writing-style.md` vertical skim note
+  - **A1.5:** This folder kept `.logic.md`/`.contracts.md`; SKILL dual-read + no-mix rules; retired seeds removed; fixtures green
+  - **A1.6:** Role map `.tech.md` in `SKILL.md`, `templates/spec-docs-readme.md`, `spec_docs/README.md`, root `README.md`; folded notes Technical + UI in `templates/spec.md`; Present? examples updated in README mirrors
+- Deviations: none
+- Follow-ups: Phase 2 (plan/implement/audit/design-quality slice alignment); Phase 3 (validate compound-ID grammar + bare `tech.md` stop list + fixtures) — not started
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Plan and implement slices
@@ -179,35 +188,35 @@ Per-phase Status lives on [vertical-tech-spec.gate.md](./vertical-tech-spec.gate
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Combine slices by default**
+- [x] **A2.1 — Combine slices by default**
   - Journey: Planner creates an implementation plan from slices, step 1
   - Check: agent
   - Given an approved vertical tech sibling with slices
   - When the planner invents phases
   - Then small or coupled slices combine; dotted `1.1` / `1.2` appear only for verify or human-close splits; Shared rides with the first phase that exercises it (see G4 (plan and implement alignment), D10 (slice phase cardinality))
 
-- [ ] **A2.2 — Cross-cutting feeds gates**
+- [x] **A2.2 — Cross-cutting feeds gates**
   - Journey: Planner creates an implementation plan from slices, step 2
   - Check: agent
   - Given tech has Cross-cutting boundaries and rollout
   - When the plan is written
   - Then those items appear in Pre-flight, Ask-before, or human Close / Gates (see R11 (crosscut to gates))
 
-- [ ] **A2.3 — Delivery Goal and contiguous Read first**
+- [x] **A2.3 — Delivery Goal and contiguous Read first**
   - Journey: Planner creates an implementation plan from slices, step 3
   - Check: agent
   - Given a phase covering one or two slices
   - When the packet is written
   - Then Goal is a delivery increment, Covers cites goals plus slices/rules, Read first links whole contiguous slices, and Approach does not re-paste owned shapes (see G4 (plan and implement alignment))
 
-- [ ] **A2.4 — Serial contiguous reads**
+- [x] **A2.4 — Serial contiguous reads**
   - Journey: Implementer executes a phase via contiguous slice reads, steps 1–2
   - Check: agent
   - Given a phase Read first list naming Shared and target slices
   - When serial implement builds the brief
   - Then it resolves a few inclusive line ranges and JIT reminders use full scoped IDs (see G4 (plan and implement alignment))
 
-- [ ] **A2.5 — No Shared-only phase**
+- [x] **A2.5 — No Shared-only phase**
   - Journey: —
   - Check: agent
   - Given plan guidance after this phase
@@ -216,9 +225,9 @@ Per-phase Status lives on [vertical-tech-spec.gate.md](./vertical-tech-spec.gate
 
 ### Done when
 
-- [ ] Tier verify passes: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/`
-- [ ] Plan, implement, audit, design-quality, analysis-checklist, and implementation-plan seed cite slices / Cross-cutting as above
-- [ ] Historical / folded / `not needed` tech still follows today’s invent and Read first fallbacks
+- [x] Tier verify passes: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/`
+- [x] Plan, implement, audit, design-quality, analysis-checklist, and implementation-plan seed cite slices / Cross-cutting as above
+- [x] Historical / folded / `not needed` tech still follows today’s invent and Read first fallbacks
 
 ### Gates
 
@@ -232,9 +241,16 @@ Per-phase Status lives on [vertical-tech-spec.gate.md](./vertical-tech-spec.gate
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - Tier verify: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/` → exit 0
+  - **A2.1:** `stages/plan.md` › Phases from tech slices — combine by default; dotted `N.M` only for verify/human-close; Shared with first exercised phase; mirrored in `design-quality.md` › Phase sizing + Bad vs good
+  - **A2.2:** `stages/plan.md` › Pre-flight collect step 2 + `templates/implementation-plan.md` Pre-flight comment + `design-quality.md` › Cross-cutting readiness — Cross-cutting → Pre-flight / Ask-before / human Close; Pre-flight note cannot replace human Close for migration/secret/auth/stored-data
+  - **A2.3:** Phase packet table in `stages/plan.md` (Goal delivery increment; Covers goals+slices/rules; contiguous Read first; Approach no re-paste) + `templates/implementation-plan.md` Read first / Goal / Approach comments
+  - **A2.4:** `stages/implement.md` › Phase brief Line-range cites (inclusive contiguous Shared+slice ranges) + JIT context (full scoped IDs)
+  - **A2.5:** Shared-only / types-only rejected in `stages/plan.md` › Phases from tech slices; `design-quality.md` › Slice coverage / Shared landing; `analysis-checklist.md` › Slice coverage + Shared-only phase; `stages/audit.md` applies those checks
+  - Historical fallback: `stages/plan.md` › Historical / folded / not-needed fallback; implement + template Read first keep today’s per-section guidance until convert
+- Deviations: none
+- Follow-ups: Phase 3 (validate scoped ids / fixtures) — not started
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 3 — Validate scoped ids
@@ -273,35 +289,35 @@ Per-phase Status lives on [vertical-tech-spec.gate.md](./vertical-tech-spec.gate
 Do: write grammar examples with metavariables such as `SL<n>/R<m> (short name)` inside code spans. Do not: define the same compound identity twice with different short names in extractable prose (that is the fail-fixture case, not a pass example).
 ### Acceptance scenarios
 
-- [ ] **A3.1 — Pass fixture with compound IDs**
+- [x] **A3.1 — Pass fixture with compound IDs**
   - Journey: —
   - Check: automated
   - Given a new pass fixture folder with `<slug>.tech.md` using slice and shared rule citations
   - When validate runs on that folder
   - Then exit 0 (see Fixture pack for vertical tech)
 
-- [ ] **A3.2 — Fail fixture flags bare compounds**
+- [x] **A3.2 — Fail fixture flags bare compounds**
   - Journey: —
   - Check: automated
   - Given the expected-fail fixture with bare compound citations and/or conflicting short names
   - When validate runs on that folder
   - Then exit non-zero with path-prefixed bare-citation or reused-id findings (see `ScopedRuleId`)
 
-- [ ] **A3.3 — Historical siblings still validate**
+- [x] **A3.3 — Historical siblings still validate**
   - Journey: —
   - Check: automated
   - Given a historical logic/contracts (or Depth) fixture path
   - When validate runs after the grammar change
   - Then that fixture stays green (see R13 (historical dual-read))
 
-- [ ] **A3.4 — Dotted sub-phase ids**
+- [x] **A3.4 — Dotted sub-phase ids**
   - Journey: —
   - Check: automated
   - Given a gate Phases row and `phase_status` key using `N.M`
   - When validate runs
   - Then the folder is accepted when other checks pass (see `PhaseId`, D10 (slice phase cardinality))
 
-- [ ] **A3.5 — Bare tech.md banned**
+- [x] **A3.5 — Bare tech.md banned**
   - Journey: —
   - Check: automated
   - Given a folder that contains bare `tech.md`
@@ -310,10 +326,10 @@ Do: write grammar examples with metavariables such as `SL<n>/R<m> (short name)` 
 
 ### Done when
 
-- [ ] Tier verify passes: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/`
-- [ ] Pass fixture(s) exit 0; fail fixture(s) exit non-zero with the expected finding classes
-- [ ] Historical fixture path(s) still exit 0
-- [ ] Bare `tech.md` is on the validate stop list
+- [x] Tier verify passes: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/`
+- [x] Pass fixture(s) exit 0; fail fixture(s) exit non-zero with the expected finding classes
+- [x] Historical fixture path(s) still exit 0
+- [x] Bare `tech.md` is on the validate stop list
 
 ### Gates
 
@@ -327,9 +343,14 @@ Do: write grammar examples with metavariables such as `SL<n>/R<m> (short name)` 
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - Tier verify: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/` → exit 0
+  - **A3.1 / A3.4:** `skills/spec/scripts/fixtures/vertical-tech-ok/` → exit 0 (Present? `tech`/`ui`, `<slug>.tech.md` with `Shared/R1 (shared helper)` + `SL1/R1 (local rule)`, gate Phases + `phase_status` key `1.1`, scenario `A1.1.1`)
+  - **A3.2 / A3.5:** `skills/spec/scripts/fixtures/scoped-id-fail/` → exit 1; findings include bare basename `tech.md`, bare citation `SL1/R1`, reused id `SL1/R2` with different short names
+  - **A3.3:** fixtures `design-gate-ok`, `historical-depth-ok`, `plan-gate-ok`, `present-gate-ok` → exit 0
+  - Stop list: `skills/spec/scripts/validate` bare-basename loop includes `tech.md`
+- Deviations: none
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
 
 ## Risks

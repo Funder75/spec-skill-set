@@ -10,7 +10,7 @@ Per-phase Status lives on [{{feature-slug}}.gate.md](./{{feature-slug}}.gate.md)
 
 ## Pre-flight
 
-<!-- required when the plan has any Close human, or any predictable Ask-before (new dependency, new command, secret name, branch/cloud consent). Omit the section only when every Close is automated and no foreseeable person input exists. Answers MUST be filled before phase 1 may start. Kind is a short label (dependency, secret name, command, consent, …). Asked from is a phase id or global. Secret values MUST NOT appear — record the secret name only. -->
+<!-- required when the plan has any Close human, or any predictable Ask-before (new dependency, new command, secret name, branch/cloud consent). When {{feature-slug}}.tech.md has Cross-cutting boundaries and rollout, scan those items into this section, Ask-before, Close human, or Gates (R11 (crosscut to gates)). Every cross-cutting migration, secret, authentication, or stored-data boundary MUST map to at least one Pre-flight row, ask-before stop, or human gate — a Pre-flight note MUST NOT replace required human Close for those kinds. Omit the section only when every Close is automated and no foreseeable person input exists. Answers MUST be filled before phase 1 may start. Kind is a short label (dependency, secret name, command, consent, …). Asked from is a phase id or global. Secret values MUST NOT appear — record the secret name only. -->
 
 | Item | Kind | Answer | Asked from |
 | ---- | ---- | ------ | ---------- |
@@ -18,7 +18,7 @@ Per-phase Status lives on [{{feature-slug}}.gate.md](./{{feature-slug}}.gate.md)
 
 ## Progress overview
 
-<!-- Structural packet index only (R7 (packets on plan), G3 (implementation packets)). No Status column — Status is gate phase_status. Tier, Close, Depends on, and Combinable with here must match the gate body ## Phases table when that table exists (plan write refreshes both). Depends on and Combinable with are the order gate. — means none. Goal text stays in the phase, not here. A Depends on cell may list phase ids. To require person accept before a later phase may start, append the needs-sign-off suffix on that id: 1 (needs sign-off). Absent suffix → Awaiting sign-off on the target still satisfies the dependency. -->
+<!-- Structural packet index only (R7 (packets on plan), G3 (implementation packets)). No Status column — Status is gate phase_status. Tier, Close, Depends on, and Combinable with here must match the gate body ## Phases table when that table exists (plan write refreshes both). Depends on and Combinable with are the order gate. — means none. Goal text stays in the phase, not here. Phase column may use dotted sub-phase ids N.M when one slice splits across sessions (PhaseId, D10 (slice phase cardinality)). A Depends on cell may list phase ids. To require person accept before a later phase may start, append the needs-sign-off suffix on that id: 1 (needs sign-off). Absent suffix → Awaiting sign-off on the target still satisfies the dependency. -->
 
 <!-- Tier: Low / Medium / High from Phase tier in the spec skill's design-quality.md. Rate the hardest factor in this phase, not the feature and not the file count. The label here matches the phase block and the gate Phases row. -->
 
@@ -57,15 +57,17 @@ flowchart LR
 
 <!-- Cite of the gate Phases Tracker phase cell. Filled after Linear returns an id (or stays n/a). pending appears briefly while a create call is in flight — see linear-sync/tracker-phases.md. Combinable phases in one dispatch unit share the same value. Packets MUST NOT become a second id store. -->
 
-**Goal:** {{one outcome — what exists when this phase is complete}}
+**Goal:** {{one delivery increment — what exists when this phase is complete; MUST NOT paraphrase Design goals or tech rules (R9 (phases from slices))}}
 
-**Covers:** {{G1 (short name), R2 (short name), …}}
+**Covers:** {{G1 (short name), SL1 (short name), SL1/R1 (short name), … — Design goals plus slices and additive rules}}
 
 **Read first:**
 
-<!-- The tech-doc sections or Design Technical notes anchors this phase needs, each as a link to its heading. Default implement read set is this phase + these links + the Open-questions Blocks scan — not the whole Design every phase. Cite Design here (or in Covers / Trace / Blocks) when the unit must open it; do not restate accepted Design prose in the plan. -->
+<!-- The tech-doc sections or Design Technical notes anchors this phase needs, each as a link to its heading. When {{feature-slug}}.tech.md has slices or a flat vertical body, link whole contiguous slices: Shared when needed, plus the target slice or slices (R10 (contiguous read first)). Prefer those whole-slice links so serial implement can resolve inclusive line ranges. Historical .logic.md / .contracts.md or folded Technical notes keep today’s per-section anchors until converted. Default implement read set is this phase + these links + the Open-questions Blocks scan — not the whole Design every phase. Cite Design here (or in Covers / Trace / Blocks) when the unit must open it; do not restate accepted Design prose in the plan. -->
 
-- {{[{{feature-slug}}.contracts.md › TypeName](./{{feature-slug}}.contracts.md#typename)}}
+- {{[{{feature-slug}}.tech.md › Shared / Generalised](./{{feature-slug}}.tech.md#shared--generalised)}}
+- {{[{{feature-slug}}.tech.md › SL1 (short name)](./{{feature-slug}}.tech.md#sl1-short-name)}}
+<!-- historical dual-read example when no .tech.md: [{{feature-slug}}.contracts.md › TypeName](./{{feature-slug}}.contracts.md#typename) -->
 
 **Tier:** {{Low / Medium / High}} — {{deciding factor, one line}}
 
@@ -85,7 +87,7 @@ flowchart LR
 
 **Approach** (advisory):
 
-<!-- required each phase. Group ordered steps by touched file. Each block: land-in path, concrete symbol or behaviour intent, and one-line rule reminders with full ID citations (cite ID; do not paste full rule bodies). Deliverables alone MUST NOT replace Approach. Short sketches (about 5–15 lines), signatures, or do/do-not pairs only when shape is ambiguous. MUST NOT paste full modules or Superpowers-scale dumps — stay under the Superpowers ceiling. The implementer may deviate and records it in Close-out. -->
+<!-- required each phase. Group ordered steps by touched file. Each block: land-in path, concrete symbol or behaviour intent, and one-line rule reminders with full ID citations (cite ID; do not paste full rule bodies). When vertical tech is present, focus on per-file wiring and one-line full-ID reminders — MUST NOT re-paste shapes owned by a cited slice (R9 (phases from slices)). Deliverables alone MUST NOT replace Approach. Short sketches (about 5–15 lines), signatures, or do/do-not pairs only when shape is ambiguous. MUST NOT paste full modules or Superpowers-scale dumps — stay under the Superpowers ceiling. The implementer may deviate and records it in Close-out. -->
 
 1. **`{{path}}`** — {{symbol or behaviour intent}}. Reminder: {{one-line rule with full ID, e.g. R2 (per file approach)}}.
 2. **`{{path}}`** — {{symbol or behaviour intent}}. Reminder: {{one-line rule with full ID}}.

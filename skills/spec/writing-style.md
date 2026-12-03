@@ -1,6 +1,6 @@
 # Writing style
 
-Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<slug>.logic.md`, `<slug>.contracts.md`, `<slug>.ui.md`), `<slug>.plan.md`, and the audit report in chat (R9 (helper doc cites)). It wins where it differs from the sentences in this skill. The skill's own text is written for the agent; do not copy its density.
+Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<slug>.tech.md`, optional `<slug>.ui.md`, and historical `<slug>.logic.md` / `<slug>.contracts.md`), `<slug>.plan.md`, and the audit report in chat (R9 (helper doc cites)). It wins where it differs from the sentences in this skill. The skill's own text is written for the agent; do not copy its density.
 
 ## Reader
 
@@ -8,7 +8,7 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 
 **Gate (`<slug>.gate.md`):** Control-plane glance for authors and agents — folder Progress, Flow, Present?, and (once a plan exists) body Phases plus frontmatter `phase_status`. Open the gate to answer “what is this folder and where are we?” without reading packets.
 
-**Tech docs and audit:** A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act.
+**Tech docs and audit:** A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act. On vertical tech, skim **Shared** then the one owning slice for the capability; mid-flight edits stay inside that slice.
 
 **Plan (`<slug>.plan.md`):** Primary reader is an agent executing a phase. The plan holds implementation packets (Goal through Close-out), not the status board. Humans skim packet landing points; phase Status and order glance live on the gate Phases / `phase_status`.
 
@@ -36,8 +36,10 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 ## IDs
 
 - Define and cite goals, rules, decisions, questions, and suggested specs in the full form: `G1 (writing style)`, or `S3 (invoice export)` in an epic. Letter, number, and a 2–4 word lowercase name.
-- A bare `G1` or `S3` in prose is a defect. Acceptance scenarios (`A2.1`) and audit findings (`C1`, `W1`, `O1`) keep their short form.
-- Never reuse a number. A rename updates every citation in the folder; search for `G1 (`.
+- Scoped tech forms (R8 (scoped rule ids)): `SL1 (short name)` slice headings; `SL1/R1 (short name)` slice-local rules; `Shared/R1 (short name)` shared rules; flat `R1 (short name)` for collapsed single-slice tech, folded Technical notes, and historical `.logic.md`. Every citation uses the full form — including cites that stay inside the owning slice.
+- A bare `G1`, `S3`, `SL1/R1`, or `Shared/R1` in prose is a defect. Acceptance scenarios (`A2.1`) and audit findings (`C1`, `W1`, `O1`) keep their short form.
+- Never reuse a number within an identity key. Different slices MAY each start local rules at one. A rename (including promote-to-Shared, split, or merge) updates every citation in the folder in the same session (R15 (id rename on restructure)); search for the old full form (for example `G1 (` or `SL1/R1 (`).
+- Tech MUST NOT create a rule solely to reword a Design goal or to attach file paths (R7 (additive rules only)). A refinement cites `see G<n> (short name)` and states only the technical delta.
 
 ## Cite-once
 

@@ -15,9 +15,12 @@ Before handing the folder to an implement session:
 | **Implementer test** | Someone who was not in the chat can run phase 1 using only the plan, the linked sections, and the cited paths |
 | **Decisions closed or Open** | Every architecture, persistence, or UX fork is a **D** or a **Q** item with **Blocks** set |
 | **Traceability** | Each goal is in a **Covers** line; phases list their rules, scenarios, and Done when |
-| **Named IDs** | Every `G`, `R`, `D`, `Q` citation uses the full form, such as `G1 (short name)` |
+| **Named IDs** | Every `G`, `R`, `D`, `Q` citation uses the full form, such as `G1 (short name)` (including scoped `SL…/R…` / `Shared/R…` when vertical tech is present) |
 | **Journey trace** | **Feature / missing Kind:** each acceptance scenario has a title-line checkbox, names its journey step or `Journey: —`, and a **Check** of `automated`, `agent`, or `human`. **Kind: bugfix:** each scenario Traces 1:1 to a behaviour-list item; at least one scenario is marked Regression; the regression Close-out shape (red-before-green) is noted for implement |
-| **Read first** | Each phase links the tech-doc sections it needs, not whole docs |
+| **Read first** | Each phase links the tech-doc sections it needs, not whole docs. When vertical tech is present, links are whole contiguous slices (**Shared** when needed, plus target slices) — R10 (contiguous read first) |
+| **Slice coverage** | When sliced vertical tech is present: every slice appears in ≥1 phase or dotted sub-phase **Covers**; small or coupled slices combine by default; no Shared-only / types-only phase (R9 (phases from slices), D10 (slice phase cardinality)). Skip when tech is historical, folded, flat-without-footer, or Present? `not needed` |
+| **Shared landing** | When **Shared** is non-empty: it rides with the first phase that exercises it — not a standalone unverifiable phase (R9 (phases from slices)) |
+| **Cross-cutting readiness** | When tech has **Cross-cutting boundaries and rollout**: every migration, secret, authentication, or stored-data boundary maps to at least one Pre-flight row, Ask-before stop, or human Close / Gates owner. A Pre-flight note MUST NOT replace required human Close for those kinds (R11 (crosscut to gates)). Skip when no Cross-cutting section exists |
 | **Failure modes** | Empty, error, and permission (or an explicit "n/a") where the work touches users or stored data |
 | **Phase sizing** | As few phases as safely possible; verify for the phase tier passes at the end; split only for a real reason — see [Phase sizing](#phase-sizing) |
 | **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone, and the gate Phases / plan overview label matches the phase block — see [Phase tier](#phase-tier) |
@@ -48,6 +51,7 @@ Multi-phase serial implement expects a brief-sized phase packet (linked **Read f
 
 - The suggested approach has several tightly coupled steps.
 - It feels tidier to use one phase per file or per layer when those layers always ship together.
+- Vertical tech has one slice per capability — slices inform phases; they MUST NOT force one phase per slice (D10 (slice phase cardinality)). Combine small or coupled slices by default. Split one slice into dotted `N.M` sub-phases only for verify or human-close boundaries. MUST NOT invent a Shared-only / types-only phase (R9 (phases from slices)).
 
 A typical spec lands in **2–5 phases**. More than that needs a one-line reason under the gate body **Phases** table (and the plan packet-index overview that mirrors it). No reason is a finding for an audit.
 
@@ -162,6 +166,7 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 | Phase 1 schema, Phase 2 API, Phase 3 UI — always shipped and reviewed together | One phase: schema, API, and UI for the create flow |
 | One phase that also includes empty states and a full accessibility pass | Phase 1: schema and repository; Phase 2: command, validation, and the composer UI |
 | 7 phases, no reason | 7 phases — noted under gate Phases / plan packet index: migration needs a backfill check before enforcing NOT NULL |
+| One phase per vertical slice by default; Shared-only types phase first | Combine small/coupled slices; Shared rides with the first phase that exercises it; dotted `1.1` / `1.2` only for verify or human-close splits |
 
 ### Deliverables
 
