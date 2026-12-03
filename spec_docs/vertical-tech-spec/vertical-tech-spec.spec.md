@@ -38,17 +38,19 @@ Design documents and implementation plans recently shifted to leaner, audience-f
 ### G3 (additive rules and scoped ids) — Rules stay strictly additive and support slice-scoped citations
 
 - Design goals are already binding; promotion, template, and audit guidance forbid creating a rule or wrapper slice solely to reword a Design goal in mandatory language or to attach file paths (which live on gate code scope and plan deliverables or approach).
-- Rules that elaborate a Design goal cite it with a refinement pointer and state only the technical delta (invariants, precedence, calculations, concurrency or ordering constraints, state guards, or non-obvious edge cases); slices with no additive domain invariants omit rules entirely.
-- Slice headings use `SL1 (short name)` onward, slice-local rules use `SL1/R1 (short name)` onward, and shared rules use `Shared/R1 (short name)` onward; flat `R1 (short name)` remains valid for collapsed single-slice technical documents, folded notes, and historical logic files.
-- The mechanical validator recognizes compound slice-scoped and shared rule identifiers (`SL<n>`, `SL<n>/R<m>`, `Shared/R<m>`) as distinct identities with full-form citation checks, without raising false reuse errors when different slices each start at `R1`, while remaining backward compatible with flat identifiers.
+- Rules that elaborate a Design goal cite it with a refinement pointer — a full-form `see G<n> (short name)` cite — and state only the technical delta (invariants, precedence, calculations, concurrency or ordering constraints, state guards, or non-obvious edge cases); slices with no additive domain invariants omit rules entirely.
+- Slice headings use `SL<n> (short name)` onward, slice-local rules use `SL<n>/R<m> (short name)` onward, and shared rules use `Shared/R<m> (short name)` onward; flat `R<m> (short name)` remains valid for collapsed single-slice technical documents, folded notes, and historical logic files.
+- The mechanical validator recognizes compound slice-scoped and shared rule identifiers (`SL<n>`, `SL<n>/R<m>`, `Shared/R<m>`) as distinct identities with full-form citation checks, without raising false reuse errors when different slices each start their local rule sequence at one, while remaining backward compatible with flat identifiers.
 
 ### G4 (plan and implement alignment) — Plans, design quality, and serial execution align around vertical slices
 
-- Plan creation guidance derives phases naturally from slices (one slice per phase, or two to three small or coupled slices combined; split a slice only for verification or human-close boundaries), and lands **Shared** alongside the first slice that exercises it rather than creating an unverifiable types-only phase.
+- Plan creation guidance uses slices as planning inputs, not a forced one-phase-per-slice map. Phase sizing still prefers as few phases as safely possible: combine small or coupled slices into one phase by default; split only for verification or human-close boundaries.
+- When one slice needs more than one implement session, the plan uses dotted sub-phase ids under that slice (`1.1`, `1.2`, spoken “phase 1.1”) instead of inventing unrelated top-level phases. Integer phase ids stay the default when no split is needed.
+- **Shared** lands with the first phase that exercises it rather than as an unverifiable types-only phase.
 - Phase read-first lists cite whole contiguous slices (**Shared** plus the target slice or slices) so serial execution resolves a small number of contiguous line ranges instead of dozens of scattered anchors.
 - Phase goals state the concrete delivery increment rather than paraphrasing Design goals or rules; phase coverage cites Design goals for product outcomes plus slices and additive rules; phase approach focuses on per-file wiring, symbol landing, and one-line full-identifier reminders without duplicating shape sketches already owned by the cited slice.
-- Cross-cutting boundaries and rollout in the technical document feed directly into plan pre-flight items, human-close checks, and sign-off dependencies.
-- Design quality and audit checklists verify that every technical slice is covered by at least one phase and that every cross-cutting migration, secret, authentication, or stored-data boundary maps to a pre-flight item, ask-before stop, or human gate.
+- Cross-cutting boundaries and rollout in the technical document feed directly into plan pre-flight items, human-close checks, and sign-off dependencies. Historical, folded, flat, or `not needed` tech keeps today’s plan and gate rules until a vertical tech sibling is present.
+- Design quality and audit checklists verify that every technical slice is covered by at least one phase (or dotted sub-phase) and that every cross-cutting migration, secret, authentication, or stored-data boundary maps to a pre-flight item, ask-before stop, or human gate.
 
 ### G5 (workflow and role migration) — Skill roles, gate presence, folded notes, and docs migrate cleanly without breaking historical folders
 
@@ -65,7 +67,7 @@ Design documents and implementation plans recently shifted to leaner, audience-f
 
 Starting point: Design is accepted and the author promotes the folder to technical documentation.
 
-1. Promotion evaluates Design against the tightened technical emit bar and proposes presence values for the unified technical document and UI sibling with reasons in chat only.
+1. Promotion evaluates Design against the unified technical emit bar and proposes presence values for the unified technical document and UI sibling with reasons in chat only.
 2. When the technical document is approved, the author decomposes the technical surface using the four cohesion tests into two to six slices (or collapses to a flat single-slice layout for a single-concern feature), placing only items shared by two or more slices in **Shared**.
 3. Before finishing review, the author checks the draft against the **Bad slice smells** diagnostic; if two slices cross-cite heavily or **Shared** dominates the document, they fix the boundary right there before planning begins.
 4. Any multi-slice migrations, security boundaries, or rollout constraints land in **Cross-cutting boundaries and rollout**, with an optional **System footprint** list at the top when two or more boundaries change.
@@ -85,7 +87,7 @@ Starting point: A requirement or technical decision changes during review or imp
 
 1. The author opens the single owning slice in the technical document and updates its rule, shape, interface, local storage, or error rows in one place.
 2. They do not need to synchronize separate logic and contracts files, top summary blocks, multi-layer summary tables, or duplicated interface sketches.
-3. If the change causes a second slice to depend on a local shape or helper, the author promotes that item into **Shared**; if a small folded technical note grows into a standalone document, its structure transfers directly without rewriting.
+3. If the change causes a second slice to depend on a local shape or helper, the author promotes that item into **Shared** and renames any affected rule ids in the same edit. Folding or unfolding without changing structure can transfer layout as-is; converting flat rules into sliced or shared ids updates every citation in the folder in the same session.
 
 End state: Requirement changes stay localized to one slice with minimal drift risk.
 
@@ -99,7 +101,7 @@ Covers: G1 (unified vertical template), G2 (slicing methodology), G5 (workflow a
 
 Starting point: The vertical technical document is approved and the author promotes to an implementation plan.
 
-1. The planner maps slices to outcome-based phases, combining small or tightly coupled slices where appropriate and landing **Shared** alongside the first slice that exercises it.
+1. The planner maps slices to outcome-based phases, combining small or tightly coupled slices by default, splitting one slice into dotted sub-phases (`1.1`, `1.2`) when verify or human-close needs it, and landing **Shared** alongside the first phase that exercises it.
 2. The planner scans **Cross-cutting boundaries and rollout** to populate pre-flight items, human-close gates, and sign-off dependencies.
 3. For each phase, the planner writes a delivery-increment goal, cites Design goals plus slices and additive rules in coverage, links **Shared** and the target slices in the read-first list, and writes per-file wiring steps in approach without re-pasting shape definitions.
 
@@ -147,12 +149,12 @@ Covers: G1 (unified vertical template), G3 (additive rules and scoped ids), G4 (
 
 - **Poor slicing masquerading as vertical structure.** Vertical grouping requires domain decomposition judgment; an unguided author or agent may slice by Design goal, by source file, or too finely. If left unguarded: bad seams bake directly into the plan and implementation — enforce the four cohesion tests, anti-patterns, and **Bad slice smells** check under G2 (slicing methodology).
 - **Cross-cutting audit blind spots.** Burying database migrations, external boundaries, secrets, or privileges inside feature slices makes security and schema reviews harder. If left unguarded: reviewers miss breaking schema or privilege changes — require **Cross-cutting boundaries and rollout** and the optional **System footprint** index under G1 (unified vertical template), and wire them into plan pre-flight and human gates under G4 (plan and implement alignment).
-- **Validator identifier regressions.** Introducing slice-scoped rule identifiers (`SL1/R1`) alongside flat identifiers (`R1`) could break existing reuse or bare-citation checks if parsed naively. If left unguarded: valid vertical specs fail validation or real bare citations slip through — cover scoped, shared, and flat identifier cases with fixtures under G3 (additive rules and scoped ids).
+- **Validator identifier regressions.** Introducing slice-scoped rule identifiers alongside flat identifiers could break existing reuse or bare-citation checks if parsed naively. If left unguarded: valid vertical specs fail validation or real bare citations slip through — cover scoped, shared, and flat identifier cases with fixtures under G3 (additive rules and scoped ids).
 - **Temporary UI template lag.** Deferring the UI template overhaul means technical promotion must keep UI-specific opener and emit-bar wording scoped while the unified technical template drops top summaries and emit-reason callouts. If left unclear: authors emitting a rare UI sibling hit conflicting guidance — scope UI wording explicitly under G5 (workflow and role migration) and D6 (defer ui template).
 
 ## Decisions
 
-**In short:** Seven settled choices merge logic and contracts into one three-zone vertical technical document, name vertical sections Slices with scoped rule identifiers, ban goal-to-rule mirroring, drop technical chrome, defer the UI template overhaul, and supersede the earlier unpromoted draft.
+**In short:** Ten settled choices merge logic and contracts into one three-zone vertical technical document, name vertical sections Slices with scoped rule identifiers, ban goal-to-rule mirroring, drop technical chrome, defer the UI template overhaul, supersede the earlier unpromoted draft, keep historical folders horizontal until an explicit convert, keep today’s emit threshold, and refuse a forced one-phase-per-slice plan map.
 
 ### D1 (unified tech doc) — Merge business logic and contracts into one technical document
 
@@ -169,7 +171,7 @@ Covers: G1 (unified vertical template), G3 (additive rules and scoped ids), G4 (
 ### D3 (slice naming and ids) — Call vertical sections Slices with slice-scoped rule identifiers
 
 - **Date:** 2026-12-03 · **Area:** conventions
-- **Why:** "Slice" clearly signals a vertical cut without colliding with Design features (`Kind: feature`) or code modules; `SL1 (short name)`, `SL1/R1 (short name)`, and `Shared/R1 (short name)` avoid collisions with epic suggested specs (`S1`) and audit findings (`C1`), stay self-locating in plan citations, and avoid cascading renumbers across slices.
+- **Why:** "Slice" clearly signals a vertical cut without colliding with Design features (`Kind: feature`) or code modules; `SL<n> (short name)`, `SL<n>/R<m> (short name)`, and `Shared/R<m> (short name)` avoid collisions with epic suggested specs and audit findings, stay self-locating in plan citations, and avoid cascading renumbers across slices.
 - **Rejected:** Name sections "Feature" or "Module"; use `S1` (collides with epic suggested specs) or `C1` (overlaps audit critical findings); keep globally sequential rule numbers across all slices.
 
 ### D4 (additive rules only) — Ban one-for-one goal-to-rule mirroring across Design, Tech, and Plan
@@ -196,11 +198,31 @@ Covers: G1 (unified vertical template), G3 (additive rules and scoped ids), G4 (
 - **Why:** `spec_docs/logic-contracts-overhaul/` was still an unpromoted design draft targeting the older two-file horizontal model; keeping both active specs on the same surface creates a direct sibling-spec conflict.
 - **Rejected:** Keep both active folders in parallel; rewrite in place under the narrower `logic-contracts-overhaul` slug.
 
+### D8 (convert on consent) — Historical tech stays horizontal until the author converts
+
+- **Date:** 2026-12-03 · **Area:** workflow
+- **Why:** Dual-read promises that in-flight and archived folders stay valid. Auto-converting on any promote or update touch would rewrite corpus the author did not ask to change, and mixing `.tech.md` with `.logic.md` or `.contracts.md` creates two tech sources of truth.
+- **Rejected:** Convert on any promote/update touch; allow `.tech.md` alongside historical logic or contracts siblings; mix `tech` with `logic` / `contracts` Present? rows on one gate.
+
+### D9 (keep emit threshold) — Unified tech emit keeps today’s threshold, not a looser bar
+
+- **Date:** 2026-12-03 · **Area:** workflow
+- **Why:** Fold-by-default still matters after the merge. Emitting on any single additive rule would create thin tech siblings stakeholders did not expect. Keeping “about three or more additive rules, a multi-step workflow, non-obvious transitions, **or** types / API / persistence beyond Design” preserves the current bar while unifying the sibling.
+- **Rejected:** Emit `.tech.md` for any one additive rule; describe the new bar as tightened when the threshold is unchanged.
+
+### D10 (slice phase cardinality) — Slices inform phases; never force one phase per slice
+
+- **Date:** 2026-12-03 · **Area:** planning
+- **Why:** Phase sizing already prefers as few reviewable outcomes as safely possible. A forced one-phase-per-slice map fights that rule and invents unverifiable seams. Combining slices is the default; splitting one slice into dotted sub-phases (`1.1`, `1.2`) covers verify or human-close boundaries without abandoning the slice as the Read first unit.
+- **Rejected:** Default to one phase per slice; forbid multiple phases covering one slice; invent a Shared-only phase for types.
+
 ## Glossary
 
-- **Vertical slice:** A self-contained technical section (`SL1 (short name)`) grouping the additive rules, local data shapes, interfaces, state or storage, flows, and errors for one cohesive capability.
+- **Vertical slice:** A self-contained technical section (`SL<n> (short name)`) grouping the additive rules, local data shapes, interfaces, state or storage, flows, and errors for one cohesive capability.
 - **Shared promotion rule:** The guideline that a type, helper, state atom, storage key, or invariant stays local to one slice until two or more slices depend on it, at which point it moves to **Shared / Generalised**.
-- **Bad slice smell:** A structural warning sign during technical review (such as chatty cross-slice citations, an oversized shared section, a god slice, an empty goal-wrapper slice, or more than six slices) indicating that slice boundaries need revision before planning.
+- **Bad slice smell:** A structural warning sign during technical review (such as chatty cross-slice citations, an oversized shared section, a god slice, an empty goal-wrapper slice, or more than six slices). Audit flags it as a Warning; it does not hard-block the plan stage.
 - **Additive rule:** A binding technical rule specifying domain invariants, precedence, calculations, concurrency or ordering constraints, state guards, or non-obvious edge cases beyond what Design goals already state.
-- **Scoped rule identifier:** A compound citation tying a rule to its owning section — `SL1/R1 (short name)` or `Shared/R1 (short name)` — while flat `R1 (short name)` remains valid for single-slice documents, folded notes, and historical logic files.
+- **Refinement pointer:** A full-form Design cite such as `see G1 (unified vertical template)` that a tech rule uses when it elaborates a goal without restating it.
+- **Scoped rule identifier:** A compound citation tying a rule to its owning section — `SL<n>/R<m> (short name)` or `Shared/R<m> (short name)` — while flat `R<m> (short name)` remains valid for single-slice documents, folded notes, and historical logic files.
+- **Dotted sub-phase:** A phase id `N.M` (for example phase `1.1`) used when one slice needs more than one implement session; acceptance scenarios under it use the `A` + phase id + scenario ordinal form.
 - **Standalone read slice:** A contiguous section of the technical document (typically **Shared** plus one or two target slices) whose inclusive line range gives an implementer complete local context without hunting across scattered sections.
