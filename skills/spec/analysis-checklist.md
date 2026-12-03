@@ -98,7 +98,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Undocumented growth** | Files in the change that the plan never mentions |
 | **Over-styled markup** | Markup the project's own styling rules would flag, when the phase touched UI |
 | **Thin doc** | `<slug>.contracts.md`, `<slug>.ui.md`, or `<slug>.logic.md` only repeats `<slug>.spec.md` or is a couple of filled rows — fold it back |
-| **Doc restatement** | A sibling re-explains something another doc owns |
+| **Doc restatement** | A sibling re-explains something another doc owns; a plan Approach pastes a full rule body (one-line full-ID reminders are ok) |
 
 ---
 

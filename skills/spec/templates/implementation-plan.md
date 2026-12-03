@@ -77,7 +77,7 @@ flowchart LR
 
 **Deliverables:**
 
-<!-- Binding. extend, new, or remove. new needs a one-line reason. Prefer extend. -->
+<!-- Binding path list only. extend, new, or remove. new needs a one-line reason. Prefer extend. MUST NOT put symbol intent, rule reminders, or sketches here — those belong in Approach. -->
 
 - `{{path}}` — extend: {{what changes}}
 - `{{path}}` — new, because: {{reason — reused by 2+ callers, existing file would be unwieldy, or a real lifecycle boundary}}
@@ -85,9 +85,10 @@ flowchart LR
 
 **Approach** (advisory):
 
-<!-- required each phase. Ordered steps with real land-in source paths. Deliverables alone MUST NOT replace Approach. Short sketches (about 5–15 lines), signatures, or do/do-not pairs only when shape is ambiguous. MUST NOT paste full modules or Superpowers-scale dumps — stay under the Superpowers ceiling. The implementer may deviate and records it in Close-out. -->
+<!-- required each phase. Group ordered steps by touched file. Each block: land-in path, concrete symbol or behaviour intent, and one-line rule reminders with full ID citations (cite ID; do not paste full rule bodies). Deliverables alone MUST NOT replace Approach. Short sketches (about 5–15 lines), signatures, or do/do-not pairs only when shape is ambiguous. MUST NOT paste full modules or Superpowers-scale dumps — stay under the Superpowers ceiling. The implementer may deviate and records it in Close-out. -->
 
-1. {{ordered step with real land-in path}}
+1. **`{{path}}`** — {{symbol or behaviour intent}}. Reminder: {{one-line rule with full ID, e.g. R2 (per file approach)}}.
+2. **`{{path}}`** — {{symbol or behaviour intent}}. Reminder: {{one-line rule with full ID}}.
 
 ### Sub-tasks
 

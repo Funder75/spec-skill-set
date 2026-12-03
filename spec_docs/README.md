@@ -15,7 +15,7 @@ For a short first-read overview (folder role, write loop, tips), see the [projec
 | `<slug>/<slug>.logic.md` | Rules, workflows, state transitions (when needed) |
 | `<slug>/<slug>.contracts.md` | Types, API contracts, state ownership, storage (when needed) |
 | `<slug>/<slug>.ui.md` | Optional tech-only UI sibling (components, binding interactions/states, i18n, a11y). Fold into Technical notes by default; emit only when the promote emit bar is met |
-| `<slug>/<slug>.plan.md` | Implementation packets only (Goal through Close-out). Keep the `.plan.md` name. Progress overview is a structural packet index with no Status column for new work — per-phase Status is gate `phase_status`, and order / Close / Depends live on gate body Phases. Always emitted; for a lean packet, written in the same create session as a thin 1-phase plan |
+| `<slug>/<slug>.plan.md` | Implementation packets only (Goal through Close-out). Keep the `.plan.md` name. Deliverables stay the binding path list; Approach is advisory and groups intent by touched file with one-line rule ID reminders. Serial implement uses chat-only briefs (line-range cites + bounded JIT); Linear Tracker Phase bodies stay pointer-only. Progress overview is a structural packet index with no Status column for new work — per-phase Status is gate `phase_status`, and order / Close / Depends live on gate body Phases. Always emitted; for a lean packet, written in the same create session as a thin 1-phase plan |
 | `<slug>/<slug>.wire.html` | Optional Chalk wireframe (advisory). Offered once at create for UI-primary features. Styles via pinned chalk-css CDN |
 | `<slug>/<slug>.data.md` | Legacy data doc (same as contracts) after a hand rename of bare `data.md` |
 | `archive/<slug>/` | Finished specs |

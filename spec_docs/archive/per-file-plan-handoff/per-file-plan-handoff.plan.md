@@ -50,28 +50,28 @@ Per-phase Status lives on [per-file-plan-handoff.gate.md](./per-file-plan-handof
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Deliverables stay one-line paths**
+- [x] **A1.1 — Deliverables stay one-line paths**
   - Journey: Author writes a multi-file implementation plan, step 1
   - Check: agent
   - Given the Approach contract and template Deliverables guidance after this phase
   - When an author lists changed paths
   - Then Deliverables stays a short binding extend/new/remove list with no symbol intent or rule sketches inside it
 
-- [ ] **A1.2 — Approach groups by touched file with reminders**
+- [x] **A1.2 — Approach groups by touched file with reminders**
   - Journey: Author writes a multi-file implementation plan, step 2
   - Check: agent
   - Given the Approach contract, template Approach seed, and design-quality examples after this phase
   - When an author writes Approach for a multi-file phase
   - Then steps are ordered by touched file, each naming concrete intent and one-line full-ID rule reminders
 
-- [ ] **A1.3 — Short sketches only; no full modules**
+- [x] **A1.3 — Short sketches only; no full modules**
   - Journey: Author writes a multi-file implementation plan, step 3
   - Check: agent
   - Given the Superpowers ceiling language in plan.md and design-quality after this phase
   - When shape would otherwise be ambiguous
   - Then guidance allows about five-to-fifteen-line sketches and forbids pasteable full modules
 
-- [ ] **A1.4 — Full rule paste is a restatement defect**
+- [x] **A1.4 — Full rule paste is a restatement defect**
   - Journey: Author writes a multi-file implementation plan, step 4
   - Check: agent
   - Given writing-style Cite-once and analysis-checklist Doc restatement after this phase
@@ -80,8 +80,8 @@ Per-phase Status lives on [per-file-plan-handoff.gate.md](./per-file-plan-handof
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/per-file-plan-handoff/`)
-- [ ] Approach contract, template Approach guidance, design-quality Approach examples, Cite-once, and Doc restatement all require per-file blocks with ID reminders and forbid Deliverables/rule-body dumps
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/per-file-plan-handoff/`)
+- [x] Approach contract, template Approach guidance, design-quality Approach examples, Cite-once, and Doc restatement all require per-file blocks with ID reminders and forbid Deliverables/rule-body dumps
 
 ### Gates
 
@@ -94,10 +94,10 @@ Per-phase Status lives on [per-file-plan-handoff.gate.md](./per-file-plan-handof
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/per-file-plan-handoff/` exit 0 (no output). A1.1 — `skills/spec/stages/plan.md` › Approach contract + packet Deliverables row; `skills/spec/templates/implementation-plan.md` › Deliverables comment (path-only). A1.2 — same plan.md Approach MUST bullets; template Approach seed per-file blocks; `skills/spec/design-quality.md` › Approach good/bad per-file + intent + ID cite. A1.3 — plan.md Approach MUST/MUST NOT Superpowers ceiling; design-quality Approach pasteable-full-module bad row. A1.4 — `skills/spec/writing-style.md` › Cite-once Plan Approach reminders; `skills/spec/analysis-checklist.md` › Doc restatement full-rule paste vs one-line ID.
+- Deviations: —
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Dispatch ranges and JIT
@@ -141,28 +141,28 @@ Per-phase Status lives on [per-file-plan-handoff.gate.md](./per-file-plan-handof
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Brief carries line-range cites**
+- [x] **A2.1 — Brief carries line-range cites**
   - Journey: Orchestrator dispatches and executes a phase under serial implementation, step 1–2
   - Check: agent
   - Given Phase brief guidance after this phase
   - When the parent prepares a serial dispatch brief
   - Then the brief includes path, heading, and start/end lines when boundaries are known for the active phase and linked Read first sections
 
-- [ ] **A2.2 — Worker reads cited ranges only**
+- [x] **A2.2 — Worker reads cited ranges only**
   - Journey: Orchestrator dispatches and executes a phase under serial implementation, step 3
   - Check: agent
   - Given implement Phase brief and SKILL read-set after this phase
   - When a worker receives the brief
   - Then guidance requires reading only cited ranges (heading fallback on drift), not whole unrelated plan or tech files
 
-- [ ] **A2.3 — JIT block is bounded and chat-only**
+- [x] **A2.3 — JIT block is bounded and chat-only**
   - Journey: Orchestrator dispatches and executes a phase under serial implementation, step 2
   - Check: agent
   - Given Phase brief JIT rules after this phase
   - When the parent compiles JIT context
   - Then the block is short Read-first reminders plus relevant prior deviations, with no durable brief file under the spec folder
 
-- [ ] **A2.4 — Linear stays pointer-only**
+- [x] **A2.4 — Linear stays pointer-only**
   - Journey: Orchestrator dispatches and executes a phase under serial implementation, step 4
   - Check: agent
   - Given tracker-phases Tracker Phase body after this phase
@@ -171,10 +171,10 @@ Per-phase Status lives on [per-file-plan-handoff.gate.md](./per-file-plan-handof
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/per-file-plan-handoff/`)
-- [ ] Phase brief documents line-range cites, heading fallback, and bounded chat-only JIT; SKILL notes range-scoped implement reads
-- [ ] Tracker Phase body excludes JIT and prior deviations while keeping pointer field parity
-- [ ] Project docs / code docs updated per Documenting changes (README.md, spec_docs/README.md, templates/spec-docs-readme.md as touched)
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/per-file-plan-handoff/`)
+- [x] Phase brief documents line-range cites, heading fallback, and bounded chat-only JIT; SKILL notes range-scoped implement reads
+- [x] Tracker Phase body excludes JIT and prior deviations while keeping pointer field parity
+- [x] Project docs / code docs updated per Documenting changes (README.md, spec_docs/README.md, templates/spec-docs-readme.md as touched)
 
 ### Gates
 
@@ -188,8 +188,8 @@ Per-phase Status lives on [per-file-plan-handoff.gate.md](./per-file-plan-handof
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/per-file-plan-handoff/` exit 0 (no output). A2.1 — `skills/spec/stages/implement.md` › Phase brief Line-range cites + field table ranges. A2.2 — same Phase brief worker read scope; `skills/spec/SKILL.md` › Read only what this turn needs (line-range scoped implement reads). A2.3 — implement.md › JIT context (R4 (chat only jit)); no durable brief file. A2.4 — `skills/spec/stages/linear-sync/tracker-phases.md` › Tracker Phase body + MUST NOT (R5 (linear pointer only)). Documenting changes — updated `README.md`, `spec_docs/README.md`, `skills/spec/templates/spec-docs-readme.md` for per-file Approach / brief / pointer-only Linear wording.
+- Deviations: —
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —

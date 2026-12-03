@@ -52,7 +52,7 @@ If the rating turns out wrong, update the label on the gate Phases row (when pre
 
 ### Phase brief
 
-**In short:** Before each dispatch, the parent builds a chat-only phase brief: control fields in the body, content fields as plan-path cites (including Approach). Cloud adds an env checklist. The worker follows those cites and **Read first** — not the full plan. Tracker Phase bodies in Linear reuse these same fields ([linear-sync/tracker-phases.md](linear-sync/tracker-phases.md) › Tracker Phase body).
+**In short:** Before each dispatch, the parent builds a chat-only phase brief: control fields in the body, content fields as plan-path cites (including Approach) with line ranges when known, plus a bounded JIT context block. Cloud adds an env checklist. The worker follows those cites and **Read first** — not the full plan. Tracker Phase bodies in Linear reuse the durable pointer fields only ([linear-sync/tracker-phases.md](linear-sync/tracker-phases.md) › Tracker Phase body).
 
 Before dispatching an implementer (local subagent or cloud paste), the parent MUST assemble a phase brief that covers at least:
 
@@ -62,11 +62,12 @@ Before dispatching an implementer (local subagent or cloud paste), the parent MU
 | Phase id(s) | yes | control (inline) |
 | Unit name | yes | control (inline) |
 | Goals covered (full `G…` forms) | yes | control (inline from **Covers**) |
-| Read first | yes | control (links) |
-| Goal | yes | plan-path cite (phase **Goal** heading or anchor) |
-| Deliverables | yes | plan-path cite |
-| Done when | yes | plan-path cite |
-| Approach | yes | plan-path cite (phase **Approach** heading) |
+| Read first | yes | control (links + line ranges when known) |
+| Goal | yes | plan-path cite (phase **Goal** heading or anchor; line range when known) |
+| Deliverables | yes | plan-path cite (line range when known) |
+| Done when | yes | plan-path cite (line range when known) |
+| Approach | yes | plan-path cite (phase **Approach** heading; line range when known) |
+| JIT context | yes when Read first is non-empty or prior deviations apply | control (inline bullets; chat-only) |
 | Tier (Low / Medium / High) | yes | control (inline) |
 | Close (`automated` or `human`) | yes | control (inline) |
 | Gates | yes | control (inline) |
@@ -77,7 +78,11 @@ Before dispatching an implementer (local subagent or cloud paste), the parent MU
 
 **Control fields** stay in the brief body so the worker can dispatch without opening the plan first. **Goal**, **Deliverables**, **Done when**, and **Approach** MUST be plan-path cites (phase heading or anchors) — MUST NOT paste Design prose or restate those plan sections in the brief. Build cites from the active phase packet; also use **Covers**, **Read first**, **Tier**, **Close**, **Gates**, **Not in this phase**, **Ask-before** (plan plus this stage's Ask before), and scoped paths from deliverables / **Read first**. For a combinable unit, **Close** in the brief is `human` if any member is `human`. Include an explicit **stop after this unit** instruction so the worker does not start the next phase.
 
-The brief is chat-only (or paste text for cloud). The parent MUST NOT write a durable brief file under the spec folder. The implementer MUST NOT be required to read the full plan or unrelated phases — only the brief, its path cites, and the linked **Read first** sections.
+**Line-range cites (R3 (line range cites)).** Before dispatch, the parent MUST resolve inclusive start/end lines for the active phase packet and each linked **Read first** section when boundaries are known. Put path, heading, and those lines in the brief. When ranges cannot be resolved, keep path + heading only. Dispatched workers MUST read only the cited ranges rather than whole plans or unrelated tech docs; when a range has shifted, fall back to heading lookup.
+
+**JIT context (R4 (chat only jit)).** Right before dispatch, the parent MUST compile a bounded JIT block into the chat-only brief: short Read-first reminder bullets with full IDs, plus relevant prior-phase **Close-out** deviations only. About five to eight bullets total. MUST NOT restate full Design or full technical prose. MUST NOT write a durable brief file under the spec folder. Ephemeral JIT and prior deviations stay out of Linear Tracker Phase bodies (R5 (linear pointer only)).
+
+The brief is chat-only (or paste text for cloud). The parent MUST NOT write a durable brief file under the spec folder. The implementer MUST NOT be required to read the full plan or unrelated phases — only the brief, its path cites (prefer cited line ranges; heading fallback on drift), and the linked **Read first** sections.
 
 #### Env checklist (cloud companion)
 

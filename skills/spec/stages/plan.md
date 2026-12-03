@@ -32,8 +32,8 @@ Each phase uses the same block:
 | **Tracker phase** | `<id> \| n/a` — default `n/a`; shared across a combinable unit |
 | **Read first** | Links to the tech-doc sections this phase needs. The implementer reads only these |
 | **Not in this phase** | Adjacent work the implementer must leave alone |
-| **Deliverables** | Concrete files: `extend`, `new`, or `remove`. `new` needs a one-line reason. Prefer `extend` |
-| **Approach** (advisory) | Required each phase. Ordered steps with real land-in paths; short guiding code only when shape is ambiguous. Deliverables alone MUST NOT replace Approach |
+| **Deliverables** | Binding path manifest only: `extend`, `new`, or `remove`. `new` needs a one-line reason. Prefer `extend`. No symbol intent, rule reminders, or sketches here |
+| **Approach** (advisory) | Required each phase. Ordered steps grouped by touched file; each block names symbol or behaviour intent plus one-line full-ID rule reminders. Short guiding sketches only when shape is ambiguous. Deliverables alone MUST NOT replace Approach |
 | **Acceptance scenarios** | `A<phase>.<n>` list items with a title-line markdown checkbox, Given / When / Then, each with a Kind-aware Trace (below) and **Check** `automated`, `agent`, or `human`. Behaviour only |
 | **Tier** | Label plus a one-line reason naming the deciding factor. See [Phase tier](../design-quality.md#phase-tier) |
 | **Close** | `automated` or `human`, on the phase packet, the progress overview cell, and the gate Phases Close cell. See [Phase close](../design-quality.md#phase-close) |
@@ -80,15 +80,22 @@ Rules:
 
 **Approach** stays advisory. **Done when**, acceptance scenarios, **Close**, and **Gates** stay the binding check. Agents are the primary plan readers; humans skim execution order and landing points.
 
+**Deliverables** stay the short binding path list (`extend`, `new` with reason, or `remove`). Symbol intent, rule reminders, and sketches live in **Approach** only (R1 (deliverables stay binding), D1 (keep deliverables binding)).
+
 **MUST:**
 
-- Include **Approach** on every phase with ordered steps and real land-in paths. Deliverables alone MUST NOT replace Approach.
+- Include **Approach** on every phase. Deliverables alone MUST NOT replace Approach.
+- Organize ordered Approach steps by touched file (R2 (per file approach)).
+- In each touched-file block, name concrete symbol or behaviour intent.
+- In each touched-file block, include one-line inline reminders of binding rules or invariants with full ID citations (for example `R2 (per file approach)`). Cite the owning ID; do not re-author the full rule body (R6 (cite once reminders)).
 - When shape would otherwise be ambiguous, include guiding code (short signatures, sketches, or snippets), do/do-not examples, and code-design notes so an implementer has little room to invent a different shape.
 - Keep guiding code short (about 5–15 lines when a fence is used): show shape, not a drop-in file. Stay under the Superpowers ceiling.
 
 **MUST NOT:**
 
+- Move per-file symbol intent, rule reminders, or sketches into **Deliverables**.
 - Ship pasteable full modules meant to be copied into the repo without further design, or Superpowers-scale dumps.
+- Paste full rule bodies into Approach as restated doctrine.
 - Add a validate fence-size check for plan code blocks (reject large blocks by guidance only).
 - Add default person stops beyond Pre-flight, Ask-before, and Close `human`.
 - Require TDD unless **Project conventions** say so (bugfix red-before-green on the regression scenario is not a global TDD policy).

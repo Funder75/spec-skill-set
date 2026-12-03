@@ -40,7 +40,7 @@ Main actions:
 
 `/spec help` points at the project’s `spec_docs/README.md` when that file exists.
 
-Create-spec runs dialogue and chat approval before writing the design file. You can set Depth and Kind up front (`as lite`, `as bugfix`, or both). Plans require Approach with land-in paths and ordered steps; short sketches only — no pasteable full modules. The skill does not create branches, worktrees, or commits unless you ask.
+Create-spec runs dialogue and chat approval before writing the design file. You can set Depth and Kind up front (`as lite`, `as bugfix`, or both). Plans keep Deliverables as the binding path list and require a per-file Approach (symbol intent plus one-line rule ID reminders; short sketches only — no pasteable full modules). Serial implement briefs cite line ranges when known and carry bounded chat-only JIT context; Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
 
 ### What `spec_docs/` is for
 

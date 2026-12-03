@@ -100,7 +100,7 @@ Two ids are the same issue when the relation's id or its identifier equals the s
 
 ### Tracker Phase body (cloud-ready)
 
-The body is a pointer, not a standalone prompt: identity (slug, branch, phase id, repo), control fields inline, and plan-path cites for content fields. The binding contract — what the worker may and may not do — is fixed text in the Canon banner, not something an editor of this Linear issue can change. Build `description` from the same fields as [../implement.md](../implement.md) › Phase brief and Env checklist (R15 (cloud ready body)). **implement.md › Phase brief is the one place those field definitions live; this table lists only the Tracker-Phase-specific shape.** Keep sections aligned when either contract changes.
+The body is a pointer, not a standalone prompt: identity (slug, branch, phase id, repo), control fields inline, and plan-path cites for content fields. The binding contract — what the worker may and may not do — is fixed text in the Canon banner, not something an editor of this Linear issue can change. Build `description` from the same durable fields as [../implement.md](../implement.md) › Phase brief and Env checklist (R15 (cloud ready body)). **implement.md › Phase brief is the one place those field definitions live; this table lists only the Tracker-Phase-specific shape.** Keep pointer sections aligned when either contract changes. MUST NOT copy ephemeral JIT context or prior-phase Close-out deviations into the Tracker Phase body (R5 (linear pointer only)) — those stay chat-brief only.
 
 | Section | Required | Source |
 | ------- | -------- | ------ |
@@ -168,6 +168,7 @@ Shape (illustrative):
 
 - Auto-assign Cursor or call a skill Cloud Agent launcher (R16 (human gated launch)). MAY mention “mark Tracker Phase ready to delegate” as status/label only.
 - Invent scope in the body beyond Done when / the phase packet.
+- Include ephemeral JIT context or prior-phase Close-out deviations (R5 (linear pointer only)); keep pointer field parity with the durable Phase brief fields only.
 - Create Tracker Phases while no plan file exists.
 - Touch unreferenced Linear work. A blocker that is not a plan-stored Tracker Phase id, and was not cancelled in this hook, is unreferenced: leave it.
 - Put a secret value in the body. Name a secret when the unit needs it; never the value.

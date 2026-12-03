@@ -173,13 +173,14 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 
 ### Approach (guiding vs pasteable)
 
-Stay under the **Superpowers ceiling**: short sketches only (about 5–15 lines); no pasteable full modules or Superpowers-scale dumps.
+Stay under the **Superpowers ceiling**: short sketches only (about 5–15 lines); no pasteable full modules or Superpowers-scale dumps. Group by touched file; each block names intent and one-line full-ID rule reminders.
 
 | Bad | Good |
 | --- | ---- |
-| Approach lists only `src/a.ts` then `src/b.ts` with no shape | Approach names those paths, then a short signature or sketch for the ambiguous edge |
+| Approach lists only `src/a.ts` then `src/b.ts` with no symbol intent or rule reminders | Per-file block: path, concrete intent, one-line ID cite (for example `R2 (per file approach)`), plus a short sketch when the edge is ambiguous |
 | Approach pastes a full module ready to drop into the repo | Approach shows a 5–15 line sketch or do/do-not pair; Done when stays the binding check |
 | Approach is a 2–5 minute micro-step checklist as the default unit | Approach stays outcome-sized; micro-steps only when Project conventions require them |
+| Deliverables holds symbol intent or rule sketches | Deliverables stays the binding path list; intent and reminders stay in Approach |
 
 ### Phase tier
 
