@@ -1,11 +1,11 @@
-# Lean skip tech ok
+# Lean skipped ok
 
 ## Proposal
 
-- **What:** Fixture for a lean packet that skips technical docs with no Present? table
-- **Why:** Mechanical check for Flow Tech docs n/a, no Design fold, and a thin plan
+- **What:** Fixture for a lean packet that skips technical docs
+- **Why:** Mechanical check for tech:skipped, no Design fold, and thin phases
 
-Quiet Design stays free of folded technical notes, and the folder skips straight from Design to Plan.
+Quiet Design stays free of folded technical notes, and the folder skips straight from Design to plan.
 
 ## Out of scope
 
@@ -31,12 +31,12 @@ Quiet Design stays free of folded technical notes, and the folder skips straight
 Starting point: An author creates a small feature that does not meet the tech emit bar.
 
 1. They write a quiet Design with no folded technical notes.
-2. They mark Flow Tech docs as n/a on the gate and emit a thin plan.
+2. They set root `tech: skipped` and emit thin phases on the root.
 
 End state: The folder validates cleanly at plan stage with no technical sibling.
 
 Goes wrong when:
 
-- A gate reintroduces a Present? section or a folded Technical notes block appears on Design
+- A root reintroduces Flow or a folded Technical notes block appears on Design
 
 Covers: G1 (fixture goal)

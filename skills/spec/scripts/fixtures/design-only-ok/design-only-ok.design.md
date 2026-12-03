@@ -1,9 +1,9 @@
-# Design gate ok
+# Design only ok
 
 ## Proposal
 
-- **What:** Fixture for design-stage gate with quiet Proposal-led Design
-- **Why:** Mechanical check for gate-at-design, Code scope, and quiet Design
+- **What:** Fixture for design-stage root with quiet Proposal-led Design
+- **Why:** Mechanical check for root-at-design, Code scope, and quiet Design
 
 Quiet Design opens on Proposal with no Kind, Source, or tracker urls above the fold.
 

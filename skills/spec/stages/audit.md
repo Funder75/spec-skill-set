@@ -2,7 +2,7 @@
 
 Read-only. Report in chat. Do not edit spec docs or code unless the user explicitly asks to fix findings. Do not write a report file or a canvas.
 
-Read [analysis-checklist.md](../analysis-checklist.md) for pass/fail cues. When a plan is in scope, read [design-quality.md](../design-quality.md) before the phase tier, close, and sizing checks. Skip it when the audit has no plan.
+Read [analysis-checklist.md](../analysis-checklist.md) for pass/fail cues. When a root with `## Phases` is in scope, read [design-quality.md](../design-quality.md) before the phase tier, close, and sizing checks. Skip it when the audit has no Phases.
 
 ## When
 
@@ -16,9 +16,9 @@ Optional scope, when the user gives it: docs only, implementation only, one phas
 2. Resolve `<skill-root>/scripts/validate` (skill-root is the directory that contains `SKILL.md` and `stages/`) and run it on that resolved full path. A person may run the same path by hand.
    - **Script ran** (exit 0 or findings). Carry every script finding into the report (or note clean). Do not skip the script because it reported findings. Continue with judgment checklist items only for what the script cannot check.
    - **Script failed to run** (missing, not executable, or shell launch error — not a findings exit). Fall back to today's checklist mechanical cues. Do not treat a findings exit as fallback.
-3. Prefer gate Progress when `<slug>.gate.md` exists (frontmatter `progress` preferred; body dual-read). On new work, infer skip-tech from Flow **Tech docs** **n/a** plus missing `.tech.md`; dual-read historical **Present?** and **Depth** only when those sections exist (missing Depth → treat as `full`). Then read `<slug>.spec.md`, then D1 siblings that exist: `<slug>.tech.md` (unified vertical; UI subsections inside), `<slug>.plan.md`, and historical `<slug>.ui.md` / `<slug>.logic.md` / `<slug>.contracts.md` / `<slug>.data.md` when present (R13 (historical dual-read) — see [SKILL.md](../SKILL.md) › Spec docs). Then the plan's progress overview and the phases in scope (R3 (new names only)). Do not dual-read bare basenames or prompt to migrate (R4 (no auto migrate)). A folder MUST NOT mix `<slug>.tech.md` with `<slug>.logic.md` or `<slug>.contracts.md` — flag that mix as Critical.
+3. Prefer progressive root Progress when `<slug>.md` exists (frontmatter `progress` and `tech`). Do not dual-read gate files, Depth, Present?, progress-on-design, or plan-overview Status on active folders. Infer skip-tech from root `tech: skipped` (or `pending` with no `.tech.md` at design). Then read `<slug>.design.md`, then D1 siblings that exist: `<slug>.tech.md` (unified vertical; UI subsections inside), and historical `<slug>.ui.md` / `<slug>.logic.md` / `<slug>.contracts.md` / `<slug>.data.md` when present. Then the root `## Phases` table and the phase packets in scope (R3 (new names only)). Flag retired basenames (`.gate.md`, `.spec.md`, `.plan.md`) as Critical on active folders. Do not dual-read bare basenames or prompt to migrate (R4 (no auto migrate)). A folder MUST NOT mix `<slug>.tech.md` with `<slug>.logic.md` or `<slug>.contracts.md` — flag that mix as Critical.
 4. Map cited paths to code. Grep for the slug, domain nouns, and command names. Do not run a full code review.
-5. Apply the checklist dimensions. Skip a dimension only when it does not apply, and say why. Required-doc checks use the D1 names (R1 (filename pattern)). Interpret **Skipped gate** and **Optional doc gap** from Flow **n/a** + file presence on new work (including reverse: `.tech.md` present while Flow Tech is **n/a**); dual-read historical **Present?** / Depth when present ([analysis-checklist.md](../analysis-checklist.md)). When sliced vertical tech is present, also apply slice coverage, Shared landing, Cross-cutting map (including accessibility / responsive / host UI), Bad slice smells, and additive-rule anti-mirror checks — Bad slice smells are Warnings and MUST NOT hard-block the plan stage (R6 (bad slice smells), R11 (crosscut to gates)). Apply Journey trace UI cites and Approach UI-table restatement checks when tech UI subsections exist.
+5. Apply the checklist dimensions. Skip a dimension only when it does not apply, and say why. Required-doc checks use the D1 names (R1 (filename pattern)). Interpret **Skipped gate** and **Optional doc gap** from root `tech` + file presence on new work. When sliced vertical tech is present, also apply slice coverage, Shared landing, Cross-cutting map (including accessibility / responsive / host UI), Bad slice smells, and additive-rule anti-mirror checks — Bad slice smells are Warnings and MUST NOT hard-block the plan stage (R6 (bad slice smells), R11 (crosscut to gates)). Apply Journey trace UI cites and Approach UI-table restatement checks when tech UI subsections exist. Confirm locked Design silence once Progress is past design (SL4).
 6. Merge findings that share a root cause into one finding that lists every place it shows up.
 7. Write the report below, following [writing-style.md](../writing-style.md). Include every important finding. There is no cap.
 
@@ -27,7 +27,7 @@ Optional scope, when the user gives it: docs only, implementation only, one phas
 ```markdown
 # Spec audit: <slug>
 
-**Progress:** <design | tech | plan | implementing | archived> · **Depth:** <full | standard | lite | missing→full> · **Scope:** <full | docs-only | …>
+**Progress:** <design | tech | plan | implementing | archived> · **tech:** <pending | emitted | skipped> · **Scope:** <full | docs-only | …>
 
 ## Executive summary
 - **Verdict:** <safe to continue, or not, and to which step>

@@ -2,34 +2,33 @@
 
 Planning documents for this repo. One folder per feature spec. The spec workflow skill reads **Project conventions** below when it needs a project fact. It does not use the rest of this file as its process.
 
-A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create — not inferred from gate Code scope. Folder identity is the full repo-relative path under that tree. Slug uniqueness is per tree (active + that tree’s `archive/`); the same slug in another tree is fine.
+A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create — not inferred from root Code scope. Folder identity is the full repo-relative path under that tree. Slug uniqueness is per tree (active + that tree’s `archive/`); the same slug in another tree is fine.
 
 For a short first-read overview (folder role, write loop, tips), see the [project README](../README.md).
 
 | Path | Role |
 | ---- | ---- |
-| `<slug>/` | Active spec or epic. Start at `<slug>.spec.md`, or at `<slug>.epic.md` for an epic |
-| `<slug>/<slug>.spec.md` | Quiet stakeholder Design (Proposal / Out of scope / goals / journeys or behaviour). New emits open on title and Proposal — no Kind / Epic / Depends / Source headers, no tracker FK YAML, no Progress / Depth / Present? / Doc index, no Work split or code-path tables |
-| `<slug>/<slug>.gate.md` | Folder control plane from `templates/gate.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` (canonical; drives `/spec next`) and `phase_status` once Phases exist. Body holds Source, `## Code scope`, `## Flow` (including **Tech docs** **n/a** when tech is skipped), and plan-or-later `## Phases` (no Status column). New gates omit **Present?** — sibling state is `.tech.md` presence plus Flow. Every feature/bugfix create (standalone or epic child) writes the gate with Design at `progress: design` (Info + Progress keys + Code scope; no Phases yet). Tech promote refreshes Flow / Progress only. Plan first-writes Phases + `phase_status`. Epics stay gateless. Older gates may still use body Progress / Depth, **Present?**, and omit Code scope until `/spec update`; plan-overview-only folders dual-read until touched |
+| `<slug>/` | Active spec or epic. Start at `<slug>.design.md` + `<slug>.md`, or at `<slug>.epic.md` for an epic |
+| `<slug>/<slug>.md` | Progressive root from `templates/root.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` / `tech` (no `phase_status`). Body holds Design/Tech sibling links, Source, and `## Code scope`. Plan-or-later extends in place with Pre-flight (when needed), exactly one `## Phases` (Status column), and phase packets. Every feature/bugfix create writes it at `progress: design`, `tech: pending`. Tech promote sets `tech` + Progress + Tech link. Promote to implementation phases first-writes Phases + packets. Epics have no progressive root |
+| `<slug>/<slug>.design.md` | Quiet stakeholder Design (Proposal / Out of scope / goals / journeys or behaviour). New emits open on title and Proposal — no Kind / Epic / Depends / Source headers, no tracker FK YAML, no Progress / tech / Depth / Present? / Doc index, no Work split or code-path tables. Locked once Progress is past design |
 | `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line, no Depth line, and no Present? table. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
-| `<slug>/<slug>.tech.md` | Unified technical sibling (Shared / vertical slices or flat body; optional Cross-cutting; optional per-slice or flat **UI** subsections). Emit on promote when the emit bar is met; omit when skip-tech leaves Flow **Tech docs** **n/a** |
+| `<slug>/<slug>.tech.md` | Unified technical sibling (Shared / vertical slices or flat body; optional Cross-cutting; optional per-slice or flat **UI** subsections). Emit on promote when the emit bar is met (`tech: emitted`); omit when `tech: skipped` or `pending` |
 | `<slug>/<slug>.ui.md` | Historical standalone UI sibling — dual-read only; new work keeps UI in `<slug>.tech.md` subsections (no new seed) |
 | `<slug>/<slug>.logic.md` | Historical business-rules sibling — dual-read only; no new seed |
 | `<slug>/<slug>.contracts.md` | Historical types / API / storage sibling — dual-read only; no new seed |
-| `<slug>/<slug>.plan.md` | Implementation packets only (Goal through Close-out). Keep the `.plan.md` name. Deliverables stay the binding path list; Approach is advisory and groups intent by touched file with one-line rule ID reminders. Serial implement uses chat-only briefs (line-range cites + bounded JIT); Linear Tracker Phase bodies stay pointer-only. Progress overview is a structural packet index with no Status column for new work — per-phase Status is gate `phase_status`, and order / Close / Depends live on gate body Phases. Always emitted; for a lean packet, written in the same create session as a thin 1-phase plan |
 | `<slug>/<slug>.wire.html` | Optional Chalk wireframe (advisory). Offered once at create for UI-primary features. Styles via pinned chalk-css CDN |
 | `<slug>/<slug>.data.md` | Legacy data doc after a hand rename of bare `data.md` — dual-read exception |
-| `archive/<slug>/` | Finished specs |
+| `archive/<slug>/` | Finished specs. Not auto-migrated to the root/design model |
 
 ## Folder lifecycle
 
-Coarse stages sit across the top; each labeled arrow is the gate on that transition (human review, or AI or human). Provenance sits in `<slug>.gate.md` › **Source**, before Design. **Tech specs** may be skipped on a lean packet (Design → Impl. plan); per-folder **Flow** checklists carry that.
+Coarse stages sit across the top; each labeled arrow is the gate on that transition (human review, or AI or human). Provenance sits in `<slug>.md` › **Source**, before Design. **Tech specs** may be skipped on a lean packet (Design → implementation phases); root frontmatter `tech: skipped` records that.
 
 ```mermaid
 sequenceDiagram
-  participant D as Design spec
+  participant D as Design
   participant T as Tech specs
-  participant P as Impl. plan
+  participant P as Impl. phases
   participant I as Implementing
   participant A as Archive
 
@@ -45,9 +44,9 @@ When this file and the **spec** skill disagree on process, the skill wins.
 
 Paths in the table above are relative to **this** `spec_docs` tree. When only root exists, that is the usual layout. When several trees exist, cite folders by their full repo-relative path (`…/spec_docs/<slug>/`). At create, home defaults to root when omitted and only root is relevant; confirm when several trees are relevant.
 
-For new work, tech emit is **`<slug>.tech.md` presence** plus gate `## Flow`: mark **Tech docs** **n/a** when tech is skipped (chore / short / easy); Progress may go Design → plan with no tech promote. Quiet Design omits routing chrome and Progress / Depth / Present? / Doc index / **Technical notes (folded)**. Do not pick lite / standard / full as the sibling contract for new folders. **Present? (historical dual-read only):** older gates may still carry **Present?** (including `folded → …` into Design **Technical notes** or three-row `logic` / `contracts` / `ui`); stages dual-read when that section exists. Older folders may still carry **Depth** when Present? is absent — dual-read only.
+For new work, tech emit is root frontmatter `tech` plus **`<slug>.tech.md` presence**: `pending` / `skipped` ⇒ no tech file; `emitted` ⇒ tech file present. Progress may go Design → plan with `tech: skipped` and no tech promote. Quiet Design omits routing chrome and Progress / tech / Depth / Present? / Doc index. Do not pick lite / standard / full as the sibling contract for new folders. Active stages do not dual-read retired `.gate.md` / `.spec.md` / `.plan.md`. Archive folders are not claimed migrated.
 
-`kind` on the gate is `feature` (default) or `bugfix`. Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and a plain-language Cause instead of User journeys. Feature and bugfix Design both omit Work split — plan invents phases. Older folders may still carry Kind on Design (dual-read).
+`kind` on the root is `feature` (default) or `bugfix`. Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and a plain-language Cause instead of User journeys. Feature and bugfix Design both omit Work split — implementation phases invent packets.
 
 Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress.
 
@@ -56,7 +55,7 @@ Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress
 | Marker | Meaning |
 | ------ | ------- |
 | `[SUGGESTION: …]` | A draft. It is not accepted until the marker is removed |
-| `> **Open:** Q1 (name)` | Points at an open question in that spec's `<slug>.spec.md` |
+| `> **Open:** Q1 (name)` | Points at an open question in that spec's `<slug>.design.md` (or root `## Open questions` after lock) |
 | `(advisory)` | A hint. The implementer may deviate, and records the deviation in the phase **Close-out** |
 
 Binding: goals, rules, deliverables, acceptance scenarios, Done when, Close, Gates, and field tables. Approach, sketches, diagrams, and optional Chalk wireframe HTML are advisory.
@@ -65,7 +64,7 @@ IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule (
 
 ## Project conventions
 
-Create, plan, and implement read **Project conventions** from the home tree first, then each package-tree README that covers a gate Code scope path (that package’s facts apply to work under that package — no global winner), then the root README only to fill empty `{{…}}` placeholders. Fill-conventions writes only the README under interview.
+Create, plan, and implement read **Project conventions** from the home tree first, then each package-tree README that covers a root Code scope path (that package’s facts apply to work under that package — no global winner), then the root README only to fill empty `{{…}}` placeholders. Fill-conventions writes only the README under interview.
 
 ### Work items
 
@@ -89,7 +88,7 @@ Run from the repo root. Replace `<slug>` with the folder name under `spec_docs/`
 
 ### Stack notes for spec docs
 
-The skill reads this when filling `<slug>.tech.md` UI subsections (and historical `<slug>.contracts.md` or legacy `<slug>.ui.md` dual-read).
+The skill reads this when filling `<slug>.tech.md` UI subsections (and historical tech siblings when present).
 
 - **UI library:** {{component library, and where to look up props}}
 - **Data access:** {{how this repo calls APIs or storage}}

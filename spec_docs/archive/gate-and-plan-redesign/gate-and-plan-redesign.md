@@ -1,8 +1,41 @@
-# Gate and plan redesign — implementation plan
+---
+kind: feature
+epic: n/a
+depends_on: "—"
+work_item: n/a
+tracker_spec_url: n/a
+progress: archived
+tech: emitted
+---
 
-Phases for [gate-and-plan-redesign.spec.md](./gate-and-plan-redesign.spec.md).
+# Gate and plan redesign
 
-Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redesign.gate.md) (`phase_status`). Values: `Not started` · `Started` · `Reviewing` · `Awaiting sign-off` · `Done` · `Deferred` · `Blocked`
+- **Design:** [gate-and-plan-redesign.design.md](./gate-and-plan-redesign.design.md)
+- **Tech:** [gate-and-plan-redesign.tech.md](./gate-and-plan-redesign.tech.md)
+
+## Source
+
+> Loose idea from `spec_docs/todos.md` (line 9): evaluate `.gate.md` after merging tech and UI docs into one file, rethink how spec progress and metadata are stored, and evaluate how the implementation plan fits in.
+
+## Code scope
+
+| Path | Area | Today | Change |
+| ---- | ---- | ----- | ------ |
+| `skills/spec/SKILL.md` | Core skill router | Defines role map, gate progress, dual-read | Retire gate, adopt root/design names, drop dual-read |
+| `skills/spec/stages/create-spec.md` | Create stage | Writes `.spec.md` and `.gate.md` | Write `.design.md` and starter `.md` |
+| `skills/spec/stages/tech-specs.md` | Tech promote stage | Updates `.gate.md` Flow and Progress | Update `.md` `tech`/`progress`, enforce locked design |
+| `skills/spec/stages/plan.md` | Plan stage | Writes `.plan.md`, duplicates gate Phases | Extend `.md` with implementation phases, single table |
+| `skills/spec/stages/implement.md` | Implement and archive | Edits both `.gate.md` and `.plan.md` | Edit `.md` only, add design deviation flow |
+| `skills/spec/stages/audit.md` | Audit stage | Checks gate, plan overview, dual-read | Audit root `.md`, locked design, single Phases |
+| `skills/spec/stages/linear-sync.md` | Linear sync doctrine | Stores FKs on `.gate.md`, checks `.plan.md` | Store FKs on `.md`, trigger on `## Phases` |
+| `skills/spec/stages/linear-sync/` | Linear sync hooks | Mirrors `.spec.md` and gate phase status | Mirror `.design.md` and `.md` `## Phases` |
+| `skills/spec/templates/` | Spec doc seeds | Separate `gate.md`, `spec.md`, `implementation-plan.md` | Retire `gate.md`, update design and root templates |
+| `skills/spec/scripts/validate` | Mechanical validator | Validates gate, overview, legacy dual-read | Validate `.md`, `.design.md`, single `## Phases` |
+| `skills/spec/scripts/fixtures/` | Validator fixtures | Gate, overview, and legacy dual-read fixtures | Update fixtures to new root and design model |
+| `skills/spec/writing-style.md` | Writing guidance | Describes Design, Gate, Tech, Plan roles | Update roles to Root, Design, Tech |
+| `skills/spec/analysis-checklist.md` | Audit checklist | Checks gate and plan consistency | Update checks for root file and locked design |
+| `README.md` | Project docs | Documents `.spec.md`, `.gate.md`, `.plan.md` | Document `.md`, `.design.md`, implementation phases |
+| `spec_docs/README.md` | Repo spec-docs guide | Lists gate and plan roles and lifecycle | Update role map, lifecycle, and locked-design notes |
 
 ## Pre-flight
 
@@ -12,13 +45,13 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 | No new verify command beyond existing validate and user-skill copy | command | Confirmed — Verify tiers and Other commands already list both | global |
 | End-of-feature skill surface review on phase 3 Close | consent | Confirmed — person accepts Infer table, templates, and stages agree | 3 |
 
-## Progress overview
+## Phases
 
-| Phase | Name | Tier | Close | Depends on | Combinable with |
-| ----- | ---- | ---- | ----- | ---------- | --------------- |
-| **1** | Templates and create emit | High | automated | — | — |
-| **2** | Phases, implement, lock | High | automated | 1 | — |
-| **3** | Routing, validate, docs | High | human | 2 | — |
+| Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
+| ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
+| 1 | Templates and create emit | Done | High | automated | — | — | n/a |
+| 2 | Phases, implement, lock | Done | High | automated | 1 | — | n/a |
+| 3 | Routing, validate, docs | Done | High | human | 2 | — | n/a |
 
 ## Phase 1 — Templates and create emit
 
@@ -143,28 +176,28 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Promote extends root without a plan file**
+- [x] **A2.1 — Promote extends root without a plan file**
   - Journey: Create and promote a standard feature or bugfix, steps 5–6
   - Check: agent
   - Given a folder at `progress: tech` with starter root
   - When promote to implementation phases runs
   - Then `<slug>.md` gains `## Phases` plus packets, `progress: plan`, and no `<slug>.plan.md` is created
 
-- [ ] **A2.2 — Implement writes only the root**
+- [x] **A2.2 — Implement writes only the root**
   - Journey: Create and promote a standard feature or bugfix, step 7
   - Check: agent
   - Given a plan-or-later root with Phases
   - When a phase status or Close-out updates
   - Then only `<slug>.md` changes for that execution write
 
-- [ ] **A2.3 — Design conflict offers deviate or unlock**
+- [x] **A2.3 — Design conflict offers deviate or unlock**
   - Journey: Handle a design conflict after promotion, steps 1–2
   - Check: agent
   - Given locked design (`progress` past `design`)
   - When later work conflicts with `<slug>.design.md`
   - Then the agent stops and offers only record deviation or unlock-and-update
 
-- [ ] **A2.4 — Skip-tech next offers phases**
+- [x] **A2.4 — Skip-tech next offers phases**
   - Journey: Create a lean packet or skip technical specs, step 3
   - Check: agent
   - Given `tech: skipped` and `progress: design`
@@ -173,8 +206,8 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/`)
-- [ ] Plan and implement stages never instruct a separate `.plan.md` write for new work
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/`)
+- [x] Plan and implement stages never instruct a separate `.plan.md` write for new work
 
 ### Gates
 
@@ -187,10 +220,10 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/` → exit 0. A2.1: `skills/spec/stages/plan.md` › What to write / Root Phases on promote write (extend `<slug>.md` in place; MUST NOT write `<slug>.plan.md` / `phase_status`); `templates/root.md` plan-or-later `## Phases` + packets. A2.2: `skills/spec/stages/implement.md` › Write home / Phase status (patch only root Status, checkboxes, Close-out, Ran while awaiting, Follow-ups, Tracker links). A2.3: locked-design conflict stop in `implement.md`, `plan.md`, `tech-specs.md` (deviate vs unlock only; `## Design deviations` / root `## Open questions`). A2.4: `skills/spec/SKILL.md` Infer + Stage detection (`tech: skipped` + `progress: design` → promote to implementation phases, not tech).
+- Deviations: none. This folder still uses historical gate/`phase_status` layout for its own status write-home (by design while self-implementing).
+- Follow-ups: phase 3 — routing/validate/fixtures/README/Linear store moves; create-spec lean packet Status column order still lists Status last vs SL3/R1 (single phases table) Name-then-Status (template fragment is canonical).
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 3 — Routing, validate, docs
@@ -239,28 +272,28 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 ### Acceptance scenarios
 
-- [ ] **A3.1 — Routing reads only the root**
+- [x] **A3.1 — Routing reads only the root**
   - Journey: Inspect and validate a folder, step 1
   - Check: agent
   - Given Stage detection after phase 3
   - When `/spec next` or stage detection runs on a feature folder
   - Then Progress, tech state, and phase Status come from `<slug>.md` alone
 
-- [ ] **A3.2 — Validator accepts new model and rejects retired names**
+- [x] **A3.2 — Validator accepts new model and rejects retired names**
   - Journey: Inspect and validate a folder, steps 2–3
   - Check: automated
   - Given updated fixtures under `skills/spec/scripts/fixtures/`
   - When validate runs on a new-model fixture and on a folder that still has retired basenames
   - Then the new-model fixture exits clean, and retired names produce a finding (no silent dual-read)
 
-- [ ] **A3.3 — Starter root does not create Tracker Phases**
+- [x] **A3.3 — Starter root does not create Tracker Phases**
   - Journey: Create and promote a standard feature or bugfix, step 2 (Linear no-op)
   - Check: agent
   - Given starter root without `## Phases` and a real `work_item` in a dry read of tracker-phases preconditions
   - When tracker-phases hook evaluates the folder
   - Then create is a no-op until `## Phases` exists
 
-- [ ] **A3.4 — Docs match the shipped skill surface**
+- [x] **A3.4 — Docs match the shipped skill surface**
   - Journey: Inspect and validate a folder (docs claim)
   - Check: human
   - Given README and tree README updates
@@ -269,10 +302,10 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/`)
-- [ ] New-model fixtures validate clean under `/bin/sh skills/spec/scripts/validate` on each updated fixture folder
-- [ ] Project docs and code-docs surfaces updated per Documenting changes
-- [ ] No `spec_docs/archive/` rewrite in the change set
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/`)
+- [x] New-model fixtures validate clean under `/bin/sh skills/spec/scripts/validate` on each updated fixture folder
+- [x] Project docs and code-docs surfaces updated per Documenting changes
+- [x] No `spec_docs/archive/` rewrite in the change set
 
 ### Gates
 
@@ -281,16 +314,16 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 | Low/Medium/High verify command | automated | Close-out command result |
 | A3.2 fixture validate | automated | Close-out command results per fixture |
 | A3.1, A3.3 | agent | Close-out note plus SKILL / linear-sync path refs |
-| A3.4 skill surface + archive indifference | human | Unchecked until person accept |
+| A3.4 skill surface + archive indifference | human | Person accepted 2026-12-03 (batch accept all) |
 
 **Ask-before:** —
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/` → exit 0 after mid-phase migration to root/design. A3.2 fixtures: design-only-ok, tech-emitted-ok, lean-skipped-ok, plan-or-later-ok, phase-id-ok → exit 0; phase-id-fail, scoped-id-fail, retired-names-fail → exit 1 with useful findings (scenario/Depends, bare cites + bare `tech.md`, retired `.gate.md`/`.spec.md`/`.plan.md`). A3.1: `skills/spec/SKILL.md` › Stage detection resolves `progress`/`tech` from `<slug>.md` alone; Phases Status on root table only. A3.3: `skills/spec/stages/linear-sync/tracker-phases.md` › Phases section required — no-op without root `## Phases` even when root exists. A3.4 + A3.1/A3.3 agent evidence accepted by person 2026-12-03 (batch accept all); human Gate A3.4 skill surface + archive indifference recorded.
+- Deviations: none. Migrated this folder to progressive root + `.design.md` as part of Done (deleted `.gate.md` / `.plan.md`; kept `.tech.md`).
+- Follow-ups: run `./scripts/update-user-spec-skill.sh` for authors on the user-skill path.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Follow-ups
@@ -303,3 +336,4 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 - **Validator still dual-reads while stages already emit root names.** Mitigation: ship fixture and validate updates in the same phase as docs claims (phase 3); do not claim the old model is gone earlier.
 - **Partial SKILL edits leave create and next disagreeing.** Mitigation: phase 1 locks create/tech emit; phase 3 finishes Stage detection; human Close on A3.4.
+

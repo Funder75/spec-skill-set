@@ -1,20 +1,35 @@
-# Phase id fail — implementation plan
+---
+kind: feature
+epic: n/a
+depends_on: "—"
+work_item: n/a
+tracker_spec_url: n/a
+progress: plan
+tech: skipped
+---
 
-Phases for [phase-id-fail.spec.md](./phase-id-fail.spec.md).
+# Phase id fail
 
-Per-phase Status lives on [phase-id-fail.gate.md](./phase-id-fail.gate.md) (`phase_status`).
+- **Design:** [phase-id-fail.design.md](./phase-id-fail.design.md)
+- **Tech:** n/a
 
-## Progress overview
+## Source
 
-Structural packet index only. Per-phase Status lives on the gate `phase_status`.
+> Expected-fail fixture for dotted PhaseId defects.
 
-| Phase | Name | Tier | Close | Depends on | Combinable with |
-| ----- | ---- | ---- | ----- | ---------- | --------------- |
-| **1.1** | Fixture sub-phase | Low | automated | 1.10 | — |
+## Code scope
+
+| Path | Area | Today | Change |
+| ---- | ---- | ----- | ------ |
+| this repo only | fixtures | phase-id-fail validate fixture | expect non-zero validate |
+
+## Phases
+
+| Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
+| ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
+| 1.1 | Fixture sub-phase | Not started | Low | automated | 1.10 | — | n/a |
 
 ## Phase 1.1 — Fixture sub-phase
-
-**Tracker phase:** n/a
 
 **Goal:** Prove dotted phase-id defects fail validate
 
@@ -22,11 +37,9 @@ Structural packet index only. Per-phase Status lives on the gate `phase_status`.
 
 **Read first:**
 
-- [phase-id-fail.spec.md › G1 (fixture goal)](./phase-id-fail.spec.md#g1-fixture-goal--exists-for-validate)
+- [phase-id-fail.design.md › G1 (fixture goal)](./phase-id-fail.design.md#g1-fixture-goal--exists-for-validate)
 
-**Tier:** Low — fixture-only markdown
-
-**Close:** automated
+**Tier reason:** Low — fixture-only markdown
 
 **Not in this phase:** Production skill edits
 

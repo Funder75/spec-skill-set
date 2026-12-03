@@ -1,6 +1,6 @@
 # Gate and plan redesign — technical
 
-Technical surface for **gate-and-plan-redesign**. [gate-and-plan-redesign.spec.md](./gate-and-plan-redesign.spec.md) owns scope, non-goals, glossary, journeys, and decisions; cite them in full form (`see D1 (retire gate into root)`). Do not restate those Design-owned facts here.
+Technical surface for **gate-and-plan-redesign**. [gate-and-plan-redesign.design.md](./gate-and-plan-redesign.design.md) owns scope, non-goals, glossary, journeys, and decisions; cite them in full form (`see D1 (retire gate into root)`). Do not restate those Design-owned facts here.
 
 ## System footprint
 

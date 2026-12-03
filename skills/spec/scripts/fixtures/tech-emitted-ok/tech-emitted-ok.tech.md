@@ -1,6 +1,6 @@
-# Vertical tech ok — technical
+# Tech emitted ok — technical
 
-Design: [vertical-tech-ok.spec.md](./vertical-tech-ok.spec.md).
+Design: [tech-emitted-ok.design.md](./tech-emitted-ok.design.md).
 
 ## Shared / Generalised
 
@@ -22,7 +22,7 @@ Design: [vertical-tech-ok.spec.md](./vertical-tech-ok.spec.md).
 
 **Location / opens from:** Fixture validate pass only — see G1 (fixture goal).
 
-**Component:** `skills/spec/scripts/fixtures/vertical-tech-ok/` — fixture-only because: proves optional UI subsection inside `.tech.md`.
+**Component:** `skills/spec/scripts/fixtures/tech-emitted-ok/` — fixture-only because: proves optional UI subsection inside `.tech.md`.
 
 #### Interactions
 
@@ -53,3 +53,11 @@ Indented fence must not flag bare compounds:
   ```
 
 Shared ordinals across slices stay valid: see SL2 (second slice) and SL2/R1 (another rule).
+
+## SL2 (second slice)
+
+### Rules
+
+#### SL2/R1 (another rule)
+
+- Second-slice rule so Shared ordinals across slices stay valid.

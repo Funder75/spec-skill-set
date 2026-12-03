@@ -1,8 +1,27 @@
-# Phase id ok — implementation plan
+---
+kind: feature
+epic: n/a
+depends_on: "—"
+work_item: n/a
+tracker_spec_url: n/a
+progress: plan
+tech: skipped
+---
 
-Phases for [phase-id-ok.spec.md](./phase-id-ok.spec.md).
+# Phase id ok
 
-Per-phase Status lives on [phase-id-ok.gate.md](./phase-id-ok.gate.md) (`phase_status`).
+- **Design:** [phase-id-ok.design.md](./phase-id-ok.design.md)
+- **Tech:** n/a
+
+## Source
+
+> Pass fixture for distinct dotted PhaseIds `1.1` and `1.10`.
+
+## Code scope
+
+| Path | Area | Today | Change |
+| ---- | ---- | ----- | ------ |
+| this repo only | fixtures | phase-id-ok validate fixture | keep 1.1 vs 1.10 green |
 
 ## Pre-flight
 
@@ -10,18 +29,14 @@ Per-phase Status lives on [phase-id-ok.gate.md](./phase-id-ok.gate.md) (`phase_s
 | ---- | ---- | ------ | ---------- |
 | Host check | host | Confirmed | 1.10 |
 
-## Progress overview
+## Phases
 
-Structural packet index only. Per-phase Status lives on the gate `phase_status`.
-
-| Phase | Name | Tier | Close | Depends on | Combinable with |
-| ----- | ---- | ---- | ----- | ---------- | --------------- |
-| **1.1** | First sub-phase | Low | automated | — | — |
-| **1.10** | Tenth sibling | Low | human | 1.1 | — |
+| Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
+| ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
+| 1.1 | First sub-phase | Not started | Low | automated | — | — | n/a |
+| 1.10 | Tenth sibling | Not started | Low | human | 1.1 | — | n/a |
 
 ## Phase 1.1 — First sub-phase
-
-**Tracker phase:** n/a
 
 **Goal:** Prove phase `1.1` validates clean beside `1.10`
 
@@ -29,11 +44,9 @@ Structural packet index only. Per-phase Status lives on the gate `phase_status`.
 
 **Read first:**
 
-- [phase-id-ok.spec.md › G1 (fixture goal)](./phase-id-ok.spec.md#g1-fixture-goal--exists-for-validate)
+- [phase-id-ok.design.md › G1 (fixture goal)](./phase-id-ok.design.md#g1-fixture-goal--exists-for-validate)
 
-**Tier:** Low — fixture-only markdown
-
-**Close:** automated
+**Tier reason:** Low — fixture-only markdown
 
 **Not in this phase:** Phase 1.10 human close
 
@@ -76,19 +89,15 @@ Structural packet index only. Per-phase Status lives on the gate `phase_status`.
 
 ## Phase 1.10 — Tenth sibling
 
-**Tracker phase:** n/a
-
 **Goal:** Prove phase `1.10` is not confused with `1.1`
 
 **Covers:** G1 (fixture goal)
 
 **Read first:**
 
-- [phase-id-ok.spec.md › G1 (fixture goal)](./phase-id-ok.spec.md#g1-fixture-goal--exists-for-validate)
+- [phase-id-ok.design.md › G1 (fixture goal)](./phase-id-ok.design.md#g1-fixture-goal--exists-for-validate)
 
-**Tier:** Low — fixture-only markdown
-
-**Close:** human
+**Tier reason:** Low — fixture-only markdown
 
 **Not in this phase:** Phase 1.1 automated close
 

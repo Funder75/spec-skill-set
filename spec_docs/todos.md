@@ -9,12 +9,76 @@ Once promoted to a spec - we should remove it entirely from here.
 - Create update specs skill sub command: Add a skill version to specs gate, if lower than used, go through it and update to adhere to updated skill requirements. We may need a file that holds info on migration details (like renamed stuff etc)
 - Open questions has a different meaning in design spec and todays open questions should be moved to the tech doc and new open questions in design should be redesigned
 - Steer off the "one skill to rule them all" and go a into a direction of spec_promote, spec_implement, spec_bootstrap etc. - as this will give the user a clear view of possibilities as well as "auto spell" for less typing.
-- Make if non-cursor compatible. Maybe even totally generic.
 - Better collaboration tools
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
 - There is a tendency to use redundand/extra formatting in headers like ### `RootFrontmatter` - we should avoid that and just use plain formatting: ### RootFrontmatter
 - Tracker frontmatter fields should be named so it is obvious they both are tracker fields (work_item and tracker_spec_url)
+
+## Agent-agnostic / non-Cursor hosts (Claude Code, Antigravity, etc.)
+
+**Verdict:** The workflow core is already mostly host-agnostic. Cursor coupling is concentrated in packaging, install paths, a few IDE tools, and cloud/kickoff prose — not in `spec_docs/` itself. Direction: **core + adapters**, not a full rewrite. Treat `skills/spec/` stages/templates/validate as the portable product; Cursor plugin paths, AskQuestion, Cloud/`@Cursor`, and `~/.cursor` become one host adapter among several.
+
+### What is Cursor-specific today
+
+**Packaging & install (hard):**
+- `.cursor-plugin/plugin.json` — Cursor plugin manifest
+- README / CONTRIBUTING — `/add-plugin`, Marketplace, Cursor 2.5+, `~/.cursor/plugins/local/…`
+- `scripts/update-user-spec-skill.sh` — defaults to `~/.cursor/skills/spec` + Agent Store under `~/Library/Application Support/Cursor/AgentStores/…`
+- Local-dev recipe — `.cursor/skills/spec-local/` + Reload Window
+
+**Discovery / invocation (medium):**
+- Frontmatter `name: spec` + `disable-model-invocation: true` — Cursor skill metadata; other hosts use different loaders
+- `/spec …` assumes Cursor slash-skill discovery; other agents often need “read this skill and run …” or host-specific wiring
+- Docs still position this as “a Cursor plugin”
+
+**Runtime assumptions in skill prose (soft; some already have fallbacks):**
+- **AskQuestion** preferred in `SKILL.md` › Fixed-choice asks (chat A/B/C fallback exists)
+- **Subagents** for serial implement + one review subagent (`stages/implement.md`, `design-quality.md`) — hosts without Task/subagents need a degraded “same-session / fresh chat” mode
+- **Cursor Cloud Agent**, `@Cursor`, “do not auto-assign Cursor” — kickoff & env checklist (`~/.cursor` hooks)
+- **Cursor Plan Mode YAML `todos`** — explicitly forbidden as a second status store (keep the rule; rename to host-neutral “do not use host todo frontmatter as status”)
+- **`.cursor/rules/`** as a conventions pointer in fill-conventions — cite as “project agent rules” generically
+- Linear MCP vs Cursor assign naming mixes product kickoff with MCP
+
+**Already generic (keep as canon):** `skills/spec/stages/*`, templates, checklists, writing-style; `spec_docs/` layout / gates / Progress / Flow / phases; `skills/spec/scripts/validate`; tracker FKs in frontmatter; repo-as-canon.
+
+### What it takes
+
+1. **Split canon from host.** Portable skill body vs thin adapters for install path, invocation, and optional tools (structured questions, subagents, cloud runners). Keep `.cursor-plugin/` as the Cursor adapter; do not make every host pretend to be Cursor.
+2. **Capability contract in the skill** (replace hard Cursor tool names):
+   - Structured ask → AskQuestion *or* lettered chat
+   - Fresh implementer → subagent *or* “open a new session with this phase brief”
+   - Review pass → review subagent *or* same-session review with the same checklist
+   - Cloud / remote runner → host-neutral “remote agent” + env checklist (user/global skill dirs may be absent)
+   - Kickoff assign → “tracker assign to coding agent” instead of `@Cursor`
+3. **Packaging per target:** generalize the update script (`--host cursor|claude|…` or multi-dest); add `docs/hosts/*.md`. Claude Code likely `.claude/skills/spec`; Antigravity/others once their skill path is known.
+4. **Docs / positioning:** README as agent-agnostic workflow + per-host install; CONTRIBUTING not Cursor-only; align with Specmill rebrand + generic tracker todos. Positioning should say “AI coding agents,” not “for Cursor” alone.
+
+**Defer:** full multi-marketplace publish; perfect AskQuestion/subagent parity (fallbacks enough for v1); generic tracker (orthogonal); splitting `/spec` into `/smill-*` (helps UX everywhere, not required for agnosticism).
+
+### Effort sketch
+
+| Layer | Effort | Notes |
+| ----- | ------ | ----- |
+| Wording + capability fallbacks in skill | Small–medium | Highest leverage; unblocks Claude Code with a copy/install doc |
+| Install script + host docs | Small | Cursor paths become one of N |
+| Keep Cursor plugin working | Small | Adapter, not delete |
+| Multi-host smoke | Medium | Skill loads + equivalent verbs per host |
+| Subagent/cloud parity | Larger | Optional; serial SDD needs a non-subagent mode anyway |
+
+## Findings after files rework
+
+Changes to tech spec structure:
+- slices start with rules, but should have a description what the slice is and it's boundary. 
+- System footprint - it is unclear what that section actually is. Please explain that to me, so we can make it clearer.
+- Shared / Genralised - Unclear what this section contains. Should this be slices as well? Concerns: too big for one slice; 
+- Is 'Shapes' the right word? It is a very generic wording. Should it be Data Shapes or Data models? 
+
+Root doc structure:
+- Covers should be a bullet list or similar to provide better skim and overview
+- Code Scope - what is this for and do we need it? It is hard to read and understand why we need it
+- Major: Deliverabled and Approach: Is this the right way? Also seems redundant? And numbered list for file changes seems odd? We need to rethink this
+- We have both a close and a Gates section. Redunant?
 
 ## Create plan for mergin this branch into main
 

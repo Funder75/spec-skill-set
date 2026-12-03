@@ -2,12 +2,12 @@
 
 ## Proposal
 
-- **What:** Pass fixture for coexisting dotted phases `1.1` and `1.10`
-- **Why:** Prove validate string-matches PhaseId and accepts `A1.1.1` / `A1.10.1`
+- **What:** Pass fixture for distinct dotted PhaseIds
+- **Why:** Prove `1.1` and `1.10` stay distinct under validate
 
 ## Out of scope
 
-- Historical Present?
+- Production skill edits
 
 ## Goals and acceptance criteria
 
@@ -23,11 +23,13 @@
 
 ## User journeys
 
-### Review phase id fixture
+### Distinguish dotted phases
 
 Starting point: Validate runs on this folder.
 
-1. They accept phases `1.1` and `1.10` as distinct.
-2. They accept scenario ids `A1.1.1` and `A1.10.1`.
+1. They see phase `1.1` and `1.10` both accepted.
+2. They see scenario prefixes match each phase.
 
-End state: Validate exits 0.
+End state: Exit 0.
+
+Covers: G1 (fixture goal)

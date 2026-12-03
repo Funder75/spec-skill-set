@@ -3,7 +3,11 @@
 # Usage: validate <folder>
 # Exit 0 = clean. Non-zero = findings printed one per line.
 # Missing folder / bad argv → exit 2 (launch-style failure for stages).
-# An epic folder is checked from <slug>.epic.md and does not need <slug>.spec.md.
+# An epic folder is checked from <slug>.epic.md and does not need <slug>.design.md.
+#
+# Active feature/bugfix model (SL5/R3): ROOT=<slug>.md, DESIGN=<slug>.design.md,
+# optional TECH=<slug>.tech.md. Retired basenames (.gate.md / .spec.md / .plan.md)
+# are findings — no dual-read. Archive is not an acceptance target (D8).
 #
 # R4 (per tree slugs): slug and sibling checks are scoped to THIS folder's
 # home tree only (SPEC_DOCS = dirname of the folder, walking up past archive/).
@@ -34,10 +38,13 @@ fi
 FOLDER=$(CDPATH= cd -- "$FOLDER" && pwd)
 FOLDER="${FOLDER}/"
 SLUG=$(basename "${FOLDER%/}")
-SPEC="${FOLDER}${SLUG}.spec.md"
-PLAN="${FOLDER}${SLUG}.plan.md"
+ROOT="${FOLDER}${SLUG}.md"
+DESIGN="${FOLDER}${SLUG}.design.md"
+TECH="${FOLDER}${SLUG}.tech.md"
 EPIC="${FOLDER}${SLUG}.epic.md"
-GATE="${FOLDER}${SLUG}.gate.md"
+RETIRED_GATE="${FOLDER}${SLUG}.gate.md"
+RETIRED_SPEC="${FOLDER}${SLUG}.spec.md"
+RETIRED_PLAN="${FOLDER}${SLUG}.plan.md"
 # Tree scope (R4 (per tree slugs)): owning spec_docs tree only — not other trees.
 SPEC_DOCS=$(dirname "${FOLDER%/}")
 # An archived child lives under spec_docs/archive/<slug>/. Its epic is still a sibling of archive.
@@ -76,6 +83,18 @@ for base in implementation-plan.md spec.md business-logic.md contracts.md ui.md 
     emit "${FOLDER}${base}: bare basename (use slug-prefixed D1 name)"
   fi
 done
+
+# --- Retired slug-prefixed basenames on active folders (SL5/R3 / G1) ---
+# Archive is not an acceptance target; still flag retired names when validate runs.
+if [ -f "$RETIRED_GATE" ]; then
+  emit "${RETIRED_GATE}: retired basename (use ${SLUG}.md progressive root)"
+fi
+if [ -f "$RETIRED_SPEC" ]; then
+  emit "${RETIRED_SPEC}: retired basename (use ${SLUG}.design.md)"
+fi
+if [ -f "$RETIRED_PLAN" ]; then
+  emit "${RETIRED_PLAN}: retired basename (phases live on ${SLUG}.md; no separate plan file)"
+fi
 
 # List markdown files into a stable list (avoid find|while FINDINGS issues).
 MD_LIST=$(mktemp)
@@ -289,14 +308,13 @@ body_depends_on() {
   ' "$1"
 }
 
-# Prefer gate epic / depends_on; fall back to Design frontmatter epic + body Depends on
-# when no gate exists (older folders). $1 = design overview path.
+# Prefer progressive root epic / depends_on. $1 = design overview path.
 child_epic_ref() {
   child_dir=$(dirname "$1")
-  child_slug=$(basename "$1" .spec.md)
-  child_gate="${child_dir}/${child_slug}.gate.md"
-  if [ -f "$child_gate" ]; then
-    frontmatter_epic "$child_gate"
+  child_slug=$(basename "$1" .design.md)
+  child_root="${child_dir}/${child_slug}.md"
+  if [ -f "$child_root" ]; then
+    frontmatter_epic "$child_root"
   else
     frontmatter_epic "$1"
   fi
@@ -304,10 +322,10 @@ child_epic_ref() {
 
 child_depends_raw() {
   child_dir=$(dirname "$1")
-  child_slug=$(basename "$1" .spec.md)
-  child_gate="${child_dir}/${child_slug}.gate.md"
-  if [ -f "$child_gate" ]; then
-    frontmatter_depends_on "$child_gate"
+  child_slug=$(basename "$1" .design.md)
+  child_root="${child_dir}/${child_slug}.md"
+  if [ -f "$child_root" ]; then
+    frontmatter_depends_on "$child_root"
   else
     body_depends_on "$1"
   fi
@@ -647,7 +665,7 @@ check_task_name_collision() {
     */*|""|.)
       ;;
     *)
-      if [ -f "${SPEC_DOCS}/${task_name}/${task_name}.spec.md" ] || [ -f "${SPEC_DOCS}/archive/${task_name}/${task_name}.spec.md" ]; then
+      if [ -f "${SPEC_DOCS}/${task_name}/${task_name}.design.md" ] || [ -f "${SPEC_DOCS}/archive/${task_name}/${task_name}.design.md" ]; then
         task_match=1
       fi
       ;;
@@ -691,7 +709,7 @@ maybe_check_child() {
     */*) return ;;
   esac
   if [ -d "${SPEC_DOCS}/${child_name}" ]; then
-    check_listed_child "${SPEC_DOCS}/${child_name}/${child_name}.spec.md" "$child_depends" "$SLUG"
+    check_listed_child "${SPEC_DOCS}/${child_name}/${child_name}.design.md" "$child_depends" "$SLUG"
   fi
 }
 
@@ -815,8 +833,11 @@ EOF
 }
 
 check_epic_folder() {
-  if [ -f "$SPEC" ]; then
-    emit "${SPEC}: not allowed in an epic folder"
+  if [ -f "$DESIGN" ]; then
+    emit "${DESIGN}: not allowed in an epic folder"
+  fi
+  if [ -f "$ROOT" ]; then
+    emit "${ROOT}: not allowed in an epic folder"
   fi
   check_epic_kind
   if grep -qE '^\*\*Progress:\*\*' "$EPIC"; then
@@ -828,58 +849,58 @@ check_epic_folder() {
   check_epic_sections
 }
 
-# Child folder whose frontmatter epic is set. Today's spec checks still apply.
+# Child folder whose root frontmatter epic is set.
 check_child_folder_links() {
-  [ -f "$SPEC" ] || return 0
-  epic_ref=$(child_epic_ref "$SPEC")
+  [ -f "$DESIGN" ] || return 0
+  epic_ref=$(child_epic_ref "$DESIGN")
   [ -n "$epic_ref" ] || return 0
   if [ "$epic_ref" = "n/a" ]; then
     return 0
   fi
-  child_raw=$(child_depends_raw "$SPEC")
+  child_raw=$(child_depends_raw "$DESIGN")
   child_have=$(canon_depends "$child_raw")
   case "$epic_ref" in
     */*|..|.*)
-      emit "${SPEC}: epic folder missing (${epic_ref})"
+      emit "${DESIGN}: epic folder missing (${epic_ref})"
       ;;
     *)
       epic_file="${SPEC_DOCS}/${epic_ref}/${epic_ref}.epic.md"
       if [ ! -f "$epic_file" ]; then
-        emit "${SPEC}: epic folder missing (${epic_ref})"
+        emit "${DESIGN}: epic folder missing (${epic_ref})"
       else
         epic_result=$(suggested_depends_for "$epic_file" "$SLUG")
         epic_flag=$(printf '%s' "$epic_result" | awk -F '\t' '{ print $1; exit }')
         if [ "$epic_flag" = "omit" ]; then
-          emit "${SPEC}: suggested specs omit this child"
+          emit "${DESIGN}: suggested specs omit this child"
         else
           epic_cell=$(printf '%s' "$epic_result" | cut -f2-)
           if [ "$child_have" != "$epic_cell" ]; then
-            emit "${SPEC}: Depends on disagrees with the suggested spec"
+            emit "${DESIGN}: Depends on disagrees with the suggested spec"
           fi
         fi
       fi
       ;;
   esac
   if depends_has_empty_name "$child_raw"; then
-    emit "${SPEC}: Depends on has an empty name"
+    emit "${DESIGN}: Depends on has an empty name"
   fi
 }
 
-# Proposal-led / Code-scope shape (D6): enforce new Design bans only when
-# Design has ## Proposal or the gate has ## Code scope, so older folders stay green.
+# Proposal-led / Code-scope shape (D6): enforce Design bans when Design has
+# ## Proposal or the root has ## Code scope.
 design_has_proposal() {
   grep -qE '^## Proposal[[:space:]]*$' "$1" 2>/dev/null
 }
 
-gate_has_code_scope() {
+root_has_code_scope() {
   [ -f "$1" ] && grep -qE '^## Code scope[[:space:]]*$' "$1" 2>/dev/null
 }
 
 check_proposal_led_design() {
-  # $1 = design overview, $2 = gate path (may be missing)
+  # $1 = design overview, $2 = root path (may be missing)
   spec_file=$1
-  gate_file=$2
-  if ! design_has_proposal "$spec_file" && ! gate_has_code_scope "$gate_file"; then
+  root_file=$2
+  if ! design_has_proposal "$spec_file" && ! root_has_code_scope "$root_file"; then
     return 0
   fi
   if grep -qE '^## TL;DR[[:space:]]*$' "$spec_file" 2>/dev/null; then
@@ -899,28 +920,11 @@ check_proposal_led_design() {
   fi
 }
 
-# --- Epic file, or design overview + Progress (lean Design / gate / historical) ---
-# R10 (validate lean gate): lean Design without Progress OK when no gate; require
-# Progress on the gate when present (frontmatter progress preferred; body
-# **Progress:** dual-read); reject Progress/Depth/Present? on Design under new
-# rules (gate present); quiet Design checks when gate uses frontmatter progress;
-# accept missing Phases / phase_status at design or tech (or when no plan);
-# historical Progress-on-Design remains accepted. Gate Present? is optional.
-count_progress_lines() {
-  # $1 = file — body **Progress:** only (historical)
-  c=$(grep -cE '^\*\*Progress:\*\*' "$1" 2>/dev/null || true)
-  c=$(echo "$c" | tr -d '[:space:]')
-  echo "${c:-0}"
-}
+# --- Progressive root + quiet Design (SL5/R3) ---
+# Active folders: ROOT progress/tech; DESIGN quiet; Phases WITH Status on root;
+# forbid phase_status and separate plan; tech key ↔ .tech.md consistency.
+# No Present?/Depth/progress-on-design dual-read.
 
-count_depth_lines() {
-  # $1 = file
-  c=$(grep -cE '^\*\*Depth:\*\*' "$1" 2>/dev/null || true)
-  c=$(echo "$c" | tr -d '[:space:]')
-  echo "${c:-0}"
-}
-
-# First YAML frontmatter block only. Prints the value for key $2, or empty.
 frontmatter_value() {
   # $1 = file, $2 = key
   awk -v key="$2" '
@@ -939,68 +943,57 @@ frontmatter_value() {
   ' "$1"
 }
 
-gate_progress_value() {
-  # $1 = gate file — prefer frontmatter progress; else body **Progress:**
-  fm=$(frontmatter_value "$1" "progress")
-  if [ -n "$fm" ]; then
-    printf '%s\n' "$fm"
-    return 0
-  fi
-  grep -E '^\*\*Progress:\*\*' "$1" 2>/dev/null | head -n 1 | sed -E 's/\r$//; s/^\*\*Progress:\*\*[[:space:]]*//; s/[[:space:]]*$//'
+root_progress_value() {
+  frontmatter_value "$1" "progress"
 }
 
-gate_has_frontmatter_progress() {
-  # $1 = gate file
-  fm=$(frontmatter_value "$1" "progress")
-  [ -n "$fm" ]
+root_tech_value() {
+  frontmatter_value "$1" "tech"
 }
 
-gate_has_present_section() {
-  # $1 = gate file
-  grep -qE '^## Present\?' "$1" 2>/dev/null
-}
-
-# Quiet Design (R3): when gate uses frontmatter progress, Design must not carry
-# Kind / Epic / Depends header cluster, top-of-doc ## Source, or tracker FK YAML.
+# Quiet Design (R3): Design must not carry Kind / Epic / Depends / Source /
+# Progress / tech / tracker FK YAML.
 check_quiet_design() {
-  spec_file=$1
-  # Tracker FK YAML on Design
-  if [ -n "$(frontmatter_value "$spec_file" "work_item")" ] || [ -n "$(frontmatter_value "$spec_file" "tracker_spec_url")" ]; then
-    emit "${spec_file}: quiet Design must not carry tracker FK YAML (work_item / tracker_spec_url)"
+  design_file=$1
+  if [ -n "$(frontmatter_value "$design_file" "work_item")" ] || [ -n "$(frontmatter_value "$design_file" "tracker_spec_url")" ]; then
+    emit "${design_file}: quiet Design must not carry tracker FK YAML (work_item / tracker_spec_url)"
   fi
-  # Kind / Epic / Depends on body headers (above TL;DR / early in file)
-  if grep -qE '^\*\*Kind:\*\*' "$spec_file" 2>/dev/null; then
-    emit "${spec_file}: quiet Design must not carry Kind header (lives on gate)"
+  if [ -n "$(frontmatter_value "$design_file" "progress")" ]; then
+    emit "${design_file}: quiet Design must not carry progress frontmatter (lives on root)"
   fi
-  if grep -qE '^\*\*Epic:\*\*' "$spec_file" 2>/dev/null; then
-    emit "${spec_file}: quiet Design must not carry Epic header (lives on gate)"
+  if [ -n "$(frontmatter_value "$design_file" "tech")" ]; then
+    emit "${design_file}: quiet Design must not carry tech frontmatter (lives on root)"
   fi
-  if grep -qE '^\*\*Depends on:\*\*' "$spec_file" 2>/dev/null; then
-    emit "${spec_file}: quiet Design must not carry Depends on header (lives on gate)"
+  if grep -qE '^\*\*Kind:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Kind header (lives on root)"
   fi
-  # Top-of-doc ## Source (before ## Problem or ## Goals) — goal Source: lines are fine
+  if grep -qE '^\*\*Epic:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Epic header (lives on root)"
+  fi
+  if grep -qE '^\*\*Depends on:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Depends on header (lives on root)"
+  fi
+  if grep -qE '^\*\*Progress:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Progress line (lives on root)"
+  fi
+  if grep -qE '^\*\*Depth:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Depth line (retired)"
+  fi
   if awk '
     BEGIN { before_body = 1 }
-    /^## Problem/ || /^## Goals/ { exit }
+    /^## Problem/ || /^## Goals/ || /^## Proposal/ { exit }
     /^## Source[[:space:]]*$/ { found = 1; exit }
     END { exit found ? 0 : 1 }
-  ' "$spec_file"; then
-    emit "${spec_file}: quiet Design must not carry top-of-doc Source section (lives on gate)"
+  ' "$design_file"; then
+    emit "${design_file}: quiet Design must not carry top-of-doc Source section (lives on root)"
   fi
 }
 
-# Progressive Phases (R5 / G6 / R8 / D6 / D8):
-# - design / tech (or no plan yet): ## Phases and phase_status MUST be absent
-# - plan / implementing / archived with a plan file: require ## Phases +
-#   phase_status (new shape), OR dual-read a plan progress overview with Status
-#   when ## Phases is still absent (historical plan-overview-only)
-# - When ## Phases exists: no Status column; phase_status keys must match rows
-gate_has_phases_section() {
+root_has_phases_section() {
   grep -qE '^## Phases[[:space:]]*$' "$1" 2>/dev/null
 }
 
-gate_has_phase_status_key() {
-  # True when frontmatter declares phase_status (map may be empty / multi-line).
+root_has_phase_status_key() {
   awk '
     BEGIN { in_fm = 0 }
     NR == 1 && $0 == "---" { in_fm = 1; next }
@@ -1010,8 +1003,7 @@ gate_has_phase_status_key() {
   ' "$1"
 }
 
-# Collect phase ids from body ## Phases table (first column), one per line.
-gate_phases_ids() {
+root_phases_ids() {
   awk '
     BEGIN { in_phases = 0 }
     /^## Phases[[:space:]]*$/ { in_phases = 1; next }
@@ -1032,8 +1024,7 @@ gate_phases_ids() {
   ' "$1"
 }
 
-# 0 when ## Phases header row includes a Status column.
-gate_phases_has_status_column() {
+root_phases_has_status_column() {
   awk '
     BEGIN { in_phases = 0 }
     /^## Phases[[:space:]]*$/ { in_phases = 1; next }
@@ -1060,255 +1051,73 @@ gate_phases_has_status_column() {
   ' "$1"
 }
 
-# Print phase_status map keys (quoted or bare), one per line.
-gate_phase_status_keys() {
-  awk '
-    BEGIN { in_fm = 0; in_map = 0 }
-    NR == 1 && $0 == "---" { in_fm = 1; next }
-    in_fm && $0 == "---" { exit }
-    in_fm && /^phase_status:[[:space:]]*$/ { in_map = 1; next }
-    in_fm && /^phase_status:[[:space:]]*.+/ { exit }
-    in_map {
-      if ($0 ~ /^[a-z_]+:/) exit
-      line = $0
-      sub(/^[[:space:]]*/, "", line)
-      if (line ~ /^[0-9]+(\.[0-9]+)?:/ || line ~ /^"[0-9]+(\.[0-9]+)?":/ || line ~ /^'\''[0-9]+(\.[0-9]+)?'\'':/) {
-        key = line
-        sub(/:.*/, "", key)
-        gsub(/"/, "", key)
-        gsub(/'\''/, "", key)
-        print key
-      }
-    }
-  ' "$1"
-}
-
-# Print phase_status value for one phase id (empty when missing).
-gate_phase_status_for() {
-  awk -v want="$2" '
-    BEGIN { in_fm = 0; in_map = 0 }
-    NR == 1 && $0 == "---" { in_fm = 1; next }
-    in_fm && $0 == "---" { exit }
-    in_fm && /^phase_status:[[:space:]]*$/ { in_map = 1; next }
-    in_fm && /^phase_status:[[:space:]]*.+/ { exit }
-    in_map {
-      if ($0 ~ /^[a-z_]+:/) exit
-      line = $0
-      sub(/^[[:space:]]*/, "", line)
-      if (line ~ /^[0-9]+(\.[0-9]+)?:/ || line ~ /^"[0-9]+(\.[0-9]+)?":/ || line ~ /^'\''[0-9]+(\.[0-9]+)?'\'':/) {
-        key = line
-        sub(/:.*/, "", key)
-        gsub(/"/, "", key)
-        gsub(/'\''/, "", key)
-        if (key != ("" want)) next
-        val = line
-        sub(/^[^:]*:[[:space:]]*/, "", val)
-        gsub(/"/, "", val)
-        gsub(/'\''/, "", val)
-        gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
-        print val
-        exit
-      }
-    }
-  ' "$1"
-}
-
-# Flow Tech docs **n/a** ↔ <slug>.tech.md consistency (new-work skip-tech).
-# Historical Tech-checked without .tech.md (Present?/folded) stays allowed.
-check_gate_flow_tech() {
-  gate_file=$1
-  grep -qE '^## Flow[[:space:]]*$' "$gate_file" 2>/dev/null || return 0
-  tech_file="${FOLDER}${SLUG}.tech.md"
+# tech frontmatter ↔ .tech.md consistency (SL5/R3).
+check_root_tech() {
+  root_file=$1
+  tech_val=$(root_tech_value "$root_file")
   has_tech=0
-  [ -f "$tech_file" ] && has_tech=1
-  flow_na=0
-  if awk '
-    BEGIN { in_flow = 0 }
-    /^## Flow[[:space:]]*$/ { in_flow = 1; next }
-    /^## / { if (in_flow) exit }
-    in_flow {
-      if ($0 ~ /\*\*Tech docs\*\*/ && $0 ~ /n\/a/) { found = 1; exit }
-    }
-    END { exit found ? 0 : 1 }
-  ' "$gate_file"; then
-    flow_na=1
-  fi
-  if [ "$flow_na" -eq 1 ] && [ "$has_tech" -eq 1 ]; then
-    emit "${gate_file}: Flow Tech docs n/a but ${SLUG}.tech.md exists"
-  fi
+  [ -f "$TECH" ] && has_tech=1
+  case "$tech_val" in
+    pending|skipped)
+      if [ "$has_tech" -eq 1 ]; then
+        emit "${root_file}: tech=${tech_val} but ${SLUG}.tech.md exists"
+      fi
+      ;;
+    emitted)
+      if [ "$has_tech" -eq 0 ]; then
+        emit "${root_file}: tech=emitted but ${SLUG}.tech.md missing"
+      fi
+      ;;
+    "")
+      emit "${root_file}: missing tech frontmatter (pending | emitted | skipped)"
+      ;;
+    *)
+      emit "${root_file}: tech must be pending, emitted, or skipped (got ${tech_val})"
+      ;;
+  esac
 }
 
-# Print phase_status values that are not allowed, as "key=value" lines.
-gate_phase_status_bad_values() {
-  awk '
-    BEGIN { in_fm = 0; in_map = 0 }
-    NR == 1 && $0 == "---" { in_fm = 1; next }
-    in_fm && $0 == "---" { exit }
-    in_fm && /^phase_status:[[:space:]]*$/ { in_map = 1; next }
-    in_fm && /^phase_status:[[:space:]]*.+/ { exit }
-    in_map {
-      if ($0 ~ /^[a-z_]+:/) exit
-      line = $0
-      sub(/^[[:space:]]*/, "", line)
-      if (line ~ /^[0-9]+(\.[0-9]+)?:/ || line ~ /^"[0-9]+(\.[0-9]+)?":/ || line ~ /^'\''[0-9]+(\.[0-9]+)?'\'':/) {
-        key = line
-        sub(/:.*/, "", key)
-        gsub(/"/, "", key)
-        gsub(/'\''/, "", key)
-        val = line
-        sub(/^[^:]*:[[:space:]]*/, "", val)
-        gsub(/"/, "", val)
-        gsub(/'\''/, "", val)
-        gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
-        ok = 0
-        if (val == "Not started" || val == "Started" || val == "Reviewing") ok = 1
-        if (val == "Awaiting sign-off" || val == "Done" || val == "Deferred") ok = 1
-        if (val == "Blocked") ok = 1
-        if (!ok) print key "=" val
-      }
-    }
-  ' "$1"
-}
-
-plan_has_overview_status_rows() {
-  # True when plan Progress overview has at least one phase row with Status.
-  [ -f "$PLAN" ] || return 1
-  awk '
-    BEGIN { in_overview = 0 }
-    /^## Progress overview/ { in_overview = 1; next }
-    /^## / { if (in_overview) exit }
-    in_overview && /^\|/ {
-      line = $0
-      sub(/^\|[[:space:]]*/, "", line)
-      n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
-      if (n < 2) next
-      phase = cells[1]
-      gsub(/\*/, "", phase)
-      gsub(/[[:space:]]/, "", phase)
-      if (phase ~ /^-+$/) next
-      if (phase == "Phase") next
-      if (phase ~ /^[0-9]+(\.[0-9]+)?$/) { found = 1; exit }
-    }
-    END { exit found ? 0 : 1 }
-  ' "$PLAN"
-}
-
-check_gate_phases() {
-  gate_file=$1
-  progress_val=$(gate_progress_value "$gate_file")
+# Progressive Phases (SL3/R1 / SL5/R3):
+# - design / tech: ## Phases MUST be absent (lean interrupted at design+skipped MAY omit)
+# - plan / implementing / archived: require ## Phases WITH Status; forbid phase_status
+check_root_phases() {
+  root_file=$1
+  progress_val=$(root_progress_value "$root_file")
   has_phases=0
-  has_ps=0
-  if gate_has_phases_section "$gate_file"; then
+  if root_has_phases_section "$root_file"; then
     has_phases=1
   fi
-  if gate_has_phase_status_key "$gate_file"; then
-    has_ps=1
+  if root_has_phase_status_key "$root_file"; then
+    emit "${root_file}: phase_status is forbidden (Status lives on ## Phases)"
   fi
 
   case "$progress_val" in
     design|tech|"")
-      if [ "$has_phases" -eq 1 ]; then
-        emit "${gate_file}: ## Phases must not appear before plan (progress=${progress_val:-empty})"
-      fi
-      if [ "$has_ps" -eq 1 ]; then
-        emit "${gate_file}: phase_status must not appear before plan (progress=${progress_val:-empty})"
+      # design + tech:skipped may be mid-promote without Phases yet — allow absent.
+      # design + tech:pending / tech:emitted path at tech: Phases must be absent.
+      tech_val=$(root_tech_value "$root_file")
+      if [ "$progress_val" = "design" ] && [ "$tech_val" = "skipped" ]; then
+        :
+      elif [ "$has_phases" -eq 1 ]; then
+        emit "${root_file}: ## Phases must not appear before plan (progress=${progress_val:-empty})"
       fi
       return 0
       ;;
   esac
 
-  # plan / implementing / archived (and any other later value)
-  if [ ! -f "$PLAN" ]; then
-    # No plan yet: Phases still optional (interrupted lean packet / promote).
-    if [ "$has_phases" -eq 1 ] && [ "$has_ps" -eq 0 ]; then
-      emit "${gate_file}: ## Phases present but phase_status missing"
-    fi
-    if [ "$has_ps" -eq 1 ] && [ "$has_phases" -eq 0 ]; then
-      emit "${gate_file}: phase_status present but ## Phases missing"
-    fi
-    return 0
-  fi
-
+  # plan / implementing / archived
   if [ "$has_phases" -eq 0 ]; then
-    # Historical dual-read: plan progress overview only (R8).
-    if plan_has_overview_status_rows; then
-      if [ "$has_ps" -eq 1 ]; then
-        emit "${gate_file}: phase_status present but ## Phases missing"
-      fi
-      return 0
-    fi
-    emit "${gate_file}: missing ## Phases (required when progress is ${progress_val} and a plan exists); historical plan overview also absent"
+    emit "${root_file}: missing ## Phases (required when progress is ${progress_val})"
     return 0
   fi
 
-  # New shape: Phases without Status column + matching phase_status.
-  if gate_phases_has_status_column "$gate_file"; then
-    emit "${gate_file}: ## Phases must not include a Status column (use phase_status)"
+  if ! root_phases_has_status_column "$root_file"; then
+    emit "${root_file}: ## Phases must include a Status column"
   fi
-  if [ "$has_ps" -eq 0 ]; then
-    emit "${gate_file}: missing phase_status (required when ## Phases exists)"
-  else
-    # Key set must match Phases rows.
-    ids=$(gate_phases_ids "$gate_file" | sort -u)
-    keys=$(gate_phase_status_keys "$gate_file" | sort -u)
-    if [ -z "$ids" ]; then
-      emit "${gate_file}: ## Phases has no phase rows"
-    fi
-    while IFS= read -r id || [ -n "$id" ]; do
-      [ -n "$id" ] || continue
-      if ! printf '%s\n' "$keys" | grep -qx "$id"; then
-        emit "${gate_file}: phase_status missing key for phase ${id}"
-      fi
-    done <<EOF
-$ids
-EOF
-    while IFS= read -r key || [ -n "$key" ]; do
-      [ -n "$key" ] || continue
-      if ! printf '%s\n' "$ids" | grep -qx "$key"; then
-        emit "${gate_file}: phase_status has unknown phase key ${key}"
-      fi
-    done <<EOF
-$keys
-EOF
-    while IFS= read -r bad || [ -n "$bad" ]; do
-      [ -n "$bad" ] || continue
-      emit "${gate_file}: phase_status bad value (${bad})"
-    done <<EOF
-$(gate_phase_status_bad_values "$gate_file")
-EOF
+  ids=$(root_phases_ids "$root_file" | sort -u)
+  if [ -z "$ids" ]; then
+    emit "${root_file}: ## Phases has no phase rows"
   fi
-}
-
-# When ## Present? exists on the gate, each Present? table cell must be an
-# allowed token: yes | folded → … | not needed | pending. Present? is not
-# required. Historical Depth on the same gate is left alone.
-check_gate_present_tokens() {
-  gate_file=$1
-  gate_has_present_section "$gate_file" || return 0
-  awk '
-    BEGIN { in_present = 0 }
-    /^## Present\?/ { in_present = 1; next }
-    /^## / { if (in_present) exit }
-    in_present && /^\|/ {
-      line = $0
-      sub(/^\|[[:space:]]*/, "", line)
-      n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
-      if (n < 2) next
-      doc = cells[1]
-      val = cells[2]
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", doc)
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
-      if (doc == "" || doc == "Doc" || doc ~ /^-+$/) next
-      if (val == "" || val == "Present?" || val ~ /^-+$/) next
-      # Allowed: yes | not needed | pending | folded → … (any non-empty fold target)
-      if (val == "yes" || val == "not needed" || val == "pending") next
-      if (val ~ /^folded[[:space:]]*(→|->)[[:space:]]*.+/) next
-      print val
-    }
-  ' "$gate_file" | while IFS= read -r bad || [ -n "$bad" ]; do
-    [ -n "$bad" ] || continue
-    emit "${gate_file}: Present? token not allowed (${bad})"
-  done
 }
 
 # R3 (feature ban): non-epic folders must not end with -epic.
@@ -1324,66 +1133,54 @@ esac
 if [ -f "$EPIC" ]; then
   check_epic_folder
 else
-  if [ ! -f "$SPEC" ]; then
-    emit "${SPEC}: missing design overview (expected ${SLUG}.spec.md)"
-  else
-    spec_progress_count=$(count_progress_lines "$SPEC")
-    spec_depth_count=$(count_depth_lines "$SPEC")
-    if [ -f "$GATE" ]; then
-      # New rules: Progress lives on the gate; Design must stay lean.
-      gate_fm_progress=$(frontmatter_value "$GATE" "progress")
-      gate_body_progress_count=$(count_progress_lines "$GATE")
-      if [ -z "$gate_fm_progress" ] && [ "$gate_body_progress_count" -eq 0 ]; then
-        emit "${GATE}: missing Progress (frontmatter progress or body **Progress:**)"
-      elif [ -n "$gate_fm_progress" ] && [ "$gate_body_progress_count" -gt 0 ]; then
-        emit "${GATE}: Progress must not appear in both frontmatter and body"
-      elif [ -z "$gate_fm_progress" ] && [ "$gate_body_progress_count" -gt 1 ]; then
-        emit "${GATE}: duplicated Progress line (${gate_body_progress_count} times)"
-      fi
-      if [ "$spec_progress_count" -gt 0 ]; then
-        emit "${SPEC}: Progress line not allowed on Design when ${SLUG}.gate.md exists"
-      fi
-      if [ "$spec_depth_count" -gt 0 ]; then
-        emit "${SPEC}: Depth line not allowed on Design when ${SLUG}.gate.md exists"
-      fi
-      # Present? optional on the gate; validate tokens when the section exists.
-      # Historical Depth on the gate is accepted (compat dual-read; no strip).
-      check_gate_present_tokens "$GATE"
-      # Quiet Design when gate uses frontmatter progress (new control-plane shape).
-      if gate_has_frontmatter_progress "$GATE"; then
-        check_quiet_design "$SPEC"
-      fi
-      # Proposal-led bans only when Proposal or gate Code scope is present (D6).
-      check_proposal_led_design "$SPEC" "$GATE"
-      # Progressive Phases (R5 / G6 / R8): see check_gate_phases below.
-      check_gate_phases "$GATE"
-      check_gate_flow_tech "$GATE"
-    else
-      # No gate: lean / quiet Design (no Progress) OK on older folders,
-      # or historical Progress-on-Design.
-      if [ "$spec_progress_count" -gt 1 ]; then
-        emit "${SPEC}: duplicated Progress line (${spec_progress_count} times)"
-      fi
-      # Proposal-led bans when Design already has ## Proposal (no gate yet).
-      check_proposal_led_design "$SPEC" ""
-      # spec_progress_count 0 → lean Design, inferred design (older / interrupted).
-      # spec_progress_count 1 → historical Progress-on-Design compatibility.
-      # Depth on Design without a gate is allowed for historical folders only;
-      # lean new emits omit Depth (not rejected here without a gate).
+  if [ ! -f "$ROOT" ]; then
+    emit "${ROOT}: missing progressive root (expected ${SLUG}.md)"
+  fi
+  if [ ! -f "$DESIGN" ]; then
+    emit "${DESIGN}: missing design overview (expected ${SLUG}.design.md)"
+  fi
+  if [ -f "$ROOT" ]; then
+    progress_val=$(root_progress_value "$ROOT")
+    if [ -z "$progress_val" ]; then
+      emit "${ROOT}: missing progress frontmatter"
     fi
+    case "$progress_val" in
+      ""|design|tech|plan|implementing|archived) ;;
+      *)
+        emit "${ROOT}: progress must be design, tech, plan, implementing, or archived (got ${progress_val})"
+        ;;
+    esac
+    if grep -qE '^\*\*Progress:\*\*' "$ROOT" 2>/dev/null; then
+      emit "${ROOT}: Progress must not appear as a body line (use frontmatter progress)"
+    fi
+    if grep -qE '^## Flow[[:space:]]*$' "$ROOT" 2>/dev/null; then
+      emit "${ROOT}: ## Flow is forbidden (use tech frontmatter)"
+    fi
+    if grep -qE '^## Present\?' "$ROOT" 2>/dev/null; then
+      emit "${ROOT}: ## Present? is forbidden (retired)"
+    fi
+    if grep -qE '^\*\*Depth:\*\*' "$ROOT" 2>/dev/null; then
+      emit "${ROOT}: Depth line is forbidden (retired)"
+    fi
+    check_root_tech "$ROOT"
+    check_root_phases "$ROOT"
+    if [ -f "$DESIGN" ]; then
+      check_quiet_design "$DESIGN"
+      check_proposal_led_design "$DESIGN" "$ROOT"
+    fi
+  elif [ -f "$DESIGN" ]; then
+    check_proposal_led_design "$DESIGN" ""
   fi
 fi
 
-# --- Plan Close mismatch + Gates↔Check + defer-human-gates plan shape ---
-if [ -f "$PLAN" ]; then
-  # Overview rows: phase\tstatus\tclose\tdepends (depends may be empty).
-  # Packet-only plans omit Status (R7 / G3); Close/Depends stay for order checks.
-  # Historical overviews keep Status — locate columns from the header row.
+# --- Root Phases Close / Gates↔Check / Pre-flight (when ## Phases exists) ---
+if [ -f "$ROOT" ] && root_has_phases_section "$ROOT"; then
+  # Overview rows from root ## Phases: phase\tstatus\tclose\tdepends
   awk '
-    BEGIN { in_overview = 0; status_col = 0; close_col = 0; depends_col = 0 }
-    /^## Progress overview/ { in_overview = 1; next }
-    /^## / { if (in_overview) in_overview = 0 }
-    in_overview && /^\|/ {
+    BEGIN { in_phases = 0; status_col = 0; close_col = 0; depends_col = 0 }
+    /^## Phases[[:space:]]*$/ { in_phases = 1; next }
+    /^## / { if (in_phases) in_phases = 0 }
+    in_phases && /^\|/ {
       line = $0
       sub(/^\|[[:space:]]*/, "", line)
       n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
@@ -1422,7 +1219,7 @@ if [ -f "$PLAN" ]; then
       }
       print phase "\t" status "\t" close_val "\t" depends
     }
-  ' "$PLAN" > "$OVERVIEW" || true
+  ' "$ROOT" > "$OVERVIEW" || true
 
   awk '
     /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
@@ -1439,25 +1236,19 @@ if [ -f "$PLAN" ]; then
       gsub(/[[:space:]]/, "", val)
       print current "\t" val
     }
-  ' "$PLAN" > "$PHASE_CLOSE" || true
+  ' "$ROOT" > "$PHASE_CLOSE" || true
 
   while IFS= read -r row || [ -n "$row" ]; do
     [ -n "$row" ] || continue
     phase=$(printf '%s' "$row" | cut -f1)
     oclose=$(printf '%s' "$row" | cut -f3)
     pclose=$(awk -F'\t' -v p="$phase" '$1 == ("" p) { print $2; exit }' "$PHASE_CLOSE")
-    if [ -z "$pclose" ]; then
-      emit "${PLAN}: phase ${phase} has overview Close but no phase Close line"
-      continue
-    fi
-    if [ "$oclose" != "$pclose" ]; then
-      emit "${PLAN}: phase ${phase} Close mismatch (overview=${oclose} phase=${pclose})"
+    # Packets MAY omit Close (lives on Phases). Only mismatch when both present.
+    if [ -n "$pclose" ] && [ "$oclose" != "$pclose" ]; then
+      emit "${ROOT}: phase ${phase} Close mismatch (Phases=${oclose} packet=${pclose})"
     fi
   done < "$OVERVIEW"
 
-  # Scenarios and every Check value. Keep the phase so Close can be derived
-  # from that phase's Gates owners. Missing and duplicate Check lines are
-  # validated after parsing instead of being silently skipped.
   awk -v values="$CHECK_VALUES" '
     /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
       phase = $0
@@ -1484,10 +1275,8 @@ if [ -f "$PLAN" ]; then
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
       print phase "\t" current "\t" val >> values
     }
-  ' "$PLAN" > "$CHECKS" || true
+  ' "$ROOT" > "$CHECKS" || true
 
-  # Gates map: phase, expanded scenario id, owner. Expand a same-phase range
-  # such as A1.1–A1.3 (or A1.1.1–A1.1.3 for dotted sub-phases).
   awk -v owners="$GATES_OWNERS" '
     function emit_id(id, owner) {
       print phase "\t" id "\t" owner
@@ -1526,7 +1315,6 @@ if [ -f "$PLAN" ]; then
       if (owner == "" || owner == "Owner" || owner ~ /^-+$/) next
       print phase "\t" owner >> owners
 
-      # Normalize the documented UTF-8 en dash before expanding ranges.
       gsub(/–/, "-", checks)
       while (match(checks, /A[0-9]+(\.[0-9]+)+-A[0-9]+(\.[0-9]+)+/)) {
         range = substr(checks, RSTART, RLENGTH)
@@ -1550,29 +1338,28 @@ if [ -f "$PLAN" ]; then
         checks = substr(checks, RSTART + RLENGTH)
       }
     }
-  ' "$PLAN" | sort -u > "$GATE_MAP" || true
+  ' "$ROOT" | sort -u > "$GATE_MAP" || true
 
   while IFS= read -r srow || [ -n "$srow" ]; do
     [ -n "$srow" ] || continue
     sphase=$(printf '%s' "$srow" | cut -f1)
     sid=$(printf '%s' "$srow" | cut -f2)
-    # Scenario id must be A + enclosing phase id + . + ordinal (phase 1.1 → A1.1.1).
     case "$sid" in
       "A${sphase}."*)
         rest=${sid#"A${sphase}."}
         if ! printf '%s' "$rest" | grep -Eq '^[0-9]+$'; then
-          emit "${PLAN}: scenario ${sid} does not match phase ${sphase} (need A${sphase}.<n>)"
+          emit "${ROOT}: scenario ${sid} does not match phase ${sphase} (need A${sphase}.<n>)"
         fi
         ;;
       *)
-        emit "${PLAN}: scenario ${sid} does not match phase ${sphase} (need A${sphase}.<n>)"
+        emit "${ROOT}: scenario ${sid} does not match phase ${sphase} (need A${sphase}.<n>)"
         ;;
     esac
     check_count=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { count++ } END { print count + 0 }' "$CHECK_VALUES")
     if [ "$check_count" -eq 0 ]; then
-      emit "${PLAN}: scenario ${sid} missing Check"
+      emit "${ROOT}: scenario ${sid} missing Check"
     elif [ "$check_count" -gt 1 ]; then
-      emit "${PLAN}: scenario ${sid} has duplicate Check fields"
+      emit "${ROOT}: scenario ${sid} has duplicate Check fields"
     fi
 
     if [ "$check_count" -gt 0 ]; then
@@ -1580,10 +1367,10 @@ if [ -f "$PLAN" ]; then
         case "$check" in
           automated|agent|human) ;;
           "")
-            emit "${PLAN}: scenario ${sid} Check must be automated, agent, or human (got empty)"
+            emit "${ROOT}: scenario ${sid} Check must be automated, agent, or human (got empty)"
             ;;
           *)
-            emit "${PLAN}: scenario ${sid} Check must be automated, agent, or human (got ${check})"
+            emit "${ROOT}: scenario ${sid} Check must be automated, agent, or human (got ${check})"
             ;;
         esac
       done <<EOF
@@ -1592,31 +1379,28 @@ EOF
     fi
 
     if ! awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { found = 1 } END { exit found ? 0 : 1 }' "$GATE_MAP"; then
-      emit "${PLAN}: scenario ${sid} Check has no matching Gates row"
+      emit "${ROOT}: scenario ${sid} Check has no matching Gates row"
     elif [ "$check_count" -eq 1 ]; then
       check=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { print $3; exit }' "$CHECK_VALUES")
       if printf '%s' "$check" | grep -Eq '^(automated|agent|human)$' &&
          awk -F'\t' -v p="$sphase" -v s="$sid" -v c="$check" '$1 == ("" p) && $2 == ("" s) && $3 != c { mismatch = 1 } END { exit mismatch ? 0 : 1 }' "$GATE_MAP"; then
         owners=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { print $3 }' "$GATE_MAP" | sort -u | paste -sd ',' -)
-        emit "${PLAN}: scenario ${sid} Check owner ${check} disagrees with Gates owner ${owners}"
+        emit "${ROOT}: scenario ${sid} Check owner ${check} disagrees with Gates owner ${owners}"
       fi
     fi
   done < "$CHECKS"
 
-  # Gates Owner column: automated | agent | human only
   while IFS= read -r grow || [ -n "$grow" ]; do
     [ -n "$grow" ] || continue
     gowner=$(printf '%s' "$grow" | cut -f2)
     case "$gowner" in
       automated|agent|human) ;;
       *)
-        emit "${PLAN}: Gates owner must be automated, agent, or human (got ${gowner})"
+        emit "${ROOT}: Gates owner must be automated, agent, or human (got ${gowner})"
         ;;
     esac
   done < "$GATES_OWNERS"
 
-  # Close stays automated | human only (agent is a Check/Gates owner, not Close).
-  # Derive it from Gates owners and bind Awaiting sign-off to human Close.
   while IFS= read -r row || [ -n "$row" ]; do
     [ -n "$row" ] || continue
     phase=$(printf '%s' "$row" | cut -f1)
@@ -1625,11 +1409,11 @@ EOF
     case "$oclose" in
       automated|human) ;;
       *)
-        emit "${PLAN}: phase ${phase} Close must be automated or human (got ${oclose})"
+        emit "${ROOT}: phase ${phase} Close must be automated or human (got ${oclose})"
         ;;
     esac
     if [ "$status" = "Awaiting sign-off" ] && [ "$oclose" != "human" ]; then
-      emit "${PLAN}: phase ${phase} Awaiting sign-off requires Close human"
+      emit "${ROOT}: phase ${phase} Awaiting sign-off requires Close human"
     fi
 
     phase_gate_count=$(awk -F'\t' -v p="$phase" '$1 == ("" p) { count++ } END { print count + 0 }' "$GATES_OWNERS")
@@ -1642,15 +1426,14 @@ EOF
       fi
       if [ "$oclose" = "automated" ] || [ "$oclose" = "human" ]; then
         if [ "$oclose" != "$expected_close" ]; then
-          emit "${PLAN}: phase ${phase} Close ${oclose} disagrees with Gates owners (expected ${expected_close})"
+          emit "${ROOT}: phase ${phase} Close ${oclose} disagrees with Gates owners (expected ${expected_close})"
         fi
       fi
     fi
   done < "$OVERVIEW"
 
-  # D4 (validate opt-in): scenario title ticks + slim Done when when any title checkbox appears
   scenario_tick_opt_in=0
-  if grep -Eq '^- \[[ xX]\] \*\*A[0-9]+(\.[0-9]+)+' "$PLAN" 2>/dev/null; then
+  if grep -Eq '^- \[[ xX]\] \*\*A[0-9]+(\.[0-9]+)+' "$ROOT" 2>/dev/null; then
     scenario_tick_opt_in=1
   fi
   if [ "$scenario_tick_opt_in" -eq 1 ]; then
@@ -1664,9 +1447,9 @@ EOF
           }
         }
       }
-    ' "$PLAN" | while IFS= read -r sid || [ -n "$sid" ]; do
+    ' "$ROOT" | while IFS= read -r sid || [ -n "$sid" ]; do
       [ -n "$sid" ] || continue
-      emit "${PLAN}: scenario ${sid} missing title checkbox (plan opted into scenario ticks)"
+      emit "${ROOT}: scenario ${sid} missing title checkbox (root opted into scenario ticks)"
     done
 
     awk '
@@ -1676,24 +1459,19 @@ EOF
       /^## / { if (in_done) in_done = 0 }
       in_done {
         line = $0
-        # Strip leading list / checkbox markers for the cue
         sub(/^[[:space:]]*-[[:space:]]*/, "", line)
         sub(/^\[[ xX]\][[:space:]]*/, "", line)
-        # One or more comma-separated scenario ids/ranges followed by pass:
-        # A2.3 pass; A2.1–A2.4 pass; A2.1, A2.3–A2.4 pass; A1.1.1 pass.
         if (line ~ /^A[0-9]+(\.[0-9]+)+([–-]A[0-9]+(\.[0-9]+)+)?([[:space:]]*,[[:space:]]*A[0-9]+(\.[0-9]+)+([–-]A[0-9]+(\.[0-9]+)+)?)*[[:space:]]+pass[[:space:]]*$/) {
           print $0
         }
       }
-    ' "$PLAN" | while IFS= read -r dline || [ -n "$dline" ]; do
+    ' "$ROOT" | while IFS= read -r dline || [ -n "$dline" ]; do
       [ -n "$dline" ] || continue
       cue=$(printf '%s' "$dline" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//; s/^(.{60}).*/\1…/')
-      emit "${PLAN}: Done when has scenario pass line (opted-in plan): ${cue}"
+      emit "${ROOT}: Done when has scenario pass line (opted-in root): ${cue}"
     done
   fi
 
-  # D6 (validator checks): status, Depends on marker, Pre-flight.
-  # Status may be empty on packet-only overviews — then use gate phase_status when present.
   has_human_close=0
   any_past_not_started=0
   while IFS= read -r row || [ -n "$row" ]; do
@@ -1703,26 +1481,23 @@ EOF
     oclose=$(printf '%s' "$row" | cut -f3)
     depends=$(printf '%s' "$row" | cut -f4)
 
-    if [ -z "$status" ] && [ -f "$GATE" ] && gate_has_phase_status_key "$GATE"; then
-      status=$(gate_phase_status_for "$GATE" "$phase")
-    fi
-
     if [ -n "$status" ]; then
       case "$status" in
         "Not started"|"Started"|"Reviewing"|"Awaiting sign-off"|"Done"|"Deferred"|"Blocked") ;;
         *)
-          emit "${PLAN}: phase ${phase} unknown status (${status})"
+          emit "${ROOT}: phase ${phase} unknown status (${status})"
           ;;
       esac
       if [ "$status" != "Not started" ]; then
         any_past_not_started=1
       fi
+    else
+      emit "${ROOT}: phase ${phase} missing Status"
     fi
     if [ "$oclose" = "human" ]; then
       has_human_close=1
     fi
 
-    # Tokenize Depends on: bare id or "<id> (needs sign-off)"; em dash / empty = none
     if [ -z "$depends" ] || [ "$depends" = "$EMDASH" ] || [ "$depends" = "—" ]; then
       continue
     fi
@@ -1746,23 +1521,22 @@ EOF
         target=$(printf '%s' "$tok" | sed -E 's/^([0-9]+(\.[0-9]+)?) \(needs sign-off\)$/\1/')
         marked=1
       else
-        emit "${PLAN}: phase ${phase} malformed Depends on token (${tok})"
+        emit "${ROOT}: phase ${phase} malformed Depends on token (${tok})"
         continue
       fi
       if ! awk -F'\t' -v t="$target" '$1 == ("" t) { found=1; exit } END { exit !found }' "$OVERVIEW"; then
-        emit "${PLAN}: phase ${phase} Depends on unknown phase ${target}"
+        emit "${ROOT}: phase ${phase} Depends on unknown phase ${target}"
         continue
       fi
       if [ "$marked" -eq 1 ]; then
         tclose=$(awk -F'\t' -v t="$target" '$1 == ("" t) { print $3; exit }' "$OVERVIEW")
         if [ "$tclose" = "automated" ]; then
-          emit "${PLAN}: phase ${phase} needs-sign-off on automated Close target ${target}"
+          emit "${ROOT}: phase ${phase} needs-sign-off on automated Close target ${target}"
         fi
       fi
     done < "$DEP_NAMES"
   done < "$OVERVIEW"
 
-  # Pre-flight section: rows as item\tanswer (empty answer allowed)
   awk '
     BEGIN { in_pf = 0 }
     /^## Pre-flight[[:space:]]*$/ { in_pf = 1; next }
@@ -1779,10 +1553,10 @@ EOF
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", answer)
       print item "\t" answer
     }
-  ' "$PLAN" > "$PREFLIGHT" || true
+  ' "$ROOT" > "$PREFLIGHT" || true
 
   has_preflight_heading=0
-  if grep -qE '^## Pre-flight[[:space:]]*$' "$PLAN"; then
+  if grep -qE '^## Pre-flight[[:space:]]*$' "$ROOT"; then
     has_preflight_heading=1
   fi
   preflight_rows=0
@@ -1791,10 +1565,9 @@ EOF
   fi
 
   if [ "$has_human_close" -eq 1 ] && [ "$has_preflight_heading" -eq 0 ]; then
-    emit "${PLAN}: missing Pre-flight section (Close human present)"
+    emit "${ROOT}: missing Pre-flight section (Close human present)"
   fi
 
-  # Collectable Ask-before: any phase Ask-before that is not em dash / empty
   collectable_ask=0
   ask_val=$(awk '
     /^\*\*Ask-before:\*\*/ {
@@ -1803,14 +1576,14 @@ EOF
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
       if (val != "" && val != "—" && val != "–") print val
     }
-  ' "$PLAN")
+  ' "$ROOT")
   if [ -n "$ask_val" ]; then
     collectable_ask=1
   fi
 
   if [ "$collectable_ask" -eq 1 ]; then
     if [ "$has_preflight_heading" -eq 0 ] || [ "${preflight_rows:-0}" -eq 0 ]; then
-      emit "${PLAN}: empty Pre-flight shape (collectable Ask-before present)"
+      emit "${ROOT}: empty Pre-flight shape (collectable Ask-before present)"
     fi
   fi
 
@@ -1819,7 +1592,7 @@ EOF
       [ -n "$pfrow" ] || continue
       ans=$(printf '%s' "$pfrow" | cut -f2)
       if [ -z "$ans" ]; then
-        emit "${PLAN}: unanswered Pre-flight item while a phase is past Not started"
+        emit "${ROOT}: unanswered Pre-flight item while a phase is past Not started"
         break
       fi
     done < "$PREFLIGHT"

@@ -1,16 +1,16 @@
 # Writing style
 
-Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<slug>.tech.md` with optional UI subsections, and historical `<slug>.ui.md` / `<slug>.logic.md` / `<slug>.contracts.md`), `<slug>.plan.md`, and the audit report in chat (R9 (helper doc cites)). It wins where it differs from the sentences in this skill. The skill's own text is written for the agent; do not copy its density.
+Applies to text written into `spec_docs/`: `<slug>.design.md`, the tech docs (`<slug>.tech.md` with optional UI subsections, and historical `<slug>.ui.md` / `<slug>.logic.md` / `<slug>.contracts.md`), the progressive root (`<slug>.md`), and the audit report in chat (R9 (helper doc cites)). It wins where it differs from the sentences in this skill. The skill's own text is written for the agent; do not copy its density.
 
 ## Reader
 
-**Design (`<slug>.spec.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text. Quiet Design opens on title and `## Proposal` (plain-language **What** and **Why**, then short prose); routing chrome (Kind, Source, tracker ids) lives on the gate, so a stakeholder skim does not need the control plane.
+**Design (`<slug>.design.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text. Quiet Design opens on title and `## Proposal` (plain-language **What** and **Why**, then short prose); routing chrome (Kind, Source, tracker ids) lives on the root, so a stakeholder skim does not need the control plane.
 
-**Gate (`<slug>.gate.md`):** Control-plane glance for authors and agents — folder Progress, Flow (including **Tech docs** **n/a** when tech is skipped), and (once a plan exists) body Phases plus frontmatter `phase_status`. Historical gates may still carry **Present?** — dual-read only. Open the gate to answer “what is this folder and where are we?” without reading packets.
+**Root (`<slug>.md`):** Control-plane glance for authors and agents — folder Progress, tech state, sibling links, Source, Code scope, and (once Phases exist) the single Phases table with Status. Open the root to answer “what is this folder and where are we?” without reading Design. At plan-or-later the same file also holds implementation packets (Goal through Close-out); Status stays on the Phases table only.
 
 **Tech docs and audit:** A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act. On vertical tech, skim **Shared** then the one owning slice for the capability; mid-flight edits stay inside that slice.
 
-**Plan (`<slug>.plan.md`):** Primary reader is an agent executing a phase. The plan holds implementation packets (Goal through Close-out), not the status board. Humans skim packet landing points; phase Status and order glance live on the gate Phases / `phase_status`.
+Retired Gate (`<slug>.gate.md`) and separate Plan (`<slug>.plan.md`) readers are not primary homes for new work. Active folders use Root + Design (+ optional Tech).
 
 ## Sentences and paragraphs
 
@@ -43,9 +43,9 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 
 ## Cite-once
 
-- A settled fact lives in one owning doc. Do not re-author it across Design, Tech, and plan by default.
-- A second doc that still needs the fact cites the owner with a full ID form or path (for example `see G1 (short name)`, a journey title, or `./feature-slug.spec.md › Expected behaviour`).
-- **Plan Approach reminders (R6 (cite once reminders)).** One-line Approach rule reminders MUST cite the owning ID. They MUST NOT re-author the full rule body on disk. Pasting a full rule section into the plan is a restatement defect; a one-line ID cite is not.
+- A settled fact lives in one owning doc. Do not re-author it across Design, Tech, and root packets by default.
+- A second doc that still needs the fact cites the owner with a full ID form or path (for example `see G1 (short name)`, a journey title, or `./feature-slug.design.md › Expected behaviour`).
+- **Packet Approach reminders (R6 (cite once reminders)).** One-line Approach rule reminders MUST cite the owning ID. They MUST NOT re-author the full rule body on disk. Pasting a full rule section into a packet is a restatement defect; a one-line ID cite is not.
 - Epic suggested-spec seed versus child Design: keep the seed seed-sized — see R4 (epic seed size) and `templates/epic.md` Suggested specs. Do not paste full child journeys, behaviour lists, or plan-ready acceptance into the epic.
 - Do not attach a new standalone spec to an existing epic, or add a suggested-spec section, unless the author explicitly asks to expand or create-spec-for an already listed `S` — see R11 (no auto epic expand).
 - Per-template keep / merge / cite / drop maps live in the logic Section maps and in each template's author notes. Do not duplicate those maps here as a second doctrine.
@@ -96,5 +96,5 @@ Good:
 
 > **W2 — "Group" means two things**
 >
-> - **What's wrong:** `<slug>.spec.md` uses "group" for a room. `<slug>.tech.md` › UI subsections use it for a collapsible table row.
+> - **What's wrong:** `<slug>.design.md` uses "group" for a room. `<slug>.tech.md` › UI subsections use it for a collapsible table row.
 > - **Why it matters:** A phase that reads only the UI subsection will build the wrong filter.
