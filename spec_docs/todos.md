@@ -13,6 +13,10 @@ Once promoted to a spec - we should remove it entirely from here.
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
 
+## Create plan for mergun this branch into main
+
+This branch contains a major overhaul of everything - with more to come in near future. We should not only create a change description and good change log, but also inform in the readme about theses changes and that are more to (Rebrand, non-cursor compat (claude code), generic tracker)
+
 ## Rebrand: **Gated** (product + slash prefix)
 
 **Decision:** Product and plugin display name **Gated**. User-facing slash commands use the short prefix **`/gate-*`** (4 chars, autocomplete-friendly, aligns with `<slug>.gate.md` and gated design → tech → plan → implement → archive).
