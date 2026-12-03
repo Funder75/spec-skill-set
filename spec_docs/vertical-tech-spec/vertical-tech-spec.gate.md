@@ -4,7 +4,11 @@ epic: n/a
 depends_on: "—"
 work_item: n/a
 tracker_spec_url: n/a
-progress: tech
+progress: plan
+phase_status:
+  "1": Not started
+  "2": Not started
+  "3": Not started
 ---
 
 # Vertical technical spec — gate
@@ -45,9 +49,9 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 
 - [x] **Design** — Scope accepted; Design stays the human baseline.
 ⬇︎ _human gate_
-- [x] **Tech docs** — Technical docs and Present? settled _(current)_.
+- [x] **Tech docs** — Technical docs and Present? settled.
 ⬇︎ _human gate_
-- [ ] **Plan** — Implementation plan written.
+- [ ] **Plan** — Implementation plan written _(current)_.
 ⬇︎ _ai or human gate_
 - [ ] **Implementing** — Phases in progress.
 ⬇︎ _human gate_
@@ -60,3 +64,11 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 | logic | yes | emit bar: multi-step promote/plan/implement workflows + slicing / additive-rule / scoped-ID invariants |
 | contracts | yes | emit bar: template zones, Present? schema, compound ID grammar, role-map filenames beyond Design |
 | ui | not needed | emit bar not met; no product UI; D6 (defer ui template) |
+
+## Phases
+
+| Phase | Name | Tier | Close | Depends on | Combinable with | Tracker phase |
+| ----- | ---- | ---- | ----- | ---------- | --------------- | ------------- |
+| **1** | Unified tech emit | High | automated | — | — | n/a |
+| **2** | Plan and implement slices | Medium | automated | 1 | — | n/a |
+| **3** | Validate scoped ids | High | automated | 2 | — | n/a |
