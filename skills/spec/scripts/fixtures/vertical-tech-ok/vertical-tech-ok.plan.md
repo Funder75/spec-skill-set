@@ -24,7 +24,6 @@ Structural packet index only. Per-phase Status lives on the gate `phase_status`.
 
 - [vertical-tech-ok.tech.md › Shared / Generalised](./vertical-tech-ok.tech.md#shared--generalised)
 - [vertical-tech-ok.tech.md › SL1 (fixture slice)](./vertical-tech-ok.tech.md#sl1-fixture-slice)
-- [vertical-tech-ok.tech.md › SL1 (fixture slice) › UI](./vertical-tech-ok.tech.md#ui)
 
 **Tier:** Low — fixture-only markdown
 

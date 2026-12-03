@@ -50,42 +50,42 @@ Template, stage, skill, README, and VOCAB rows for G1 (unified tech with ui) and
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Approach forbids pasted UI tables**
+- [x] **A1.1 — Approach forbids pasted UI tables**
   - Journey: Planner and serial implementer hand off a full-stack or UI phase, step 3
   - Check: agent
   - Given design-quality Approach guidance after the edit
   - When a reviewer checks the UI wiring row
   - Then re-pasting cited-slice UI tables is Bad, and concrete wiring plus one-line ID reminders is Good
 
-- [ ] **A1.2 — Cross-cutting UI maps to gates**
+- [x] **A1.2 — Cross-cutting UI maps to gates**
   - Journey: Planner and serial implementer hand off a full-stack or UI phase, step 2
   - Check: agent
   - Given design-quality Cross-cutting readiness after the edit
   - When a plan has accessibility, responsive, or host UI boundaries
   - Then those boundaries map to Pre-flight, Ask-before, or Gates with agent preferred for observable checks and human for auth or host
 
-- [ ] **A1.3 — Journey steps cite tech UI**
+- [x] **A1.3 — Journey steps cite tech UI**
   - Journey: Planner and serial implementer hand off a full-stack or UI phase, step 1
   - Check: agent
   - Given design-quality Journey trace after the edit
   - When a UI-bearing feature has binding tech UI states
   - Then screen-touching acceptance steps cite the owning tech UI subsection without restating Design layout
 
-- [ ] **A1.4 — Contiguous Read first only**
+- [x] **A1.4 — Contiguous Read first only**
   - Journey: Planner and serial implementer hand off a full-stack or UI phase, step 4
   - Check: automated
   - Given `vertical-tech-ok.plan.md` Read first
   - When validate runs on that fixture
   - Then exit 0 and Read first has no separate `#ui` anchor beside the owning slice
 
-- [ ] **A1.5 — Lean skip-tech fixture green**
+- [x] **A1.5 — Lean skip-tech fixture green**
   - Journey: Author skips tech for a chore or short design, step 1
   - Check: automated
   - Given `lean-skip-tech-ok` with Flow Tech **n/a**, no `.tech.md`, no Present?, and a thin plan
   - When validate runs on that fixture
   - Then exit 0
 
-- [ ] **A1.6 — Historical Present? fixtures stay green**
+- [x] **A1.6 — Historical Present? fixtures stay green**
   - Journey: —
   - Check: automated
   - Given `present-gate-ok` unchanged
@@ -94,10 +94,10 @@ Template, stage, skill, README, and VOCAB rows for G1 (unified tech with ui) and
 
 ### Done when
 
-- [ ] Tier verify passes: `/bin/sh skills/spec/scripts/validate spec_docs/merge-ui-into-tech/`
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/vertical-tech-ok/` exits 0
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/lean-skip-tech-ok/` exits 0
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/present-gate-ok/` exits 0
+- [x] Tier verify passes: `/bin/sh skills/spec/scripts/validate spec_docs/merge-ui-into-tech/`
+- [x] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/vertical-tech-ok/` exits 0
+- [x] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/lean-skip-tech-ok/` exits 0
+- [x] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/present-gate-ok/` exits 0
 
 ### Gates
 
@@ -112,7 +112,14 @@ Template, stage, skill, README, and VOCAB rows for G1 (unified tech with ui) and
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - Low verify: `/bin/sh skills/spec/scripts/validate spec_docs/merge-ui-into-tech/` — pass (exit 0)
+  - A1.1 (agent): `skills/spec/design-quality.md` lines 21 (`**Approach UI wiring**`) and 190 (`### Approach (guiding vs pasteable)`) — pass; marks re-pasting cited-slice UI tables as Bad and concrete component/property/state wiring plus one-line full-ID reminders as Good
+  - A1.2 (agent): `skills/spec/design-quality.md` line 24 (`**Cross-cutting readiness**`) — pass; maps accessibility, responsive breakpoints, and iframe / host UI constraints to Pre-flight, Ask-before, or Gates / Close with `agent` preferred for observable checks and `human` kept for auth, host, device, non-observable, secrets, stored-data, and migrations
+  - A1.3 (agent): `skills/spec/design-quality.md` line 19 (`**Journey trace**`) — pass; requires UI-bearing features with `<slug>.tech.md` to cite the owning tech UI subsection (or Shared UI) for screen-touching steps without restating Design layout, keeping bugfix Trace rules unchanged
+  - A1.4 (automated): `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/vertical-tech-ok/` — pass (exit 0); `vertical-tech-ok.plan.md` Read first links Shared + `SL1 (fixture slice)` only (no `#ui` anchor)
+  - A1.5 (automated): `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/lean-skip-tech-ok/` — pass (exit 0); quiet Design, Flow Tech docs **n/a**, no `.tech.md`, no Present?, thin plan with Phases + `phase_status`
+  - A1.6 (automated): `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/present-gate-ok/` — pass (exit 0); historical Present? fixture untouched
+- Deviations: none
+- Follow-ups: none
+- Blocked: —
 - Ran while awaiting: —
