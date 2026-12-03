@@ -13,7 +13,7 @@ phase_status:
 
 ## Source
 
-> Fixture seed for Present? `tech`/`ui`, compound scoped IDs, and dotted sub-phase `1.1`.
+> Fixture seed for unified `.tech.md` (optional UI subsection), compound scoped IDs, and dotted sub-phase `1.1`.
 
 ## Code scope
 
@@ -27,20 +27,13 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 
 - [x] **Design** — Scope accepted; Design stays the human baseline.
 ⬇︎ _human gate_
-- [x] **Tech docs** — Technical docs and Present? settled.
+- [x] **Tech docs** — Technical docs settled.
 ⬇︎ _human gate_
 - [x] **Plan** — Implementation plan written _(current)_.
 ⬇︎ _ai or human gate_
 - [ ] **Implementing** — Phases in progress.
 ⬇︎ _human gate_
 - [ ] **Archive** — Folder moved when work is finished.
-
-## Present?
-
-| Doc | Present? | Reason |
-| --- | -------- | ------ |
-| tech | yes | compound ID + slice fixture |
-| ui | not needed | no UI |
 
 ## Phases
 

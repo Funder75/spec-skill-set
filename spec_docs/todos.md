@@ -6,7 +6,9 @@ Once promoted to a spec - we should remove it entirely from here.
 
 ## Small to-do's (or features that needs elaboration)
 
+- We should take hard look at the .gate file after merging tech and ui docs into one file. Should change the way we work with progress and data for a spec? Modify, optimise or kill .gate file?
 - Create update specs skill sub command: Add a skill version to specs gate, if lower than used, go through it and update to adhere to updated skill requirements. We may need a file that holds info on migration details (like renamed stuff etc)
+- Open questions has a different meaning in design spec and todays open questions should be moved to the tech doc and new open questions in design should be redesigned
 - Steer off the "one skill to rule them all" and go a into a direction of spec_promote, spec_implement, spec_bootstrap etc. - as this will give the user a clear view of possibilities as well as "auto spell" for less typing.
 - Make if non-cursor compatible. Maybe even totally generic.
 - Better collaboration tools
@@ -18,6 +20,8 @@ Once promoted to a spec - we should remove it entirely from here.
 This branch contains a major overhaul of everything - with more to come in near future. We should not only create a change description and good change log, but also inform in the readme about theses changes and that are more to (Rebrand, non-cursor compat (claude code), generic tracker)
 
 ## Rebrand: **Gated** (product + slash prefix)
+
+**Note:** Gate is not perfect. I think we need to associate more with: specification driven gated design to tech to implementaion
 
 **Decision:** Product and plugin display name **Gated**. User-facing slash commands use the short prefix **`/gate-*`** (4 chars, autocomplete-friendly, aligns with `<slug>.gate.md` and gated design → tech → plan → implement → archive).
 

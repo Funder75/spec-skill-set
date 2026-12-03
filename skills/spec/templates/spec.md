@@ -1,8 +1,8 @@
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the spec doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
 
-<!-- Section map (Design): keep Proposal, Out of scope, Goals; keep Users (optional), User journeys with Experience and states for UI-primary (or bugfix Problem and expected behaviour), optional Problem and current behaviour (features), Constraints (only when they apply), Notes, Concerns, Decisions, Open questions, Glossary, Technical notes (folded); drop TL;DR, Proposed solution, Non-goals, Capabilities, Touched paths, Work split, and Path / What it does today tables from this emit (quiet Design, R3 (quiet design), D9 (metadata on gate); code paths live off Design). Skim: title → Proposal → Out of scope → Goals → journeys or behaviour. Same-concern headings in this file → merge (D4); cross-doc facts → cite owner. -->
+<!-- Section map (Design): keep Proposal, Out of scope, Goals; keep Users (optional), User journeys with Experience and states for UI-primary (or bugfix Problem and expected behaviour), optional Problem and current behaviour (features), Constraints (only when they apply), Notes, Concerns, Decisions, Open questions, Glossary; drop TL;DR, Proposed solution, Non-goals, Capabilities, Touched paths, Work split, Path / What it does today tables, and Technical notes (folded) from this emit (quiet Design, R3 (quiet design), D9 (metadata on gate), D2 (retire present no fold); code paths live off Design). Skim: title → Proposal → Out of scope → Goals → journeys or behaviour. Same-concern headings in this file → merge (D4); cross-doc facts → cite owner. -->
 
-<!-- This doc is the stakeholder Design overview. Proposal, Out of scope, goals, journeys or behaviour, and UI intent lead. Do not emit Kind, Epic, Depends on, Source, Progress, Depth, Present?, Doc index, or tracker FK YAML here — those live on <slug>.gate.md (every feature/bugfix create, including create-spec-for, writes the gate with Design and Code scope). Tech docs translate accepted behaviour. Code sketches, per-field type tables, and component props belong in tech siblings or Technical notes (folded), not here. UI tech detail usually folds; emit {{feature-slug}}.ui.md only when the promote emit bar is met. A long {{feature-slug}}.spec.md is fine; a hard-to-skim one is not. Emitted filename is {{feature-slug}}.spec.md (R1 (filename pattern)). -->
+<!-- This doc is the stakeholder Design overview. Proposal, Out of scope, goals, journeys or behaviour, and UI intent lead. Do not emit Kind, Epic, Depends on, Source, Progress, Depth, Present?, Doc index, or tracker FK YAML here — those live on <slug>.gate.md (every feature/bugfix create, including create-spec-for, writes the gate with Design and Code scope). Tech docs translate accepted behaviour. Code sketches, per-field type tables, component props, and binding UI tables belong in {{feature-slug}}.tech.md when the emit bar is met — never fold tech or UI into Design. Skip tech for chore/short/easy via Flow Tech n/a. A long {{feature-slug}}.spec.md is fine; a hard-to-skim one is not. Emitted filename is {{feature-slug}}.spec.md (R1 (filename pattern)). -->
 
 # {{Feature title}}
 
@@ -50,7 +50,7 @@ Source: {{…}}
 <!-- Kind: feature — required. One subsection per journey. Steps are from the user's side, with no code names. A feature with no user-facing flow replaces this section with one line: "n/a — {{why}}".
      Kind: bugfix — omit this whole section (not an n/a stub). Use Problem and expected behaviour instead. -->
 
-<!-- UI-primary feature (any goal needs a user-visible change, including copy-only): open with Experience and states before numbered journey steps. Cover surfaces, layout regions, default / empty / error / permission states, copy notes, and companion wireframe or design link. Optional simple wires (ASCII or markdown layout) stay advisory and MUST NOT appear in Done when, Gates, or acceptance. Do not paste Chalk HTML, images, or Figma markup here — companions stay files or links Design only refers to. Component props and binding tables belong in Technical notes (folded) by default, or in a rare {{feature-slug}}.ui.md when the promote emit bar is met. Scale layout detail to the change. Skip for bugfix. -->
+<!-- UI-primary feature (any goal needs a user-visible change, including copy-only): open with Experience and states before numbered journey steps. Cover surfaces, layout regions, default / empty / error / permission states, copy notes, and companion wireframe or design link. Optional simple wires (ASCII or markdown layout) stay advisory and MUST NOT appear in Done when, Gates, or acceptance. Do not paste Chalk HTML, images, or Figma markup here — companions stay files or links Design only refers to. Component props and binding UI tables belong in {{feature-slug}}.tech.md › UI when the promote emit bar is met — never fold into Design. Scale layout detail to the change. Skip for bugfix. -->
 
 <!-- include when: UI-primary. Required before numbered journey steps. -->
 
@@ -170,26 +170,3 @@ Covers: {{G1 (short name), …}}
 <!-- include when: a term is ambiguous, or its code name differs from the spec name. Omit when empty. -->
 
 - **{{Term}}:** {{definition}}. In code: {{type or identifier, or omit}}.
-
----
-
-<!-- One-line stop cue for non-technical readers before any folded technical notes. -->
-
-Stakeholder section ends here. Technical notes below are optional for implementers.
-
-## Technical notes (folded)
-
-<!-- include when: a tech doc was folded at promote-to-tech, or lite folded notes at create. Precede with the horizontal rule and stop cue above. One subsection per folded concern. Delete the subsections that were not folded. Omit the whole section when empty. Name the file each item lands in, as the tech-doc templates do.
-     Fold homes for new work: Technical (standalone slice or flat tech layout — replaces separate Rules + Contracts) and UI (FoldedTechnicalNotes). Historical folders may still use Rules / Contracts / UI subsection names until convert. -->
-
-### Technical
-
-<!-- Binding additive rules, shapes, interfaces, state, flows, and errors when tech was folded. Use MUST, MUST NOT, SHOULD. Flat R<m> (short name) is fine here. Field tables are binding; sketches are advisory. -->
-
-{{…}}
-
-### UI
-
-<!-- Optional fold home for tech-only UI detail when {{feature-slug}}.ui.md is not emitted. Do not restate Design layout intent or wires here. -->
-
-{{…}}

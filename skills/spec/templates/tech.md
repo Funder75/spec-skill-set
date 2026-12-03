@@ -1,24 +1,28 @@
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
 
-<!-- Section map (Tech): keep Design cite; adapt zones — System footprint when ≥2 boundaries change; Shared / Generalised only when ≥2 slices share an item; Vertical Slices (multi-concern) or flat body (single-concern); optional Cross-cutting boundaries and rollout. Per-slice / flat local subsections only when used: Rules, Shapes, Interfaces, State or storage, Flows or states, Errors. MUST NOT require top TL;DR or emitted Created-because (R12 (no tech chrome), D5 (drop tech chrome)). Skim: Shared then one owning slice. Role is the unified tech sibling — emit as {{feature-slug}}.tech.md from this seed only (R14 (retire horizontal seeds)). -->
+<!-- Section map (Tech): keep Design cite; optional Design reference; adapt zones — System footprint when ≥2 boundaries change (may include route/IA); Shared / Generalised only when ≥2 slices share an item; Vertical Slices (multi-concern) or flat body (single-concern); optional Cross-cutting boundaries and rollout (a11y / responsive / host / i18n when cross-slice). Per-slice / flat local subsections only when used: Rules, Shapes, Interfaces, State or storage, Flows or states, Errors, UI. MUST NOT require top TL;DR or emitted Created-because (R12 (no tech chrome), D5 (drop tech chrome)). Skim: Shared then one owning slice. Role is the unified tech sibling — emit as {{feature-slug}}.tech.md from this seed only (R14 (retire horizontal seeds)). Never emit a separate {{feature-slug}}.ui.md. -->
 
-<!-- Seed basename tech.md stays on disk (R6 (template seeds stay)). Emitted filename is {{feature-slug}}.tech.md. Write after reading each module in {{feature-slug}}.gate.md ## Code scope. Binding: additive rules, field tables, interface payloads, state ownership, flows, errors. Paths and code sketches are advisory. MUST NOT restate Design goals, journeys, Out of scope, layout intent, or wires — cite Design (`see G1 (short name)`, journey title, or path). MUST NOT create a rule solely to reword a goal or attach file paths (R7 (additive rules only)); a refinement uses `see G<n> (short name)` and states only the technical delta. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. Do not absorb UI tech detail as a substitute for {{feature-slug}}.ui.md — cite the UI sibling when UI owns the detail. -->
+<!-- Seed basename tech.md stays on disk (R6 (template seeds stay)). Emitted filename is {{feature-slug}}.tech.md. Write after reading each module in {{feature-slug}}.gate.md ## Code scope. Binding: additive rules, field tables, interface payloads, state ownership, flows, errors, and UI interaction/state/copy tables when used. Paths and code sketches are advisory. MUST NOT restate Design goals, journeys, Out of scope, layout intent, or wires — cite Design (`see G1 (short name)`, journey title, or path). MUST NOT create a rule solely to reword a goal or attach file paths (R7 (additive rules only)); a refinement uses `see G<n> (short name)` and states only the technical delta. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. Implementable UI lives in optional ### UI subsections (or Shared / Cross-cutting) — omit unused UI blocks. -->
 
-<!-- Slicing (R3 (four cohesion tests), R4 (shared promotion), R5 (slice antipatterns), R6 (bad slice smells)): when Present? tech is yes and the surface splits beyond one concern, pick slice boundaries that pass all four cohesion tests; promote to Shared only when a second slice depends; about two to six slices when split; check Bad slice smells before finish. Single-concern features collapse to one flat vertical body (no forced SL wrappers). Flat R<m> (short name) stays valid for collapsed tech; multi-slice uses SL<n> (short name) headings, SL<n>/R<m> (short name) local rules, Shared/R<m> (short name) shared rules (R8 (scoped rule ids)). Every citation uses the full form. -->
+<!-- Slicing (R3 (four cohesion tests), R4 (shared promotion), R5 (slice antipatterns), R6 (bad slice smells), D6 (shared ui ownership)): when emitting tech and the surface splits beyond one concern, pick slice boundaries that pass all four cohesion tests; promote to Shared only when a second slice depends; shared UI belongs in its own slice or the first slice that needs it — later slices depend on that owner; about two to six slices when split; check Bad slice smells before finish (including UI duplication across slices). Single-concern features collapse to one flat vertical body (no forced SL wrappers). Flat R<m> (short name) stays valid for collapsed tech; multi-slice uses SL<n> (short name) headings, SL<n>/R<m> (short name) local rules, Shared/R<m> (short name) shared rules (R8 (scoped rule ids)). Every citation uses the full form. -->
 
-<!-- Agent notes tier (writing-style.md › Agent notes): brief agent-only notes use > **Agent — …:** callouts (D2 (callout family)); nest tables or fences under ### Agent — {{topic}} instead (D1 (subsection label)); MUST NOT default to HTML/details; MUST NOT rename human-primary Rules / Shapes into Agent subsections (R4 (human sections)). -->
+<!-- Agent notes tier (writing-style.md › Agent notes): brief agent-only notes use > **Agent — …:** callouts (D2 (callout family)); nest tables or fences under ### Agent — {{topic}} instead (D1 (subsection label)); MUST NOT default to HTML/details; MUST NOT rename human-primary Rules / Shapes / UI into Agent subsections (R4 (human sections)). -->
 
 # {{Feature title}} — technical
 
 Technical surface for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md) owns scope, non-goals, glossary, journeys, layout intent, wires, and decisions; cite them in full form (`see D3 (short name)`). Do not restate those Design-owned facts here.
 
-Read **Stack notes for spec docs** in `spec_docs/README.md` before filling shapes, interfaces, or persistence.
+Read **Stack notes for spec docs** in `spec_docs/README.md` before filling shapes, interfaces, persistence, or UI landing paths.
+
+<!-- include when: a Design-owned wireframe companion or design-tool link helps implementers without pasting layout. -->
+
+**Design reference:** {{`./{{feature-slug}}.wire.html` (Chalk, advisory), design-tool link, or omit}}
 
 <!-- Zones below adapt: omit System footprint / Shared / Cross-cutting when unused. Multi-concern → ## SL<n> (short name) sections. Single-concern → flat body (same local subsections, no SL wrappers). Heading levels: document title #; zone / slice headings ##; local subsection wrappers ###; individual rules ####. Inclusive Read first ranges start at a slice ## and end before the next ##. -->
 
 ## System footprint
 
-<!-- include when: ≥2 external / persistence / security / packaging boundaries change. Compact list; each row points at the owning slice. -->
+<!-- include when: ≥2 external / persistence / security / packaging / route or IA boundaries change. Compact list; each row points at the owning slice. Route rows may cover path, auth, iframe or host behaviour. -->
 
 | Boundary | Change | Owning slice |
 | -------- | ------ | ------------ |
@@ -26,7 +30,7 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling shape
 
 ## Shared / Generalised
 
-<!-- include when: any type, helper, state atom, storage key, or invariant is used by ≥2 slices. Omit when empty (R4 (shared promotion)). -->
+<!-- include when: any type, helper, state atom, storage key, UI component/composable/token, or invariant is used by ≥2 slices. Omit when empty (R4 (shared promotion)). -->
 
 ### Rules
 
@@ -61,6 +65,14 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling shape
 ### State or storage
 
 <!-- include when: shared ownership, keys, or lifecycle. -->
+
+### UI
+
+<!-- include when: shared components, composables, tokens, or UI principles used by ≥2 slices. -->
+
+| Item | Lands in | Usage |
+| ---- | -------- | ----- |
+| {{name}} | `{{path}}` | {{about 10 words}} |
 
 ## SL1 ({{short name}})
 
@@ -132,8 +144,50 @@ export interface {{TypeName}} {
 | --------- | --------- | ---------- |
 | {{…}} | {{reject / allow / degrade}} | `{{path}}` › `{{fn}}` |
 
+### UI
+
+<!-- include when: this slice has implementable UI beyond Design Experience and states. Omit on non-UI slices. Do not restate Design layout or wires — cite Design reference. Shared UI: own it here if this is the first requiring slice, or cite the owning slice / Shared. -->
+
+**Location / opens from:** {{…}}
+
+**Component:** `{{path}}` — {{extend `ExistingComponent`, or new because: one-line reason}}
+
+#### Interactions
+
+<!-- Binding. Detail beyond Design Experience and states. -->
+
+| Action | Control | Result |
+| ------ | ------- | ------ |
+| {{action}} | {{control}} | {{result}} |
+
+#### States
+
+<!-- Binding. Write n/a when a state cannot happen. -->
+
+- **Empty:** {{copy and next step}}
+- **Loading:** {{… or n/a}}
+- **Error:** {{inline or toast, and the copy}}
+- **No permission:** {{… or n/a}}
+- **Success:** {{feedback, or n/a}}
+
+#### Copy
+
+<!-- include when: the surface has user-facing strings / i18n keys to land -->
+
+| String | i18n key |
+| ------ | -------- |
+| {{exact copy}} | {{key, or —}} |
+
+#### Components to reuse
+
+<!-- include when: an existing local component is reused (not already in Shared) -->
+
+| Component | Location | Usage |
+| --------- | -------- | ----- |
+| {{name}} | `{{path}}` | {{about 10 words}} |
+
 ## Cross-cutting boundaries and rollout
 
-<!-- include when: multi-slice schema, security, privileges, secrets, build/packaging, or compatibility. Feeds plan Pre-flight / human Close (R11 (crosscut to gates)). Secret names only — never secret values. -->
+<!-- include when: multi-slice schema, security, privileges, secrets, build/packaging, compatibility, accessibility, responsive breakpoints, i18n/theming, or authentication / iframe / host UI constraints. Feeds plan Pre-flight / human Close (R11 (crosscut to gates)). Secret names only — never secret values. Prefer agent-owned checks for observable visual/layout/copy; human-owned for auth, host, device, and non-observable behaviour. -->
 
 - **{{Boundary}}.** {{what changes}} · **Maps to:** {{Pre-flight / Ask-before / human Close / Gates}}

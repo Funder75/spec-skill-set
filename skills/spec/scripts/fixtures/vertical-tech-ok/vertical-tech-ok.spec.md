@@ -27,7 +27,7 @@
 
 Starting point: Validate runs on this folder.
 
-1. They accept Present? `tech` / `ui`.
+1. They accept `.tech.md` with optional UI subsections (no separate `.ui.md`).
 2. They accept dotted phase `1.1` and compound rule cites.
 
 End state: Validate exits 0.

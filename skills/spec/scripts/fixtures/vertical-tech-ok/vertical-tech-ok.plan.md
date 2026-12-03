@@ -24,6 +24,7 @@ Structural packet index only. Per-phase Status lives on the gate `phase_status`.
 
 - [vertical-tech-ok.tech.md › Shared / Generalised](./vertical-tech-ok.tech.md#shared--generalised)
 - [vertical-tech-ok.tech.md › SL1 (fixture slice)](./vertical-tech-ok.tech.md#sl1-fixture-slice)
+- [vertical-tech-ok.tech.md › SL1 (fixture slice) › UI](./vertical-tech-ok.tech.md#ui)
 
 **Tier:** Low — fixture-only markdown
 
@@ -37,7 +38,7 @@ Structural packet index only. Per-phase Status lives on the gate `phase_status`.
 
 **Approach** (advisory):
 
-1. Keep Present? `tech`/`ui`, compound cites, and phase `1.1` green under validate.
+1. Keep unified `.tech.md` (including UI subsection), compound cites, and phase `1.1` green under validate.
 
 ### Acceptance scenarios
 

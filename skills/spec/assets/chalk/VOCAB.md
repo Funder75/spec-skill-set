@@ -47,4 +47,4 @@ Utility: divider (.light / .dashed), note, redline, blueline
 
 - Write Tailwind, Bootstrap, or product-app classes.
 - Resolve Open questions by guessing layout the user has not settled.
-- Put binding interactions, copy tables, or acceptance criteria only in the HTML — those stay in `<slug>.spec.md` / `<slug>.ui.md`.
+- Put binding interactions, copy tables, or acceptance criteria only in the HTML — those stay in `<slug>.spec.md` and `<slug>.tech.md` UI subsections (historical: `<slug>.ui.md`).

@@ -1,12 +1,12 @@
 # Writing style
 
-Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<slug>.tech.md`, optional `<slug>.ui.md`, and historical `<slug>.logic.md` / `<slug>.contracts.md`), `<slug>.plan.md`, and the audit report in chat (R9 (helper doc cites)). It wins where it differs from the sentences in this skill. The skill's own text is written for the agent; do not copy its density.
+Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<slug>.tech.md` with optional UI subsections, and historical `<slug>.ui.md` / `<slug>.logic.md` / `<slug>.contracts.md`), `<slug>.plan.md`, and the audit report in chat (R9 (helper doc cites)). It wins where it differs from the sentences in this skill. The skill's own text is written for the agent; do not copy its density.
 
 ## Reader
 
 **Design (`<slug>.spec.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text. Quiet Design opens on title and `## Proposal` (plain-language **What** and **Why**, then short prose); routing chrome (Kind, Source, tracker ids) lives on the gate, so a stakeholder skim does not need the control plane.
 
-**Gate (`<slug>.gate.md`):** Control-plane glance for authors and agents — folder Progress, Flow, Present?, and (once a plan exists) body Phases plus frontmatter `phase_status`. Open the gate to answer “what is this folder and where are we?” without reading packets.
+**Gate (`<slug>.gate.md`):** Control-plane glance for authors and agents — folder Progress, Flow (including **Tech docs** **n/a** when tech is skipped), and (once a plan exists) body Phases plus frontmatter `phase_status`. Historical gates may still carry **Present?** — dual-read only. Open the gate to answer “what is this folder and where are we?” without reading packets.
 
 **Tech docs and audit:** A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act. On vertical tech, skim **Shared** then the one owning slice for the capability; mid-flight edits stay inside that slice.
 
@@ -36,7 +36,7 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 ## IDs
 
 - Define and cite goals, rules, decisions, questions, and suggested specs in the full form: `G1 (writing style)`, or `S3 (invoice export)` in an epic. Letter, number, and a 2–4 word lowercase name.
-- Scoped tech forms (R8 (scoped rule ids)): `SL1 (short name)` slice headings; `SL1/R1 (short name)` slice-local rules; `Shared/R1 (short name)` shared rules; flat `R1 (short name)` for collapsed single-slice tech, folded Technical notes, and historical `.logic.md`. Every citation uses the full form — including cites that stay inside the owning slice.
+- Scoped tech forms (R8 (scoped rule ids)): `SL1 (short name)` slice headings; `SL1/R1 (short name)` slice-local rules; `Shared/R1 (short name)` shared rules; flat `R1 (short name)` for collapsed single-slice tech and historical `.logic.md` (and historical Design **Technical notes** folds dual-read). Every citation uses the full form — including cites that stay inside the owning slice.
 - A bare `G1`, `S3`, `SL1/R1`, or `Shared/R1` in prose is a defect. Acceptance scenarios (`A2.1`) and audit findings (`C1`, `W1`, `O1`) keep their short form.
 - Never reuse a number within an identity key. Different slices MAY each start local rules at one. A rename (including promote-to-Shared, split, or merge) updates every citation in the folder in the same session (R15 (id rename on restructure)); search for the old full form (for example `G1 (` or `SL1/R1 (`).
 - Tech MUST NOT create a rule solely to reword a Design goal or to attach file paths (R7 (additive rules only)). A refinement cites `see G<n> (short name)` and states only the technical delta.
@@ -54,7 +54,7 @@ Applies to text written into `spec_docs/`: `<slug>.spec.md`, the tech docs (`<sl
 
 **In short:** The diff is the only default “what changed” surface for Tech. Do not invent a second pointer.
 
-- **Diff only (D1 (diff only)).** For Tech siblings and folded Technical notes, authors and agents MUST use the diff as the default change awareness. MUST NOT invent another lean “what changed” pointer beyond the diff by default (R3 (no second pointer)).
+- **Diff only (D1 (diff only)).** For `<slug>.tech.md` (and historical tech siblings / Design **Technical notes** folds dual-read), authors and agents MUST use the diff as the default change awareness. MUST NOT invent another lean “what changed” pointer beyond the diff by default (R3 (no second pointer)).
 - **No second surface.** Do not add a Changelog, History, or restated “what changed” note that duplicates the diff. Point readers at the diff instead.
 
 ## Agent notes
@@ -96,5 +96,5 @@ Good:
 
 > **W2 — "Group" means two things**
 >
-> - **What's wrong:** `<slug>.spec.md` uses "group" for a room. `<slug>.ui.md` uses it for a collapsible table row.
-> - **Why it matters:** A phase that reads only `<slug>.ui.md` will build the wrong filter.
+> - **What's wrong:** `<slug>.spec.md` uses "group" for a room. `<slug>.tech.md` › UI subsections use it for a collapsible table row.
+> - **Why it matters:** A phase that reads only the UI subsection will build the wrong filter.

@@ -63,10 +63,11 @@ flowchart LR
 
 **Read first:**
 
-<!-- The tech-doc sections or Design Technical notes anchors this phase needs, each as a link to its heading. When {{feature-slug}}.tech.md has slices or a flat vertical body, link whole contiguous slices: Shared when needed, plus the target slice or slices (R10 (contiguous read first)). Prefer those whole-slice links so serial implement can resolve inclusive line ranges. Historical .logic.md / .contracts.md or folded Technical notes keep today’s per-section anchors until converted. Default implement read set is this phase + these links + the Open-questions Blocks scan — not the whole Design every phase. Cite Design here (or in Covers / Trace / Blocks) when the unit must open it; do not restate accepted Design prose in the plan. -->
+<!-- The tech-doc sections this phase needs, each as a link to its heading. When {{feature-slug}}.tech.md has slices or a flat vertical body, link whole contiguous slices: Shared when needed, plus the target slice or slices (R10 (contiguous read first)) — UI subsections travel with the owning slice. Prefer those whole-slice links so serial implement can resolve inclusive line ranges. When tech was skipped (Flow Tech n/a), cite Design goals / journeys instead. Historical .logic.md / .contracts.md keep today’s per-section anchors until converted. Default implement read set is this phase + these links + the Open-questions Blocks scan — not the whole Design every phase. Cite Design here (or in Covers / Trace / Blocks) when the unit must open it; do not restate accepted Design prose in the plan. -->
 
 - {{[{{feature-slug}}.tech.md › Shared / Generalised](./{{feature-slug}}.tech.md#shared--generalised)}}
 - {{[{{feature-slug}}.tech.md › SL1 (short name)](./{{feature-slug}}.tech.md#sl1-short-name)}}
+<!-- skip-tech example: [{{feature-slug}}.spec.md › Goals](./{{feature-slug}}.spec.md#goals-and-acceptance-criteria) -->
 <!-- historical dual-read example when no .tech.md: [{{feature-slug}}.contracts.md › TypeName](./{{feature-slug}}.contracts.md#typename) -->
 
 **Tier:** {{Low / Medium / High}} — {{deciding factor, one line}}
@@ -87,10 +88,10 @@ flowchart LR
 
 **Approach** (advisory):
 
-<!-- required each phase. Group ordered steps by touched file. Each block: land-in path, concrete symbol or behaviour intent, and one-line rule reminders with full ID citations (cite ID; do not paste full rule bodies). When vertical tech is present, focus on per-file wiring and one-line full-ID reminders — MUST NOT re-paste shapes owned by a cited slice (R9 (phases from slices)). Deliverables alone MUST NOT replace Approach. Short sketches (about 5–15 lines), signatures, or do/do-not pairs only when shape is ambiguous. MUST NOT paste full modules or Superpowers-scale dumps — stay under the Superpowers ceiling. The implementer may deviate and records it in Close-out. -->
+<!-- required each phase. Group ordered steps by touched file. Each block: land-in path, concrete symbol or behaviour intent, and one-line rule reminders with full ID citations (cite ID; do not paste full rule bodies). When vertical tech is present, focus on per-file wiring and one-line full-ID reminders — MUST NOT re-paste shapes or UI interaction/state/copy tables owned by a cited slice (R9 (phases from slices)). For UI deliverables, name component, property, and state wiring with one-line full-ID reminders. Deliverables alone MUST NOT replace Approach. Short sketches (about 5–15 lines), signatures, or do/do-not pairs only when shape is ambiguous. MUST NOT paste full modules or Superpowers-scale dumps — stay under the Superpowers ceiling. The implementer may deviate and records it in Close-out. -->
 
 1. **`{{path}}`** — {{symbol or behaviour intent}}. Reminder: {{one-line rule with full ID, e.g. R2 (per file approach)}}.
-2. **`{{path}}`** — {{symbol or behaviour intent}}. Reminder: {{one-line rule with full ID}}.
+2. **`{{path}}`** — {{component / property / state wiring when UI}}. Reminder: {{one-line rule with full ID}}.
 
 ### Sub-tasks
 

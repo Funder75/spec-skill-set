@@ -25,17 +25,10 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 
 - [x] **Design** — Scope accepted; Design stays the human baseline _(current)_.
 ⬇︎ _human gate_
-- [ ] **Tech docs** — Technical docs and Present? settled.
+- [ ] **Tech docs** — Technical docs settled (or n/a when skipped).
 ⬇︎ _human gate_
 - [ ] **Plan** — Implementation plan written.
 ⬇︎ _ai or human gate_
 - [ ] **Implementing** — Phases in progress.
 ⬇︎ _human gate_
 - [ ] **Archive** — Folder moved when work is finished.
-
-## Present?
-
-| Doc | Present? | Reason |
-| --- | -------- | ------ |
-| tech | pending | fail-fixture seed |
-| ui | pending | fail-fixture seed |
