@@ -62,21 +62,21 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Standard create emits design and starter root**
+- [x] **A1.1 — Standard create emits design and starter root**
   - Journey: Create and promote a standard feature or bugfix, step 2
   - Check: agent
   - Given create-spec Write branch guidance and `templates/root.md` / `templates/design.md` exist
   - When an agent follows create for a feature or bugfix
   - Then the turn writes `<slug>.design.md` and starter `<slug>.md` at `progress: design` and `tech: pending`, with no `.gate.md`, `.spec.md`, or `.plan.md`
 
-- [ ] **A1.2 — Lean create skips tech file**
+- [x] **A1.2 — Lean create skips tech file**
   - Journey: Create a lean packet or skip technical specs, step 1
   - Check: agent
   - Given lean-packet create path in create-spec
   - When the author accepts a lean packet
   - Then root is already at `progress: plan` and `tech: skipped` with no `<slug>.tech.md`
 
-- [ ] **A1.3 — Retired seeds are gone**
+- [x] **A1.3 — Retired seeds are gone**
   - Journey: — 
   - Check: agent
   - Given phase 1 template deliverables
@@ -85,8 +85,8 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 ### Done when
 
-- [ ] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/`)
-- [ ] Create and tech-specs stage text cite only root/design/tech emitted names
+- [x] Tier verify passes (`/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/`)
+- [x] Create and tech-specs stage text cite only root/design/tech emitted names
 
 ### Gates
 
@@ -99,10 +99,10 @@ Per-phase Status lives on [gate-and-plan-redesign.gate.md](./gate-and-plan-redes
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/gate-and-plan-redesign/` → exit 0. A1.1: `skills/spec/stages/create-spec.md` Packet paths + Write › Design-only (`progress: design`, `tech: pending`; templates `root.md`/`design.md`; forbids `.gate.md`/`.spec.md`/`.plan.md`). A1.2: same file lean packet path (`progress: plan`, `tech: skipped`; no `.tech.md`). A1.3: `skills/spec/templates/` has `root.md` + `design.md`; `gate.md` / `implementation-plan.md` / `spec.md` absent. Tech promote: `skills/spec/stages/tech-specs.md` › Update root (`tech: emitted` / `tech: skipped`; no Flow/Phases invent).
+- Deviations: none material. `stages/plan.md` still cites removed `templates/implementation-plan.md` (out of phase-1 scope; phase 2 owns promote-to-phases).
+- Follow-ups: phase 2 — plan-or-later root fragment + plan stage cite cleanup; phase 3 — validator/README dual-read rewrite.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Phases, implement, lock

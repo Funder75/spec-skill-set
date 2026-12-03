@@ -4,10 +4,10 @@ epic: n/a
 depends_on: "—"
 work_item: n/a
 tracker_spec_url: n/a
-progress: plan
+progress: implementing
 phase_status:
-  "1": Not started
-  "2": Not started
+  "1": Done
+  "2": Started
   "3": Not started
 ---
 
@@ -45,9 +45,9 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 ⬇︎ _human gate_
 - [x] **Tech docs** — `gate-and-plan-redesign.tech.md` written.
 ⬇︎ _human gate_
-- [x] **Plan** — Implementation plan written _(current)_.
+- [x] **Plan** — Implementation plan written.
 ⬇︎ _ai or human gate_
-- [ ] **Implementing** — Phases in progress.
+- [ ] **Implementing** — Phases in progress _(current)_.
 ⬇︎ _human gate_
 - [ ] **Archive** — Folder moved when work is finished.
 
