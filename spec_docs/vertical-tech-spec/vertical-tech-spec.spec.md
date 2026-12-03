@@ -1,5 +1,7 @@
 # Vertical technical spec
 
+> **Supersession:** Present?, Design fold homes, and a separate UI sibling for new work are superseded by [`merge-ui-into-tech`](../merge-ui-into-tech/merge-ui-into-tech.spec.md). This folder’s `.logic.md` / `.contracts.md` stay historical for this epic; do not treat its Present?/`ui` rules as current skill doctrine.
+
 ## Proposal
 
 - **What:** Replace separate business-logic and contracts documents with one vertically sliced technical specification, and align planning, execution, validation, and audit guidance around slices.

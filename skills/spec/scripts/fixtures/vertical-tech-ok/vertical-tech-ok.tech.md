@@ -43,3 +43,13 @@ Design: [vertical-tech-ok.spec.md](./vertical-tech-ok.spec.md).
 | String | i18n key |
 | ------ | -------- |
 | Fixture UI subsection | — |
+
+Indented fence must not flag bare compounds:
+
+- Example:
+
+  ```text
+  SL1/R1
+  ```
+
+Shared ordinals across slices stay valid: see SL2 (second slice) and SL2/R1 (another rule).

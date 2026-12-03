@@ -37,7 +37,7 @@ Emit `<slug>.tech.md` **only** when the unified bar below is met, unless **Proje
 
 **Restatement defect (R10 (restatement defect)):** A tech doc whose body mostly restates goals, journeys, or non-goals is a defect — skip tech or rewrite; do not fold into Design. Re-authoring Design layout intent or wires in Tech is the same defect. Do not leave that file.
 
-`<slug>.tech.md` MUST NOT require an emitted `> Created because:` callout or a top TL;DR block (R12 (no tech chrome), D5 (drop tech chrome), D6 (drop ui chrome)) — emit-bar reasoning stays in the promote chat proposal only.
+`<slug>.tech.md` MUST NOT require an emitted `> Created because:` callout or a top TL;DR block (R12 (no tech chrome), D5 (drop tech chrome)) — emit-bar reasoning stays in the promote chat proposal only.
 
 ### Propose emit or skip (R7 (proposal quality), D4 (propose approve))
 
@@ -108,7 +108,7 @@ Unresolved smells are audit Warnings later; do not hard-block promote on a smell
 
 ### Standard skip (historical Depth: standard)
 
-[plan.md](plan.md) › Preconditions may still call this subsection when a historical `Depth: standard` folder is promoted straight to plan from `design`. Prefer **skip** (Flow **Tech n/a**) or **emit** `<slug>.tech.md` using the same **Emit bar** — **MUST NOT** fold into Design. For historical Doc index Present? rows only, update as today when Design already has a Doc index; then update per **Update folder gate** (sets `Progress: tech` and Flow; MUST NOT write Depth on a new gate) before returning to the caller's flow. Do not ask lite / standard / full as a tech pick here.
+[plan.md](plan.md) › Preconditions may still call this subsection when a historical `Depth: standard` folder is promoted straight to plan from `design`. Prefer **skip** (Flow **Tech n/a**, Progress stays `design`) or **emit** `<slug>.tech.md` (Progress `tech`) using the same **Emit bar** — **MUST NOT** fold into Design. For historical Doc index Present? rows only, update as today when Design already has a Doc index; then update per **Update folder gate** (MUST NOT write Depth on a new gate) before returning to the caller's flow. Do not ask lite / standard / full as a tech pick here.
 
 ## Close to the code
 
@@ -149,13 +149,18 @@ Do not rewrite Design for Progress, Depth, Present?, or Doc index (R3 (promote c
 
 **Create or update `<slug>.gate.md` (R3 (promote creates gate), D4 (promote sidecar), D12 (gate filename), D1 (gate present), R4 (gate present), R5 (progressive phases)):**
 
+Record whether this promote **emitted** or **skipped** before writing the gate.
+
 - When `<slug>.spec.md` exists, `<slug>.gate.md` is missing, and Design has no `**Progress:**` line (older child without a gate, or interrupted create), create the gate from [templates/gate.md](../templates/gate.md) with:
-  - frontmatter `kind` (settled / missing → `feature`), `epic` when applicable, `depends_on`, tracker keys as known, `progress: tech`
+  - frontmatter `kind` (settled / missing → `feature`), `epic` when applicable, `depends_on`, tracker keys as known, and Progress keyed to the outcome: **emit** → `progress: tech`; **skip** → `progress: design` (do **not** invent a Tech Progress value without `.tech.md`)
   - body **Source** (from session provenance; include epic path when a child)
-  - `## Flow` checklist (same write — R1 (emit on create), R4 (checklist shape)): Design checked; **Tech docs** checked when emitted or **n/a** when skipped _(current promote)_; Plan, Implementing, and Archive open
+  - `## Flow` checklist (same write — R1 (emit on create), R4 (checklist shape)): Design checked; after **emit**, **Tech docs** checked _(current)_ and Plan open; after **skip**, **Tech docs** **n/a** and Design _(current)_ with Plan open; Implementing and Archive open
   - MUST NOT write a Present? table, Depth line, `## Phases`, or `phase_status` (tech never invents Phases — G6 (progressive gate))
-- When the gate already exists, set frontmatter `progress: tech` (or body `**Progress:** tech` on a historical body-Progress gate) only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress); a folder already at `plan`, `implementing`, or `archived` keeps its Progress value even when this stage fills a late tech doc. Refresh `## Flow` in the **same write** to mirror that Progress and the emit/skip outcome (R2 (refresh on progress)): after **emit**, Tech docs checked; after **skip**, Tech docs **n/a** (R5 (na skipped tech)). When first adding Flow, use the Progress-mirrored shape. Do not wipe Kind or epic. Do not add Depth to a gate that lacks it. MUST NOT invent `## Phases` or `phase_status`. Historical Depth on an older gate may remain (dual-read only) — do not strip it in this stage. Historical Present? tables stay as-is on new writes — do not add tech/ui Present? rows; do not mix new `tech` rows with `logic` / `contracts` on the same new write.
-- Gate body shape after promote (Flow only on new gates; frontmatter holds identity / Progress; no Phases yet):
+- When the gate already exists:
+  - **Emit:** set frontmatter `progress: tech` (or body `**Progress:** tech` on a historical body-Progress gate) only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress). A folder already at `plan`, `implementing`, or `archived` keeps its Progress value even when this stage fills a late tech doc. Refresh `## Flow` in the **same write**: Tech docs checked (R2 (refresh on progress)).
+  - **Skip:** refresh `## Flow` so Tech docs is **n/a** (R5 (na skipped tech)). MUST NOT set `progress: tech`. Leave Progress at `design` (or keep a later value unchanged) so `/spec next` offers plan.
+  - When first adding Flow, use the Progress-mirrored shape for the emit/skip outcome. Do not wipe Kind or epic. Do not add Depth to a gate that lacks it. MUST NOT invent `## Phases` or `phase_status`. Historical Depth on an older gate may remain (dual-read only) — do not strip it in this stage. Historical Present? tables stay as-is on new writes — do not add tech/ui Present? rows; do not mix new `tech` rows with `logic` / `contracts` on the same new write.
+- Gate body shape after **emit** (Flow only on new gates; frontmatter holds identity / Progress; no Phases yet):
 
 ```text
 ---
@@ -174,7 +179,33 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 - [x] **Design** — Scope accepted; Design stays the human baseline.
 ⬇︎ _human gate_
 - [x] **Tech docs** — `<slug>.tech.md` written.
-  — or when skipped: `- **Tech docs** — n/a (skipped; bar not met).`
+⬇︎ _human gate_
+- [ ] **Plan** — Implementation plan written.
+⬇︎ _ai or human gate_
+- [ ] **Implementing** — Phases in progress.
+⬇︎ _human gate_
+- [ ] **Archive** — Folder moved when work is finished.
+```
+
+- Gate body shape after **skip** (Progress stays design; Tech **n/a**):
+
+```text
+---
+kind: feature
+epic: n/a
+depends_on: "—"
+work_item: n/a
+tracker_spec_url: n/a
+progress: design
+---
+
+## Flow
+
+Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stays canonical. See this tree’s `README.md` for the lifecycle sequence diagram.
+
+- [x] **Design** — Scope accepted; Design stays the human baseline _(current)_.
+⬇︎ _human gate_
+- **Tech docs** — n/a (skipped; bar not met).
 ⬇︎ _human gate_
 - [ ] **Plan** — Implementation plan written.
 ⬇︎ _ai or human gate_
@@ -187,7 +218,7 @@ Stakeholder glance of folder progress. Checkboxes mirror Progress; Progress stay
 - MUST NOT invent Phases or `phase_status` at tech promote (R5 (progressive phases)).
 - Do **not** invent a gate for historical Progress-on-Design folders (Design already has Progress; corpus rewrite is out of scope). Stage detection and validate keep that compatibility path until a later migration.
 
-When this update changes `Progress` to `tech`, run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)). Update **only** the Tracker Spec by its stored frontmatter `work_item` id. On a real Progress delta, append a progress-log comment; no-op → none (R13 (progress log)). MUST NOT run full explicit sync for a routine gate change. `work_item: n/a` (or missing) → skip (R22 (reference gate)). MCP / map missing → warn once; skip write-back (R1 (conventions gate), R21 (mcp session)). Linear MUST NOT drive Progress (G7 (repo canonical)). If this stage rewrites `## Proposal`, `## Out of scope`, or goals on a linked folder, the Linear description is stale: tell the user to run `/spec linear sync` ([linear-sync/link-document.md](linear-sync/link-document.md) › Description › Refresh).
+When this update **actually changes** `Progress` (for example `design` → `tech` on emit), run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)). **Skip** that leaves Progress at `design` MUST NOT run a Progress→Tracker write. Update **only** the Tracker Spec by its stored frontmatter `work_item` id. On a real Progress delta, append a progress-log comment; no-op → none (R13 (progress log)). MUST NOT run full explicit sync for a routine gate change. `work_item: n/a` (or missing) → skip (R22 (reference gate)). MCP / map missing → warn once; skip write-back (R1 (conventions gate), R21 (mcp session)). Linear MUST NOT drive Progress (G7 (repo canonical)). If this stage rewrites `## Proposal`, `## Out of scope`, or goals on a linked folder, the Linear description is stale: tell the user to run `/spec linear sync` ([linear-sync/link-document.md](linear-sync/link-document.md) › Description › Refresh).
 
 ## Stop
 

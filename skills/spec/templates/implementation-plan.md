@@ -63,10 +63,11 @@ flowchart LR
 
 **Read first:**
 
-<!-- The tech-doc sections this phase needs, each as a link to its heading. When {{feature-slug}}.tech.md has slices or a flat vertical body, link whole contiguous slices: Shared when needed, plus the target slice or slices (R10 (contiguous read first)) — UI subsections travel with the owning slice. Prefer those whole-slice links so serial implement can resolve inclusive line ranges. When tech was skipped (Flow Tech n/a), cite Design goals / journeys instead. Historical .logic.md / .contracts.md keep today’s per-section anchors until converted. Default implement read set is this phase + these links + the Open-questions Blocks scan — not the whole Design every phase. Cite Design here (or in Covers / Trace / Blocks) when the unit must open it; do not restate accepted Design prose in the plan. -->
+<!-- The tech-doc sections this phase needs, each as a link to its heading. Multi-slice: link whole contiguous slices — Shared when needed, plus the target slice or slices (R10 (contiguous read first)); UI subsections travel with the owning slice. Flat body (no SL wrappers): link the tech file once (document-level cite); serial implement resolves first content heading through end of file (or through Cross-cutting when that ## exists). MUST NOT invent fake SL wrappers for single-concern / UI-only flat tech. When tech was skipped (Flow Tech n/a), cite Design goals / journeys instead. Historical .logic.md / .contracts.md keep today’s per-section anchors until converted. Default implement read set is this phase + these links + the Open-questions Blocks scan — not the whole Design every phase. Cite Design here (or in Covers / Trace / Blocks) when the unit must open it; do not restate accepted Design prose in the plan. -->
 
 - {{[{{feature-slug}}.tech.md › Shared / Generalised](./{{feature-slug}}.tech.md#shared--generalised)}}
 - {{[{{feature-slug}}.tech.md › SL1 (short name)](./{{feature-slug}}.tech.md#sl1-short-name)}}
+<!-- flat-body example: [{{feature-slug}}.tech.md](./{{feature-slug}}.tech.md) -->
 <!-- skip-tech example: [{{feature-slug}}.spec.md › Goals](./{{feature-slug}}.spec.md#goals-and-acceptance-criteria) -->
 <!-- historical dual-read example when no .tech.md: [{{feature-slug}}.contracts.md › TypeName](./{{feature-slug}}.contracts.md#typename) -->
 

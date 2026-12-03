@@ -15,36 +15,35 @@ Once promoted to a spec - we should remove it entirely from here.
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
 
-## Create plan for mergun this branch into main
+## Create plan for mergin this branch into main
 
 This branch contains a major overhaul of everything - with more to come in near future. We should not only create a change description and good change log, but also inform in the readme about theses changes and that are more to (Rebrand, non-cursor compat (claude code), generic tracker)
 
-## Rebrand: **Gated** (product + slash prefix)
+## Rebrand: **Specmill** (product + slash prefix)
+Here is your updated rebrand and promotion scope doc using Specmill as the plugin display name and /smill-* for slash commands and file artifacts:
+Rebrand: Specmill (product + /smill-* slash prefix)
+Decision: Product and plugin display name Specmill. User-facing slash commands use the short prefix /smill-* (5 chars, autocomplete-friendly, zero ecosystem collisions, aligns with <slug>.smill.md and gated design → tech → plan → implement → archive).
+Why: Combines immediate specification clarity (Spec) with precision CAD-to-code machining (mill), evoking a structured harness that shapes ambiguous ideas into verified specs before code is generated. Distinct from generic "Spec" tools and repo name spec-skill-set; matches core promises — explicit stage checkpoints (#2) and human vs automated Close / sign-off (#6). Avoids crowded or colliding names (Gate, Specframe, SpecX, Cadence, Spine, Brief, Helm).
+Direction (pairs with multi-command todo above): Split the monolithic /spec skill into sibling skills under one plugin — e.g. smill-explore, smill-create, smill-promote, smill-plan, smill-implement, smill-next, smill-archive, smill-audit, smill-linear-sync, smill-fill-conventions (exact set TBD when promoted). Cursor skill ids: lowercase, kebab-case, hyphens only (no underscores).
+Promotion scope (draft):
+.cursor-plugin/plugin.json — displayName (Specmill), description, keywords; repo / marketplace id (e.g. specmill or specmill-cursor vs keep GitHub repo name).
+skills/ tree — rename or duplicate spec → smill-* skills; shared stages/templates/helpers stay one copy or a thin shared package (decide at spec time).
+README, CONTRIBUTING, install path (/add-plugin …), scripts/update-user-spec-skill.sh, fixtures and validate paths in docs.
+In-skill and README user copy: /spec → /smill-*; optional transitional alias doc for one release.
+spec_docs/README.md and templates — "invoke Specmill" / "smill skills" where today says "spec skill"; artifact naming <slug>.smill.md; Project conventions unchanged unless we rename the folder convention (default: keep spec_docs/ path for compatibility).
+Positioning line: "Specmill — repo-canonical spec-to-code workflow and execution harness for Cursor."
+Open before spec:
+One release with /spec deprecated alias vs hard cut.
+Plugin repo rename on GitHub (specmill / specmill-cursor) vs brand-only rename.
+Whether disable-model-invocation stays on all smill-* skills or only on routing skill.
 
-**Note:** Gate is not perfect. I think we need to associate more with: specification driven gated design to tech to implementaion
+### Logline, hook and one liner
 
-**Decision:** Product and plugin display name **Gated**. User-facing slash commands use the short prefix **`/gate-*`** (4 chars, autocomplete-friendly, aligns with `<slug>.gate.md` and gated design → tech → plan → implement → archive).
+Add the following to wherever it fits
 
-**Why:** Distinct from generic "Spec" and repo name `spec-skill-set`; matches core promises — explicit stage gates (#2) and human vs automated **Close** / sign-off (#6). Avoids crowded names (`Cadence`, `Spine`, `Brief`, `Helm`, crypto **Gate** skills).
-
-**Direction (pairs with multi-command todo above):** Split the monolithic `/spec` skill into sibling skills under one plugin — e.g. `gate-explore`, `gate-create`, `gate-promote`, `gate-plan`, `gate-implement`, `gate-next`, `gate-archive`, `gate-audit`, `gate-linear-sync`, `gate-fill-conventions` (exact set TBD when promoted). Cursor skill ids: lowercase, kebab-case, hyphens only (no underscores).
-
-**Promotion scope (draft):**
-
-- `.cursor-plugin/plugin.json` — `displayName`, description, keywords; repo / marketplace id (e.g. `gated` vs keep GitHub repo name).
-- `skills/` tree — rename or duplicate `spec` → `gate-*` skills; shared stages/templates/helpers stay one copy or a thin shared package (decide at spec time).
-- README, CONTRIBUTING, install path (`/add-plugin …`), `scripts/update-user-spec-skill.sh`, fixtures and `validate` paths in docs.
-- In-skill and README user copy: `/spec` → `/gate-*`; optional transitional alias doc for one release.
-- `spec_docs/README.md` and templates — "invoke Gated" / "gate skills" where today says "spec skill"; **Project conventions** unchanged unless we rename the folder convention (default: keep `spec_docs/` path for compatibility).
-- Search ecosystem before ship: not confused with Gate.com `gate-skills` (crypto MCP) — positioning line: "Gated — repo-canonical spec workflow for Cursor."
-
-**Open before spec:**
-
-- One release with `/spec` deprecated alias vs hard cut.
-- Plugin repo rename on GitHub vs brand-only rename.
-- Whether `disable-model-invocation` stays on all gate skills or only on routing skill.
-
-Once promoted to a spec, remove this section from `todos.md`.
+**Logline:** Specmill — Stage-gated specification workflow and execution harness for AI coding agents.
+**Hook:** Move from rough concept to verified implementation without losing control of your codebase. Specmill guides you and your AI agent through explicit, reviewable stages—design spec, technical spec, implementation plan, and code execution—catching design flaws upstream and keeping autonomous coding strictly aligned with your decisions.
+**Oneliner:** Specmill — repo-canonical, stage-gated spec-to-code workflow and execution harness for AI coding agents. 
 
 ## `converge` before archive, plus an "As built" note
 

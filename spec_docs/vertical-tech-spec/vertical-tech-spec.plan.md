@@ -344,7 +344,7 @@ Do: write grammar examples with metavariables such as `SL<n>/R<m> (short name)` 
 
 - Verified:
   - Tier verify: `/bin/sh skills/spec/scripts/validate spec_docs/vertical-tech-spec/` → exit 0
-  - **A3.1 / A3.4:** `skills/spec/scripts/fixtures/vertical-tech-ok/` → exit 0 (Present? `tech`/`ui`, `<slug>.tech.md` with `Shared/R1 (shared helper)` + `SL1/R1 (local rule)`, gate Phases + `phase_status` key `1.1`, scenario `A1.1.1`)
+  - **A3.1 / A3.4:** `skills/spec/scripts/fixtures/vertical-tech-ok/` → exit 0 (no Present?; `<slug>.tech.md` with `Shared/R1 (shared helper)` + `SL1/R1 (local rule)` + optional UI subsection; gate Phases + `phase_status` key `1.1`, scenario `A1.1.1`)
   - **A3.2 / A3.5:** `skills/spec/scripts/fixtures/scoped-id-fail/` → exit 1; findings include bare basename `tech.md`, bare citation `SL1/R1`, reused id `SL1/R2` with different short names
   - **A3.3:** fixtures `design-gate-ok`, `historical-depth-ok`, `plan-gate-ok`, `present-gate-ok` → exit 0
   - Stop list: `skills/spec/scripts/validate` bare-basename loop includes `tech.md`

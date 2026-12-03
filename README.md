@@ -40,7 +40,7 @@ Main actions:
 
 `/spec help` points at the project’s `spec_docs/README.md` when that file exists.
 
-Create-spec runs dialogue and chat approval before writing the design file. You can set Depth and Kind up front (`as lite`, `as bugfix`, or both). Plans keep Deliverables as the binding path list and require a per-file Approach (symbol intent plus one-line rule ID reminders; short sketches only — no pasteable full modules). Serial implement briefs cite line ranges when known and carry bounded chat-only JIT context; Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
+Create-spec runs dialogue and chat approval before writing the design file. Say `as bugfix` or `as feature` to set Kind without the recommend ask. Do **not** treat `as lite` / `as standard` / `as full` as Depth persistence — new work routes via lean packet (Flow **Tech docs** **n/a**) or the tech emit bar, not a Depth enum. Plans keep Deliverables as the binding path list and require a per-file Approach (symbol intent plus one-line rule ID reminders; short sketches only — no pasteable full modules). Serial implement briefs cite line ranges when known and carry bounded chat-only JIT context; Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
 
 ### What `spec_docs/` is for
 
@@ -57,7 +57,7 @@ New work stores `kind: feature | bugfix` on the gate frontmatter. Quiet Design d
 | **feature** (default) | **Proposal**, **Out of scope**, and **User journeys** (no Design Work split) | New behaviour, product change, or anything that is not a defect fix |
 | **bugfix** | **Proposal**, **Out of scope**, and **Current / Expected / Unchanged behaviour** plus plain-language **Cause** (no journeys or Work split) | A defect, regression, or “broken when …” fix |
 
-Say `create … as bugfix` (alone or with a Depth) to set Kind without a recommend ask. When Kind is unset and the input looks like a bug, create recommends bugfix once. Lite is recommended for many bugs, not required. Bugfix plans map acceptance scenarios 1:1 onto the behaviour lists; at least one regression scenario records red-before-green evidence in Close-out.
+Say `create … as bugfix` to set Kind without a recommend ask. When Kind is unset and the input looks like a bug, create recommends bugfix once. Many bugs fit the lean packet (skip tech), but that is Analysis judgment — not a required Depth. Bugfix plans map acceptance scenarios 1:1 onto the behaviour lists; at least one regression scenario records red-before-green evidence in Close-out.
 
 ### Epic
 
@@ -72,23 +72,26 @@ The epic lists suggested specs. Each one is its own section, with a number and a
 
 `/spec next` on an epic names the suggested specs and each section's Status from the epic (`created`, `done`, or absent). It does not look up child Progress folders for that list. When a spec depends on a task, it names each such task first, then tells you to create or open a child spec, or to do a task. It does not start the task, and it does not offer tech, plan, implement, or archive.
 
-`/spec create spec for` writes one child from that section, sets Status `created` on that section, and stops, including when that child's Depth is lite. When the spec depends on a task, the skill names each such task and waits until you say those tasks are done. It does not mark the task done. Naming a task does not create a spec.
+`/spec create spec for` writes one child from that section, sets Status `created` on that section, and stops at `progress: design` (thin plan waits for a later turn). When the spec depends on a task, the skill names each such task and waits until you say those tasks are done. It does not mark the task done. Naming a task does not create a spec.
 
 `implement`, `promote to tech specs`, and `promote to implementation plan` on the epic are refused. The reply names the suggested specs the same way as `/spec next` (including each section's Status), plus the tasks. When a child is finished, archive that child the usual way; archive sets that section's Status to `done` on the parent epic. The epic itself has no Progress archive rule.
 
 Epic sync is one way, repo to Linear. `/spec linear sync` on an epic asks whether to open a new Linear project or a Linear issue. A project is not also filed as an issue. When the target is an issue or project, the same sync asks how to set the Linear description: full overview, TL;DR abstract, custom text, or skip. Feature and bugfix sync asks that description question too. Syncing a child whose frontmatter `epic` is set creates or repairs its Tracker Spec as a sub-issue of the epic issue, or under the epic's Linear project. Linear prose is not copied back into the file, and an epic does not get Tracker Phases. If create epic is given a work-item id, that id is stored as an issue and the project question is skipped. The issue body is not copied into the epic.
 
-### Depth
+### Packet path (new work) and historical Depth
 
-`Depth` (`lite` / `standard` / `full`) chooses how many documents and review gates a feature or bugfix walks — not a second skill. It lives on `<slug>.gate.md` after the first Progress write. An epic has no Depth line. Missing Depth means `full`. Say `create … as lite` (or `as standard` / `as full`) to skip the Depth ask. Unsure whether you need a folder at all? Start with `/spec explore`.
+New work does **not** pick lite / standard / full as the sibling contract. Create chooses:
 
-| Depth | Path |
-| ----- | ---- |
-| **lite** | One chat approval covers lean Design + thin `<slug>.plan.md` + `<slug>.gate.md` (`Progress: plan`) in the same create session. Tech is skipped (**Flow** **Tech docs** **n/a**; no `.tech.md`). Simple Low + Close `automated` → next offer is implement (no second plan-review gate). Historical **lite** on older gates is dual-read only. |
-| **standard** | Lean Design → skip-tech or emit `<slug>.tech.md` → thin plan → implement. Historical **Present?** / **Depth** on older folders — dual-read when present. |
-| **full** | Lean Design → `<slug>.tech.md` when the emit bar is met (UI in tech subsections) → full plan → implement. Default when historical **Depth** is missing. |
+| Path | What happens |
+| ---- | ------------ |
+| **Lean packet** | One approval writes lean Design + thin `<slug>.plan.md` + gate at `Progress: plan` with **Flow** **Tech docs** **n/a** (no `.tech.md`). |
+| **Design-only** | Design + gate at `Progress: design`; later promote emits `<slug>.tech.md` when the emit bar is met, or skips with Flow Tech **n/a**, then plan. |
 
-A child written with `/spec create spec for` an epic file stops at `progress: design` with Design plus a gate (Code scope) even when its Depth is lite. The thin plan waits for a later turn. See [Epic](#epic).
+Unsure whether you need a folder at all? Start with `/spec explore`.
+
+**Historical Depth / Present? (dual-read only):** Older gates may still carry `Depth: lite | standard | full` or a **Present?** table. Stages dual-read those when present; new gates omit both. An epic has no Depth line.
+
+A child written with `/spec create spec for` an epic file stops at `progress: design` with Design plus a gate (Code scope). The thin plan waits for a later turn. See [Epic](#epic).
 
 ### Write and iterate
 

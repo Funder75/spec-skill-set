@@ -17,6 +17,12 @@
 
 Conflicting short names for the same compound identity: SL1/R2 (alpha name) versus SL1/R2 (beta name).
 
+Flat rule must stay bare beside a full compound: Compare R1 and SL1/R1 (local rule).
+
+Shorter slice must stay bare beside a longer full form: Compare SL1 with SL11 (other slice).
+
+Unclosed short name stays bare: Use SL3/R1 (local rule
+
 ## Users and context
 
 - **Primary user:** Validate script

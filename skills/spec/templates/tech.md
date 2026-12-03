@@ -12,13 +12,13 @@
 
 Technical surface for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md) owns scope, non-goals, glossary, journeys, layout intent, wires, and decisions; cite them in full form (`see D3 (short name)`). Do not restate those Design-owned facts here.
 
-Read **Stack notes for spec docs** in `spec_docs/README.md` before filling shapes, interfaces, persistence, or UI landing paths.
+<!-- Before filling shapes, interfaces, persistence, or UI landing paths: read Stack notes for spec docs via Convention lookup (create-spec.md) — home tree README first, then package-tree READMEs covering gate Code scope paths, then root for empty {{…}} only. Do not hard-code only root spec_docs/README.md. -->
 
 <!-- include when: a Design-owned wireframe companion or design-tool link helps implementers without pasting layout. -->
 
 **Design reference:** {{`./{{feature-slug}}.wire.html` (Chalk, advisory), design-tool link, or omit}}
 
-<!-- Zones below adapt: omit System footprint / Shared / Cross-cutting when unused. Multi-concern → ## SL<n> (short name) sections. Single-concern → flat body (same local subsections, no SL wrappers). Heading levels: document title #; zone / slice headings ##; local subsection wrappers ###; individual rules ####. Inclusive Read first ranges start at a slice ## and end before the next ##. -->
+<!-- Zones below adapt: omit System footprint / Shared / Cross-cutting when unused. Multi-concern → ## SL<n> (short name) sections. Single-concern → flat body (same local subsections, no SL wrappers). Heading levels: document title #; zone / slice headings ##; local subsection wrappers ###; individual rules ####. Inclusive Read first ranges: multi-slice → start at a slice ## and end before the next ##; flat body → first content heading through end of file (or through Cross-cutting ## when present). Flat-body plans link the tech file once — do not invent fake SL wrappers. -->
 
 ## System footprint
 
