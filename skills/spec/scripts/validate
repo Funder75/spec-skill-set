@@ -468,8 +468,8 @@ parse_epic_sections() {
         }
         if (bullet_filled(line, "What")) { swhat = 1; next }
         if (bullet_filled(line, "Why")) { swhy = 1; next }
-        if (bullet_filled(line, "v1 includes")) { sinc = 1; next }
-        if (bullet_filled(line, "v1 excludes")) { sexc = 1; next }
+        if (bullet_filled(line, "Includes")) { sinc = 1; next }
+        if (bullet_filled(line, "Excludes")) { sexc = 1; next }
         if (sinout && index(line, "- ") == 1) {
           rest = substr(line, 3)
           gsub(/^[[:space:]]+|[[:space:]]+$/, "", rest)
@@ -724,10 +724,10 @@ check_epic_sections() {
       emit "${EPIC}: suggested spec ${owner} missing Why"
     fi
     if [ "$sinc" != "1" ]; then
-      emit "${EPIC}: suggested spec ${owner} missing v1 includes"
+      emit "${EPIC}: suggested spec ${owner} missing Includes"
     fi
     if [ "$sexc" != "1" ]; then
-      emit "${EPIC}: suggested spec ${owner} missing v1 excludes"
+      emit "${EPIC}: suggested spec ${owner} missing Excludes"
     fi
     if [ "$shasout" != "1" ] || [ "$soutcomes" = "0" ]; then
       emit "${EPIC}: suggested spec ${owner} missing an outcome"

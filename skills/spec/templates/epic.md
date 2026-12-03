@@ -22,8 +22,8 @@ linear_project_url: n/a
 
 - **What:** {{…}}
 - **Why:** {{…}}
-- **v1 includes:** {{…}}
-- **v1 excludes:** {{…}}
+- **Includes:** {{…}}
+- **Excludes:** {{…}}
 
 ## Source
 
@@ -69,8 +69,8 @@ none
 
 - **What:** {{…}}
 - **Why:** {{…}}
-- **v1 includes:** {{…}}
-- **v1 excludes:** {{…}}
+- **Includes:** {{…}}
+- **Excludes:** {{…}}
 
 {{Optional further seed prose — only when create needs it. No full child journeys, behaviour lists, or plan acceptance. No code.}}
 

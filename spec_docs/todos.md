@@ -6,11 +6,9 @@ Once promoted to a spec - we should remove it entirely from here.
 
 ## Small to-do's (or features that needs elaboration)
 
-- Goals in plan and Rules often end up mirroring eachother - see if we can do something about that?
 - Create update specs skill sub command: Add a skill version to specs gate, if lower than used, go through it and update to adhere to updated skill requirements. We may need a file that holds info on migration details (like renamed stuff etc)
-- V1 is often used all over the place - but I'm not sure it makes sense, as a spec only defines one version. Review an d see if we should rephrase it.
 - Steer off the "one skill to rule them all" and go a into a direction of spec_promote, spec_implement, spec_bootstrap etc. - as this will give the user a clear view of possibilities as well as "auto spell" for less typing.
-- "Kind" should be part of the meta data of the markdown
+- Make if non-cursor compatible. Maybe even totally generic.
 - Better collaboration tools
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents

@@ -20,7 +20,7 @@ Read `<slug>.spec.md`. Then read each module in gate `## Code scope` — enough 
 
 Emit `<slug>.logic.md`, `<slug>.contracts.md`, or `<slug>.ui.md` **only** when the default bar below is met, unless **Project conventions** override. Otherwise fold or mark `not needed`. Do not pressure the user into three tech files.
 
-**Portfolio fates (v1):** logic — keep + slim; contracts — keep + slim; UI — keep the role + slim template + fold-by-default emit; **Technical notes** — keep as fold home (especially default UI). No merge or drop of a role in v1 beyond UI’s default fold path.
+**Portfolio fates:** logic — keep + slim; contracts — keep + slim; UI — keep the role + slim template + fold-by-default emit; **Technical notes** — keep as fold home (especially default UI). No merge or drop of a role beyond UI’s default fold path.
 
 | Sibling | Emit when (default bar) |
 | ------- | ----------------------- |

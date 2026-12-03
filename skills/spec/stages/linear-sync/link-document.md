@@ -74,7 +74,7 @@ When a Linear prose conflict with a mirrored surface is **known** (human report 
 
 **In short:** Do not treat Linear as ahead of the repo. Status-only updates and new progress comments that leave bodies alone are not blocked.
 
-### Choices (v1)
+### Choices
 
 Offer exactly these options via Fixed-choice asks (D20 (conflict choices); see [SKILL.md](../../SKILL.md) › Fixed-choice asks):
 
@@ -85,5 +85,5 @@ Offer exactly these options via Fixed-choice asks (D20 (conflict choices); see [
 ### MUST NOT (Conflict)
 
 - Silent overwrite when a conflict is known.
-- Require a body-hash or issue-`updatedAt` tripwire in v1 (D16 (no linear edits)).
+- Require a body-hash or issue-`updatedAt` tripwire for now (D16 (no linear edits)).
 - Invent Linear as source of truth for binding content.

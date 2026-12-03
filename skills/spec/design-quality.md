@@ -153,7 +153,7 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 | Bad | Good |
 | --- | ---- |
 | Stretch / polish later | Recurring bookings; admin bulk import; iCal feed |
-| Not in v1 | Side-panel conflict calendar (chat-only conflict message in v1) |
+| Not in scope | Side-panel conflict calendar (chat-only conflict message for now) |
 
 ### Phase sizing
 
@@ -210,7 +210,7 @@ Stay under the **Superpowers ceiling**: short sketches only (about 5–15 lines)
 | Bad | Good |
 | --- | ---- |
 | Might be complex | Backfill `resourceId` before enforcing NOT NULL |
-| Users might not like it | Omit. Taste is not an implementation risk unless it changes the v1 surface |
+| Users might not like it | Omit. Taste is not an implementation risk unless it changes the shipping surface |
 
 ---
 

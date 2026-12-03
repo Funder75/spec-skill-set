@@ -66,7 +66,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 
 | Check | Flag when |
 | ----- | --------- |
-| **Sibling spec** | Two active specs claim the same v1 surface |
+| **Sibling spec** | Two active specs claim the same shipping surface |
 | **Depends-on** | This spec assumes an outcome the other spec's Out of scope excludes |
 | **Project conventions** | The plan's verify steps contradict **Project conventions** in `spec_docs/README.md` |
 | **Archive** | An active folder repeats an archived spec and does not say it replaces it |
