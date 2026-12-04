@@ -142,3 +142,21 @@ Covers: G1 (schema stamp), G2 (changes catalog), G3 (update action)
 - **Date:** 2026-12-04 · **Area:** Catalog packaging
 - **Why:** One hop log and one integer pointer stay easy to bump, review, and gate in the same change set.
 - **Rejected:** `skills/spec/migrations/` with one file per hop.
+
+### D7 (contract paths) — Hop-or-acknowledge watches templates, seed files, and the SKILL role map only
+
+- **Date:** 2026-12-04 · **Area:** Maintainer gate
+- **Why:** Those paths define emitted shape. Broader `skills/spec/` edits (fixtures, stage prose, helpers) should not force a hop or no-bump checkbox.
+- **Rejected:** All of `skills/spec/` except fixtures; explicit allowlist file next to the check script.
+
+### D8 (no-bump form) — Explicit no-bump acknowledgment is a checked box in the PR template only
+
+- **Date:** 2026-12-04 · **Area:** Maintainer gate
+- **Why:** One visible control in the PR body stays reviewable without magic strings or extra files.
+- **Rejected:** Magic string in PR body; `SCHEMA_NO_BUMP` file in the PR.
+
+### D9 (pre-model detect) — Pre-model means missing progressive root or quiet-Design markers
+
+- **Date:** 2026-12-04 · **Area:** Update detect
+- **Why:** Schema 1 is defined by current shape (progressive root, quiet Design). Absence of that shape is the pre-model signal; retired basenames alone are not required.
+- **Rejected:** Retired basenames only (`.gate.md` / `.spec.md` / `.plan.md`); requiring both retired names and missing current-shape markers.

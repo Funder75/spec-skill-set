@@ -34,7 +34,8 @@ Items every slice depends on: schema integer meaning, stamp read rules, and acti
 
 - Update and stamp writes MUST target active folders under a tree’s `…/spec_docs/<slug>/` and that tree’s project-settings stamp only (see D3 (active and settings)).
 - Update MUST NEVER walk or rewrite `archive/`.
-- Pre-model active folders are out of update scope: report them and do not invent a bridge (see D2 (post-branch only)). Detection of pre-model vs missing-stamp baseline **1** follows Q3 (pre-model detect).
+- Pre-model active folders are out of update scope: report them and do not invent a bridge (see D2 (post-branch only)).
+- Update MUST treat a folder as pre-model when it lacks a progressive root or quiet-Design markers (see D9 (pre-model detect); G1 (schema stamp)). Missing `schema_version` alone on an otherwise current-shaped root is baseline **1**, not pre-model (Shared/R2 (stamp read)).
 
 ### Data shapes
 
@@ -50,7 +51,7 @@ Single positive integer. Source of truth for the skill’s current schema.
 
 ### FolderStamp
 
-**Lands in:** `<slug>.md` frontmatter `schema_version` — extend Shared/R1 (root frontmatter keys)
+**Lands in:** `<slug>.md` frontmatter `schema_version` — extend the skill’s root frontmatter key list
 
 | Field | Type | Required | Validation | Source |
 | ----- | ---- | -------- | ---------- | ------ |
@@ -74,11 +75,11 @@ Create stamps new feature and bugfix roots. Settings stamps live on the tree REA
 
 #### SL1/R1 (create stamps current)
 
-**Lands in:** `skills/spec/templates/root.md`; `skills/spec/stages/create-spec.md` › write root; `skills/spec/SKILL.md` › Shared/R1 (root frontmatter keys)
+**Lands in:** `skills/spec/templates/root.md`; `skills/spec/stages/create-spec.md` › write root; `skills/spec/SKILL.md` › root frontmatter keys
 
 - Every new feature or bugfix root MUST set frontmatter `schema_version` to the integer in `skills/spec/SCHEMA_VERSION` at create (see G1 (schema stamp)).
 - Create MUST NOT stamp epics.
-- Shared/R1 (root frontmatter keys) MUST list `schema_version` with the other durable keys.
+- The skill’s root frontmatter key list MUST list `schema_version` with the other durable keys.
 - Validate fixtures used as current-shaped examples SHOULD gain a stamp when touched for this feature.
 
 > **Agent — Preserve:** Existing frontmatter keys (`kind`, `epic`, `depends_on`, tracker FKs, `progress`, `tech`) stay. Do not invent `phase_status`.
@@ -96,7 +97,7 @@ Create stamps new feature and bugfix roots. Settings stamps live on the tree REA
 **Lands in:** `skills/spec/stages/update.md` — new; optional validate awareness in `skills/spec/scripts/validate`
 
 - On a current-shaped active root with no `schema_version`, update MUST treat the folder as at baseline **1** and MAY write `schema_version: 1` when applying the first hop or when restamping after a no-op hop list that still needs a stamp (see G1 (schema stamp)).
-- Update MUST NOT treat missing stamp alone as a pre-model bridge signal.
+- Update MUST NOT treat missing stamp alone as a pre-model bridge signal (see D9 (pre-model detect)).
 
 ### Errors
 
@@ -262,8 +263,9 @@ Product hops ship with the skill. Merge discipline stays in this repository only
 
 **Lands in:** `scripts/check-schema-version.sh` — new; `.github/PULL_REQUEST_TEMPLATE.md`; `CONTRIBUTING.md`
 
-- When contract paths change on the PR (path list = Q1 (contract paths)), the check MUST require either a new catalog hop (and matching bump when the hop advances the integer) **or** an explicit no-bump acknowledgment (format = Q2 (no-bump form)).
-- PR template and CONTRIBUTING MUST name the same equal-ok / `main + 1` rule and the hop-or-acknowledge duty (see G4 (maintainer gate)).
+- When contract paths change on the PR (see D7 (contract paths)), the check MUST require either a new catalog hop (and matching bump when the hop advances the integer) **or** an explicit no-bump acknowledgment via a checked box in the PR template (see D8 (no-bump form)).
+- Contract paths for that check are: `skills/spec/templates/` (seed files including `root.md`, `design.md`, `tech.md`, and related seeds) and the emitted role map in `skills/spec/SKILL.md` — not the rest of `skills/spec/` (see D7 (contract paths)).
+- PR template and CONTRIBUTING MUST name the same equal-ok / `main + 1` rule and the hop-or-acknowledge duty (see G4 (maintainer gate)). The PR template MUST include the no-bump checkbox the check accepts.
 
 #### SL4/R3 (agent reminder local)
 
@@ -296,32 +298,3 @@ Product hops ship with the skill. Merge discipline stays in this repository only
 - **Forward-only stages.** Create, promote, implement, and archive must not silently migrate · **Maps to:** Gates on those stages; update is the only migrate path
 - **Install script unchanged.** Refreshing installed plugin or user skill copies stays out of scope · **Maps to:** human Close
 - **No archive rewrite.** Update and check must not treat `spec_docs/archive/` as migration targets · **Maps to:** Gates / human Close
-
-## Open questions
-
-### Q1 (contract paths)
-
-Which repo paths count as “contract paths” for the hop-or-acknowledge check?
-
-- **Priority:** high
-- **Blocks:** plan
-- **Owner:** maintainer
-- **Options:** (a) templates + root/design/tech seeds + SKILL role map only; (b) all of `skills/spec/` except fixtures; (c) explicit allowlist file next to the check script
-
-### Q2 (no-bump form)
-
-What counts as an explicit no-bump acknowledgment on a PR?
-
-- **Priority:** high
-- **Blocks:** plan
-- **Owner:** maintainer
-- **Options:** (a) checked box in PR template only; (b) magic string in PR body; (c) `SCHEMA_NO_BUMP` file in the PR
-
-### Q3 (pre-model detect)
-
-How does update tell a pre-model active folder from a current-shaped folder that only lacks `schema_version`?
-
-- **Priority:** high
-- **Blocks:** phase that implements update apply
-- **Owner:** maintainer
-- **Options:** (a) retired basenames present (`.gate.md` / `.spec.md` / `.plan.md`); (b) missing progressive root or quiet-Design markers; (c) both (a) and (b)
