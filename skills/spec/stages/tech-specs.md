@@ -10,6 +10,7 @@ Create the technical docs under the folder’s full path `…/spec_docs/<slug>/`
 - The user asked to promote to tech specs, or confirmed that step after `/spec next`, including when `tech` is `skipped` and `<slug>.tech.md` is missing (SL1/R3 (skipped is resume)). A stored skip does not block this stage (SL1/R2 (promote writes tech)).
 - Resolve Progress per [SKILL.md](../SKILL.md) › Stage detection (root `<slug>.md` frontmatter `progress` / `tech`). Ordinary promote starts at `progress: design`. If `<slug>.tech.md` is already present, resume missing docs only. Do not wipe existing files. Do not wipe an existing root. When `progress` is already `plan` or later, leave it unchanged after the write.
 - If `<slug>.design.md` is still a draft the user has not accepted, ask before generating siblings.
+- **Soft promote (SL3/R1 (list and ask)).** Promote MAY run while Design still has open questions. When any Design **Open questions** item remains, list each remaining `Qn (short name)` with its one-line ask before writing `<slug>.tech.md` or changing root `progress` / `tech`. Ask the author to confirm they still want to promote (Fixed-choice asks when available; lettered chat otherwise). Without that explicit confirm, stop — no Tech write and Progress unchanged. A silent continue is a defect. Prefer answering Design questions first when practical.
 
 ## Locked design
 
@@ -21,7 +22,7 @@ Create the technical docs under the folder’s full path `…/spec_docs/<slug>/`
   1. **Record a design deviation** — leave design unchanged; create root `## Design deviations` on first use; append date, what departed, why, and affected goal / journey / behaviour IDs (SL4/R3 (design deviation record)).
   2. **Unlock and update design** — explicit person approval; amend design; update dependent siblings in the same session; remind Linear refresh when linked; leave `progress` unchanged (D7 (unlock keeps progress)).
 - MUST NOT invent a third silent path.
-- New open questions after lock go under root `## Open questions`, continuing design numbering (SL4/R4 (post promotion questions)) — MUST NOT add Q items to locked design. Point at them with `> **Open:** Qn (short name)` from tech as needed.
+- After Design locks, new product or behaviour questions go under root `## Open questions`, continuing design numbering (Shared/R3 (post-lock product root), SL4/R4 (post promotion questions)). New technical or phase-blocking questions go under Tech `## Open questions`, not the root, and MUST NOT unlock Design on the routine path (SL2/R2 (discover to tech)). Locked Design MUST NOT gain new Q items on the routine path. Point at them with `> **Open:** Qn (short name)` as needed.
 
 ## What to write
 
@@ -62,12 +63,15 @@ Promote always writes `<slug>.tech.md` and sets `tech: emitted` (SL1/R2 (promote
 ### Wait for approve or edit
 
 - MUST wait for the author to approve or edit the proposed technical spec before writing `<slug>.tech.md` or updating root `progress` / `tech` for this promote.
+- When Design still has open questions, the soft-promote confirm from Preconditions MUST be settled in the same wait — list each remaining `Qn (short name)` with its one-line ask, then Fixed-choice confirm to proceed. Without that confirm, stop with no Tech write and Progress unchanged (SL3/R1 (list and ask)).
 - An edited choice stays a write, with an updated reason. Skip is not an outcome.
 - Reject lite / standard / full if offered as the tech-shape pick — return to the proposal.
 
 ### Emit after settlement
 
-After the author settles the proposal, write `<slug>.tech.md` from [templates/tech.md](../templates/tech.md), including a short flat document when there is one concern. Then update the root per **Update root** (`tech: emitted`; set `progress: tech` only when the current value is `design`; refresh the Tech sibling link). When `progress` is already `plan` or later, leave it unchanged. Do not offer skip. Do not write `tech: skipped`.
+**Soft promote confirm (SL3/R2 (confirm then write)).** After the author settles the proposal — and after soft-promote confirm when any Design Open question remains (or when Design has none) — write `<slug>.tech.md`. Confirm MUST NOT invent answers to the listed Design questions. Without soft-promote confirm when Design Qs remain, do not write Tech or change Progress.
+
+After that gate, write `<slug>.tech.md` from [templates/tech.md](../templates/tech.md), including a short flat document when there is one concern. Omit Tech `## Open questions` when empty (SL2/R1 (tech may hold questions)). Then update the root per **Update root** (`tech: emitted`; set `progress: tech` only when the current value is `design`; refresh the Tech sibling link). When `progress` is already `plan` or later, leave it unchanged. Do not offer skip. Do not write `tech: skipped`.
 
 Never emit bare `tech.md` or bare `business-logic.md` (R2 (short roles only)). An older folder may still have bare `data.md` until a person renames; do not rename it. After a hand rename that sibling is `<slug>.data.md` (legacy data).
 
@@ -123,7 +127,7 @@ A tech doc is specific enough to implement from. Length follows the feature.
 - Types and components follow the patterns already in those files. A sketch next to the type it clarifies is binding shape. Chalk wireframes stay advisory (SL2/R2 (sketches bind)).
 - Field tables and rules are binding.
 - Implementable UI belongs in optional **### UI** subsections (per slice or Shared) inside `<slug>.tech.md`: components, routes or IA, binding interactions and states, i18n keys, implementable a11y. Link to Design for journeys, layout intent, and wires — do not restate them. If `<slug>.wire.html` exists in the folder, cite `` `./<slug>.wire.html` (Chalk, advisory) `` as a Design-owned reference. Do not create or re-offer a wireframe at promote — create-spec owns that offer.
-- When reading the code shows a behaviour `<slug>.design.md` did not decide: before lock, add a **Q** item to `<slug>.design.md`; after Progress leaves `design` (or this promote will lock it), record under root `## Open questions` instead (SL4/R4 (post promotion questions)). Point at it with `> **Open:** Q1 (short name)`. Do not fill the gap in the tech doc. Do not silently amend locked design — use [Locked design](#locked-design) when the conflict is a contradiction rather than a new question.
+- When reading the code shows a behaviour `<slug>.design.md` did not decide: before lock, add a **Q** item to `<slug>.design.md`. After Progress leaves `design` (or this promote will lock it): product or behaviour gaps go under root `## Open questions`; technical or phase-blocking gaps go under Tech `## Open questions` (Shared/R3 (post-lock product root), SL2/R2 (discover to tech)). Point at it with `> **Open:** Q1 (short name)`. Do not fill the gap by guessing in Tech Rules. Do not silently amend locked design — use [Locked design](#locked-design) when the conflict is a contradiction rather than a new question.
 
 Do not add a feature `README.md`. `<slug>.design.md` is the overview.
 
@@ -135,7 +139,7 @@ Follow [writing-style.md](../writing-style.md) and the table rule in `SKILL.md`.
 
 One fact, one home. A tech doc owns only its concern. Link to `<slug>.design.md` for scope, Out of scope, glossary, journeys, layout intent, and wires. Do not restate them — restatement is a defect (R10 (restatement defect)). Do not add a `## Code scope` table (G4 (drop code scope)). Number rules with the scoped or flat full forms above and write them with MUST, MUST NOT, and SHOULD. MUST NOT create a rule solely to reword a Design goal (R7 (additive rules only)).
 
-Do not add a decisions or open-questions section to a tech doc. Record decisions and pre-lock questions in `<slug>.design.md`; after lock, new questions go under root `## Open questions` (SL4/R4 (post promotion questions)). Do not resolve a question by guessing. A **Priority** `high` question is one whose answer would change these docs.
+Do not add a decisions section to a tech doc. Tech MAY include an optional `## Open questions` section with Blocks-style fields (**Priority**, **Blocks**, **Owner**) for technical or phase-blocking gaps (SL2/R1 (tech may hold questions), G2 (tech meaning)). Omit that section when empty. Record decisions and pre-lock product questions in `<slug>.design.md`. After lock: product or behaviour questions go under root `## Open questions`; technical or phase-blocking questions go under Tech Open questions (Shared/R3 (post-lock product root), SL2/R2 (discover to tech)). Do not resolve a question by guessing. A **Priority** `high` Tech question is one whose answer would change tech or phases.
 
 ### Change awareness
 

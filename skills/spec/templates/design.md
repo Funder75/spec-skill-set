@@ -140,11 +140,11 @@ Covers: {{G1 (short name), …}}
 
 ## Open questions
 
-<!-- include when: a decision needs a person. A long list at design is normal. Omit when empty — still record unsettled assumptions as Q or D when they exist. Priority is high when the answer would change later specs, the plan, or other goals; otherwise —. Blocks names the phase or gate that cannot proceed, or —. -->
+<!-- include when: a decision needs a person. Product or behaviour forks only. A long list at design is normal. Omit when empty — still record unsettled assumptions as Q or D when they exist. Priority is high when the answer would change later specs, the plan, or other goals; otherwise —. No Blocks field for phase or gate blockers. -->
 
 ### Q1 ({{short name}}) — {{question in one line}}
 
-- **Priority:** {{high / —}} · **Blocks:** {{phase 1, a gate, or —}} · **Owner:** {{…}}
+- **Priority:** {{high / —}} · **Owner:** {{…}}
 - **Options:**
   - **A.** {{…}}
   - **B.** {{…}}

@@ -189,3 +189,16 @@ export interface {{TypeName}} {
 <!-- include when: multi-slice schema, security, privileges, secrets, build/packaging, compatibility, accessibility, responsive breakpoints, i18n/theming, or authentication / iframe / host UI constraints. Feeds plan Pre-flight / human Close (R11 (crosscut to gates)). Secret names only — never secret values. Prefer agent-owned checks for observable visual/layout/copy; human-owned for auth, host, device, and non-observable behaviour. -->
 
 - **{{Boundary}}.** {{what changes}} · **Maps to:** {{Pre-flight / Ask-before / human Close / Gates}}
+
+## Open questions
+
+<!-- include when: a technical or phase-blocking gap needs a person (G2 (tech meaning), SL2/R1 (tech may hold questions)).
+     Blocks-style fields. Continue the folder Q numbering sequence (Design / Tech / root share one sequence).
+     Omit this section when empty. Priority is high when the answer would change tech or phases; otherwise —. -->
+
+### Q{{n}} ({{short name}}) — {{question in one line}}
+
+- **Priority:** {{high / —}} · **Blocks:** {{phase id, gate, or —}} · **Owner:** {{…}}
+- **Options:**
+  - **A.** {{…}}
+  - **B.** {{…}}

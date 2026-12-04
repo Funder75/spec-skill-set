@@ -55,7 +55,7 @@ Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress
 | Marker | Meaning |
 | ------ | ------- |
 | `[SUGGESTION: …]` | A draft. It is not accepted until the marker is removed |
-| `> **Open:** Q1 (name)` | Points at an open question in that spec's `<slug>.design.md` (or root `## Open questions` after lock) |
+| `> **Open:** Q1 (name)` | Points at an open question — search `<slug>.design.md`, then `<slug>.tech.md` when present, then root `## Open questions` when present |
 | `(advisory)` | A hint. The implementer may deviate, and records the deviation in the phase **Close-out** |
 
 Binding: goals, rules, acceptance scenarios, Done when, Close, Gates, and field tables. Each **Lands in** line is the file contract. A sketch next to the type it clarifies binds. **Approach** stays advisory when present. Diagrams and optional Chalk wireframe HTML stay advisory.

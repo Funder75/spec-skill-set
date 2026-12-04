@@ -94,7 +94,7 @@ Rules:
   - **Kind: bugfix**: each scenario's **Trace** maps one-to-one onto one item from Current / Expected / Unchanged behaviour (name the list and item, or an equivalent clear form). Journey-step traces MUST NOT be required. At least one scenario in the packets MUST be marked **Regression: yes** (the scenario that proves the fix).
 - For bugfix, the regression scenario's Reviewing / Done Close-out MUST record red-before-green evidence (failed without the fix; passed with it — command, manual repro, or equivalent). That rule applies to the regression scenario only; it does not force TDD for every phase. "Require TDD unless **Project conventions** say so" still holds.
 - Replace every `{{…}}` placeholder. Strip every HTML comment.
-- Omit empty **Prerequisites**, **Follow-ups**, **Risks**, and **Decisions**. A root decision continues the `<slug>.design.md` ID sequence and does not repeat a decision already recorded there. After design is locked, new open questions go under root `## Open questions` (SL4/R4 (post promotion questions)) — not into `<slug>.design.md`.
+- Omit empty **Prerequisites**, **Follow-ups**, **Risks**, and **Decisions**. A root decision continues the `<slug>.design.md` ID sequence and does not repeat a decision already recorded there. After design is locked, product or behaviour gaps go under root `## Open questions`; technical or phase-blocking gaps go under Tech `## Open questions` (Shared/R3 (post-lock product root), SL2/R2 (discover to tech)) — not into locked `<slug>.design.md`. Do not guess into Tech Rules.
 - Risks only when they change approach, sequencing, or testing.
 
 ### Approach contract
@@ -132,11 +132,11 @@ When this stage would need to change locked `<slug>.design.md` (Progress already
 1. **Record a design deviation** — leave design unchanged; append under root `## Design deviations` with date, what departed, why, and affected goal / journey / behaviour IDs (SL4/R3 (design deviation record)).
 2. **Unlock and update design** — explicit person approval; amend design; update dependent siblings in the same session; remind Linear refresh when linked; leave `progress` unchanged (D7 (unlock keeps progress)).
 
-MUST NOT invent a third silent path. Post-lock open questions go under root `## Open questions`, continuing design numbering (SL4/R4 (post promotion questions)) — MUST NOT add Q items to locked design.
+MUST NOT invent a third silent path. After lock: product or behaviour questions go under root `## Open questions`; technical or phase-blocking questions go under Tech `## Open questions` (Shared/R3 (post-lock product root), SL2/R2 (discover to tech)) — MUST NOT add Q items to locked design on the routine path.
 
 ## Ready to implement
 
-Walk the checklist in [design-quality.md](../design-quality.md). Fix gaps, or add a **Q** item: before lock, in `<slug>.design.md`; after lock, under root `## Open questions`. Point at it with `> **Open:** Q1 (short name)`. A question may remain only if its **Blocks** line does not include phase 1. Every Pre-flight **Answer** MUST be filled before phase 1 may start (see [Pre-flight collect](#pre-flight-collect)).
+Walk the checklist in [design-quality.md](../design-quality.md). Fix gaps, or add a **Q** item: before lock, in `<slug>.design.md`; after lock, product or behaviour under root `## Open questions`, technical or phase-blocking under Tech Open questions. Point at it with `> **Open:** Q1 (short name)`. A Tech (or root) Q item MAY remain only when its **Blocks** line does not include phase 1 (SL2/R4 (phase one blocks)). Ready checks look at Tech Open questions (and root when present) for Blocks — not Design product Open questions. Every Pre-flight **Answer** MUST be filled before phase 1 may start (see [Pre-flight collect](#pre-flight-collect)).
 
 ## Mechanical validate
 

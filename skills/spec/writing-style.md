@@ -37,9 +37,10 @@ Retired Gate (`<slug>.gate.md`) and separate Plan (`<slug>.plan.md`) readers are
 
 ## IDs
 
-- Define and cite goals, rules, decisions, questions, and suggested specs in the full form: `G1 (writing style)`, or `S3 (invoice export)` in an epic. Letter, number, and a 2–4 word lowercase name.
+- Define and cite goals, rules, decisions, questions, and suggested specs in the full form: `G1 (writing style)`, `Q1 (default collapse)`, or `S3 (invoice export)` in an epic. Letter, number, and a 2–4 word lowercase name.
+- Open questions keep `Qn (short name)`. Design, Tech, and root Open questions share one numbering sequence per folder.
 - Scoped tech forms (R8 (scoped rule ids)): `SL1 (short name)` slice headings; `SL1/R1 (short name)` slice-local rules; `Shared/R1 (short name)` shared rules; flat `R1 (short name)` for collapsed single-slice tech and historical `.logic.md` (and historical Design **Technical notes** folds dual-read). Every citation uses the full form — including cites that stay inside the owning slice.
-- A bare `G1`, `S3`, `SL1/R1`, or `Shared/R1` in prose is a defect. Acceptance scenarios (`A2.1`) and audit findings (`C1`, `W1`, `O1`) keep their short form.
+- A bare `G1`, `S3`, `Q1`, `SL1/R1`, or `Shared/R1` in prose is a defect. Acceptance scenarios (`A2.1`) and audit findings (`C1`, `W1`, `O1`) keep their short form.
 - Never reuse a number within an identity key. Different slices MAY each start local rules at one. A rename (including promote-to-Shared, split, or merge) updates every citation in the folder in the same session (R15 (id rename on restructure)); search for the old full form (for example `G1 (` or `SL1/R1 (`).
 - Tech MUST NOT create a rule solely to reword a Design goal or to attach file paths (R7 (additive rules only)). A refinement cites `see G<n> (short name)` and states only the technical delta.
 

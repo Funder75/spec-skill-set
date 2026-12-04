@@ -291,7 +291,7 @@ Offer text shape: UI-primary — want a Chalk wireframe (`<slug>.wire.html`) wit
 
 Do not auto-create a wireframe at promote. Create-spec-for-epic children use the same offer when the child is UI-primary.
 
-Replace every `{{…}}` placeholder. Strip every HTML comment. Number goals `G1 (short name)`…. Use `[SUGGESTION: …]` for a concrete draft the user can accept, and remove the marker when they accept it. Record a settled choice under **Decisions**. Record a decision that needs a person under **Open questions**, and point at it from the text with `> **Open:** Q1 (short name)`. A long question list is normal at this gate (especially design-only). Set **Priority** to `high` when the answer would change the tech specs, the plan, or other goals; leave it `—` otherwise.
+Replace every `{{…}}` placeholder. Strip every HTML comment. Number goals `G1 (short name)`…. Use `[SUGGESTION: …]` for a concrete draft the user can accept, and remove the marker when they accept it. Record a settled choice under **Decisions**. Record a product or behaviour fork that needs a person under **Open questions**, with **Priority** and **Owner** (no phase **Blocks** field), and point at it from the text with `> **Open:** Q1 (short name)`. A long question list is normal at this gate (especially design-only). Set **Priority** to `high` when the answer would change the tech specs, the plan, or other goals; leave it `—` otherwise.
 
 **Notes** hold context that needs no action. **Concerns** hold items that need a decision or a change, each with what goes wrong if left.
 

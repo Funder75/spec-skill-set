@@ -33,7 +33,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Done when gaps** | A phase that changes a **Lands in** path has no testable Done when. A doc update named by Documenting changes has no Done when line |
 | **Phase close** | No **Close** on the Phases row, a scenario has no **Check**, **Check** and the **Gates** owner disagree, or **Close** is `automated` while any owner is `human`. A person-only result ("manual", "eyes", a host the agent cannot run) with **Close** `automated` |
 | **Traceability** | A goal ID is in no phase **Covers** line, or **Covers** names an ID the Design does not define |
-| **Open vs blocker** | A **Q** item **Blocks** the active phase, or `> **Open:**` points at a question that does |
+| **Open vs blocker** | A Tech or root **Q** item **Blocks** the active phase (Design product Open questions are not phase Blocks by default), or `> **Open:**` points at a question that does |
 | **Placeholders** | `{{…}}` or an unaccepted `[SUGGESTION:` left in docs the folder treats as ready |
 
 ---

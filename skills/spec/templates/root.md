@@ -160,12 +160,15 @@ tech: pending
 
 ## Open questions
 
-<!-- create on first use for questions discovered after design is locked (SL4/R4 (post promotion questions)).
+<!-- create on first use for product or behaviour questions discovered after design is locked
+     (Shared/R3 (post-lock product root), SL4/R4 (post promotion questions)).
+     Technical or phase-blocking gaps go under Tech ## Open questions instead (SL2/R2 (discover to tech)).
      Continue design question numbering. MUST NOT add new Q items to locked {{slug}}.design.md.
+     MAY carry Blocks when that product fork stops a phase or gate. Implement scans this field with Tech.
      Point from packets with > **Open:** Qn (short name) as needed. -->
 
 ### Q{{n}} ({{short name}})
 
 - **Question:** {{…}}
-- **Blocks:** {{phase id, gate, or —}}
 - **Priority:** {{high | —}}
+- **Blocks:** {{phase id, gate, or —}}

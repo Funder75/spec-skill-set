@@ -29,7 +29,7 @@ Items every slice depends on: Q identity, citation resolution, and post-lock num
 
 #### Shared/R3 (post-lock product root)
 
-**Lands in:** `skills/spec/SKILL.md` › Progress › Locked design (SL4/R4); `skills/spec/templates/root.md` › `## Open questions`; `skills/spec/stages/plan.md`; `skills/spec/stages/implement.md` › Locked design; `skills/spec/stages/tech-specs.md` › Locked design
+**Lands in:** `skills/spec/SKILL.md` › Progress › Locked design (SL4/R4 (post promotion questions)); `skills/spec/templates/root.md` › `## Open questions`; `skills/spec/stages/plan.md`; `skills/spec/stages/implement.md` › Locked design; `skills/spec/stages/tech-specs.md` › Locked design
 
 - After Design locks, new product or behaviour questions MUST go under root `## Open questions` (see G4 (post-lock homes), D1 (question homes)).
 - New technical or phase-blocking questions MUST go under Tech `## Open questions`, not the root, and MUST NOT unlock Design on the routine path.

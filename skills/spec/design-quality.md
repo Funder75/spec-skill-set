@@ -13,7 +13,7 @@ Before handing the folder to an implement session:
 | Check | Pass when |
 | ----- | --------- |
 | **Implementer test** | Someone who was not in the chat can run phase 1 using only the plan, the linked sections, and the **Lands in** lines |
-| **Decisions closed or Open** | Every architecture, persistence, or UX fork is a **D** or a **Q** item with **Blocks** set |
+| **Decisions closed or Open** | Every architecture, persistence, or UX fork is a **D** or a **Q** item |
 | **Traceability** | Each goal is in a **Covers** line; phases list their rules, scenarios, and Done when |
 | **Named IDs** | Every `G`, `R`, `D`, `Q` citation uses the full form, such as `G1 (short name)` (including scoped `SL…/R…` / `Shared/R…` when vertical tech is present) |
 | **Journey trace** | **Feature / missing Kind:** each acceptance scenario has a title-line checkbox, names its journey step or `Journey: —`, and a **Check** of `automated`, `agent`, or `human`; for UI-bearing features with `<slug>.tech.md`, screen-touching steps cite the owning tech **UI** subsection (or Shared UI) when binding states exist without restating Design layout. **Kind: bugfix:** each scenario Traces 1:1 to a behaviour-list item; at least one scenario is marked Regression; the regression Close-out shape (red-before-green) is noted for implement |
@@ -31,8 +31,7 @@ Before handing the folder to an implement session:
 | **New files justified** | Every **Lands in** line that says new has a one-line reason. Default is extend (SL2/R1 (lines bind)) |
 | **Risks are selective** | Risks only list items that change approach, sequencing, or testing |
 | **Spec and siblings agree** | No scope, glossary, or non-goal drift between `<slug>.spec.md` and the other docs |
-
-A **Q** item may remain only if its **Blocks** line does not include phase 1.
+| **Open questions Blocks** | A Tech (or root) Q item MAY remain only when its **Blocks** line does not include phase 1 (SL2/R4 (phase one blocks)). Ready checks look at Tech Open questions (and root when present) — not Design product Open questions |
 
 Multi-phase serial implement expects a brief-sized phase packet (linked **Read first**, **Done when**, **Close**, and **Gates**) so the orchestrator can build the chat-only phase brief without the full plan.
 
