@@ -66,20 +66,6 @@ Once promoted to a spec - we should remove it entirely from here.
 | Multi-host smoke | Medium | Skill loads + equivalent verbs per host |
 | Subagent/cloud parity | Larger | Optional; serial SDD needs a non-subagent mode anyway |
 
-## Findings after files rework
-
-Changes to tech spec structure:
-- slices start with rules, but should have a description what the slice is and it's boundary. 
-- System footprint - it is unclear what that section actually is. Please explain that to me, so we can make it clearer.
-- Shared / Genralised - Unclear what this section contains. Should this be slices as well? Concerns: too big for one slice; 
-- Is 'Shapes' the right word? It is a very generic wording. Should it be Data Shapes or Data models? 
-
-Root doc structure:
-- Covers should be a bullet list or similar to provide better skim and overview
-- Code Scope - what is this for and do we need it? It is hard to read and understand why we need it
-- Major: Deliverabled and Approach: Is this the right way? Also seems redundant? And numbered list for file changes seems odd? We need to rethink this
-- We have both a close and a Gates section. Redunant?
-
 ## Create plan for mergin this branch into main
 
 This branch contains a major overhaul of everything - with more to come in near future. We should not only create a change description and good change log, but also inform in the readme about theses changes and that are more to (Rebrand, non-cursor compat (claude code), generic tracker)
