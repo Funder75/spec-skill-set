@@ -139,6 +139,15 @@ Follow [writing-style.md](../writing-style.md) and the table rule in `SKILL.md`.
 
 One fact, one home. A tech doc owns only its concern. Link to `<slug>.design.md` for scope, Out of scope, glossary, journeys, layout intent, and wires. Do not restate them — restatement is a defect (R10 (restatement defect)). Do not add a `## Code scope` table (G4 (drop code scope)). Number rules with the scoped or flat full forms above and write them with MUST, MUST NOT, and SHOULD. MUST NOT create a rule solely to reword a Design goal (R7 (additive rules only)).
 
+**Pin refuse (template fields):** Cite Interface entry fields and Rules callouts from [templates/tech.md](../templates/tech.md). Each pin is present with exact content or omitted — never left empty. Before omitting `Agent — Mirror` or `Agent — Update callers`, search Lands in symbols and nearby tests; omit only when that search finds no pattern and no caller that must change.
+
+Refuse emit samples (adapt wording; keep the pin names):
+
+- Refuse when a surface exists and any wire line is a paraphrase: "Refuse emit: wire lines must be exact tokens or `n/a` (see Interface entry)."
+- Refuse when a multi-condition rule has neither a decision table nor two examples: "Refuse emit: multi-condition rules need a table or two input-to-output examples under the rule."
+- Refuse when Interfaces, a branch table, or a caller callout is present but empty: "Refuse emit: omit empty Interfaces, branch tables, and caller callouts."
+- Refuse when Mirror or Update callers is omitted before search finishes: "Refuse omit of Mirror or Update callers until Lands in symbols and nearby tests are searched."
+
 Do not add a decisions section to a tech doc. Tech MAY include an optional `## Open questions` section with Blocks-style fields (**Priority**, **Blocks**, **Owner**) for technical or phase-blocking gaps (SL2/R1 (tech may hold questions), G2 (tech meaning)). Omit that section when empty. Record decisions and pre-lock product questions in `<slug>.design.md`. After lock: product or behaviour questions go under root `## Open questions`; technical or phase-blocking questions go under Tech Open questions (Shared/R3 (post-lock product root), SL2/R2 (discover to tech)). Do not resolve a question by guessing. A **Priority** `high` Tech question is one whose answer would change tech or phases.
 
 ### Change awareness

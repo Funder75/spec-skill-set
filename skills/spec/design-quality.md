@@ -32,6 +32,10 @@ Before handing the folder to an implement session:
 | **Risks are selective** | Risks only list items that change approach, sequencing, or testing |
 | **Spec and siblings agree** | No scope, glossary, or non-goal drift between `<slug>.spec.md` and the other docs |
 | **Open questions Blocks** | A Tech (or root) Q item MAY remain only when its **Blocks** line does not include phase 1 (SL2/R4 (phase one blocks)). Ready checks look at Tech Open questions (and root when present) — not Design product Open questions |
+| **Loose wire contract** | Each wire line is an exact token or `n/a` |
+| **Missing branch evidence** | Each multi-condition rule has a table or two examples |
+| **Empty pin** | No empty Interfaces block, branch table, or caller callout |
+| **Missing mirror or callers** | Each pattern and caller found by the Lands in / nearby-tests search has its callout |
 
 Multi-phase serial implement expects a brief-sized phase packet (linked **Read first**, **Done when**, **Close**, and **Gates**) so the orchestrator can build the chat-only phase brief without the full plan.
 

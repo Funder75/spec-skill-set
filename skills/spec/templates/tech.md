@@ -26,9 +26,19 @@ Only items a second slice depends on.
 
 <!-- include when: any type, helper, state atom, storage key, UI component/composable/token, or invariant is used by ≥2 slices. Omit when empty (R4 (shared promotion)). -->
 
+<!-- Callouts (R4 (mirror callers), R2 (omit or pin)): at most one Mirror and one Update callers for Shared. Place after the Shared lead and before Rules. Omit when unused — empty callouts are refused. Before omitting, Writing searches Lands in symbols and nearby tests. When the caller note is a table, use ### Agent — Update callers (writing-style Heavy out). -->
+
+> **Agent — Mirror:** `{{path}}` › `{{symbol}}`. {{One sentence on what to copy. Omit when no nearby pattern.}}
+
+> **Agent — Update callers:**
+>
+> - `{{path}}` › `{{symbol}}`
+>
+> {{Omit when no caller must change. One path › symbol per caller.}}
+
 ### Rules
 
-<!-- include when: shared additive invariants exist. Binding. Full form Shared/R<m> (short name). -->
+<!-- include when: shared additive invariants exist. Binding. Full form Shared/R<m> (short name). A multi-condition rule (precedence, bootstrap, or two inputs) MUST carry a decision table or two input-to-output examples under the rule (R3 (branch evidence)). Single-condition stays a bullet. Omit empty branch tables (R2 (omit or pin)). -->
 
 #### Shared/R1 ({{short name}})
 
@@ -54,7 +64,19 @@ Only items a second slice depends on.
 
 ### Interfaces
 
-<!-- include when: shared commands / APIs / messages. -->
+<!-- include when: a shared command, API, or message exists. Omit ### Interfaces when none (R2 (omit or pin)). Each entry lists every Interface entry field in this order: Kind; Lands in; Command or route; Flags; Environment; Parameters; Exit or status; Format markers; Payload; Side effects. Kind is command, API, or message. A filled line MUST be an exact token or `n/a` — paraphrase MUST NOT replace the token (R1 (wire lines)). Format markers appear as literals. Guidance-only edits do not bump SCHEMA_VERSION (R6 (no schema hop)). -->
+
+### {{Name}}
+
+- **Kind:** {{command / API / message}} · **Lands in:** `{{path}}` › `{{symbol}}`
+- **Command or route:** {{exact command or route, or n/a}}
+- **Flags:** {{exact flag tokens, or n/a}}
+- **Environment:** {{exact variable names, or n/a}}
+- **Parameters:** {{name plus position or type, or n/a}}
+- **Exit or status:** {{exact codes, or n/a}}
+- **Format markers:** {{literal markers, or n/a}}
+- **Payload:** {{binding fields}}
+- **Side effects:** {{effect, or n/a}}
 
 ### State or storage
 
@@ -76,9 +98,19 @@ Only items a second slice depends on.
 
 {{It leaves unrelated work to another slice.}}
 
+<!-- Callouts (R4 (mirror callers), R2 (omit or pin)): at most one Mirror and one Update callers per slice (flat body counts as one). Place after the slice lead and before Rules. Omit when unused — empty callouts are refused. Before omitting, Writing searches Lands in symbols and nearby tests. When the caller note is a table, use ### Agent — Update callers (writing-style Heavy out). -->
+
+> **Agent — Mirror:** `{{path}}` › `{{symbol}}`. {{One sentence on what to copy. Omit when no nearby pattern.}}
+
+> **Agent — Update callers:**
+>
+> - `{{path}}` › `{{symbol}}`
+>
+> {{Omit when no caller must change. One path › symbol per caller.}}
+
 ### Rules
 
-<!-- include when: this slice has additive domain invariants. Omit entirely when none (R7 (additive rules only)). Flat body may use #### R1 (short name) instead of SL…/R…. -->
+<!-- include when: this slice has additive domain invariants. Omit entirely when none (R7 (additive rules only)). Flat body may use #### R1 (short name) instead of SL…/R…. A multi-condition rule (precedence, bootstrap, or two inputs) MUST carry a decision table or two input-to-output examples under the rule (R3 (branch evidence)). Single-condition stays a bullet. Omit empty branch tables (R2 (omit or pin)). -->
 
 #### SL1/R1 ({{short name}})
 
@@ -110,13 +142,19 @@ export interface {{TypeName}} {
 
 ### Interfaces
 
-<!-- include when: a command, API, or message is added or changed. Kind-tagged; payloads binding. -->
+<!-- include when: a command, API, or message is added or changed. Omit ### Interfaces when none (R2 (omit or pin)). Each entry lists every Interface entry field in this order: Kind; Lands in; Command or route; Flags; Environment; Parameters; Exit or status; Format markers; Payload; Side effects. Kind is command, API, or message. A filled line MUST be an exact token or `n/a` — paraphrase MUST NOT replace the token (R1 (wire lines)). Format markers appear as literals. Guidance-only edits do not bump SCHEMA_VERSION (R6 (no schema hop)). -->
 
 ### {{Name}}
 
 - **Kind:** {{command / API / message}} · **Lands in:** `{{path}}` › `{{symbol}}`
-- **Payload:** {{binding fields or table}}
-- **Side effects:** {{…}}
+- **Command or route:** {{exact command or route, or n/a}}
+- **Flags:** {{exact flag tokens, or n/a}}
+- **Environment:** {{exact variable names, or n/a}}
+- **Parameters:** {{name plus position or type, or n/a}}
+- **Exit or status:** {{exact codes, or n/a}}
+- **Format markers:** {{literal markers, or n/a}}
+- **Payload:** {{binding fields}}
+- **Side effects:** {{effect, or n/a}}
 
 ### State or storage
 

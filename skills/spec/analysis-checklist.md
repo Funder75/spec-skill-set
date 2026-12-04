@@ -35,6 +35,10 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Traceability** | A goal ID is in no phase **Covers** line, or **Covers** names an ID the Design does not define |
 | **Open vs blocker** | A Tech or root **Q** item **Blocks** the active phase (Design product Open questions are not phase Blocks by default), or `> **Open:**` points at a question that does |
 | **Placeholders** | `{{…}}` or an unaccepted `[SUGGESTION:` left in docs the folder treats as ready |
+| **Loose wire contract** | A wire line is a paraphrase instead of an exact token or `n/a` |
+| **Missing branch evidence** | A multi-condition rule has neither a table nor two examples |
+| **Empty pin** | An empty Interfaces block, branch table, or caller callout is present |
+| **Missing mirror or callers** | A found pattern or caller has no Mirror or Update callers callout |
 
 ---
 

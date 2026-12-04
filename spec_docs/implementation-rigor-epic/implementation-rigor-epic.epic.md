@@ -82,7 +82,7 @@ Source: Chat critical analysis of `skills/spec/` (2026-12-04)
 ### S1 (tech precision) — Tighten technical specs into zero-guess contracts
 
 **Slug:** tech-spec-precision
-**Status:** created
+**Status:** done
 **Depends on:** —
 
 - **What:** Upgrade the technical spec template and promote stage so external contracts, branching rules, reference patterns, and affected callers are pinned before planning.
