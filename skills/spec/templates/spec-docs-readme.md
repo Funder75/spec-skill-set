@@ -56,7 +56,7 @@ Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress
 | `> **Open:** Q1 (name)` | Points at an open question — search `<slug>.design.md`, then `<slug>.tech.md` when present, then root `## Open questions` when present |
 | `(advisory)` | A hint. The implementer may deviate, and records the deviation in the phase **Close-out** |
 
-Binding: goals, rules, acceptance scenarios, Done when, Close, Gates, and field tables. Each **Lands in** line is the file contract. A sketch next to the type it clarifies binds. **Approach** stays advisory when present. Diagrams and optional Chalk wireframe HTML stay advisory.
+Binding: goals, rules, acceptance scenarios, Done when, Close, Gates, and field tables. Each **Lands in** line is the file contract. A sketch next to the type it clarifies binds. **Approach** stays advisory when present. **Test plan** names new tests for executable phases; Done when stays verify-only. Diagrams and optional Chalk wireframe HTML stay advisory.
 
 IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule (flat or scoped), **SL** slice, **D** decision, **Q** open question, **S** suggested spec, **A2.1** acceptance scenario, **C1 / W1 / O1** audit findings. Scoped tech forms: `SL1 (short name)`, `SL1/R1 (short name)`, `Shared/R1 (short name)`; flat `R1 (short name)` stays valid for collapsed tech and historical logic. Search `G1 (` or `SL1/R1 (` to find citations (a plain `G1` also hits `G10`).
 

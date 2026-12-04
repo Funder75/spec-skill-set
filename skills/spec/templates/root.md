@@ -127,15 +127,28 @@ _Waiting for tech promote. Phase packets are written here after the technical sp
 
 <!-- New packets have no Deliverables heading and no other file list. Lands in lines in the technical spec are the file contract. -->
 
-<!-- Include Approach only when this phase needs an order the slice flows do not already give.
-     When present, it orders slices or delivery steps and cites rule ids.
-     It does not list files, symbols, or sketches.
+<!-- Include Approach only when this phase needs build order, a vertical compile or test checkpoint,
+     or a non-obvious seam the slice flows do not already give.
+     When present, it states build order, useful vertical checkpoints, and non-obvious wiring seams.
+     Symbol-level wiring notes are allowed. Full file lists and pasted modules are not — Lands in stays the file contract.
      It is not a sentence that only says the flows already decide the order.
      It stays advisory. Omit the heading when slice flows already order the work. -->
 
 **Approach** (advisory):
 
-1. {{Order slices or delivery steps. Cite rule ids, for example SL1/R1 (short name).}}
+1. {{Order slices or delivery steps. Cite rule ids, for example SL1/R1 (short name). Symbol wiring notes are allowed when they clarify a seam.}}
+
+### Test plan
+
+<!-- Required when this phase changes executable behaviour under a Lands in line.
+     Name new unit or integration tests, key negatives, and where they land (path or suite symbol).
+     Done when stays verify commands and regressions only — it does not replace Test plan.
+     Doc-only or prose-only phases: omit this heading, or keep it with n/a and a one-line reason.
+     Do not require red-before-green unless Project conventions already say so. -->
+
+- **New tests:** {{name each new unit or integration test}}
+- **Negatives:** {{key failure cases the new tests cover}}
+- **Lands:** {{test path or suite symbol}}
 
 ### Sub-tasks
 

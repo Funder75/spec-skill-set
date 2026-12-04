@@ -112,6 +112,7 @@ The body is a pointer, not a standalone prompt: identity (slug, branch, phase id
 | Goal | yes | Root-path cite to phase **Goal** — not pasted Design prose |
 | Done when | yes | Root-path cite to phase **Done when** |
 | Approach | only when the packet has that heading | Root-path cite to phase **Approach**. Omit when the heading is absent (SL4/R2 (tracker pointers)) |
+| Test plan | only when the packet has that heading | Root-path cite to phase **Test plan**. Omit when the heading is absent. Include when present with an n/a reason. MUST NOT treat Test plan paths as Scoped paths (SL4/R2 (tracker pointers)) |
 | Scoped paths / Read first cues | yes | Pointer to phase **Read first**. Do not copy a file list and do not cite **Deliverables**. **Lands in** lines inside that range are the contract |
 | Tier | yes | Root Phases **Tier** (label + optional one-line reason; control) |
 | Close | yes | Root Phases **Close**. Unit is `human` if any member is |
@@ -145,6 +146,8 @@ Shape (illustrative):
 - Done when: <slug>.md › Phase N — … › Done when
 - Approach: <slug>.md › Phase N — … › Approach
   (only when that heading exists)
+- Test plan: <slug>.md › Phase N — … › Test plan
+  (only when that heading exists, including an n/a reason)
 
 ## Tier
 - Low | Medium | High — …

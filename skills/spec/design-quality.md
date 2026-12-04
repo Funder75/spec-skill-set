@@ -18,7 +18,10 @@ Before handing the folder to an implement session:
 | **Named IDs** | Every `G`, `R`, `D`, `Q` citation uses the full form, such as `G1 (short name)` (including scoped `SL…/R…` / `Shared/R…` when vertical tech is present) |
 | **Journey trace** | **Feature / missing Kind:** each acceptance scenario has a title-line checkbox, names its journey step or `Journey: —`, and a **Check** of `automated`, `agent`, or `human`; for UI-bearing features with `<slug>.tech.md`, screen-touching steps cite the owning tech **UI** subsection (or Shared UI) when binding states exist without restating Design layout. **Kind: bugfix:** each scenario Traces 1:1 to a behaviour-list item; at least one scenario is marked Regression; the regression Close-out shape (red-before-green) is noted for implement |
 | **Read first** | Each phase links whole slices, or the flat tech document when there are no slices. Multi-slice vertical tech: whole contiguous slices (**Shared** when needed, plus target slices). Flat body: one document-level tech cite spanning first content heading through end (or through **Cross-cutting**) — R10 (contiguous read first), SL3/R3 (read first cites tech). MUST NOT invent fake `SL` wrappers for flat tech. Do not cite Design because `tech` was `skipped`. Historical `.logic.md`, `.contracts.md`, and `.ui.md` keep per-section anchors until a person converts them |
-| **Approach UI wiring** | Component and state detail stays in the tech **UI** subsection. **Approach**, when present, does not restate it and does not list files, symbols, or sketches (SL3/R2 (approach optional)) |
+| **Approach UI wiring** | Component and state detail stays in the tech **UI** subsection. **Approach**, when present, does not restate UI tables and does not use a file-path list that replaces Lands in. Symbol-level wiring notes are allowed (SL3/R2 (approach optional)) |
+| **Approach as file list** | **Approach**, when present, has no file-path build list that replaces Lands in |
+| **Empty Test plan** | Each executable phase has a filled Test plan; doc-only phases omit or mark n/a with a reason |
+| **Approach omit noise** | Approach is omitted when it would only restate covered slices |
 | **Slice coverage** | When sliced vertical tech is present: every slice appears in ≥1 phase or dotted sub-phase **Covers**; small or coupled slices combine by default; no Shared-only / types-only phase (R9 (phases from slices), D10 (slice phase cardinality)). Skip when historical horizontal docs only, flat-without-footer, or historical Present? `not needed`. Do not pass because tech was skipped |
 | **Shared landing** | When **Shared** is non-empty: it rides with the first phase that exercises it — not a standalone unverifiable phase (R9 (phases from slices)) |
 | **Cross-cutting readiness** | When tech has **Cross-cutting boundaries and rollout**: every migration, secret, authentication, stored-data, accessibility, responsive breakpoint, or iframe / host UI boundary maps to at least one Pre-flight row, Ask-before stop, or Gates / Close owner. Prefer `agent` for observable visual, layout, or copy checks; keep `human` for auth, host, device, non-observable behaviour, secrets, stored-data, and migrations — a Pre-flight note MUST NOT replace required human Close (R11 (crosscut to gates)). Skip when no Cross-cutting section exists |
@@ -183,14 +186,14 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 
 ### Approach (guiding vs pasteable)
 
-**Approach** is optional and stays advisory (SL3/R2 (approach optional)). Omit it when slice flows already order the work. When present, it orders slices or delivery steps and cites rule ids. It does not list files, symbols, or sketches, and it is not a sentence that only says the flows already decide the order. Component and state detail stays in the tech **UI** subsection.
+**Approach** is optional and stays advisory (SL3/R2 (approach optional)). Omit it when slice flows already order the work. When present, it states build order, useful vertical checkpoints, and non-obvious seams; cites rule ids. Symbol-level wiring notes are allowed. Full file lists and pasted modules are not — Lands in stays the file contract. It is not a sentence that only says the flows already decide the order. Component and state detail stays in the tech **UI** subsection. No Deliverables heading and no second file list.
 
 | Bad | Good |
 | --- | ---- |
-| Approach lists `src/a.ts` then `src/b.ts`, or names symbols | Omit **Approach** when flows already order the work. When present, order slices or delivery steps and cite rule ids |
+| Approach lists source files as the file contract, or pastes modules | Omit **Approach** when flows already order the work. When present, order slices or delivery steps and cite rule ids; symbol wiring notes are allowed |
 | Approach is only "the flows already decide the order" | Omit the heading |
-| Approach holds a sketch or a pasteable module | The sketch sits next to the type in the technical spec. **Approach** does not list sketches |
-| Approach names components, properties, and state | That detail stays in the tech **UI** subsection |
+| Approach holds a sketch or a pasteable module | The sketch sits next to the type in the technical spec. **Approach** does not paste modules |
+| Approach restates tech UI component and state tables | That detail stays in the tech **UI** subsection |
 | Approach is a 2–5 minute micro-step checklist as the default unit | **Approach**, when present, stays outcome-sized; micro-steps only when Project conventions require them |
 
 ### Phase tier

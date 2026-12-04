@@ -43,7 +43,8 @@ Each phase uses the same block:
 | **Read first** | Links to the tech-doc sections this phase needs. The implementer reads only these. When `<slug>.tech.md` has **Vertical Slices**, link whole contiguous slices (**Shared** when needed, plus the target slice or slices) — UI subsections travel with the slice (R10 (contiguous read first)). When tech is a **flat body** (no `SL` wrappers), link the tech file once (document-level cite); the contiguous range is the first content heading through end of file (or through **Cross-cutting** when that `##` exists). MUST NOT invent fake `SL` wrappers for single-concern or UI-only flat tech. Do not cite Design because `tech` was `skipped`. Historical `.logic.md`, `.contracts.md`, and `.ui.md` keep per-section anchors until a person converts them (SL3/R3 (read first cites tech)) |
 | **Tier reason** | Optional one-line deciding factor. Binding Tier / Close / Tracker phase live on the Phases row only (SL3/R2 (packet headers)) |
 | **Not in this phase** | Adjacent work the implementer must leave alone |
-| **Approach** (advisory) | Omit when slice flows already order the work. When present, it orders slices or delivery steps and cites rule ids. It must not list files, symbols, or sketches, and it must not be a sentence that only says the flows already decide the order. It stays advisory. Component and state detail stays in the tech **UI** subsection (SL3/R2 (approach optional)) |
+| **Approach** (advisory) | Omit when slice flows already order the work. When present, it states build order, vertical compile or test checkpoints, and non-obvious seams; cites rule ids. Symbol-level wiring notes are allowed. Full file lists and pasted modules are not — Lands in stays the file contract. It must not be a sentence that only says the flows already decide the order. It stays advisory. Component and state detail stays in the tech **UI** subsection (SL3/R2 (approach optional)) |
+| **Test plan** | Binding when the phase changes executable behaviour under a Lands in line. Names new tests, key negatives, and where they land (path or suite symbol). Omit, or mark n/a with a one-line reason, for doc-only or prose-only phases. Done when stays verify-only and MUST NOT replace Test plan |
 | **Acceptance scenarios** | `A<phase>.<n>` list items with a title-line markdown checkbox, Given / When / Then, each with a Kind-aware Trace (below) and **Check** `automated`, `agent`, or `human`. Behaviour only. Dotted sub-phase ids use `A` + phase id + `.` + ordinal (for example phase `1.1` → `A1.1.1`) |
 | **Done when** | The tier's default verify first, plus any stronger command this phase needs, then phase-specific regressions. No scenario-range or lone scenario-id pass lines — those ticks live on the scenario titles. Who runs each line is **Gates** |
 | **Gates** | One row per check: Check, Owner (`automated`, `agent`, or `human`), Evidence. Every scenario **Check** appears here. No tick column |
@@ -59,7 +60,7 @@ When `<slug>.tech.md` is present with **Vertical Slices** (or a flat single-slic
 2. Split one slice across sessions only for verification or human-close boundaries. Use dotted sub-phase ids `N.M` (for example `1.1`, `1.2`) that still Cover that slice. Phases cells accept both integer `N` and dotted `N.M` (`PhaseId`).
 3. Attach **Shared** to the first phase that exercises it. MUST NOT invent an unverifiable Shared-only or types-only phase.
 4. Scan **Cross-cutting boundaries and rollout** into Pre-flight, Ask-before, Close `human`, or Gates as appropriate — including cross-cutting UI (accessibility, responsive layout, auth, iframe / host constraints) (R11 (crosscut to gates)) — see [Pre-flight collect](#pre-flight-collect).
-5. Write a delivery-increment **Goal**, **Covers** as a bullet list of Design goals plus slices/rules (each bullet one full id or a tight related group — not a comma-separated paragraph), and contiguous **Read first**. Omit **Approach** when slice flows already order the work. When the flows do not, **Approach** orders slices or delivery steps and cites rule ids — no files, symbols, or sketches. Multi-slice: whole slices (UI travels with the owning slice). Flat body: one document-level tech link spanning the flat content range (R10 (contiguous read first)).
+5. Write a delivery-increment **Goal**, **Covers** as a bullet list of Design goals plus slices/rules (each bullet one full id or a tight related group — not a comma-separated paragraph), and contiguous **Read first**. Omit **Approach** when slice flows already order the work. When the flows do not, **Approach** states build order, useful vertical checkpoints, and non-obvious seams; cite rule ids; symbol-level wiring notes are allowed — no full file lists or pasted modules. For executable phases, add **Test plan** naming new tests, negatives, and where they land; doc-only phases omit or mark n/a with a one-line reason. Multi-slice: whole slices (UI travels with the owning slice). Flat body: one document-level tech link spanning the flat content range (R10 (contiguous read first)).
 
 **Historical dual-read.** When the folder still has only historical `.logic.md` / `.contracts.md`, legacy `<slug>.ui.md`, or folded Design **Technical notes**, keep today’s per-section **Read first** anchors until a person converts them (R13 (historical dual-read)). Do not invent slice phases from absent vertical tech. MUST NOT emit `<slug>.ui.md` or fold into Design for new work. Do not cite Design goals or journeys as **Read first** because `tech` was `skipped`.
 
@@ -104,13 +105,13 @@ Rules:
 **MUST:**
 
 - Omit **Approach** when slice flows already order the work.
-- When **Approach** is present, order slices or delivery steps and cite rule ids in full form. Cite the owning ID; do not re-author the full rule body (R6 (cite once reminders)).
+- When **Approach** is present, state build order, useful vertical checkpoints, and non-obvious seams; cite rule ids in full form. Cite the owning ID; do not re-author the full rule body (R6 (cite once reminders)). Symbol-level wiring notes are allowed.
 - Keep **Gates** and **Close-out** as separate sections.
 
 **MUST NOT:**
 
 - Include **Deliverables**, or any other file list, on a new packet (SL3/R1 (drop deliverables)).
-- List files, symbols, or sketches in **Approach**.
+- Use **Approach** as a file-path build list that replaces Lands in, or paste modules into **Approach**.
 - Write **Approach** as a sentence that only says the flows already decide the order.
 - Paste full rule bodies into **Approach** as restated doctrine.
 - Put component or state detail in **Approach**. That detail stays in the tech **UI** subsection.
@@ -120,6 +121,21 @@ Rules:
 - Default phases to 2–5 minute micro-steps.
 - Add Cursor YAML `todos` (or other Plan Mode frontmatter) as a second status store (R5 (plan body authority)).
 - Write a separate `<slug>.plan.md` for new work, or put Status in frontmatter `phase_status`.
+
+### Test plan contract
+
+**Test plan** is binding for which new automated tests must exist for that phase. **Done when** keeps verify commands and regressions only. It MUST NOT replace **Test plan**.
+
+**MUST:**
+
+- Include **Test plan** when the phase changes executable behaviour under a Lands in line. Name new unit or integration tests, key negatives, and where those tests land (path or suite symbol).
+- For doc-only or prose-only phases, omit **Test plan**, or mark n/a with a one-line reason.
+
+**MUST NOT:**
+
+- Use **Done when** as the only new-test list.
+- Treat Test plan paths as a second file contract that replaces Lands in.
+- Require red-before-green globally unless **Project conventions** already say so.
 
 ### Bounds
 

@@ -39,6 +39,9 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Missing branch evidence** | A multi-condition rule has neither a table nor two examples |
 | **Empty pin** | An empty Interfaces block, branch table, or caller callout is present |
 | **Missing mirror or callers** | A found pattern or caller has no Mirror or Update callers callout |
+| **Approach as file list** | Approach lists source files as the file contract, or pastes modules |
+| **Empty Test plan** | An executable phase has a blank Test plan, or Done when is used as the only new-test list |
+| **Approach omit noise** | Approach is only a table of contents of Covers or Read first |
 
 ---
 
