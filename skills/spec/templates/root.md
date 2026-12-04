@@ -6,20 +6,23 @@ work_item: {{id, or "n/a"}}
 tracker_spec_url: n/a
 progress: design
 tech: pending
+schema_version: {{positive integer from skills/spec/SCHEMA_VERSION}}
 ---
 
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the root. {{…}} is fill-in.
      Starter seed (Shared/R1 (root frontmatter keys), SL2/R1 (starter body), SL2/R3 (no flow checklist)):
-     frontmatter keys above + sibling links + Source.
+     frontmatter keys above + sibling links + Source + ## Stages + Implementation plan placeholder.
+     schema_version: write the integer from skills/spec/SCHEMA_VERSION at create (feature/bugfix only). Epics have no root and MUST NOT carry a folder schema stamp.
      MUST NOT emit ## Flow or ## Code scope. MUST NOT include phase_status in frontmatter.
-     Starter body MUST NOT include ## Phases, phase packets, ## Pre-flight, ## Design deviations, or ## Open questions.
+     Starter body MUST NOT invent Pre-flight, a filled phases table, phase packets, ## Design deviations, or ## Open questions.
      Design-stage create: progress: design, tech: pending; Tech sibling line stays n/a.
-     That turn writes no Phases and no technical spec. Do not write tech: skipped.
-     When tech is emitted, set tech: emitted. Set progress: tech only when the current value is design. When progress is already plan or later, leave it unchanged. Replace the Tech line with a link to ./{{slug}}.tech.md.
+     That turn writes no phase rows and no technical spec. Do not write tech: skipped.
+     When tech is emitted, set tech: emitted. Set progress: tech only when the current value is design. When progress is already plan or later, leave it unchanged. Replace the Tech line with a link to ./{{slug}}.tech.md. Refresh ## Stages (Tech → Done; Implementation plan → Waiting for promote).
      Plan-or-later (SL2/R2 (extend in place), SL3/R1 (single phases table), SL3/R2 (packet headers)):
-     extend in place — keep frontmatter, sibling links, Source; append ## Pre-flight (when needed),
-     exactly one ## Phases (Status column), optional Prerequisites, then phase packets.
-     MUST NOT emit a separate Progress overview. MUST NOT write <slug>.plan.md for new work.
+     extend in place — keep frontmatter, sibling links, Source, ## Stages; replace the Implementation plan placeholder with ## Pre-flight (when needed),
+     exactly one ## Phases table under # Implementation plan (Status column), optional Prerequisites, then phase packets.
+     ## Stages is the lifecycle glance only (design → tech → implementation plan → implementation). It is not a per-phase Progress overview and MUST NOT mirror phase Status cells.
+     MUST NOT write <slug>.plan.md for new work.
      Status cells use Shared/R4 (phase status values): Not started · Started · Reviewing · Awaiting sign-off · Done · Deferred · Blocked.
      Packets keep Goal through Close-out; MUST NOT repeat binding Tier / Close / Tracker phase headers (MAY keep Tier reason).
      ## Design deviations and ## Open questions appear on first post-lock use (SL4), not at starter. -->
@@ -35,7 +38,40 @@ tech: pending
 
 > {{…}}
 
-<!-- ========== Plan-or-later fragment (append below Source when promoting to implementation phases) ========== -->
+## Stages
+
+<!-- required from starter onward. Lifecycle timeline for the folder — not per-phase Status.
+     States: Waiting · Current · Done. Keep in sync with frontmatter progress / tech.
+     Design current → Tech Waiting, Implementation plan "Waiting for tech promote", Implementation Waiting.
+     After tech emit → Design Done, Tech Done (or Current while still editing), Implementation plan "Waiting for promote", Implementation Waiting.
+     After plan promote → Implementation plan Current (then Done once implementing), Implementation Current when work starts.
+     Archived folders MAY mark every stage Done. -->
+
+| Stage | State |
+| ----- | ----- |
+| Design | Current |
+| Tech | Waiting |
+| Implementation plan | Waiting for tech promote |
+| Implementation | Waiting |
+
+---
+
+# Implementation plan
+
+<!-- Stage boundary: HR + H1 mark this as the implementation-plan stage of the root (not another ## under Source).
+     Starter / pre-plan: keep the placeholder below. Do not invent phase rows while tech is pending, or while progress is still design/tech.
+     After tech emit and before plan promote, keep the H1 and refresh the placeholder to say the plan is waiting for promote (tech is already emitted).
+     Plan-or-later: replace the placeholder with Pre-flight (when needed), the phases table, optional Prerequisites, then phase packets.
+     Exactly one phases table (SL3/R1 (single phases table)). Columns: Phase, Name, Status, Tier, Close, Depends on, Combinable with, Tracker phase.
+     Status is the single status home (Shared/R4 (phase status values)). New rows start at Not started.
+     MUST NOT write phase_status in frontmatter.
+     Phase MAY use dotted sub-phase ids N.M (PhaseId). Depends on / Combinable with: — means none.
+     A Depends on cell may use 1 (needs sign-off) when person accept is required before a dependent starts.
+     Tracker phase defaults to n/a until Linear returns an id. -->
+
+_Waiting for tech promote. Phase packets are written here after the technical spec is promoted and this folder is promoted to the implementation plan._
+
+<!-- ========== Plan-or-later fragment (replace the placeholder above when promoting to the implementation plan) ========== -->
 
 ## Pre-flight
 
@@ -50,13 +86,8 @@ tech: pending
 
 ## Phases
 
-<!-- required once progress is plan or later. Exactly one ## Phases table (SL3/R1 (single phases table)).
-     Columns: Phase, Name, Status, Tier, Close, Depends on, Combinable with, Tracker phase.
-     Status is the single status home (Shared/R4 (phase status values)). New rows start at Not started.
-     MUST NOT emit a separate Progress overview. MUST NOT write phase_status in frontmatter.
-     Phase MAY use dotted sub-phase ids N.M (PhaseId). Depends on / Combinable with: — means none.
-     A Depends on cell may use 1 (needs sign-off) when person accept is required before a dependent starts.
-     Tracker phase defaults to n/a until Linear returns an id. -->
+<!-- Exactly one ## Phases table under # Implementation plan (SL3/R1 (single phases table)).
+     Machine home for per-phase Status; the H1 above is the stage boundary readers see. -->
 
 | Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
@@ -71,7 +102,7 @@ tech: pending
 ## Phase {{n}} — {{name}}
 
 <!-- Repeat for every phase. Packets keep Goal through Close-out (SL3/R2 (packet headers)).
-     MUST NOT repeat binding Tier, Close, or Tracker phase headers — those live on the Phases row.
+     MUST NOT repeat binding Tier, Close, or Tracker phase headers — those live on the phases table row.
      MAY keep a one-line Tier reason when helpful. Sub-task Status cells (when present) stay on the packet.
      Gates and Close-out stay separate sections. Do not merge them.
      No Deliverables heading. Approach only when slice flows do not already order the work. -->
