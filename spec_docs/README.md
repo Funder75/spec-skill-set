@@ -9,7 +9,7 @@ For a short first-read overview (folder role, write loop, tips), see the [projec
 | Path | Role |
 | ---- | ---- |
 | `<slug>/` | Active spec or epic. Start at `<slug>.design.md` + `<slug>.md`, or at `<slug>.epic.md` for an epic |
-| `<slug>/<slug>.md` | Progressive root from `templates/root.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` / `tech` (no `phase_status`). Body holds Design and Tech sibling links, and Source. A new root has no `## Code scope`. Plan-or-later extends in place with exactly one `## Phases` table and phase packets. Every feature or bugfix create writes it at `progress: design` and `tech: pending`. Tech promote sets `tech: emitted`. Phases come after that. Epics have no progressive root |
+| `<slug>/<slug>.md` | Progressive root from `templates/root.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` / `tech` / `schema_version` (no `phase_status`). Body holds Design and Tech sibling links, and Source. A new root has no `## Code scope`. Plan-or-later extends in place with exactly one `## Phases` table and phase packets. Every feature or bugfix create writes it at `progress: design` and `tech: pending`, with `schema_version` from the skill’s `SCHEMA_VERSION`. Tech promote sets `tech: emitted`. Phases come after that. Epics have no progressive root and no folder schema stamp |
 | `<slug>/<slug>.design.md` | Quiet stakeholder Design (Proposal / Out of scope / goals / journeys or behaviour). New emits open on title and Proposal — no Kind / Epic / Depends / Source headers, no tracker FK YAML, no Progress / tech / Depth / Present? / Doc index, no Work split or code-path tables. Locked once Progress is past design |
 | `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line, no Depth line, and no Present? table. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
 | `<slug>/<slug>.tech.md` | Unified technical sibling (**Shared**, then vertical slices or a flat body; optional Cross-cutting; optional per-slice or flat **UI** subsections). Promote always writes it and sets `tech: emitted`. `pending` means the file is not written yet. A stored `skipped` still has no file until that write. New work does not choose skip |
@@ -66,6 +66,8 @@ IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule (
 
 Create, plan, and implement read **Project conventions** from the home tree README first. Before the technical spec exists, the agent may read the repo, and lookup then uses the root README only for empty `{{…}}` placeholders. After the technical spec exists, a package-tree README applies to **Lands in** paths under that package. Home stays author-chosen. Fill-conventions writes only the README under interview.
 
+schema_version: 1
+
 ### Work items
 
 This repo has no work-item system. Specs come from chat or free text. If a future id scheme appears, keep title, description, and acceptance criteria, and map each criterion to a goal **Source** line (for example `WI AC2`).
@@ -108,3 +110,4 @@ The skill reads this when filling `<slug>.tech.md` UI subsections (and historica
 | Task | Command | Notes |
 | ---- | ------- | ----- |
 | Update user skill | `./scripts/update-user-spec-skill.sh` | Copies `skills/spec` into `~/.cursor/skills/spec` |
+| Check schema version (maintainers) | `./scripts/check-schema-version.sh` | Equal-ok / `main + 1` and hop-or-ack on contract paths; this-repo CI only |

@@ -6,6 +6,7 @@ work_item: n/a
 tracker_spec_url: n/a
 progress: design
 tech: pending
+schema_version: 1
 ---
 
 # Design only ok

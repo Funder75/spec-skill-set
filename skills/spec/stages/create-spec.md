@@ -212,7 +212,7 @@ If a section is rejected, revise that section in chat and ask again. Do not crea
 
 Only after Chat design approval, or after the assumptions path recorded unsettled items. Create the folder under the resolved home tree at `…/spec_docs/<slug>/` and write lean quiet `<slug>.design.md` from [templates/design.md](../templates/design.md), filled to review-ready quality. Design opens on the title and `## Proposal` (What, Why, short prose; optional Who and when), then `## Out of scope`, then Goals — no `## TL;DR`, `## Proposed solution`, `## Non-goals`, Kind / Epic / Depends on header cluster, top-of-doc Source, or tracker FK YAML (R3 (quiet design)). Standalone create sets root `epic: n/a` — do not attach because a related epic exists (R11 (no auto epic expand)). Do **not** write Progress, tech, or a Doc index onto Design. Path is `…/spec_docs/<slug>/<slug>.design.md` under home — never bare `design.md` (SL1/R1 (emitted filenames), R3 (path identity)). Feature and bugfix only.
 
-- **Ordinary create and create-spec-for:** After Design, write starter `<slug>.md` from [templates/root.md](../templates/root.md) in the same turn with frontmatter `kind` (settled), `epic: n/a` on a standalone create, `depends_on`, `work_item` / `tracker_spec_url` as known, `progress: design`, `tech: pending`, Design sibling link, and body **Source**. A create-spec-for child sets `epic` and `depends_on` from the suggested spec. MUST NOT emit `## Flow` or `## Code scope` (SL2/R3 (no flow checklist), SL1/R1 (no lean packet)). MUST NOT invent `## Phases` or `phase_status` (SL2/R1 (starter body)). Do not write `<slug>.tech.md`, other tech siblings, `.gate.md`, `.spec.md`, or `.plan.md`. That turn then stops. Never fold tech or UI into Design (**Technical notes (folded)** is historical only — do not emit on new work).
+- **Ordinary create and create-spec-for:** After Design, write starter `<slug>.md` from [templates/root.md](../templates/root.md) in the same turn with frontmatter `kind` (settled), `epic: n/a` on a standalone create, `depends_on`, `work_item` / `tracker_spec_url` as known, `progress: design`, `tech: pending`, `schema_version` set to the integer in [SCHEMA_VERSION](../SCHEMA_VERSION), Design sibling link, and body **Source**. A create-spec-for child sets `epic` and `depends_on` from the suggested spec. MUST NOT emit `## Flow` or `## Code scope` (SL2/R3 (no flow checklist), SL1/R1 (no lean packet)). MUST NOT invent `## Phases` or `phase_status` (SL2/R1 (starter body)). Do not write `<slug>.tech.md`, other tech siblings, `.gate.md`, `.spec.md`, or `.plan.md`. That turn then stops. Never fold tech or UI into Design (**Technical notes (folded)** is historical only — do not emit on new work). Create MUST NOT stamp epics (epics have no progressive root).
 
 
 Follow [writing-style.md](../writing-style.md). Design text targets a non-technical primary reader (R8 (design reader)).
@@ -340,7 +340,7 @@ After writing lean quiet `<slug>.design.md` and the starter root, and before ask
 
 1. Contradictions between goals, Out of scope, journeys (feature) or behaviour lists (bugfix), and decisions. Design is quiet (no Kind / Epic / Depends / Source headers, no tracker FK YAML) and opens on Proposal then Out of scope. Kind, Progress, tech, epic, and depends_on live on the root. Design has no Progress, tech, Doc index, TL;DR, Proposed solution, Non-goals, Work split, or code-path tables.
 2. Scope leaks into **Out of scope** (or the reverse).
-3. `<slug>.md` exists from [templates/root.md](../templates/root.md) with `progress: design`, `tech: pending`, Design sibling link, and Source. No `## Flow`, no `## Code scope`, no Phases, and no `<slug>.tech.md`. No **Technical notes (folded)** on Design. No `.plan.md`, `.gate.md`, or `.spec.md`. A create-spec-for child is the same design-stage root: no Phases and no tech sibling. Design still has no Progress or tech.
+3. `<slug>.md` exists from [templates/root.md](../templates/root.md) with `progress: design`, `tech: pending`, `schema_version` matching [SCHEMA_VERSION](../SCHEMA_VERSION), Design sibling link, and Source. No `## Flow`, no `## Code scope`, no Phases, and no `<slug>.tech.md`. No **Technical notes (folded)** on Design. No `.plan.md`, `.gate.md`, or `.spec.md`. A create-spec-for child is the same design-stage root: no Phases and no tech sibling. Design still has no Progress or tech. An epic has no root and no `schema_version` stamp.
 
 4. Every feature or bugfix create — standalone and create-spec-for — wrote `<slug>.design.md` and `<slug>.md`. An epic wrote only `<slug>.epic.md`.
 
@@ -355,7 +355,7 @@ Fix cheap failures in the same turn. Call out failures that need a person in the
 
 ## Bounds
 
-Do not create branches, worktrees, or commits unless the user explicitly asks in this conversation.
+Do not create branches, worktrees, or commits unless the user explicitly asks in this conversation. MUST NOT run [update.md](update.md) as a silent side effect of create (SL3/R1 (route update)); stamping `schema_version` from [SCHEMA_VERSION](../SCHEMA_VERSION) at create is not an update apply.
 
 ## Stop
 

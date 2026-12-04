@@ -123,7 +123,7 @@ Rules:
 
 ### Bounds
 
-Do not create branches, worktrees, or commits unless the user explicitly asks in this conversation.
+Do not create branches, worktrees, or commits unless the user explicitly asks in this conversation. MUST NOT run [update.md](update.md) as a silent side effect of promote to implementation phases (SL3/R1 (route update)).
 
 ## Locked design conflict
 

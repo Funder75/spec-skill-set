@@ -6,6 +6,7 @@ work_item: n/a
 tracker_spec_url: n/a
 progress: plan
 tech: emitted
+schema_version: 1
 ---
 
 # Tech emitted ok

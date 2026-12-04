@@ -79,6 +79,19 @@ GitHub installs can stay pinned to the first-install commit; see the README **Up
 4. If you change agent behaviour, update the relevant file under `skills/spec/stages/` (or related skill docs), not only the top-level README.
 5. Fill out the PR template and link any related issue.
 
+### Schema version and contract paths
+
+`skills/spec/SCHEMA_VERSION` may match `main` on ordinary PRs (equal-ok). If the integer changes, it MUST be exactly `main + 1` — jumps and downgrades fail CI.
+
+**Contract paths** for hop-or-acknowledge are only:
+
+- `skills/spec/templates/` (seed files)
+- the emitted role map (**D1 (role map)**) in `skills/spec/SKILL.md`
+
+When a PR changes those paths, either append a new hop block in `skills/spec/UPDATE_CHANGES.md` (and bump `SCHEMA_VERSION` when the hop advances the integer) **or** check the **No schema bump** box in the PR template. Run `./scripts/check-schema-version.sh` locally before merge; `.github/workflows/schema-version.yml` runs the same check on PRs to `main`.
+
+This merge discipline stays in this repository. Do not put it in the shipped consumer skill Help body.
+
 ## Security
 
 Do not open public issues for vulnerabilities. See [SECURITY.md](SECURITY.md).

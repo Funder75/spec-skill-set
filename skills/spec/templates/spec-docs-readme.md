@@ -7,7 +7,7 @@ A repo may have more than one `spec_docs` tree (repo root and package trees). Ho
 | Path | Role |
 | ---- | ---- |
 | `<slug>/` | Active spec or epic. Start at `<slug>.design.md` + `<slug>.md`, or at `<slug>.epic.md` for an epic |
-| `<slug>/<slug>.md` | Progressive root from `templates/root.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` / `tech` (no `phase_status`). Body holds Design and Tech sibling links, and Source. A new root has no `## Code scope`. Plan-or-later extends in place with exactly one `## Phases` table and phase packets. Every feature or bugfix create writes it at `progress: design` and `tech: pending`. Tech promote sets `tech: emitted`. Phases come after that. Epics have no progressive root |
+| `<slug>/<slug>.md` | Progressive root from `templates/root.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` / `tech` / `schema_version` (no `phase_status`). Body holds Design and Tech sibling links, and Source. A new root has no `## Code scope`. Plan-or-later extends in place with exactly one `## Phases` table and phase packets. Every feature or bugfix create writes it at `progress: design` and `tech: pending`, with `schema_version` from the skill’s `SCHEMA_VERSION`. Tech promote sets `tech: emitted`. Phases come after that. Epics have no progressive root and no folder schema stamp |
 | `<slug>/<slug>.design.md` | Quiet stakeholder Design (Proposal / Out of scope / goals / journeys or behaviour). New emits open on title and Proposal — no Kind / Epic / Depends / Source headers, no tracker FK YAML, no Progress / tech / Depth / Present? / Doc index, no Work split or code-path tables. Locked once Progress is past design |
 | `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line, no Depth line, and no Present? table. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
 | `<slug>/<slug>.tech.md` | Unified technical sibling (Shared / vertical slices or flat body; optional Cross-cutting; optional per-slice or flat **UI** subsections). Promote always writes it and sets `tech: emitted`. `pending` means the file is not written yet. A stored `skipped` still has no file until that write. New work does not choose skip |
@@ -71,6 +71,10 @@ README applies to Lands in paths under that package. Home stays author-chosen.
 A path list must not decide home. Fill-conventions writes only the README under
 interview; it does not rewrite another tree as a side effect.
 -->
+
+<!-- Settings stamp: plain line under Project conventions (not YAML frontmatter on this README).
+     Bootstrap copies keep this home. Update hops rewrite the integer when settings change. -->
+schema_version: {{n}}
 
 ### Work items
 

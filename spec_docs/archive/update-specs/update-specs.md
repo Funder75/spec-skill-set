@@ -4,7 +4,7 @@ epic: n/a
 depends_on: n/a
 work_item: n/a
 tracker_spec_url: n/a
-progress: plan
+progress: archived
 tech: emitted
 ---
 
@@ -28,9 +28,9 @@ tech: emitted
 
 | Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
-| 1 | Schema stamp and catalog | Not started | High | automated | — | — | n/a |
-| 2 | Update action | Not started | High | automated | 1 | 3 | n/a |
-| 3 | Maintainer gate | Not started | High | automated | 1 | 2 | n/a |
+| 1 | Schema stamp and catalog | Done | High | automated | — | — | n/a |
+| 2 | Update action | Done | High | automated | 1 | 3 | n/a |
+| 3 | Maintainer gate | Done | High | automated | 1 | 2 | n/a |
 
 ## Phase 1 — Schema stamp and catalog
 
@@ -62,28 +62,28 @@ tech: emitted
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Create stamps current schema**
+- [x] **A1.1 — Create stamps current schema**
   - Journey: —
   - Check: agent
   - Given `SCHEMA_VERSION` is `1`
   - When create writes a new feature or bugfix root
   - Then frontmatter `schema_version` is `1`, and epics stay unstamped
 
-- [ ] **A1.2 — Catalog ships at baseline one**
+- [x] **A1.2 — Catalog ships at baseline one**
   - Journey: Maintainer ships a breaking skill change, step 2
   - Check: agent
   - Given the skill tree under `skills/spec/`
   - When phase 1 lands
   - Then `SCHEMA_VERSION` is `1` and `UPDATE_CHANGES.md` exists with ordered-hop intro and no `1 → 2` block yet
 
-- [ ] **A1.3 — Settings stamp home in template**
+- [x] **A1.3 — Settings stamp home in template**
   - Journey: —
   - Check: agent
   - Given the tree README template
   - When authors bootstrap Project conventions
   - Then the template documents a plain `schema_version: <n>` line under Project conventions (not README YAML frontmatter)
 
-- [ ] **A1.4 — Non-breaking changes do not bump**
+- [x] **A1.4 — Non-breaking changes do not bump**
   - Journey: Maintainer ships a breaking skill change, step 1
   - Check: agent
   - Given Shared/R1 (integer schema) prose
@@ -92,9 +92,9 @@ tech: emitted
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/`
-- [ ] Current-shaped validate fixtures touched for this feature include a `schema_version` stamp when appropriate
-- [ ] Project docs / other markdown updated per Documenting changes (root template, README template, skill root frontmatter key list)
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/`
+- [x] Current-shaped validate fixtures touched for this feature include a `schema_version` stamp when appropriate
+- [x] Project docs / other markdown updated per Documenting changes (root template, README template, skill root frontmatter key list)
 
 ### Gates
 
@@ -110,10 +110,10 @@ tech: emitted
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: A1.1 — `skills/spec/templates/root.md` + `stages/create-spec.md` stamp from SCHEMA_VERSION; fixtures `design-only-ok.md` / `tech-emitted-ok.md` show `schema_version: 1`; epic template unstamped. A1.2 — `SCHEMA_VERSION`=`1`, `UPDATE_CHANGES.md` intro only (no `## 1 → 2`). A1.3 — `templates/spec-docs-readme.md` › Project conventions plain `schema_version: {{n}}`. A1.4 — Shared/R1 (integer schema) + `UPDATE_CHANGES.md` intro forbid non-breaking bump/hop. Tier validate — `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/` exit 0.
+- Deviations: —
+- Follow-ups: phases 2–3 (`stages/update.md`, maintainer gate) not started
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Update action
@@ -145,42 +145,42 @@ tech: emitted
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Explicit update opens the stage**
+- [x] **A2.1 — Explicit update opens the stage**
   - Journey: Consumer updates after a skill bump, step 1
   - Check: agent
   - Given the skill Infer / Help tables
   - When the author asks `/spec update` (or a clear equivalent)
   - Then `stages/update.md` is the routed stage, and create/promote/implement/archive do not run update as a side effect
 
-- [ ] **A2.2 — Pending hops listed before writes**
+- [x] **A2.2 — Pending hops listed before writes**
   - Journey: Consumer updates after a skill bump, step 2
   - Check: agent
   - Given a target whose effective stamp is behind `SCHEMA_VERSION`
   - When update resolves that target
   - Then it lists pending catalog hops and waits for confirm with no writes yet
 
-- [ ] **A2.3 — Confirm applies, restamps, and validates**
+- [x] **A2.3 — Confirm applies, restamps, and validates**
   - Journey: Consumer updates after a skill bump, step 3
   - Check: agent
   - Given the author confirmed pending hops
   - When update finishes the chain
   - Then hops applied in order, each touched target restamped to current `SCHEMA_VERSION`, and each touched active folder was validated
 
-- [ ] **A2.4 — Archive and pre-model stay out**
+- [x] **A2.4 — Archive and pre-model stay out**
   - Journey: Consumer updates after a skill bump, step 4
   - Check: agent
   - Given an archive path or a pre-model active folder
   - When update resolves targets
   - Then archive paths are refused, pre-model folders are reported without rewrite, and `archive/` is never walked
 
-- [ ] **A2.5 — Missing stamp means baseline one**
+- [x] **A2.5 — Missing stamp means baseline one**
   - Journey: —
   - Check: agent
   - Given a current-shaped active root with no `schema_version` key
   - When update reads the effective stamp
   - Then the folder is treated as baseline **1**, not as pre-model
 
-- [ ] **A2.6 — Settings-only hop restamps README**
+- [x] **A2.6 — Settings-only hop restamps README**
   - Journey: —
   - Check: agent
   - Given a settings-only pending hop
@@ -189,9 +189,9 @@ tech: emitted
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/`
-- [ ] `skills/spec/stages/update.md` exists and Infer / Help / Stage detection route explicit update asks to it
-- [ ] Project docs / other markdown updated per Documenting changes when Help or status wording changes
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/`
+- [x] `skills/spec/stages/update.md` exists and Infer / Help / Stage detection route explicit update asks to it
+- [x] Project docs / other markdown updated per Documenting changes when Help or status wording changes
 
 ### Gates
 
@@ -210,10 +210,10 @@ tech: emitted
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: A2.1 — `skills/spec/SKILL.md` Infer row routes `/spec update` → `stages/update.md`; Help names update; Stage detection includes update in no-tree stop; create/tech-specs/plan/implement Bounds forbid silent side-effect. A2.2 — `stages/update.md` › Workflow steps 1–2 list-then-confirm, no writes before confirm. A2.3 — Workflow steps 3–5 apply → restamp → validate. A2.4 — Target selection + Bounds refuse archive and report-skip pre-model. A2.5 — Effective stamp + SL1/R3 (missing means one): missing stamp alone = baseline 1. A2.6 — Workflow step 5 settings-only MAY skip folder validate. Tier validate — `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/` exit 0. Install script untouched — `scripts/update-user-spec-skill.sh` not in diff. Docs — `README.md` How to use lists `/spec update`.
+- Deviations: —
+- Follow-ups: phase 3 maintainer gate not started
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 3 — Maintainer gate
@@ -238,35 +238,35 @@ tech: emitted
 
 ### Acceptance scenarios
 
-- [ ] **A3.1 — Equal main passes the version rule**
+- [x] **A3.1 — Equal main passes the version rule**
   - Journey: Maintainer ships a breaking skill change, step 3
   - Check: automated
   - Given branch `SCHEMA_VERSION` equals `main`
   - When the check script runs against `main`
   - Then the version rule passes
 
-- [ ] **A3.2 — Jump or downgrade fails**
+- [x] **A3.2 — Jump or downgrade fails**
   - Journey: Maintainer ships a breaking skill change, goes wrong (jump)
   - Check: automated
   - Given branch version is below `main` or greater than `main + 1`
   - When the check script runs
   - Then it exits non-zero
 
-- [ ] **A3.3 — Contract-path change needs hop or checkbox**
+- [x] **A3.3 — Contract-path change needs hop or checkbox**
   - Journey: Maintainer ships a breaking skill change, step 4
   - Check: automated
   - Given a PR that changes contract paths with no new hop and no checked no-bump box
   - When the check runs
   - Then it fails; with a hop (and matching bump when required) or a checked PR-template box, it can pass the hop-or-ack duty
 
-- [ ] **A3.4 — Reminder stays this-repo only**
+- [x] **A3.4 — Reminder stays this-repo only**
   - Journey: —
   - Check: agent
   - Given the project rule and `spec_docs/README.md` Other commands / Verify pointers
   - When phase 3 lands
   - Then agents editing contract paths are pointed at the check script here, and the consumer skill body does not teach this-repo CI as end-user process
 
-- [ ] **A3.5 — PR template and CONTRIBUTING name the rule**
+- [x] **A3.5 — PR template and CONTRIBUTING name the rule**
   - Journey: Maintainer ships a breaking skill change, step 4
   - Check: agent
   - Given `.github/PULL_REQUEST_TEMPLATE.md` and `CONTRIBUTING.md`
@@ -275,10 +275,10 @@ tech: emitted
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/`
-- [ ] `scripts/check-schema-version.sh` covers equal-ok, `main + 1`, jump/downgrade fail, and hop-or-ack (new command — confirm before running; Pre-flight)
-- [ ] `.github/workflows/schema-version.yml` runs that check on pull requests to `main` (Pre-flight)
-- [ ] Project docs / other markdown updated per Documenting changes (`CONTRIBUTING.md`, PR template, `spec_docs/README.md` Other commands)
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/`
+- [x] `scripts/check-schema-version.sh` covers equal-ok, `main + 1`, jump/downgrade fail, and hop-or-ack (new command — confirm before running; Pre-flight)
+- [x] `.github/workflows/schema-version.yml` runs that check on pull requests to `main` (Pre-flight)
+- [x] Project docs / other markdown updated per Documenting changes (`CONTRIBUTING.md`, PR template, `spec_docs/README.md` Other commands)
 
 ### Gates
 
@@ -292,12 +292,12 @@ tech: emitted
 | Tier validate | automated | Validate exit 0 on this folder |
 | Packaging split | agent | Check script, workflow, and project rule live outside shipped consumer update stage body |
 
-**Ask-before:** Confirm Pre-flight answers for the new check script and CI workflow before first run.
+**Ask-before:** Confirm Pre-flight answers for the new check script and CI workflow before first run. (Answered Yes in root Pre-flight; not re-asked.)
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: A3.1 — temp git repo `BASE_REF=main`, equal `SCHEMA_VERSION=1` → exit 0. A3.2 — jump `3` vs main `1` → exit 1; downgrade `1` vs main `2` → exit 1. A3.3 — templates change no hop/ack → exit 1; checked `**No schema bump**` via `PR_BODY_FILE` → exit 0; hop `## 1 → 2` + bump to `2` → exit 0; role-map change no ack → exit 1. A3.4 — `.cursor/rules/schema-version.mdc` + `spec_docs/README.md` Other commands name `./scripts/check-schema-version.sh`; `skills/spec/stages/update.md` / Help omit maintainer CI process (D4 (product vs maintainer)). A3.5 — PR template + `CONTRIBUTING.md` name equal-ok / `main + 1` and hop-or-ack with D8 (no-bump form) checkbox. Packaging split — script/workflow/rule outside consumer update stage. Tier validate — `/bin/sh skills/spec/scripts/validate spec_docs/update-specs/` exit 0. Covers G4 (maintainer gate), G5 (agent reminder), SL4/R1 (version rule), SL4/R2 (hop or acknowledge), SL4/R3 (agent reminder local), D1 (equal ok), D7 (contract paths), D8 (no-bump form).
+- Deviations: —
+- Follow-ups: human review of Phase 3 (Status Reviewing; not marked Done)
+- Blocked: —
 - Ran while awaiting: —

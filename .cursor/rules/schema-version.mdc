@@ -1,0 +1,27 @@
+---
+description: Schema version and hop-or-ack when editing contract paths
+globs: skills/spec/templates/**,skills/spec/SKILL.md,skills/spec/SCHEMA_VERSION,skills/spec/UPDATE_CHANGES.md
+alwaysApply: false
+---
+
+# Schema version (maintainer)
+
+When you edit **contract paths** in this repo:
+
+- `skills/spec/templates/` (seed files)
+- the **D1 (role map)** table in `skills/spec/SKILL.md`
+
+do one of:
+
+1. Append a new hop block in `skills/spec/UPDATE_CHANGES.md` and bump `skills/spec/SCHEMA_VERSION` by exactly one when the hop advances the integer, or
+2. Check the **No schema bump** box in the PR template (non-breaking contract-path change).
+
+Before opening or updating the PR, run:
+
+```bash
+./scripts/check-schema-version.sh
+```
+
+Version rule (D1 (equal ok)): branch `SCHEMA_VERSION` may equal `main`; if it differs, it MUST be exactly `main + 1`. Jumps and downgrades fail.
+
+This reminder is this-repo maintainer process only. Do not copy it into the shipped consumer skill Help or `stages/update.md` body (D4 (product vs maintainer)).

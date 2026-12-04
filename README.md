@@ -34,6 +34,7 @@ Main actions:
 - Promote to tech specs
 - Promote to implementation phases
 - Implement the next phase
+- `/spec update` — apply pending schema hops to active folders and project settings only (list, confirm, restamp, validate); not a side effect of create / promote / implement / archive
 - `/spec next` — name the next gate and ask before continuing. On an epic, name the suggested specs instead
 - Audit or review a spec (read-only report)
 - Archive when done

@@ -186,6 +186,7 @@ When `progress` is already `plan` or later, keep that value and still set `tech:
 - MUST NOT write Progress, tech, or a Doc index back into Design.
 - MUST NOT invent Phases or `phase_status` at tech promote.
 - MUST NOT create `<slug>.gate.md`, `<slug>.spec.md`, or `<slug>.plan.md`.
+- MUST NOT run [update.md](update.md) as a silent side effect of promote (SL3/R1 (route update)).
 
 When this update **actually changes** `Progress` (for example `design` → `tech`), run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)). A write that leaves Progress unchanged MUST NOT run a Progress→Tracker write. Update **only** the Tracker Spec by its stored frontmatter `work_item` id. On a real Progress delta, append a progress-log comment; no-op → none (R13 (progress log)). MUST NOT run full explicit sync for a routine root change. `work_item: n/a` (or missing) → skip (R22 (reference gate)). MCP / map missing → warn once; skip write-back (R1 (conventions gate), R21 (mcp session)). Linear MUST NOT drive Progress (G7 (repo canonical)). If this stage rewrites `## Proposal`, `## Out of scope`, or goals on a linked folder, the Linear description is stale: tell the user to run `/spec linear sync` ([linear-sync/link-document.md](linear-sync/link-document.md) › Description › Refresh).
 

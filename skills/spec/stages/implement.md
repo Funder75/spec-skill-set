@@ -1,6 +1,6 @@
 # Implement one phase, or archive
 
-Execute one phase (or one sub-task, or one combinable group) from `<slug>.md` packets (G3 (single phase home), SL3/R3 (implement write home), R3 (path identity)). Prefer one active spec at a time unless the user is explicitly working on another. Resolve only D1 (role map) names from [SKILL.md](../SKILL.md) › Spec docs; do not dual-read bare basenames or rename them (R4 (no auto migrate)).
+Execute one phase (or one sub-task, or one combinable group) from `<slug>.md` packets (G3 (single phase home), SL3/R3 (implement write home), R3 (path identity)). Prefer one active spec at a time unless the user is explicitly working on another. Resolve only D1 (role map) names from [SKILL.md](../SKILL.md) › Spec docs; do not dual-read bare basenames or rename them (R4 (no auto migrate)). MUST NOT run [update.md](update.md) as a silent side effect of implement or archive (SL3/R1 (route update)).
 
 **Write home (new work):** every phase execution edit MUST modify only `<slug>.md` — Status cells, scenario and Done-when checkboxes, Close-out, `Ran while awaiting`, Follow-ups, and Tracker phase links (SL3/R3 (implement write home)). MUST NOT open or patch a separate `<slug>.plan.md` for new work. MUST NOT write frontmatter `phase_status`.
 
