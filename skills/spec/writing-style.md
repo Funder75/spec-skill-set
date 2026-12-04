@@ -27,6 +27,7 @@ Retired Gate (`<slug>.gate.md`) and separate Plan (`<slug>.plan.md`) readers are
 - A section over about 15 lines opens with an **In short:** line.
 - Bullets that carry a separate point start with a bold lead-in: `- **Lead-in.** Detail.`
 - Omit an empty section. Do not write "None".
+- Headings are plain text. Do not wrap a heading in backticks — write `### RootFrontmatter`, not a code-span heading. Use inline code in body prose and tables when naming symbols.
 
 ## Tables
 

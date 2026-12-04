@@ -56,7 +56,7 @@ The same steps are copied in five places. Update each copy.
 
 ### Shapes
 
-### `TechState`
+### TechState
 
 **Lands in:** `skills/spec/templates/root.md` — extend frontmatter `tech`
 

@@ -7,12 +7,10 @@ Once promoted to a spec - we should remove it entirely from here.
 ## Small to-do's (or features that needs elaboration)
 
 - Create update specs skill sub command: Add a skill version to specs gate, if lower than used, go through it and update to adhere to updated skill requirements. We may need a file that holds info on migration details (like renamed stuff etc)
-- Open questions has a different meaning in design spec and todays open questions should be moved to the tech doc and new open questions in design should be redesigned
 - Steer off the "one skill to rule them all" and go a into a direction of spec_promote, spec_implement, spec_bootstrap etc. - as this will give the user a clear view of possibilities as well as "auto spell" for less typing.
 - Better collaboration tools
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
-- There is a tendency to use redundand/extra formatting in headers like ### `RootFrontmatter` - we should avoid that and just use plain formatting: ### RootFrontmatter
 - Tracker frontmatter fields should be named so it is obvious they both are tracker fields (work_item and tracker_spec_url)
 
 ## Agent-agnostic / non-Cursor hosts (Claude Code, Antigravity, etc.)
@@ -96,7 +94,7 @@ Add the following to wherever it fits
 **Hook:** Move from rough concept to verified implementation without losing control of your codebase. Specmill guides you and your AI agent through explicit, reviewable stages—design spec, technical spec, implementation plan, and code execution—catching design flaws upstream and keeping autonomous coding strictly aligned with your decisions.
 **Oneliner:** Specmill — repo-canonical, stage-gated spec-to-code workflow and execution harness for AI coding agents. 
 
-## `converge` before archive, plus an "As built" note
+## converge before archive, plus an "As built" note
 
 **Borrowed from:** Spec Kit `converge`, OpenSpec `sync`/`archive`, GSD `VERIFICATION.md`, and Superpowers' final whole-branch review.
 
@@ -110,7 +108,7 @@ Today, archive moves the folder once every phase is Done or Deferred. Nothing ch
 
 **Fits the bounds:** this is part of an existing action, and the reuse of the analysis checklist keeps it to one skill. It is not a new pipeline. It also gives `analysis-checklist.md` › Spec drift a concrete trigger.
 
-## `/spec status` across active folders
+## /spec status across active folders
 
 **Borrowed from:** GSD `STATE.md` and `/gsd-progress`, and the OpenSpec dashboard.
 

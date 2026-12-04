@@ -42,7 +42,7 @@ Only items a second slice depends on.
 
 <!-- include when: shared types change. Field tables are binding. A sketch next to the type is binding shape. -->
 
-### `{{TypeName}}`
+### {{TypeName}}
 
 **Lands in:** `{{path}}` — {{extend `ExistingSymbol` / new}}
 
@@ -92,7 +92,7 @@ Only items a second slice depends on.
 
 <!-- include when: types or fields change in this slice. -->
 
-### `{{TypeName}}`
+### {{TypeName}}
 
 **Lands in:** `{{path}}` — {{extend / new}}
 
@@ -112,7 +112,7 @@ export interface {{TypeName}} {
 
 <!-- include when: a command, API, or message is added or changed. Kind-tagged; payloads binding. -->
 
-### `{{Name}}`
+### {{Name}}
 
 - **Kind:** {{command / API / message}} · **Lands in:** `{{path}}` › `{{symbol}}`
 - **Payload:** {{binding fields or table}}

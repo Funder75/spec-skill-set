@@ -36,7 +36,7 @@ Types, document contracts, and storage-equivalent shapes for **vertical-tech-spe
 
 ## Types and fields
 
-### `TechDocument`
+### TechDocument
 
 **Lands in:** `skills/spec/templates/tech.md` — new seed; emitted as `<slug>.tech.md`
 
@@ -104,7 +104,7 @@ Binding layout for a promoted vertical tech sibling (see G1 (unified vertical te
 …
 ```
 
-### `PresentTable`
+### PresentTable
 
 **Lands in:** `skills/spec/templates/gate.md` › Present?; mirrored in create/tech/plan stage prose
 
@@ -116,7 +116,7 @@ Binding layout for a promoted vertical tech sibling (see G1 (unified vertical te
 
 > **Agent — Preserve:** Gates that already list `logic` / `contracts` / `ui` MUST keep those Doc values. Do not rewrite historical Present? tables during unrelated edits.
 
-### `ScopedRuleId`
+### ScopedRuleId
 
 **Lands in:** `skills/spec/scripts/validate`; documented in `SKILL.md` / `writing-style.md`
 
@@ -138,7 +138,7 @@ Binding layout for a promoted vertical tech sibling (see G1 (unified vertical te
 - Grammar examples in docs and fixtures MUST use metavariables such as `R<m>` so they are not extracted as live folder IDs.
 - Epic suggested-spec and audit finding letters stay out of this compound rule grammar.
 
-### `PhaseId`
+### PhaseId
 
 **Lands in:** `skills/spec/scripts/validate`; gate Phases / `phase_status`; plan packets
 
@@ -151,7 +151,7 @@ Binding layout for a promoted vertical tech sibling (see G1 (unified vertical te
 - Acceptance scenarios under a dotted sub-phase use `A` + phase id + `.` + scenario ordinal (for example phase `1.1` → first scenario title uses that phase id in the `A…` prefix).
 - Integer-only folders remain valid.
 
-### `RoleMapEntry`
+### RoleMapEntry
 
 **Lands in:** `skills/spec/SKILL.md` › Spec docs role map; `templates/spec-docs-readme.md`; `spec_docs/README.md`
 
@@ -165,7 +165,7 @@ Binding layout for a promoted vertical tech sibling (see G1 (unified vertical te
 
 Bare basename `tech.md` MUST join the create-spec and validate bare-basename stop lists alongside today’s banned bare seeds.
 
-### `FoldedTechnicalNotes`
+### FoldedTechnicalNotes
 
 **Lands in:** `skills/spec/templates/spec.md` › Technical notes (folded)
 

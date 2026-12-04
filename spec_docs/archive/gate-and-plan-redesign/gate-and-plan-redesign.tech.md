@@ -55,7 +55,7 @@ Technical surface for **gate-and-plan-redesign**. [gate-and-plan-redesign.design
 
 ### Shapes
 
-### `RootFrontmatter`
+### RootFrontmatter
 
 **Lands in:** `skills/spec/templates/root.md` — new (replaces gate frontmatter in `templates/gate.md`)
 
@@ -222,7 +222,7 @@ When tech is emitted, replace the Tech line with a markdown link to `./{{slug}}.
 
 ### Shapes
 
-### `## Phases` row
+### Phases row
 
 **Lands in:** `<slug>.md` › `## Phases`
 
@@ -239,7 +239,7 @@ When tech is emitted, replace the Tech line with a markdown link to `./{{slug}}.
 
 ### Interfaces
 
-### `PromoteToImplementationPhases`
+### PromoteToImplementationPhases
 
 - **Kind:** command · **Lands in:** `skills/spec/stages/plan.md` (Infer alias: promote to implementation phases)
 - **Payload:** folder path; optional thin vs multi-phase shape from Design / tech
@@ -348,7 +348,7 @@ When tech is emitted, replace the Tech line with a markdown link to `./{{slug}}.
 
 ### Interfaces
 
-### `ValidateFolder`
+### ValidateFolder
 
 - **Kind:** command · **Lands in:** `skills/spec/scripts/validate`
 - **Payload:** folder path (`validate <folder>`)
