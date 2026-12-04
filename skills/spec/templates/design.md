@@ -8,16 +8,12 @@
 
 ## Proposal
 
-<!-- required. Lead section. Plain-language What and Why (one short line each, no code identifiers), short prose, and optional Who and when when Users and context is omitted. -->
+<!-- required. Lead section. Plain-language What and Why (one short line each, no code identifiers), then short prose. -->
 
 - **What:** {{…}}
 - **Why:** {{…}}
 
 {{Short prose: what changes for the reader, in plain words.}}
-
-<!-- include when: Users and context is omitted. -->
-
-- **Who and when:** {{persona and workflow moment}}
 
 ## Out of scope
 
@@ -39,7 +35,7 @@ Source: {{…}}
 
 ## Users and context
 
-<!-- include when: not already covered by Proposal Who and when. Omit when folded into that bullet. -->
+<!-- include when: persona, workflow moment, or permissions matter and journeys do not already cover them. Omit when obvious. -->
 
 - **Primary user:** {{persona}}
 - **When:** {{workflow moment}}
