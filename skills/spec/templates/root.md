@@ -78,11 +78,15 @@ tech: pending
 
 **Goal:** {{one delivery increment — what exists when this phase is complete}}
 
-**Covers:** {{G1 (short name), SL1 (short name), SL1/R1 (short name), …}}
+**Covers:**
+
+- G1 ({{short name}})
+- SL1 ({{short name}}), SL1/R1 ({{short name}})
+<!-- Each bullet is one full id, or a tight group of related ids. A comma-separated paragraph is not the form. -->
 
 **Read first:**
 
-- {{[{{slug}}.tech.md › Shared / Generalised](./{{slug}}.tech.md#shared--generalised)}}
+- {{[{{slug}}.tech.md › Shared](./{{slug}}.tech.md#shared)}}
 - {{[{{slug}}.tech.md › SL1 (short name)](./{{slug}}.tech.md#sl1-short-name)}}
 <!-- Whole slices, or one flat-tech cite when there are no slices. Do not cite Design because tech was skipped. Historical .logic.md, .contracts.md, and .ui.md keep per-section anchors until a person converts them. -->
 

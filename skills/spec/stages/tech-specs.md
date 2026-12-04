@@ -82,7 +82,9 @@ When emitting tech and the surface splits beyond one concern, pick slice boundar
 3. **One-sentence boundary** — a short boundary sentence with no unrelated extras.
 4. **Independent readability** — **Shared** plus that single slice is enough to implement the capability.
 
-**Shared promotion:** A type, helper, state atom, storage key, or invariant stays inside one slice until a second slice depends on it — only then move it to **Shared / Generalised**. Omit **Shared** when empty. Single-concern features collapse to one flat vertical document (no forced `SL` wrappers).
+**Slice lead:** Before **Rules** on each slice (and once at the top of a flat body), write a short description and that one-sentence boundary. The lead is the slicing check a reader can see. Do not emit a system-footprint table — name external boundaries in the owning slice lead, or in **Cross-cutting** when they span slices.
+
+**Shared promotion:** A type, helper, state atom, storage key, or invariant stays inside one slice until a second slice depends on it — only then move it to **Shared**. Put one purpose line under that heading. Omit **Shared** when empty. Single-concern features collapse to one flat vertical document (no forced `SL` wrappers). Field tables live under **Data shapes**.
 
 **Shared UI (D6 (shared ui ownership)):** Own shared UI in the first slice that requires it or in a dedicated slice; later slices depend on that owner. Promote UI into **Shared** only when ≥2 slices share the same component, composable, or token. Optional **### UI** subsections follow [templates/tech.md](../templates/tech.md).
 

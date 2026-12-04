@@ -31,7 +31,7 @@ tech: emitted
 
 **Read first:**
 
-- [tech-emitted-ok.tech.md › Shared / Generalised](./tech-emitted-ok.tech.md#shared--generalised)
+- [tech-emitted-ok.tech.md › Shared](./tech-emitted-ok.tech.md#shared)
 - [tech-emitted-ok.tech.md › SL1 (fixture slice)](./tech-emitted-ok.tech.md#sl1-fixture-slice)
 
 **Tier reason:** Low — fixture-only markdown

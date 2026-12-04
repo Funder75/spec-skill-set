@@ -2,7 +2,7 @@
 
 Design: [tech-emitted-ok.design.md](./tech-emitted-ok.design.md).
 
-## Shared / Generalised
+## Shared
 
 ### Rules
 

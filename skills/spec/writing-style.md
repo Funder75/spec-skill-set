@@ -23,6 +23,7 @@ Retired Gate (`<slug>.gate.md`) and separate Plan (`<slug>.plan.md`) readers are
 ## Skimming
 
 - Design skim opens on the title and `## Proposal`, then `## Out of scope` and Goals. Proposal **What** and **Why** are one plain-language line each with no code identifiers.
+- A technical spec opens on the slice lead (short description and one boundary sentence), then rules. Field tables sit under **Data shapes**. On vertical tech, skim **Shared** then the one owning slice for the capability.
 - A section over about 15 lines opens with an **In short:** line.
 - Bullets that carry a separate point start with a bold lead-in: `- **Lead-in.** Detail.`
 - Omit an empty section. Do not write "None".
