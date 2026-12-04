@@ -99,6 +99,7 @@ Source: Chat critical analysis of `skills/spec/` (2026-12-04)
 ### S2 (execution blueprint) — Repurpose phase approach and add explicit test plans
 
 **Slug:** phase-execution-blueprint
+**Status:** created
 **Depends on:** S1 (tech precision)
 
 - **What:** Reframe optional phase `Approach` into an actionable execution blueprint and add a concrete test-plan surface on phase packets.

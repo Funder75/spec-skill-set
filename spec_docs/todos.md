@@ -7,10 +7,12 @@ Once promoted to a spec - we should remove it entirely from here.
 ## Small to-do's (or features that needs elaboration)
 
 - Steer off the "one skill to rule them all" and go a into a direction of spec_promote, spec_implement, spec_bootstrap etc. - as this will give the user a clear view of possibilities as well as "auto spell" for less typing.
+- Stages in root doc, wait for * promote on all gates
 - Better collaboration tools
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
 - Tracker frontmatter fields should be named so it is obvious they both are tracker fields (work_item and tracker_spec_url)
+- Spec ids from epic should be named Spec* ([name of spec]) instead of just S*
 
 ## Agent-agnostic / non-Cursor hosts (Claude Code, Antigravity, etc.)
 
