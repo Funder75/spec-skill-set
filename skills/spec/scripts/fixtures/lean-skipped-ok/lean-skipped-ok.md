@@ -15,7 +15,7 @@ tech: skipped
 
 ## Source
 
-> Fixture seed for lean skip-tech validation (`tech: skipped`, no `.tech.md`, thin phases).
+> Fixture for a stored `tech: skipped` root with no technical spec. Skip is not the create outcome.
 
 ## Code scope
 
@@ -31,7 +31,7 @@ tech: skipped
 
 ## Phase 1 — Fixture phase
 
-**Goal:** Prove a lean skip-tech folder validates clean with tech:skipped and no `.tech.md`
+**Goal:** Prove a stored `tech: skipped` folder with no technical spec still validates. Skip is not the create outcome.
 
 **Covers:** G1 (fixture goal)
 

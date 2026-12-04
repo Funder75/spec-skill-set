@@ -10,14 +10,14 @@ tech: pending
 
 <!-- Author guidance is in HTML comments. Strip every HTML comment when writing the root. {{…}} is fill-in.
      Starter seed (Shared/R1 (root frontmatter keys), SL2/R1 (starter body), SL2/R3 (no flow checklist)):
-     frontmatter keys above + sibling links + Source + Code scope.
-     MUST NOT emit ## Flow. MUST NOT include phase_status in frontmatter.
+     frontmatter keys above + sibling links + Source.
+     MUST NOT emit ## Flow or ## Code scope. MUST NOT include phase_status in frontmatter.
      Starter body MUST NOT include ## Phases, phase packets, ## Pre-flight, ## Design deviations, or ## Open questions.
-     Design-only create: progress: design, tech: pending; Tech sibling line stays n/a.
-     Lean-packet create: extend this starter in place to progress: plan, tech: skipped with ## Phases already present (see create-spec).
-     When tech is emitted, set tech: emitted, progress: tech (monotonic), and replace the Tech line with a link to ./{{slug}}.tech.md.
+     Design-stage create: progress: design, tech: pending; Tech sibling line stays n/a.
+     That turn writes no Phases and no technical spec. Do not write tech: skipped.
+     When tech is emitted, set tech: emitted. Set progress: tech only when the current value is design. When progress is already plan or later, leave it unchanged. Replace the Tech line with a link to ./{{slug}}.tech.md.
      Plan-or-later (SL2/R2 (extend in place), SL3/R1 (single phases table), SL3/R2 (packet headers)):
-     extend in place — keep frontmatter, sibling links, Source, Code scope; append ## Pre-flight (when needed),
+     extend in place — keep frontmatter, sibling links, Source; append ## Pre-flight (when needed),
      exactly one ## Phases (Status column), optional Prerequisites, then phase packets.
      MUST NOT emit a separate Progress overview. MUST NOT write <slug>.plan.md for new work.
      Status cells use Shared/R4 (phase status values): Not started · Started · Reviewing · Awaiting sign-off · Done · Deferred · Blocked.
@@ -35,16 +35,7 @@ tech: pending
 
 > {{…}}
 
-## Code scope
-
-<!-- required on every feature/bugfix root (starter onward). Repo-relative paths the agent may read and change.
-     Path / Area / Today / Change — or one row "this repo only." Code scope MUST NOT relocate author-chosen home tree. -->
-
-| Path | Area | Today | Change |
-| ---- | ----- | ----- | ------ |
-| {{path, or "this repo only."}} | {{area}} | {{what it does today}} | {{what this work changes}} |
-
-<!-- ========== Plan-or-later fragment (append below Code scope when promoting to implementation phases or lean-packet extend) ========== -->
+<!-- ========== Plan-or-later fragment (append below Source when promoting to implementation phases) ========== -->
 
 ## Pre-flight
 
@@ -81,7 +72,9 @@ tech: pending
 
 <!-- Repeat for every phase. Packets keep Goal through Close-out (SL3/R2 (packet headers)).
      MUST NOT repeat binding Tier, Close, or Tracker phase headers — those live on the Phases row.
-     MAY keep a one-line Tier reason when helpful. Sub-task Status cells (when present) stay on the packet. -->
+     MAY keep a one-line Tier reason when helpful. Sub-task Status cells (when present) stay on the packet.
+     Gates and Close-out stay separate sections. Do not merge them.
+     No Deliverables heading. Approach only when slice flows do not already order the work. -->
 
 **Goal:** {{one delivery increment — what exists when this phase is complete}}
 
@@ -91,29 +84,32 @@ tech: pending
 
 - {{[{{slug}}.tech.md › Shared / Generalised](./{{slug}}.tech.md#shared--generalised)}}
 - {{[{{slug}}.tech.md › SL1 (short name)](./{{slug}}.tech.md#sl1-short-name)}}
-<!-- skip-tech: cite Design goals / journeys instead -->
+<!-- Whole slices, or one flat-tech cite when there are no slices. Do not cite Design because tech was skipped. Historical .logic.md, .contracts.md, and .ui.md keep per-section anchors until a person converts them. -->
 
 **Tier reason:** {{deciding factor, one line — optional}}
 
 **Not in this phase:** {{adjacent work the implementer must leave alone}}
 
-**Deliverables:**
+<!-- New packets have no Deliverables heading and no other file list. Lands in lines in the technical spec are the file contract. -->
 
-- `{{path}}` — extend: {{what changes}}
-- `{{path}}` — new, because: {{reason}}
-- `{{path}}` — remove: {{what, and why}}
+<!-- Include Approach only when this phase needs an order the slice flows do not already give.
+     When present, it orders slices or delivery steps and cites rule ids.
+     It does not list files, symbols, or sketches.
+     It is not a sentence that only says the flows already decide the order.
+     It stays advisory. Omit the heading when slice flows already order the work. -->
 
 **Approach** (advisory):
 
-1. **`{{path}}`** — {{symbol or behaviour intent}}. Reminder: {{one-line rule with full ID}}.
+1. {{Order slices or delivery steps. Cite rule ids, for example SL1/R1 (short name).}}
 
 ### Sub-tasks
 
-<!-- include when: the phase is too large for one implement session. -->
+<!-- include when: the phase is too large for one implement session.
+     Name the sub-task by slice or rule id. No file-path column. -->
 
-| Sub-task | Deliverable | Done when | Status |
-| -------- | ----------- | --------- | ------ |
-| {{n}}a | `{{path}}` | {{about 10 words, verifiable}} | Not started |
+| Sub-task | Done when | Status |
+| -------- | --------- | ------ |
+| {{SL1 (short name), or SL1/R1 (short name)}} | {{about 10 words, verifiable}} | Not started |
 
 ### Acceptance scenarios
 

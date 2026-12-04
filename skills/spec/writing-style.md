@@ -6,7 +6,7 @@ Applies to text written into `spec_docs/`: `<slug>.design.md`, the tech docs (`<
 
 **Design (`<slug>.design.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text. Quiet Design opens on title and `## Proposal` (plain-language **What** and **Why**, then short prose); routing chrome (Kind, Source, tracker ids) lives on the root, so a stakeholder skim does not need the control plane.
 
-**Root (`<slug>.md`):** Control-plane glance for authors and agents — folder Progress, tech state, sibling links, Source, Code scope, and (once Phases exist) the single Phases table with Status. Open the root to answer “what is this folder and where are we?” without reading Design. At plan-or-later the same file also holds implementation packets (Goal through Close-out); Status stays on the Phases table only.
+**Root (`<slug>.md`):** Control-plane glance for authors and agents — folder Progress, tech, sibling links, Source, and (once Phases exist) the single Phases table with Status. Open the root to answer “what is this folder and where are we?” without reading Design. At plan-or-later the same file also holds implementation packets (Goal through Close-out); Status stays on the Phases table only.
 
 **Tech docs and audit:** A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act. On vertical tech, skim **Shared** then the one owning slice for the capability; mid-flight edits stay inside that slice.
 

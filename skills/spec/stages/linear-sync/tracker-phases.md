@@ -110,10 +110,9 @@ The body is a pointer, not a standalone prompt: identity (slug, branch, phase id
 | Phase id(s) | yes | Root Phases (control, inline) |
 | Goals covered (full `G…` forms) | yes | Phase **Covers** (control, inline) |
 | Goal | yes | Root-path cite to phase **Goal** — not pasted Design prose |
-| Deliverables | yes | Root-path cite to phase **Deliverables** |
 | Done when | yes | Root-path cite to phase **Done when** |
-| Approach | yes | Root-path cite to phase **Approach** |
-| Scoped paths / Read first cues | yes | Phase packet (control) |
+| Approach | only when the packet has that heading | Root-path cite to phase **Approach**. Omit when the heading is absent (SL4/R2 (tracker pointers)) |
+| Scoped paths / Read first cues | yes | Pointer to phase **Read first**. Do not copy a file list and do not cite **Deliverables**. **Lands in** lines inside that range are the contract |
 | Tier | yes | Root Phases **Tier** (label + optional one-line reason; control) |
 | Close | yes | Root Phases **Close**. Unit is `human` if any member is |
 | Gates summary | yes | Who runs each check (`automated`, `agent`, or `human`), short |
@@ -143,9 +142,9 @@ Shape (illustrative):
 
 ## Root cites
 - Goal: <slug>.md › Phase N — … › Goal
-- Deliverables: <slug>.md › Phase N — … › Deliverables
 - Done when: <slug>.md › Phase N — … › Done when
 - Approach: <slug>.md › Phase N — … › Approach
+  (only when that heading exists)
 
 ## Tier
 - Low | Medium | High — …
@@ -159,7 +158,8 @@ Shape (illustrative):
 - — or …
 
 ## Paths
-- …
+- Read first: <slug>.md › Phase N — … › Read first
+- Contract: Lands in lines inside that range. Do not list files here.
 
 [repo=owner/name]
 ```

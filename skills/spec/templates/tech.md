@@ -2,7 +2,7 @@
 
 <!-- Section map (Tech): keep Design cite; optional Design reference; adapt zones — System footprint when ≥2 boundaries change (may include route/IA); Shared / Generalised only when ≥2 slices share an item; Vertical Slices (multi-concern) or flat body (single-concern); optional Cross-cutting boundaries and rollout (a11y / responsive / host / i18n when cross-slice). Per-slice / flat local subsections only when used: Rules, Shapes, Interfaces, State or storage, Flows or states, Errors, UI. MUST NOT require top TL;DR or emitted Created-because (R12 (no tech chrome), D5 (drop tech chrome)). Skim: Shared then one owning slice. Role is the unified tech sibling — emit as {{feature-slug}}.tech.md from this seed only (R14 (retire horizontal seeds)). Never emit a separate {{feature-slug}}.ui.md. -->
 
-<!-- Seed basename tech.md stays on disk (R6 (template seeds stay)). Emitted filename is {{feature-slug}}.tech.md. Write after reading each module in {{feature-slug}}.gate.md ## Code scope. Binding: additive rules, field tables, interface payloads, state ownership, flows, errors, and UI interaction/state/copy tables when used. Paths and code sketches are advisory. MUST NOT restate Design goals, journeys, Out of scope, layout intent, or wires — cite Design (`see G1 (short name)`, journey title, or path). MUST NOT create a rule solely to reword a goal or attach file paths (R7 (additive rules only)); a refinement uses `see G<n> (short name)` and states only the technical delta. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. Implementable UI lives in optional ### UI subsections (or Shared / Cross-cutting) — omit unused UI blocks. -->
+<!-- Seed basename tech.md stays on disk (R6 (template seeds stay)). Emitted filename is {{feature-slug}}.tech.md. Each **Lands in** line is the file list. Do not add a second list from a code-scope table (Shared/R2 (one file contract)). Binding: additive rules, field tables, interface payloads, state ownership, flows, errors, UI interaction/state/copy tables when used, and each **Lands in** path and symbol. A sketch next to the type it clarifies is binding shape. Chalk wireframes stay advisory. Phase **Approach**, when present, stays advisory. MUST NOT restate Design goals, journeys, Out of scope, layout intent, or wires — cite Design (`see G1 (short name)`, journey title, or path). MUST NOT create a rule solely to reword a goal or attach file paths (R7 (additive rules only)); a refinement uses `see G<n> (short name)` and states only the technical delta. A behaviour {{feature-slug}}.spec.md did not decide is a Q item there, pointed at with > **Open:** Q1 (short name). Do not fill the gap here. Implementable UI lives in optional ### UI subsections (or Shared / Cross-cutting) — omit unused UI blocks. -->
 
 <!-- Slicing (R3 (four cohesion tests), R4 (shared promotion), R5 (slice antipatterns), R6 (bad slice smells), D6 (shared ui ownership)): when emitting tech and the surface splits beyond one concern, pick slice boundaries that pass all four cohesion tests; promote to Shared only when a second slice depends; shared UI belongs in its own slice or the first slice that needs it — later slices depend on that owner; about two to six slices when split; check Bad slice smells before finish (including UI duplication across slices). Single-concern features collapse to one flat vertical body (no forced SL wrappers). Flat R<m> (short name) stays valid for collapsed tech; multi-slice uses SL<n> (short name) headings, SL<n>/R<m> (short name) local rules, Shared/R<m> (short name) shared rules (R8 (scoped rule ids)). Every citation uses the full form. -->
 
@@ -12,7 +12,7 @@
 
 Technical surface for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{feature-slug}}.spec.md) owns scope, non-goals, glossary, journeys, layout intent, wires, and decisions; cite them in full form (`see D3 (short name)`). Do not restate those Design-owned facts here.
 
-<!-- Before filling shapes, interfaces, persistence, or UI landing paths: read Stack notes for spec docs via Convention lookup (create-spec.md) — home tree README first, then package-tree READMEs covering gate Code scope paths, then root for empty {{…}} only. Do not hard-code only root spec_docs/README.md. -->
+<!-- Before filling shapes, interfaces, persistence, or UI landing paths: read Stack notes for spec docs via Convention lookup (create-spec.md). After this file exists, a package-tree README applies to Lands in paths under that package. There is no walk of a code-scope table. Do not hard-code only root spec_docs/README.md. -->
 
 <!-- include when: a Design-owned wireframe companion or design-tool link helps implementers without pasting layout. -->
 
@@ -46,7 +46,7 @@ Technical surface for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{featu
 
 ### Shapes
 
-<!-- include when: shared types change. Field tables are binding; sketches advisory. -->
+<!-- include when: shared types change. Field tables are binding. A sketch next to the type is binding shape. -->
 
 ### `{{TypeName}}`
 
@@ -102,7 +102,7 @@ Technical surface for **{{feature-slug}}**. [{{feature-slug}}.spec.md](./{{featu
 | ----- | ---- | -------- | ---------- | ------ |
 | {{…}} | {{…}} | {{yes / no}} | {{…}} | {{…}} |
 
-<!-- include when: the shape would otherwise be ambiguous. Advisory. -->
+<!-- include when: the shape would otherwise be ambiguous. Binding shape for the type it clarifies. -->
 
 ```ts
 export interface {{TypeName}} {

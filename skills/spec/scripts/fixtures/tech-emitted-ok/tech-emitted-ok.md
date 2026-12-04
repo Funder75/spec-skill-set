@@ -17,12 +17,6 @@ tech: emitted
 
 > Fixture seed for unified `.tech.md` (optional UI subsection), compound scoped IDs, and dotted sub-phase `1.1`.
 
-## Code scope
-
-| Path | Area | Today | Change |
-| ---- | ---- | ----- | ------ |
-| this repo only | fixtures | tech-emitted-ok validate fixture | keep compound IDs + PhaseId green |
-
 ## Phases
 
 | Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |

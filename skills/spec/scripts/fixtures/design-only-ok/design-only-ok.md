@@ -15,10 +15,4 @@ tech: pending
 
 ## Source
 
-> Fixture seed for design-stage root validation with Code scope.
-
-## Code scope
-
-| Path | Area | Today | Change |
-| ---- | ---- | ----- | ------ |
-| this repo only | fixtures | design-only-ok validate fixture | keep design-stage root green |
+> Fixture seed for a design-stage root with no code-scope table.

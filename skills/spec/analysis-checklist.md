@@ -15,7 +15,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **tech / siblings** | Sibling contract is root `tech` + file presence: `pending` / `skipped` ⇒ no `.tech.md`; `emitted` ⇒ `.tech.md` present. Flag Flow / Present? / Depth / `phase_status` on active folders as retired control-plane shapes |
 | **Required docs** | No `<slug>.md` or `<slug>.design.md`. No root `## Phases` once `progress` is `plan` or later |
 | **Retired filenames** | Active folder still carries `<slug>.gate.md`, `<slug>.spec.md`, or `<slug>.plan.md` (validator finding; no dual-read) |
-| **Skipped gate** | An implementation-phases root exists while `<slug>.tech.md` is missing, `tech` is not `skipped`, and Progress is `plan` or later — tech promote was skipped without recording skip. Also flag when `<slug>.tech.md` exists while `tech` is `pending` or `skipped` |
+| **Skipped gate** | An active folder has `tech: skipped`, or Progress is `plan` or later while `<slug>.tech.md` is missing. Say write the technical spec before implement. Also flag when `<slug>.tech.md` exists while `tech` is `pending` or `skipped`. Do not flag `spec_docs/archive/` for a missing technical spec |
 | **Tech sibling home** | Multi-step rules or types beyond Design are scattered, and neither `<slug>.tech.md` nor historical `<slug>.logic.md` exists, and `tech` is not `skipped`. Flag a mix of `<slug>.tech.md` with `<slug>.logic.md` or `<slug>.contracts.md` as Critical |
 | **Optional doc gap** | Progress is `plan` or later, complex rules/types/UI appear only in packets, and neither `<slug>.tech.md` nor historical `<slug>.contracts.md` / legacy `<slug>.data.md` exists — while `tech` is not `skipped`. Do **not** flag missing legacy `<slug>.ui.md` on new work (UI belongs in `.tech.md` subsections) |
 | **Locked design** | Progress is past `design` and `<slug>.design.md` was silently edited without a root `## Design deviations` entry or explicit unlock |
@@ -27,10 +27,10 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Journeys** | **Feature / missing Kind:** `<slug>.design.md` has no **User journeys** section and no n/a line, or a user-facing goal appears in no journey. UI-primary features: flag when **Experience and states** is missing before numbered journey steps. **Kind: bugfix (explicit):** do not flag missing journeys or Work split; instead flag when any of Current / Expected / Unchanged behaviour is missing or empty |
 | **Proposal lead** | New Design missing `## Proposal` or `## Out of scope`, or still carrying `## TL;DR`, `## Proposed solution`, `## Non-goals`, or default Capabilities |
 | **Thin spec** | `<slug>.design.md` leaves behaviour to be discovered at promote: missing edge cases, journeys (feature / missing Kind) or behaviour lists (bugfix), or decisions a reviewer must accept |
-| **Landing sites** | A tech-doc rule, type, or screen state names no file it is expected to change |
+| **Landing sites** | A **Lands in** line is missing, or the path it names is wrong |
 | **Journey trace** | **Feature / missing Kind:** an acceptance scenario names no journey step and no `Journey: —`, or `<slug>.tech.md` UI subsections (historical: `<slug>.ui.md`) skip a screen-touching journey step. For UI-bearing features with `<slug>.tech.md`, screen-touching scenarios that touch binding states MUST cite the owning tech **UI** subsection (or Shared UI) without restating Design layout. **Kind: bugfix:** an acceptance scenario has no 1:1 Trace to a behaviour-list item, or the root has no scenario marked Regression |
 | **Acceptance scenarios** | A phase has no `A<phase>.<n>` Given / When / Then |
-| **Done when gaps** | A phase has deliverables and no testable Done when |
+| **Done when gaps** | A phase that changes a **Lands in** path has no testable Done when. A doc update named by Documenting changes has no Done when line |
 | **Phase close** | No **Close** on the Phases row, a scenario has no **Check**, **Check** and the **Gates** owner disagree, or **Close** is `automated` while any owner is `human`. A person-only result ("manual", "eyes", a host the agent cannot run) with **Close** `automated` |
 | **Traceability** | A goal ID is in no phase **Covers** line, or **Covers** names an ID the Design does not define |
 | **Open vs blocker** | A **Q** item **Blocks** the active phase, or `> **Open:**` points at a question that does |
@@ -59,7 +59,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Persistence** | Schema disagrees with types in the same tech sibling (`<slug>.tech.md` or historical `<slug>.contracts.md`) |
 | **Tech doc decides** | A tech doc settles a behaviour `<slug>.design.md` does not decide, instead of pointing at a **Q** item |
 | **UI vs rules** | `<slug>.tech.md` UI subsections (historical: `<slug>.ui.md`) show a flow the rules forbid |
-| **Packets vs siblings** | Deliverables contradict `<slug>.design.md` or a resolved decision |
+| **Packets vs siblings** | A phase packet contradicts `<slug>.design.md` or a resolved decision, or it lists files beside **Lands in** lines |
 | **Spec drift** | `<slug>.design.md` scope, Out of scope, or glossary no longer match a sibling |
 | **Covers vs goals** | A phase **Covers** a goal the Design does not list and does not say why. Keep goal-ID **Covers** traceability; do not expect a Design **Work split** |
 | **Glossary** | The same term means different things across files |
@@ -77,7 +77,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Depends-on** | This Design assumes an outcome the other Design's Out of scope excludes |
 | **Project conventions** | The root's verify steps contradict **Project conventions** in `spec_docs/README.md` |
 | **Archive** | An active folder repeats an archived spec and does not say it replaces it |
-| **Code scope** | The work changes a service or package that root `## Code scope` does not list |
+| **Code scope** | Once `<slug>.tech.md` exists, the work changes a path no **Lands in** line names. An older `## Code scope` section is not that contract |
 
 ---
 
@@ -85,7 +85,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 
 | Check | Flag when |
 | ----- | --------- |
-| **Paths** | A deliverable path is wrong or renamed and the root was not updated |
+| **Paths** | A **Lands in** path is wrong or renamed, and the technical spec was not updated |
 | **Commands** | Names, payloads, or validation differ from `<slug>.tech.md` (or historical `<slug>.contracts.md` / business rules) |
 | **Schema** | Migrations differ from `<slug>.tech.md` or historical `<slug>.contracts.md` |
 | **UI** | Components, routes, or copy differ from `<slug>.tech.md` UI subsections (historical: `<slug>.ui.md`) with no note in the root |
@@ -100,11 +100,11 @@ Do not copy this file into `spec_docs/<slug>/`.
 
 | Check | Flag when |
 | ----- | --------- |
-| **Unjustified new file** | A file exists in code with no `new` deliverable and no one-line reason |
+| **Unjustified new file** | A new file exists in code with no **Lands in** line and no one-line reason |
 | **Duplicate logic** | A command, helper, or component re-implements something already nearby |
 | **Undocumented growth** | Files in the change that the packets never mention |
 | **Over-styled markup** | Markup the project's own styling rules would flag, when the phase touched UI |
-| **Thin doc** | `<slug>.tech.md` (including empty UI subsections) or historical `<slug>.contracts.md` / `<slug>.logic.md` / legacy `<slug>.ui.md` only repeats `<slug>.design.md` or is a couple of filled rows — trim, merge subsections, or skip tech via `tech: skipped` instead of a standalone historical `.ui.md` |
+| **Thin doc** | `<slug>.tech.md` (including empty UI subsections) or historical `<slug>.contracts.md` / `<slug>.logic.md` / legacy `<slug>.ui.md` only repeats `<slug>.design.md` or is a couple of filled rows. Rewrite it. Do not offer skip via `tech: skipped` |
 | **Doc restatement** | A sibling re-explains something another doc owns; a packet Approach pastes a full rule body, re-pastes shapes owned by a cited slice, or re-pastes UI interaction / state / copy tables from a cited slice (one-line full-ID reminders and concrete wiring are ok) |
 
 ---

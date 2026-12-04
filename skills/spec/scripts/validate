@@ -886,8 +886,11 @@ check_child_folder_links() {
   fi
 }
 
-# Proposal-led / Code-scope shape (D6): enforce Design bans when Design has
-# ## Proposal or the root has ## Code scope.
+# Proposal-led shape. ## Proposal on Design, or a legacy ## Code scope on the
+# root, turns the Design bans on. Absence or presence of ## Code scope is not
+# itself an error. root_has_code_scope stays a legacy detector beside
+# design_has_proposal. Do not fail a packet that still has Deliverables.
+# See SL5/R2 (validator reads skipped).
 design_has_proposal() {
   grep -qE '^## Proposal[[:space:]]*$' "$1" 2>/dev/null
 }
@@ -1051,7 +1054,9 @@ root_phases_has_status_column() {
   ' "$1"
 }
 
-# tech frontmatter ↔ .tech.md consistency (SL5/R3).
+# Stored tech stays pending, emitted, or skipped. Do not reject a stored
+# skipped. pending and skipped must not have a tech file. emitted must.
+# See Shared/R1 (tech values) and SL5/R2 (validator reads skipped).
 check_root_tech() {
   root_file=$1
   tech_val=$(root_tech_value "$root_file")

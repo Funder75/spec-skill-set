@@ -8,7 +8,7 @@ Shared interview, called two ways: by Bootstrap on opt-in after the README copy,
 
 Write only **Project conventions** in that tree’s `README.md` (the README under interview). Strip HTML author comments as the template intends. Do not edit other README sections or the template on disk. MUST NOT rewrite another tree’s conventions as a side effect (R5 (conventions by touch)).
 
-**Multi-tree lookup (for other stages).** Create, plan, implement, and tech-specs resolve Project conventions by Convention lookup ([create-spec.md](create-spec.md) › Convention lookup, R5 (conventions by touch)): home → each covering package-tree README for gate `## Code scope` paths → root for empty placeholders. This stage only fills one tree; it does not perform that cross-tree read/write.
+**Multi-tree lookup (for other stages).** Create, plan, implement, and tech-specs resolve Project conventions by Convention lookup ([create-spec.md](create-spec.md) › Convention lookup, R5 (conventions by touch), Shared/R3 (read and lookup)). Before `<slug>.tech.md` exists, the agent may read the repo. Convention lookup reads the home tree README, then the root README for empty placeholders. After `<slug>.tech.md` exists, a package-tree README applies to **Lands in** paths under that package. There is no walk of a code-scope table. Home stays author-chosen. A path list must not decide home. This stage only fills one tree; it does not perform that cross-tree read/write.
 
 ## Rules
 
@@ -236,7 +236,7 @@ One turn covers all five. Fill what the user knows; leave the rest as placeholde
 - **Other markdown** — docs/…, CONTRIBUTING, changelog, or **none**
 - Optional one-line project-specific rule (for example “public exports only” or “no changelog”)
 
-**Why:** The planner adds matching Deliverables and Done when items on the phase that touches those surfaces. It does not put docs prose into the spec. Explicit `none` means no docs work by design; leaving a field as `{{…}}` means ask later.
+**Why:** When Documenting changes applies, the planner adds a **Done when** line on the phase that changes the surface. It does not add a landing row or a deliverables row for that update (SL3/R4 (docs on done when)). It does not put docs prose into the spec. Explicit `none` means no docs work by design; leaving a field as `{{…}}` means ask later.
 
 One turn covers Policy and the three location bullets (plus the optional prose line). Fill what the user knows; leave the rest as placeholders, or set a bullet / the whole group to `none`.
 

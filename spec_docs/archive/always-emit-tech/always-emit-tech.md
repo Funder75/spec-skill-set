@@ -4,7 +4,7 @@ epic: n/a
 depends_on: n/a
 work_item: n/a
 tracker_spec_url: n/a
-progress: plan
+progress: archived
 tech: emitted
 ---
 
@@ -42,9 +42,9 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 | Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
-| 1 | Always write tech | Not started | Medium | automated | — | — | n/a |
-| 2 | Execution packet | Not started | High | automated | 1 | — | n/a |
-| 3 | Checks and guides | Not started | Medium | automated | 2 | — | n/a |
+| 1 | Always write tech | Done | Medium | automated | — | — | n/a |
+| 2 | Execution packet | Done | High | automated | 1 | — | n/a |
+| 3 | Checks and guides | Done | Medium | automated | 2 | — | n/a |
 
 ## Phase 1 — Always write tech
 
@@ -89,49 +89,49 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Design approval still precedes the write**
+- [x] **A1.1 — Design approval still precedes the write**
   - Journey: Create any feature or bugfix, step 1
   - Check: agent
   - Given a create ask whose design is not yet approved
   - When the agent is still before Write
   - Then it still waits for that approval, and it no longer pairs the approval with a lean packet that also writes phases
 
-- [ ] **A1.2 — Create ends on a pending root**
+- [x] **A1.2 — Create ends on a pending root**
   - Journey: Create any feature or bugfix, step 2
   - Check: agent
   - Given an ordinary create or create-spec-for
   - When that turn finishes
   - Then the folder has Design and a starter root at `progress: design` and `tech: pending`, with no phases and no technical spec
 
-- [ ] **A1.3 — Promote always writes the technical spec**
+- [x] **A1.3 — Promote always writes the technical spec**
   - Journey: Create any feature or bugfix, steps 3–4
   - Check: agent
   - Given `progress: design` and `tech: pending` on a feature or bugfix
   - When the author promotes to technical specs
   - Then the stage writes `<slug>.tech.md`, including a short flat file for one concern, sets `tech: emitted`, and does not offer skip
 
-- [ ] **A1.4 — A stored skip resumes by writing tech**
+- [x] **A1.4 — A stored skip resumes by writing tech**
   - Journey: Resume a folder that skipped tech, steps 1–3
   - Check: agent
   - Given `tech: skipped` and no `<slug>.tech.md`
   - When the author says next or implement
   - Then the offer is to write the technical spec, and a later write sets `tech: emitted` without moving `progress` backward
 
-- [ ] **A1.5 — Explore can still end with no folder**
+- [x] **A1.5 — Explore can still end with no folder**
   - Journey: —
   - Check: agent
   - Given an explore ask that does not need a folder
   - When explore finishes
   - Then it may still conclude that no folder is needed
 
-- [ ] **A1.6 — An epic still refuses promote**
+- [x] **A1.6 — An epic still refuses promote**
   - Journey: —
   - Check: agent
   - Given a folder that has `<slug>.epic.md`
   - When the author promotes to technical specs or says implement
   - Then the stage refuses and does not write a technical spec
 
-- [ ] **A1.7 — A restated technical spec is rewritten**
+- [x] **A1.7 — A restated technical spec is rewritten**
   - Journey: —
   - Check: agent
   - Given a promote whose draft only restates the design
@@ -140,7 +140,7 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/always-emit-tech/` exits 0
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/always-emit-tech/` exits 0
 
 ### Gates
 
@@ -153,10 +153,17 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/always-emit-tech/` exited 0 on 2026-12-04. On 2026-12-04, the three `plan.md` instructions that wrote `tech: skipped` were removed.
+  - **A1.1.** `skills/spec/stages/create-spec.md` › Chat design approval — "Approval covers the design. It does not approve phases or a technical spec."
+  - **A1.2.** `skills/spec/stages/create-spec.md` › Packet path — "Ordinary create and create-spec-for write Design plus a starter root at `progress: design` and `tech: pending`, then stop."
+  - **A1.3.** `skills/spec/stages/tech-specs.md` › Emit bar — "Promote always writes `<slug>.tech.md` and sets `tech: emitted`. Do not offer skip." One concern stays a short flat document.
+  - **A1.4.** `skills/spec/SKILL.md` › Stage detection — "`tech: skipped` and `<slug>.tech.md` is missing → next offer: write the technical spec. Do not start a phase." After the write, set `tech: emitted` and leave later `progress` unchanged. Same stop in `skills/spec/stages/implement.md` › Preconditions.
+  - **A1.5.** `skills/spec/stages/explore.md` › Workflow — the **No spec needed** outcome still writes nothing, and "Explore may still end on **No spec needed**."
+  - **A1.6.** `skills/spec/stages/tech-specs.md` › Preconditions — when `<slug>.epic.md` is present, "Do not write a tech doc." `skills/spec/SKILL.md` › Stage detection refuses promote and implement on an epic.
+  - **A1.7.** `skills/spec/stages/tech-specs.md` › Emit bar — "A body that only restates Design is rewritten. Skip is not an outcome."
+- Deviations: none
+- Follow-ups: none
+- Blocked: none
 - Ran while awaiting: —
 
 ## Phase 2 — Execution packet
@@ -204,63 +211,63 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Phases cite the technical spec and do not list files**
+- [x] **A2.1 — Phases cite the technical spec and do not list files**
   - Journey: Create any feature or bugfix, steps 5–6
   - Check: agent
   - Given a feature or bugfix whose technical spec already exists
   - When promote to implementation phases extends the root
   - Then each new packet cites that spec, has no **Deliverables** heading, and includes **Approach** only when slice flows do not already order the work
 
-- [ ] **A2.2 — Landing lines are the file contract**
+- [x] **A2.2 — Landing lines are the file contract**
   - Journey: Implement a phase, step 2
   - Check: agent
   - Given a rule with a **Lands in** line
   - When an implementer looks up where code changes
   - Then that line is binding, and the tech seed no longer calls paths advisory
 
-- [ ] **A2.3 — The brief reads slices, not a file list**
+- [x] **A2.3 — The brief reads slices, not a file list**
   - Journey: Implement a phase, step 1
   - Check: agent
   - Given a phase whose **Read first** names slices
   - When the phase brief is built
   - Then it cites **Goal** and **Done when**, cites **Approach** only when that heading exists, and takes paths from **Lands in** lines inside that range
 
-- [ ] **A2.4 — Approach orders slices or is omitted**
+- [x] **A2.4 — Approach orders slices or is omitted**
   - Journey: Implement a phase, step 3
   - Check: agent
   - Given slice flows that already order the work
   - When the packet is written
   - Then **Approach** is absent; when the flows do not give an order, **Approach** orders slices or delivery steps and cites rule ids
 
-- [ ] **A2.5 — Gates and Close-out stay separate**
+- [x] **A2.5 — Gates and Close-out stay separate**
   - Journey: Implement a phase, step 4
   - Check: agent
   - Given a new phase packet
   - When the packet is written
   - Then **Gates** and **Close-out** remain separate sections
 
-- [ ] **A2.6 — A different file is recorded in Close-out**
+- [x] **A2.6 — A different file is recorded in Close-out**
   - Journey: Implement a phase, step 5
   - Check: agent
   - Given a phase that edits a file other than its **Lands in** line
   - When Close-out is written
   - Then that departure is recorded there
 
-- [ ] **A2.7 — Old file lists stop being the contract**
+- [x] **A2.7 — Old file lists stop being the contract**
   - Journey: Resume a folder that skipped tech, step 4
   - Check: agent
   - Given an older packet that still lists files, and a technical spec that now exists
   - When a later phase is implemented
   - Then the **Lands in** lines are the contract, and the old file list is not
 
-- [ ] **A2.8 — The tracker points at goal and done when**
+- [x] **A2.8 — The tracker points at goal and done when**
   - Journey: —
   - Check: agent
   - Given a tracker phase body for a new packet
   - When that body is written
   - Then it cites **Goal** and **Done when**, cites **Approach** only when the packet has that heading, and does not cite **Deliverables**
 
-- [ ] **A2.9 — A doc update is a Done when line**
+- [x] **A2.9 — A doc update is a Done when line**
   - Journey: —
   - Check: agent
   - Given a phase that changes a surface named by Documenting changes
@@ -269,7 +276,7 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/always-emit-tech/` exits 0
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/always-emit-tech/` exits 0
 
 ### Gates
 
@@ -282,10 +289,19 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `/bin/sh skills/spec/scripts/validate spec_docs/always-emit-tech/` exited 0 on 2026-12-04. Each scenario below was checked against the edited section.
+  - **A2.1.** `skills/spec/templates/root.md` › Phase — "No Deliverables heading. Approach only when slice flows do not already order the work." **Read first** cites the technical spec. `skills/spec/stages/plan.md` › What to write — "Do not emit **Deliverables**." `skills/spec/design-quality.md` › Ready to implement — "Do not cite Design because `tech` was `skipped`." Slice coverage: "Do not pass because tech was skipped."
+  - **A2.2.** `skills/spec/stages/tech-specs.md` › Close to the code — "That line is binding." `skills/spec/templates/tech.md` path comment — "Each **Lands in** line is the file list." It no longer calls paths advisory. `skills/spec/design-quality.md` › Ready to implement — "**Lands in** lines name real modules discovered while exploring."
+  - **A2.3.** `skills/spec/stages/implement.md` › Phase brief — "Cite **Approach** only when that heading exists. MUST NOT cite **Deliverables**." Scoped paths are "The **Lands in** lines inside the **Read first** range."
+  - **A2.4.** `skills/spec/stages/plan.md` › Approach contract — "Omit **Approach** when slice flows already order the work." When present, "order slices or delivery steps and cite rule ids in full form." `skills/spec/design-quality.md` › Approach (guiding vs pasteable) — "It does not list files, symbols, or sketches."
+  - **A2.5.** `skills/spec/templates/root.md` › Phase — "Gates and Close-out stay separate sections. Do not merge them." The seed still has `### Gates` and then `### Close-out`.
+  - **A2.6.** `skills/spec/stages/tech-specs.md` › Close to the code — "A phase that edits a different file records the departure in that phase **Close-out**."
+  - **A2.7.** `skills/spec/SKILL.md` › Spec docs — "an older packet file list is not the contract either." `skills/spec/stages/implement.md` › Phase selection — "Once `<slug>.tech.md` exists, those **Lands in** lines are the contract. An older packet file list is not."
+  - **A2.8.** `skills/spec/stages/linear-sync/tracker-phases.md` › Tracker Phase body — cites **Goal** and **Done when**. "Approach | only when the packet has that heading." "Do not copy a file list and do not cite **Deliverables**." The canon banner still says re-read `<slug>.md` from the repo.
+  - **A2.9.** `skills/spec/stages/plan.md` › Pre-flight collect — "add a **Done when** line that names the update" and "Do not add a landing row or a deliverables row for that doc update." `skills/spec/stages/fill-conventions.md` › Q12 (documenting changes) — "adds a **Done when** line on the phase that changes the surface. It does not add a landing row or a deliverables row."
+- Deviations: none
+- Follow-ups: none
+- Blocked: none
 - Ran while awaiting: —
 
 ## Phase 3 — Checks and guides
@@ -330,42 +346,42 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Acceptance scenarios
 
-- [ ] **A3.1 — Audit flags a bad landing line**
+- [x] **A3.1 — Audit flags a bad landing line**
   - Journey: —
   - Check: agent
   - Given the landing-sites and thin-doc checks
   - When a technical spec has a missing or wrong path, or only restates the design
   - Then audit flags it, tells the author to rewrite a thin doc, and does not offer skip
 
-- [ ] **A3.2 — An active skip means write tech first**
+- [x] **A3.2 — An active skip means write tech first**
   - Journey: Resume a folder that skipped tech, step 1
   - Check: agent
   - Given an active folder with `tech: skipped`
   - When audit reads it
   - Then it says write the technical spec before implement, and an archive folder with no technical spec is not flagged
 
-- [ ] **A3.3 — A stored skip still validates**
+- [x] **A3.3 — A stored skip still validates**
   - Journey: —
   - Check: automated
   - Given `lean-skipped-ok` with `tech: skipped`, no technical spec, and a Goal that does not call skip the create outcome
   - When validate runs on that folder
   - Then it exits 0
 
-- [ ] **A3.4 — A root without a code-scope table still validates**
+- [x] **A3.4 — A root without a code-scope table still validates**
   - Journey: —
   - Check: automated
   - Given `design-only-ok` and `tech-emitted-ok` with no `## Code scope`
   - When validate runs on each folder
   - Then each exits 0
 
-- [ ] **A3.5 — An old packet with a file list still validates**
+- [x] **A3.5 — An old packet with a file list still validates**
   - Journey: —
   - Check: automated
   - Given `plan-or-later-ok`, which still has `## Code scope` and **Deliverables**
   - When validate runs on that folder
   - Then it exits 0
 
-- [ ] **A3.6 — The guides describe the same lifecycle**
+- [x] **A3.6 — The guides describe the same lifecycle**
   - Journey: —
   - Check: agent
   - Given the project README, the spec-docs README, and the spec-docs readme template
@@ -374,12 +390,12 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/always-emit-tech/` exits 0
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/lean-skipped-ok/` exits 0
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/design-only-ok/` exits 0
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/tech-emitted-ok/` exits 0
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/plan-or-later-ok/` exits 0
-- [ ] Project docs updated per Documenting changes
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/always-emit-tech/` exits 0
+- [x] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/lean-skipped-ok/` exits 0
+- [x] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/design-only-ok/` exits 0
+- [x] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/tech-emitted-ok/` exits 0
+- [x] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/plan-or-later-ok/` exits 0
+- [x] Project docs updated per Documenting changes
 
 ### Gates
 
@@ -393,9 +409,16 @@ Three phases, so the write path, the packet contract, and the compatibility chec
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: On 2026-12-04, these commands exited 0: `validate spec_docs/always-emit-tech/`, `validate skills/spec/scripts/fixtures/lean-skipped-ok/`, `design-only-ok/`, `tech-emitted-ok/`, and `plan-or-later-ok/`.
+  - **A3.1.** `skills/spec/analysis-checklist.md` › Landing sites — "A **Lands in** line is missing, or the path it names is wrong." Thin doc — "Rewrite it. Do not offer skip via `tech: skipped`."
+  - **A3.2.** `skills/spec/analysis-checklist.md` › Skipped gate — "Say write the technical spec before implement." "Do not flag `spec_docs/archive/` for a missing technical spec." `skills/spec/stages/audit.md` › Workflow step 3 — "Do not treat `tech: skipped` as a finished skip."
+  - **A3.3.** `lean-skipped-ok` validate exited 0. Goal: "Skip is not the create outcome." Frontmatter stays `tech: skipped` with no technical spec.
+  - **A3.4.** `design-only-ok` and `tech-emitted-ok` validate exited 0. Neither root has `## Code scope`.
+  - **A3.5.** `plan-or-later-ok` validate exited 0. That fixture still has `## Code scope` and **Deliverables**.
+  - **A3.6.** `README.md` › Write and iterate — create is Design plus a starter root, then promote always writes the technical spec, then phases. `spec_docs/README.md` › Folder lifecycle — "Create is Design plus a starter root, then a required technical spec, then phases on the root." Binding: "Each **Lands in** line is the file contract." The same sentences are in `skills/spec/templates/spec-docs-readme.md`.
+  - Failure modes checked: a missing or wrong landing line is flagged; a thin doc is rewritten and skip is not offered; an active skip says write tech first; an archive folder is not flagged for a missing technical spec; stored skip, a root without code scope, and an old packet with Deliverables still validate.
+- Deviations: none
+- Follow-ups: none
+- Blocked: none
 - Ran while awaiting: —
 

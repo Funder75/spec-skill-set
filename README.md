@@ -28,7 +28,7 @@ In a project that has (or will have) `spec_docs/`, invoke the skill with `/spec`
 
 Main actions:
 
-- `/spec explore` — read-only: decide whether you need a folder (no spec / Depth+slug / spike); writes nothing under `spec_docs/`
+- `/spec explore` — read-only: decide whether you need a folder (no spec / folder / spike); writes nothing under `spec_docs/`
 - Create a spec
 - `create epic` — a parent overview for child specs and for tasks that stay outside a spec. See [Epic](#epic)
 - Promote to tech specs
@@ -40,13 +40,13 @@ Main actions:
 
 `/spec help` points at the project’s `spec_docs/README.md` when that file exists.
 
-Create-spec runs dialogue and chat approval before writing the design file. Say `as bugfix` or `as feature` to set Kind without the recommend ask. Do **not** treat `as lite` / `as standard` / `as full` as Depth persistence — new work routes via lean packet (Flow **Tech docs** **n/a**) or the tech emit bar, not a Depth enum. Plans keep Deliverables as the binding path list and require a per-file Approach (symbol intent plus one-line rule ID reminders; short sketches only — no pasteable full modules). Serial implement briefs cite line ranges when known and carry bounded chat-only JIT context; Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
+Create-spec runs dialogue and chat approval before writing the design file. Say `as bugfix` or `as feature` to set Kind without the recommend ask. Do **not** treat `as lite` / `as standard` / `as full` as Depth persistence. New work does not persist Depth. Create writes Design plus a starter root at `progress: design` and `tech: pending`, then stops. Promote always writes `<slug>.tech.md` and sets `tech: emitted`. Each **Lands in** line is the file contract. A sketch next to the type it clarifies binds. **Approach** stays advisory when the packet has it. Chalk wireframes stay advisory. Serial implement briefs cite **Goal** and **Done when**, and **Approach** only when that heading exists. Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
 
 ### What `spec_docs/` is for
 
-`spec_docs/` holds one folder per unit of work. A feature or bugfix folder is one implementable spec. An epic folder groups child specs and tasks; implementation stays on the children. A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create — not inferred from root Code scope. Active work lives under that tree’s `…/spec_docs/<slug>/`. Finished work moves to that tree’s `archive/<slug>/`. When only root exists, today’s `spec_docs/<slug>/` path is unchanged.
+`spec_docs/` holds one folder per unit of work. A feature or bugfix folder is one implementable spec. An epic folder groups child specs and tasks; implementation stays on the children. A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create. A path list does not decide home. Active work lives under that tree’s `…/spec_docs/<slug>/`. Finished work moves to that tree’s `archive/<slug>/`. When only root exists, today’s `spec_docs/<slug>/` path is unchanged.
 
-A feature or bugfix folder starts at quiet lean `<slug>.design.md` (stakeholder Design) plus progressive `<slug>.md` (control plane: Kind, tracker ids, `progress`, `tech`, Source, and **Code scope**). Design opens on title and **Proposal** (plain-language What / Why, then short prose), with **Out of scope** next, and without Kind / Source / tracker chrome, Work split, or code-path tables. Every create — including create-spec-for children — writes the design-stage root with Code scope; children still stop without Phases or tech siblings. An epic folder starts at `<slug>.epic.md` and stays without a progressive root. When promoted, technical detail lands in unified `<slug>.tech.md` (optional **UI** subsections inside — no separate `.ui.md`). Implementation phases extend the same root in place with a single `## Phases` table (Status column) and packets — no separate `<slug>.plan.md`. New work does not create `<slug>.gate.md` or `<slug>.spec.md`. `spec_docs/archive/` is not migrated by this model. For UI-primary features, create may also offer an optional Chalk wireframe (`<slug>.wire.html`, styles from pinned chalk-css CDN) — advisory only; binding UI text stays in the markdown. Filenames, Kind, markers, and **Project conventions** live in that tree’s README (this repo: [`spec_docs/README.md`](spec_docs/README.md)).
+A feature or bugfix folder starts at quiet `<slug>.design.md` (stakeholder Design) plus progressive `<slug>.md` (control plane: Kind, tracker ids, `progress`, `tech`, and Source). Design opens on title and **Proposal** (plain-language What / Why, then short prose), with **Out of scope** next, and without Kind / Source / tracker chrome, Work split, or code-path tables. Every create — including create-spec-for children — writes that design-stage root and stops. That turn writes no phases and no technical spec. An epic folder starts at `<slug>.epic.md` and stays without a progressive root. The next promote writes unified `<slug>.tech.md` (optional **UI** subsections inside — no separate `.ui.md`) and sets `tech: emitted`. Implementation phases then extend the same root in place with a single `## Phases` table (Status column) and packets — no separate `<slug>.plan.md`. New packets do not list files. New work does not create `<slug>.gate.md` or `<slug>.spec.md`. `spec_docs/archive/` is not migrated by this model. For UI-primary features, create may also offer an optional Chalk wireframe (`<slug>.wire.html`, styles from pinned chalk-css CDN). Wireframes stay advisory. Filenames, Kind, markers, and **Project conventions** live in that tree’s README (this repo: [`spec_docs/README.md`](spec_docs/README.md)).
 
 ### Kind
 
@@ -57,22 +57,22 @@ New work stores `kind: feature | bugfix` on the root frontmatter. Quiet Design d
 | **feature** (default) | **Proposal**, **Out of scope**, and **User journeys** (no Design Work split) | New behaviour, product change, or anything that is not a defect fix |
 | **bugfix** | **Proposal**, **Out of scope**, and **Current / Expected / Unchanged behaviour** plus plain-language **Cause** (no journeys or Work split) | A defect, regression, or “broken when …” fix |
 
-Say `create … as bugfix` to set Kind without a recommend ask. When Kind is unset and the input looks like a bug, create recommends bugfix once. Many bugs fit the lean packet (skip tech), but that is Analysis judgment — not a required Depth. Bugfix plans map acceptance scenarios 1:1 onto the behaviour lists; at least one regression scenario records red-before-green evidence in Close-out.
+Say `create … as bugfix` to set Kind without a recommend ask. When Kind is unset and the input looks like a bug, create recommends bugfix once. Kind does not skip the technical spec. Bugfix plans map acceptance scenarios 1:1 onto the behaviour lists; at least one regression scenario records red-before-green evidence in Close-out.
 
 ### Epic
 
 Use an epic when one implementable spec would be too large, or when some of the work should stay outside a spec. Say `create epic`, with a name or a note. The skill writes `spec_docs/<slug>/<slug>.epic.md` only: no `<slug>.spec.md`, no tech siblings, and no plan. That file carries `Kind: epic` and omits Depth and Progress. Explore does not offer an epic, so say `create epic` yourself.
 
-The epic lists suggested specs. Each one is its own section, with a number and a name such as `S3 (invoice export)`, a slug, and enough description to promote into a real spec. `Depends on` sits in that section. It names other suggested specs in full form, or a task, or `—` when the spec can start alone. There is no dependency table. Optional `**Status:**` on a section is `created` after `/spec create spec for`, then `done` when that child is archived. New seeds omit Status. Child Progress (`design` through `archived`) lives on the child's `<slug>.md` written at create with Code scope. The epic itself still has no Progress line and no progressive root.
+The epic lists suggested specs. Each one is its own section, with a number and a name such as `S3 (invoice export)`, a slug, and enough description to promote into a real spec. `Depends on` sits in that section. It names other suggested specs in full form, or a task, or `—` when the spec can start alone. There is no dependency table. Optional `**Status:**` on a section is `created` after `/spec create spec for`, then `done` when that child is archived. New seeds omit Status. Child Progress (`design` through `archived`) lives on the child's `<slug>.md` written at create. The epic itself still has no Progress line and no progressive root.
 
 | Piece | What it is | How you do it |
 | ----- | ---------- | ------------- |
-| **Suggested spec** | A child slug, different from the epic slug. The folder may not exist yet. The section is the seed: what, why, Includes / Excludes, and the outcomes that become goals. | Select the epic file and say `/spec create spec for` that file, naming `S3 (invoice export)` or its slug. The skill writes one quiet lean Design plus a design-stage root (`progress: design`, `tech: pending`, Code scope, epic / depends_on), and sets that section's Status to `created`. Promote and implement the child on its own. A later `/spec linear sync` on that child nests its Tracker Spec under the epic (sub-issue or project). |
+| **Suggested spec** | A child slug, different from the epic slug. The folder may not exist yet. The section is the seed: what, why, Includes / Excludes, and the outcomes that become goals. | Select the epic file and say `/spec create spec for` that file, naming `S3 (invoice export)` or its slug. The skill writes one quiet Design plus a design-stage root (`progress: design`, `tech: pending`, epic / depends_on), and sets that section's Status to `created`. Promote and implement the child on its own. A later `/spec linear sync` on that child nests its Tracker Spec under the epic (sub-issue or project). |
 | **Task** | A short name under Tasks. No folder. The work may be analysis, an open question, research, elaboration, or similar. | Do it yourself, or open a chat and refer to the task by name. The skill does not open a stage, does not create a folder, and does not record that the task is done. The task stays after the work is done; you may edit the text. |
 
 `/spec next` on an epic names the suggested specs and each section's Status from the epic (`created`, `done`, or absent). It does not look up child Progress folders for that list. When a spec depends on a task, it names each such task first, then tells you to create or open a child spec, or to do a task. It does not start the task, and it does not offer tech, implementation phases, implement, or archive.
 
-`/spec create spec for` writes one child from that section, sets Status `created` on that section, and stops at `progress: design` (thin plan waits for a later turn). When the spec depends on a task, the skill names each such task and waits until you say those tasks are done. It does not mark the task done. Naming a task does not create a spec.
+`/spec create spec for` writes one child from that section, sets Status `created` on that section, and stops at `progress: design`. Phases wait for a later turn. When the spec depends on a task, the skill names each such task and waits until you say those tasks are done. It does not mark the task done. Naming a task does not create a spec.
 
 `implement`, `promote to tech specs`, and `promote to implementation phases` on the epic are refused. The reply names the suggested specs the same way as `/spec next` (including each section's Status), plus the tasks. When a child is finished, archive that child the usual way; archive sets that section's Status to `done` on the parent epic. The epic itself has no Progress archive rule.
 
@@ -80,26 +80,23 @@ Epic sync is one way, repo to Linear. `/spec linear sync` on an epic asks whethe
 
 ### Packet path (new work)
 
-New work does **not** pick lite / standard / full as the sibling contract. Create chooses:
+New work does **not** pick lite / standard / full as the sibling contract.
 
-| Path | What happens |
-| ---- | ------------ |
-| **Lean packet** | One approval writes lean Design + root already at `progress: plan` with `tech: skipped` and `## Phases` present (no `.tech.md`). |
-| **Design-only** | Design + root at `progress: design`, `tech: pending`; later promote emits `<slug>.tech.md` (`tech: emitted`) or skips with `tech: skipped`, then promote to implementation phases. |
+Create writes Design plus a starter root at `progress: design` and `tech: pending`, then stops. That turn writes no phases and no technical spec. Promote to technical specs always writes `<slug>.tech.md` and sets `tech: emitted`. Promote to implementation phases then extends the root with `## Phases`. A stored `tech: skipped` on an older folder means write the technical spec before the next phase. It is not a create outcome.
 
-Unsure whether you need a folder at all? Start with `/spec explore`.
+Unsure whether you need a folder at all? Start with `/spec explore`. Explore may still end with no folder.
 
 An epic has no Depth line and no progressive root. Older archived folders may still carry retired `.gate.md` / `.spec.md` / `.plan.md` names — this skill does not rewrite `spec_docs/archive/`.
 
-A child written with `/spec create spec for` an epic file stops at `progress: design` with Design plus a root (Code scope). Implementation phases wait for a later turn. See [Epic](#epic).
+A child written with `/spec create spec for` an epic file stops at `progress: design` with Design plus a starter root. Implementation phases wait for a later turn. See [Epic](#epic).
 
 ### Write and iterate
 
-Feature and bugfix folders walk the same loop the skill enforces (lean collapses design + thin phases into one create session). An epic stays on its suggested specs. Each child walks the loop on its own:
+Feature and bugfix folders walk the same loop the skill enforces. An epic stays on its suggested specs. Each child walks the loop on its own:
 
-1. **Design** — Create and iterate quiet lean `<slug>.design.md` plus a design-stage `<slug>.md` (`progress: design`, `tech: pending`, Code scope) until the shape is accepted (Proposal / Out of scope / journeys for feature; behaviour lists + Cause for bugfix; no Design Work split). create-spec-for children get the same root shape and stop without Phases. On UI-primary features, create offers once a Chalk HTML wireframe for layout / empty / error — skip if you do not want it. Once Progress moves past design, Design is locked — record deviations on the root instead of silent edits.
-2. **Tech** — Emit `<slug>.tech.md` when the work needs it (UI detail in optional subsections); promote sets `tech: emitted` and `progress: tech`. Skip-tech records `tech: skipped` and may go straight to implementation phases (lean packet at create).
-3. **Implementation phases** — Extend `<slug>.md` in place with a single `## Phases` table (Status column) and packets (Goal through Close-out). Set `progress: plan`. Do not write a separate `<slug>.plan.md` or `phase_status`.
+1. **Design** — Create and iterate quiet `<slug>.design.md` plus a design-stage `<slug>.md` (`progress: design`, `tech: pending`) until the shape is accepted (Proposal / Out of scope / journeys for feature; behaviour lists + Cause for bugfix; no Design Work split). That turn stops. It writes no phases and no technical spec. On UI-primary features, create offers once a Chalk HTML wireframe for layout / empty / error. Wireframes stay advisory. Once Progress moves past design, Design is locked — record deviations on the root instead of silent edits.
+2. **Tech** — Promote always writes `<slug>.tech.md` (UI detail in optional subsections) and sets `tech: emitted` and `progress: tech`. One concern stays a short flat document. A body that only restates Design is rewritten. There is no skip.
+3. **Implementation phases** — Extend `<slug>.md` in place with a single `## Phases` table (Status column) and packets (Goal through Close-out). Set `progress: plan`. Packets cite the technical spec and do not list files. **Approach** appears only when slice flows do not already order the work. Do not write a separate `<slug>.plan.md` or `phase_status`.
 4. **Implement** — One phase (or one combinable group) at a time; patch Status on the root Phases table (`progress: implementing`).
 5. **Archive** — Move the folder under `archive/` when the work is done (root `progress: archived`).
 
@@ -117,10 +114,10 @@ Exit `0` means no mechanical findings. Non-zero prints one finding per line (pla
 
 ### Tips
 
-- **Explore first when unsure.** `/spec explore` restates the ask and exits with no folder, a named Depth+slug, or a spike — without writing `spec_docs/`.
+- **Explore first when unsure.** `/spec explore` restates the ask and exits with no folder, a named folder, or a spike — without writing `spec_docs/`.
 - **Pick Kind on purpose.** Use `as bugfix` for defect fixes so create skips journeys. Leave feature (or omit Kind) for new behaviour. Neither Kind emits a Design Work split — plan invents phases.
 - **Group a large effort as an epic.** Say `create epic` when the work should become several specs, or when some of it should stay a task. Add each child with `/spec create spec for` the epic file, then implement that child on its own. See [Epic](#epic).
-- **Pick Depth on purpose.** Use `lite` for small, low-risk work (including many bugfixes). Use `standard` for a normal skip-or-emit-tech path. Reserve `full` when a full tech sibling and multi-phase plan earn their keep. New create does not write **Depth** — these labels are historical dual-read on older folders unless you say `as lite` / `as standard` / `as full` for advisory context.
+- **Pick Depth on purpose.** Use `lite` for small, low-risk work (including many bugfixes). Use `standard` when you want that historical label as advisory context. Reserve `full` when you want the same advisory label for a larger effort. New create does not write **Depth**, and it does not skip the technical spec. These labels are historical dual-read on older folders unless you say `as lite` / `as standard` / `as full` for advisory context.
 - **Keep tabs readable.** New folders use slug-prefixed names (`<slug>.md`, `<slug>.design.md`, optional `<slug>.tech.md`, or `<slug>.epic.md` for an epic). Older archived folders may still use retired or bare basenames until someone renames them by hand — archive is not auto-migrated.
 - **Wireframes are optional.** A Chalk `<slug>.wire.html` is a sketch for humans and implementers. It is never Done when or Gates material; decline the create offer when layout is already clear.
 - **Validate before you ask.** Run `skills/spec/scripts/validate` on a slug folder when you want a fast mechanical pass without starting an audit.

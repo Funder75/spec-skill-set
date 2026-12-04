@@ -12,14 +12,14 @@ Before handing the folder to an implement session:
 
 | Check | Pass when |
 | ----- | --------- |
-| **Implementer test** | Someone who was not in the chat can run phase 1 using only the plan, the linked sections, and the cited paths |
+| **Implementer test** | Someone who was not in the chat can run phase 1 using only the plan, the linked sections, and the **Lands in** lines |
 | **Decisions closed or Open** | Every architecture, persistence, or UX fork is a **D** or a **Q** item with **Blocks** set |
 | **Traceability** | Each goal is in a **Covers** line; phases list their rules, scenarios, and Done when |
 | **Named IDs** | Every `G`, `R`, `D`, `Q` citation uses the full form, such as `G1 (short name)` (including scoped `SL…/R…` / `Shared/R…` when vertical tech is present) |
 | **Journey trace** | **Feature / missing Kind:** each acceptance scenario has a title-line checkbox, names its journey step or `Journey: —`, and a **Check** of `automated`, `agent`, or `human`; for UI-bearing features with `<slug>.tech.md`, screen-touching steps cite the owning tech **UI** subsection (or Shared UI) when binding states exist without restating Design layout. **Kind: bugfix:** each scenario Traces 1:1 to a behaviour-list item; at least one scenario is marked Regression; the regression Close-out shape (red-before-green) is noted for implement |
-| **Read first** | Each phase links the tech-doc sections it needs. Multi-slice vertical tech: whole contiguous slices (**Shared** when needed, plus target slices). Flat body: one document-level tech cite spanning first content heading through end (or through **Cross-cutting**) — R10 (contiguous read first). MUST NOT invent fake `SL` wrappers for flat tech |
-| **Approach UI wiring** | When a phase touches UI, Approach names concrete component, property, and state wiring plus one-line full-identifier reminders — citing the slice rather than re-pasting its UI tables |
-| **Slice coverage** | When sliced vertical tech is present: every slice appears in ≥1 phase or dotted sub-phase **Covers**; small or coupled slices combine by default; no Shared-only / types-only phase (R9 (phases from slices), D10 (slice phase cardinality)). Skip when tech is skipped (gate Flow **Tech docs** **n/a**, no `.tech.md`), historical horizontal docs only, flat-without-footer, or historical Present? `not needed` |
+| **Read first** | Each phase links whole slices, or the flat tech document when there are no slices. Multi-slice vertical tech: whole contiguous slices (**Shared** when needed, plus target slices). Flat body: one document-level tech cite spanning first content heading through end (or through **Cross-cutting**) — R10 (contiguous read first), SL3/R3 (read first cites tech). MUST NOT invent fake `SL` wrappers for flat tech. Do not cite Design because `tech` was `skipped`. Historical `.logic.md`, `.contracts.md`, and `.ui.md` keep per-section anchors until a person converts them |
+| **Approach UI wiring** | Component and state detail stays in the tech **UI** subsection. **Approach**, when present, does not restate it and does not list files, symbols, or sketches (SL3/R2 (approach optional)) |
+| **Slice coverage** | When sliced vertical tech is present: every slice appears in ≥1 phase or dotted sub-phase **Covers**; small or coupled slices combine by default; no Shared-only / types-only phase (R9 (phases from slices), D10 (slice phase cardinality)). Skip when historical horizontal docs only, flat-without-footer, or historical Present? `not needed`. Do not pass because tech was skipped |
 | **Shared landing** | When **Shared** is non-empty: it rides with the first phase that exercises it — not a standalone unverifiable phase (R9 (phases from slices)) |
 | **Cross-cutting readiness** | When tech has **Cross-cutting boundaries and rollout**: every migration, secret, authentication, stored-data, accessibility, responsive breakpoint, or iframe / host UI boundary maps to at least one Pre-flight row, Ask-before stop, or Gates / Close owner. Prefer `agent` for observable visual, layout, or copy checks; keep `human` for auth, host, device, non-observable behaviour, secrets, stored-data, and migrations — a Pre-flight note MUST NOT replace required human Close (R11 (crosscut to gates)). Skip when no Cross-cutting section exists |
 | **Failure modes** | Empty, error, and permission (or an explicit "n/a") where the work touches users or stored data |
@@ -27,8 +27,8 @@ Before handing the folder to an implement session:
 | **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone, and the gate Phases / plan overview label matches the phase block — see [Phase tier](#phase-tier) |
 | **Close** | Gate Phases **Close** (and the plan overview cell) is `automated` or `human` and matches the phase line. Every scenario **Check** appears in **Gates**. `automated` only when every owner is `automated` or `agent` — see [Phase close](#phase-close) |
 | **Non-goals are real** | Out-of-scope names concrete deferrals |
-| **Concrete paths** | Deliverables name real modules discovered while exploring |
-| **New files justified** | Every proposed new doc or module has a one-line reason. Default is extend |
+| **Concrete paths** | **Lands in** lines name real modules discovered while exploring (SL2/R1 (lines bind)) |
+| **New files justified** | Every **Lands in** line that says new has a one-line reason. Default is extend (SL2/R1 (lines bind)) |
 | **Risks are selective** | Risks only list items that change approach, sequencing, or testing |
 | **Spec and siblings agree** | No scope, glossary, or non-goal drift between `<slug>.spec.md` and the other docs |
 
@@ -169,25 +169,26 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 | 7 phases, no reason | 7 phases — noted under gate Phases / plan packet index: migration needs a backfill check before enforcing NOT NULL |
 | One phase per vertical slice by default; Shared-only types phase first | Combine small/coupled slices; Shared rides with the first phase that exercises it; dotted `1.1` / `1.2` only for verify or human-close splits |
 
-### Deliverables
+### Landing lines
 
 | Bad | Good |
 | --- | ---- |
-| Add UI | Extend `ItemList` at `src/features/items/` with an empty state |
-| Create `itemService.ts` with no reason | Extend `Item.commands.ts` with `createItem` |
-| A new utils file for one helper used once | Inline the helper in the file that uses it |
+| A packet lists `src/features/items/` under **Deliverables** | **Lands in:** `src/features/items/ItemList.tsx` › `ItemList` |
+| New `itemService.ts` with no reason | **Lands in** says new, with a one-line reason. Default is extend |
+| A helper used once gets its own file | **Lands in** extends the file that uses it |
+| A phase edits a different file and **Close-out** is silent | **Close-out** records that departure from the **Lands in** line |
 
 ### Approach (guiding vs pasteable)
 
-Stay under the **Superpowers ceiling**: short sketches only (about 5–15 lines); no pasteable full modules or Superpowers-scale dumps. Group by touched file; each block names intent and one-line full-ID rule reminders.
+**Approach** is optional and stays advisory (SL3/R2 (approach optional)). Omit it when slice flows already order the work. When present, it orders slices or delivery steps and cites rule ids. It does not list files, symbols, or sketches, and it is not a sentence that only says the flows already decide the order. Component and state detail stays in the tech **UI** subsection.
 
 | Bad | Good |
 | --- | ---- |
-| Approach lists only `src/a.ts` then `src/b.ts` with no symbol intent or rule reminders | Per-file block: path, concrete intent, one-line ID cite (for example `R2 (per file approach)`), plus a short sketch when the edge is ambiguous |
-| Approach pastes a full module ready to drop into the repo | Approach shows a 5–15 line sketch or do/do-not pair; Done when stays the binding check |
-| Approach is a 2–5 minute micro-step checklist as the default unit | Approach stays outcome-sized; micro-steps only when Project conventions require them |
-| Deliverables holds symbol intent or rule sketches | Deliverables stays the binding path list; intent and reminders stay in Approach |
-| Approach re-pastes UI interaction, state, or copy tables from a cited slice | Approach cites the slice and states concrete component, property, and state wiring plus one-line full-ID reminders |
+| Approach lists `src/a.ts` then `src/b.ts`, or names symbols | Omit **Approach** when flows already order the work. When present, order slices or delivery steps and cite rule ids |
+| Approach is only "the flows already decide the order" | Omit the heading |
+| Approach holds a sketch or a pasteable module | The sketch sits next to the type in the technical spec. **Approach** does not list sketches |
+| Approach names components, properties, and state | That detail stays in the tech **UI** subsection |
+| Approach is a 2–5 minute micro-step checklist as the default unit | **Approach**, when present, stays outcome-sized; micro-steps only when Project conventions require them |
 
 ### Phase tier
 
