@@ -4,7 +4,7 @@ epic: n/a
 depends_on: n/a
 work_item: n/a
 tracker_spec_url: n/a
-progress: plan
+progress: implementing
 tech: emitted
 schema_version: 1
 ---
@@ -24,8 +24,8 @@ schema_version: 1
 | ----- | ----- |
 | Design | Done |
 | Tech | Done |
-| Implementation plan | Current |
-| Implementation | Waiting |
+| Implementation plan | Done |
+| Implementation | Current |
 
 ---
 
@@ -42,8 +42,8 @@ schema_version: 1
 
 | Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
-| 1 | Durable docs | Not started | Low | automated | — | — | n/a |
-| 2 | Review and PR | Not started | Medium | automated | 1 | — | n/a |
+| 1 | Durable docs | Done | Low | automated | — | — | n/a |
+| 2 | Review and PR | Started | High | automated | 1 | — | n/a |
 
 ## Phase 1 — Durable docs
 
@@ -71,28 +71,28 @@ schema_version: 1
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Archive summary written**
+- [x] **A1.1 — Archive summary written**
   - Journey: Author prepares merge materials, step 1
   - Check: agent
   - Given the overhaul branch has no durable archive summary yet
   - When the implementer writes `spec_docs/archive/flow-redux-overhaul.md`
   - Then the file exists and tells the overhaul story without depending on live branch SHAs alone
 
-- [ ] **A1.2 — Archive clutter removed**
+- [x] **A1.2 — Archive clutter removed**
   - Journey: Author prepares merge materials, step 2
   - Check: agent
   - Given the summary file from A1.1 exists
   - When the implementer cleans `spec_docs/archive/`
   - Then only that summary and `.gitkeep` remain (no other dirs or root junk)
 
-- [ ] **A1.3 — README shipped vs upcoming**
+- [x] **A1.3 — README shipped vs upcoming**
   - Journey: Author prepares merge materials, step 3
   - Check: agent
   - Given the project README lacks a clear shipped-overhaul and roadmap block
   - When the implementer updates `README.md` per R3 (readme overhaul signal)
   - Then a reader sees the current overhaul shape and upcoming rebrand, non-Cursor hosts, and generic tracker labeled not done
 
-- [ ] **A1.4 — Reviewer can check README signal**
+- [x] **A1.4 — Reviewer can check README signal**
   - Journey: Reviewer understands shipped vs upcoming, step 2
   - Check: agent
   - Given the README edit from A1.3 is present
@@ -101,8 +101,8 @@ schema_version: 1
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/merge-prep/`
-- [ ] Project docs updated per Documenting changes (`README.md`)
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/merge-prep/`
+- [x] Project docs updated per Documenting changes (`README.md`)
 
 ### Gates
 
@@ -119,9 +119,13 @@ schema_version: 1
 ### Close-out
 
 - Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+  - A1.1: `spec_docs/archive/flow-redux-overhaul.md` written (overhaul narrative + R4 (whole-project review) scan-theme outline + retired folder index; no SHA-only trail; not a changelog).
+  - A1.2: `spec_docs/archive/` listing after cleanup — only `.gitkeep` and `flow-redux-overhaul.md` (40 child dirs and `.DS_Store` removed).
+  - A1.3 / A1.4: `README.md` lead — **Current shape** (shipped overhaul + archive summary link) and **Upcoming (not done)** (rebrand, non-Cursor hosts, generic tracker). Install, `/spec` actions, Epic, Linear, Contribute, License unchanged.
+  - Validate: `/bin/sh skills/spec/scripts/validate spec_docs/merge-prep/` → exit `0`.
+- Deviations: —
+- Follow-ups: Phase 2 — R4 (whole-project review) fold-ins, commit/push, open/edit PR (not started).
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Review and PR
@@ -139,7 +143,7 @@ schema_version: 1
 
 - [merge-prep.tech.md](./merge-prep.tech.md) (flat body: Rules through UI)
 
-**Tier reason:** Medium — review judgment and PR body composition within a known template; remote `gh` side effects.
+**Tier reason:** High — whole-project review judgment across many surfaces; mistakes pass local checks and show up only in review quality or the remote PR.
 
 **Not in this phase:** Writing the first archive summary, archive cleanup, README overhaul signal, merge, or branch deletion.
 

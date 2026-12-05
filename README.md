@@ -4,6 +4,10 @@ A Cursor plugin that ships the `/spec` skill: a gated workflow from design → t
 
 This repository is the plugin (not an npm package). Install it from GitHub with `/add-plugin`. We intend to publish to the [Cursor Marketplace](https://cursor.com/marketplace) later; until then, use the GitHub install below.
 
+**Current shape:** This branch’s skill and docs overhaul is the shipped workflow above (quiet Design, required tech, phases on the root, serial implement, archive). A durable in-repo record lives at [`spec_docs/archive/flow-redux-overhaul.md`](spec_docs/archive/flow-redux-overhaul.md).
+
+**Upcoming (not done):** Product rebrand, non-Cursor hosts (for example Claude Code), and generic tracker support remain roadmap only.
+
 ## Getting started
 
 Requires Cursor 2.5+. In a new Agent chat, type the full command (it often does not appear in autocomplete):
