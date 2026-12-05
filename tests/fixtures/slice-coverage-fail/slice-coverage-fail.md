@@ -45,7 +45,7 @@ tech: emitted
 
 **Deliverables:**
 
-- `skills/spec/scripts/fixtures/slice-coverage-fail/` — new, because: uncovered slice fail fixture
+- `tests/fixtures/slice-coverage-fail/` — new, because: uncovered slice fail fixture
 
 **Approach** (advisory):
 

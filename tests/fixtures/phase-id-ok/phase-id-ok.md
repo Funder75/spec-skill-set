@@ -52,7 +52,7 @@ tech: skipped
 
 **Deliverables:**
 
-- `skills/spec/scripts/fixtures/phase-id-ok/` — extend: first sub-phase packet
+- `tests/fixtures/phase-id-ok/` — extend: first sub-phase packet
 
 **Approach** (advisory):
 
@@ -69,7 +69,7 @@ tech: skipped
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/phase-id-ok/` exits 0
+- [ ] `/bin/sh skills/spec/scripts/validate tests/fixtures/phase-id-ok/` exits 0
 
 ### Gates
 
@@ -103,7 +103,7 @@ tech: skipped
 
 **Deliverables:**
 
-- `skills/spec/scripts/fixtures/phase-id-ok/` — extend: tenth sibling packet
+- `tests/fixtures/phase-id-ok/` — extend: tenth sibling packet
 
 **Approach** (advisory):
 
@@ -120,7 +120,7 @@ tech: skipped
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/phase-id-ok/` exits 0
+- [ ] `/bin/sh skills/spec/scripts/validate tests/fixtures/phase-id-ok/` exits 0
 
 ### Gates
 

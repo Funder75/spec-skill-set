@@ -42,7 +42,7 @@ schema_version: 1
 
 **Deliverables:**
 
-- `skills/spec/scripts/fixtures/tech-emitted-ok/` — new, because: pass fixture for scoped IDs
+- `tests/fixtures/tech-emitted-ok/` — new, because: pass fixture for scoped IDs
 
 **Approach** (advisory):
 
@@ -59,7 +59,7 @@ schema_version: 1
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/tech-emitted-ok/` exits 0
+- [ ] `/bin/sh skills/spec/scripts/validate tests/fixtures/tech-emitted-ok/` exits 0
 
 ### Gates
 

@@ -16,12 +16,7 @@ Do not rename existing bare siblings (R4 (no auto migrate)).
 
 **Home tree (R2 (free home), D1 (free home)).** Resolve home before writing — the `spec_docs` directory that will contain the new folder. The author names or clearly accepts home. When the author omits home and only the root tree is relevant, use root with no extra home ask (R1 (multi tree)). When more than one tree is relevant, ask for confirmation before writing; a soft default is allowed only when the author can reject it. A path list must not decide home. Home stays author-chosen (Shared/R3 (read and lookup)). Durable home is the folder’s location under that tree — do not store a separate home field that can disagree with the path.
 
-If that tree’s `README.md` does not exist:
-
-1. Copy [templates/spec-docs-readme.md](../templates/spec-docs-readme.md) to that tree’s `README.md` (creating the tree if needed) and add that tree’s `archive/.gitkeep` if missing.
-2. Ask whether to fill **Project conventions** now (Fixed-choice asks; options: fill now / skip for now). Say the interview covers work items (tracker), verify tiers, complexity hotspots, stack notes, documenting changes, and other commands — one explained question at a time, and any answer may stay a placeholder. Complete this ask (and any opt-in interview) before Investigate, Clarify, or other stage work from the original `/spec` intent.
-3. On explicit no, ignore, or a reply that continues the original action with no yes and no convention answers: leave the README unchanged and resume the original intent. Do not search the repo to fill conventions.
-4. On explicit yes, or a reply that already answers interview questions: treat as opt-in. Run [fill-conventions.md](fill-conventions.md) for that tree. Do not invent a second fill path. Then resume the original intent.
+If that tree’s `README.md` does not exist, run [SKILL.md](../SKILL.md) › Bootstrap (copy template, stamp `schema_version`, opt-in fill-conventions). Do not duplicate those steps here.
 
 ## Input
 
@@ -284,7 +279,7 @@ Offer text shape: UI-primary — want a Chalk wireframe (`<slug>.wire.html`) wit
 **On yes:**
 
 1. Read [`assets/chalk/VOCAB.md`](../assets/chalk/VOCAB.md) (skill-relative; same skill-root as `stages/`).
-2. Write `spec_docs/<slug>/<slug>.wire.html`: complete HTML; `<link rel="stylesheet" href="https://unpkg.com/chalk-css@0.2.0/chalk.css">` (pin must match [`assets/chalk/VERSION`](../assets/chalk/VERSION)); only `wf-*` classes from VOCAB; inline style only for `width` / `min-height`; black and white; show default, empty, and error side by side (or labeled sections) from settled screen-depth text. Do not invent answers to Open questions. Do not write custom CSS. Do not copy `chalk.css` into the folder.
+2. Write `…/spec_docs/<slug>/<slug>.wire.html` under the resolved home-tree folder path (not a hardcoded root-only `spec_docs/<slug>/…`): complete HTML; `<link rel="stylesheet" href="https://unpkg.com/chalk-css@0.2.0/chalk.css" integrity="sha384-0rtr3sUjrpEMLErOSH07rSo1dxUGj99JNSNBnCX4fNqIFc+ObijROJ8mLss+zq3o" crossorigin="anonymous">` (pin must match [`assets/chalk/VERSION`](../assets/chalk/VERSION); integrity is the sha384 of that pin); only `wf-*` classes from VOCAB; inline style only for `width` / `min-height`; black and white; show default, empty, and error side by side (or labeled sections) from settled screen-depth text. Do not invent answers to Open questions. Do not write custom CSS. Do not copy `chalk.css` into the folder.
 3. In Design, add a short companion reference (path or link) only. Do **not** paste the HTML into `<slug>.design.md`.
 
 **On no / skip / ignore:** write nothing. Do not offer again for that folder.

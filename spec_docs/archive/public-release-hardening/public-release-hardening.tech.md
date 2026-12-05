@@ -49,6 +49,7 @@ It leaves template contracts, stage prompt cleanup, and public packaging docs to
 | ----- | ------ |
 | `progress: plan`, `tech: pending`, no `.tech.md` | Finding; exit non-zero |
 | `progress: implementing`, `tech: pending`, no `.tech.md` | Finding; exit non-zero |
+| `progress: plan` or `implementing`, `tech: pending`, `.tech.md` present | Finding; exit non-zero (frontmatter-only; file presence does not clear it) |
 | `progress: design`, `tech: pending`, no `.tech.md` | No this finding |
 | `progress: archived`, `tech: pending`, no `.tech.md` | No this finding |
 | `progress: plan`, `tech: skipped`, no `.tech.md` | No this finding (legacy skip) |
@@ -157,6 +158,7 @@ It leaves validator/CI scripts and public packaging docs to other slices.
 - When Bootstrap copies `templates/spec-docs-readme.md` into a new tree README, it MUST replace `schema_version: {{n}}` with the integer from `skills/spec/SCHEMA_VERSION` in the same write (`see G4 (consistent templates schema)`).
 - Fill-conventions (including direct entry that copies the template first) MUST stamp that integer the same way when creating a new conventions file.
 - Leaving `{{n}}` in a newly created tree conventions file is a defect.
+- **Local choice:** If `SCHEMA_VERSION` is unreadable, stop as incomplete bootstrap; never leave `{{n}}`.
 
 #### SL2/R4 (multi tree path fixes)
 
@@ -175,6 +177,7 @@ It leaves validator/CI scripts and public packaging docs to other slices.
 - Repeated policy boilerplate across skill and stage files MUST consolidate so each rule lives in one owning place.
 - Every existing workflow rule, stage gate, and the role-map heading anchor `D1 (role map)` verified by `scripts/check-schema-version.sh` MUST survive intact.
 - **Local choice:** Prefer deleting dead cites and collapsing each duplicated policy into the earliest skill/stage file that already states it; other copies become one-line pointers. No full prose rewrite in this slice.
+- **Local choice:** Treat a parenthetical cite as dangling when its target slug or folder is absent from the active tree and that tree’s `archive/`; do not strip cites that still resolve.
 
 #### SL2/R6 (one schema hop)
 
@@ -280,3 +283,13 @@ It leaves validator internals and skill-template contracts to other slices.
 - **Schema hop 1 → 2.** Template starter shape and settings stamp change with SL2/R6 (one schema hop). Active folders and tree READMEs pick it up only through `/spec update`, not silent side effects. · **Maps to:** Pre-flight (confirm hop list) / Gates (`./scripts/check-schema-version.sh`)
 - **Plugin packaging boundary.** Fixtures MUST remain outside `skills/` after SL1/R3 (fixtures outside skills) so `"skills": "./skills/"` stays a safe publish root. · **Maps to:** Gates (CI fixture job + plugin path check)
 - **External stylesheet trust.** Chalk CDN pin + SRI in SL3/R6 (wireframe sri). · **Maps to:** Gates (agent inspect of `<link>` attributes)
+
+## Open questions
+
+### Q2 (promote path lands)
+
+- **Question:** Design Consumer journey step 3 names **promote** among stages that resolve home-tree paths. SL2/R4 (multi tree path fixes) Lands only create-spec wireframe, audit, and Linear sync. Should phase 2 also add tech-specs / plan (promote) Lands for home-tree path wording, or is journey “promote” already covered by existing Convention lookup outside this rule?
+- **Priority:** high
+- **Blocks:** —
+- **Owner:** —
+- **Answer:** Journey “promote” is already covered by existing Convention lookup. Do not add tech-specs / plan (promote) Lands for home-tree path wording in this phase.

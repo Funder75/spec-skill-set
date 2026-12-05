@@ -6,12 +6,12 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
 
-- **Bugs** — skill stages that skip a gate, wrong Depth/Kind behaviour, or install/discovery issues. Use the Bug report issue template.
+- **Bugs** — skill stages that skip a gate, wrong Kind / progress behaviour, or install/discovery issues. Use the Bug report issue template.
 - **Ideas** — clearer stage copy, better templates, or workflow gaps. Use the Feature request template.
 - **Docs** — README, `spec_docs/README.md`, or stage markdown that confuses humans or agents.
 - **Code / skill changes** — edits under `skills/spec/` (stages, templates, checklists) and small supporting scripts.
 
-Prefer a focused PR over a large rewrite. Open an issue first if the change would alter gates, Depth paths, or Kind semantics.
+Prefer a focused PR over a large rewrite. Open an issue first if the change would alter gates, Kind, or progress semantics.
 
 ## Development setup
 

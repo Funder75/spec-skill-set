@@ -45,7 +45,7 @@ tech: skipped
 
 **Deliverables:**
 
-- `skills/spec/scripts/fixtures/lean-skipped-ok/` — new, because: pass fixture for skip-tech without `.tech.md`
+- `tests/fixtures/lean-skipped-ok/` — new, because: pass fixture for skip-tech without `.tech.md`
 
 **Approach** (advisory):
 
@@ -62,7 +62,7 @@ tech: skipped
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/lean-skipped-ok/` exits 0
+- [ ] `/bin/sh skills/spec/scripts/validate tests/fixtures/lean-skipped-ok/` exits 0
 
 ### Gates
 

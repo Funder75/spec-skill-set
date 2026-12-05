@@ -8,7 +8,7 @@ body:
     attributes:
       label: Problem
       description: What friction or gap are you hitting?
-      placeholder: e.g. lite plans cannot express …
+      placeholder: e.g. Kind / progress wording cannot express …
     validations:
       required: true
   - type: textarea
@@ -23,7 +23,7 @@ body:
     attributes:
       label: Area
       options:
-        - Gates / Depth / Kind
+        - Gates / Kind / progress
         - Stages or templates
         - Install / plugin packaging
         - Linear integration

@@ -8,36 +8,38 @@ progress: plan
 tech: skipped
 ---
 
-# Done completion fail
+# Goal coverage fail
 
-- **Design:** [done-completion-fail.design.md](./done-completion-fail.design.md)
+- **Design:** [goal-coverage-fail.design.md](./goal-coverage-fail.design.md)
 - **Tech:** n/a
 
 ## Source
 
-> Fail fixture: Done phase with unchecked boxes and empty Verified.
+> Fail fixture: Design goal absent from every Covers and Follow-ups.
 
 ## Code scope
 
 | Path | Area | Today | Change |
 | ---- | ---- | ----- | ------ |
-| this repo only | fixtures | done-completion-fail validate fixture | Done-completion finding |
+| this repo only | fixtures | goal-coverage-fail validate fixture | uncovered Design goal finding |
 
 ## Phases
 
 | Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
-| 1 | Fixture phase | Done | Low | automated | — | — | n/a |
+| 1 | Fixture phase | Not started | Low | automated | — | — | n/a |
 
 ## Phase 1 — Fixture phase
 
-**Goal:** Prove Done phases require checked boxes and Verified evidence
+**Goal:** Prove uncovered Design goals become findings
 
-**Covers:** G1 (fixture goal)
+**Covers:**
+
+- (none)
 
 **Read first:**
 
-- [done-completion-fail.design.md › G1 (fixture goal)](./done-completion-fail.design.md#g1-fixture-goal--exists-for-validate)
+- [goal-coverage-fail.design.md › Goals](./goal-coverage-fail.design.md#goals-and-acceptance-criteria)
 
 **Tier reason:** Low — fixture-only markdown
 
@@ -45,24 +47,24 @@ tech: skipped
 
 **Deliverables:**
 
-- `skills/spec/scripts/fixtures/done-completion-fail/` — new, because: Done-completion fail fixture
+- `tests/fixtures/goal-coverage-fail/` — new, because: uncovered goal fail fixture
 
 **Approach** (advisory):
 
-1. Leave Status Done with unchecked scenario / Done-when and empty Verified.
+1. Leave G1 (orphan goal) out of Covers and Follow-ups.
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Incomplete Done phase**
+- [ ] **A1.1 — Uncovered goal finding**
   - Journey: —
   - Check: automated
   - Given this folder
   - When validate runs
-  - Then exit 1 with a done-completion finding naming phase 1
+  - Then exit 1 with a goal-coverage finding for G1 (orphan goal)
 
 ### Done when
 
-- [ ] validate exits 1 for the Done phase
+- [ ] validate exits 1 naming G1 (orphan goal)
 
 ### Gates
 

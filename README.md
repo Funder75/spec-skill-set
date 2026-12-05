@@ -45,13 +45,35 @@ Main actions:
 
 `/spec help` points at the project’s `spec_docs/README.md` when that file exists.
 
-Create-spec runs dialogue and chat approval before writing the design file. Say `as bugfix` or `as feature` to set Kind without the recommend ask. Do **not** treat `as lite` / `as standard` / `as full` as Depth persistence. New work does not persist Depth. Create writes Design plus a starter root at `progress: design` and `tech: pending`, then stops. Promote always writes `<slug>.tech.md` and sets `tech: emitted`. Tech promote and phase promote each run a cold-reader pass on the written artifacts immediately before Stop (optional read-only subagent, or same-session checklist). Each **Lands in** line is the file contract. Medium and High implement sessions hard-stop on stale non-`new` Lands in paths or symbols before code. Review scores Diff vs Lands in, Rule-by-rule, Out of scope, Test assertion quality, and Close-out integrity; empty or tautological tests fail that point. A sketch next to the type it clarifies binds. **Approach** stays advisory when the packet has it. Executable phases name new tests under **Test plan**; Done when stays verify-only. Executable behaviour under a Lands in line uses Gates owner `automated` with named committed tests — owner `agent` is for prose or observable layout/copy with Close-out evidence. Chalk wireframes stay advisory. Serial implement briefs cite **Goal** and **Done when**, and **Approach** / **Test plan** only when those headings exist. Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
+### Create
+
+Create-spec runs dialogue and chat approval before writing the design file. Say `as bugfix` or `as feature` to set Kind without the recommend ask. Do **not** treat `as lite` / `as standard` / `as full` as Depth persistence. New work does not persist Depth. Create writes Design plus a starter root at `progress: design` and `tech: pending`, then stops.
+
+### Promote and implement
+
+Promote always writes `<slug>.tech.md` and sets `tech: emitted`. Tech promote and phase promote each run a cold-reader pass on the written artifacts immediately before Stop (optional read-only subagent, or same-session checklist). Serial implement briefs cite **Goal** and **Done when**, and **Approach** / **Test plan** only when those headings exist. Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
+
+### Binding contracts
+
+Each **Lands in** line is the file contract. Medium and High implement sessions hard-stop on stale non-`new` Lands in paths or symbols before code. Review scores Diff vs Lands in, Rule-by-rule, Out of scope, Test assertion quality, and Close-out integrity; empty or tautological tests fail that point. A sketch next to the type it clarifies binds. **Approach** stays advisory when the packet has it. Executable phases name new tests under **Test plan**; Done when stays verify-only. Executable behaviour under a Lands in line uses Gates owner `automated` with named committed tests — owner `agent` is for prose or observable layout/copy with Close-out evidence. Chalk wireframes stay advisory.
 
 ### What `spec_docs/` is for
 
-`spec_docs/` holds one folder per unit of work. A feature or bugfix folder is one implementable spec. An epic folder groups child specs and tasks; implementation stays on the children. A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create. A path list does not decide home. Active work lives under that tree’s `…/spec_docs/<slug>/`. Finished work moves to that tree’s `archive/<slug>/`. When only root exists, today’s `spec_docs/<slug>/` path is unchanged.
+`spec_docs/` holds one folder per unit of work. A feature or bugfix folder is one implementable spec. An epic folder groups child specs and tasks; implementation stays on the children. Filenames, Kind, markers, and **Project conventions** live in that tree’s README (this repo: [`spec_docs/README.md`](spec_docs/README.md)).
 
-A feature or bugfix folder starts at quiet `<slug>.design.md` (stakeholder Design) plus progressive `<slug>.md` (control plane: Kind, tracker ids, `progress`, `tech`, and Source). Design opens on title and **Proposal** (plain-language What / Why, then short prose), with **Out of scope** next, and without Kind / Source / tracker chrome, Work split, or code-path tables. Every create — including create-spec-for children — writes that design-stage root and stops. That turn writes no phases and no technical spec. An epic folder starts at `<slug>.epic.md` and stays without a progressive root. The next promote writes unified `<slug>.tech.md` (optional **UI** subsections inside — no separate `.ui.md`) and sets `tech: emitted`, then cold-reads that sibling before Stop. Implementation phases then extend the same root in place with a single `## Phases` table (Status column) and packets — no separate `<slug>.plan.md` — and cold-read those packets before Stop. New packets do not list files. New work does not create `<slug>.gate.md` or `<slug>.spec.md`. `spec_docs/archive/` is not migrated by this model. For UI-primary features, create may also offer an optional Chalk wireframe (`<slug>.wire.html`, styles from pinned chalk-css CDN). Wireframes stay advisory. Filenames, Kind, markers, and **Project conventions** live in that tree’s README (this repo: [`spec_docs/README.md`](spec_docs/README.md)).
+### Trees and homes
+
+A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create. A path list does not decide home. Active work lives under that tree’s `…/spec_docs/<slug>/`. Finished work moves to that tree’s `archive/<slug>/`. When only root exists, today’s `spec_docs/<slug>/` path is unchanged.
+
+### What a folder contains
+
+A feature or bugfix folder starts at quiet `<slug>.design.md` (stakeholder Design) plus progressive `<slug>.md` (control plane: Kind, tracker ids, `progress`, `tech`, and Source). Design opens on title and **Proposal** (plain-language What / Why, then short prose), with **Out of scope** next, and without Kind / Source / tracker chrome, Work split, or code-path tables. Every create — including create-spec-for children — writes that design-stage root and stops. That turn writes no phases and no technical spec.
+
+An epic folder starts at `<slug>.epic.md` and stays without a progressive root. New work does not create `<slug>.gate.md` or `<slug>.spec.md`. `spec_docs/archive/` is not migrated by this model.
+
+### Tech, phases, and wireframes
+
+The next promote writes unified `<slug>.tech.md` (optional **UI** subsections inside — no separate `.ui.md`) and sets `tech: emitted`, then cold-reads that sibling before Stop. Implementation phases then extend the same root in place with a single `## Phases` table (Status column) and packets — no separate `<slug>.plan.md` — and cold-read those packets before Stop. New packets do not list files. For UI-primary features, create may also offer an optional Chalk wireframe (`<slug>.wire.html`, styles from pinned chalk-css CDN). Wireframes stay advisory.
 
 ### Kind
 

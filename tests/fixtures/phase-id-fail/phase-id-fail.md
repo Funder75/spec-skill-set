@@ -45,7 +45,7 @@ tech: skipped
 
 **Deliverables:**
 
-- `skills/spec/scripts/fixtures/phase-id-fail/` — new, because: expected-fail PhaseId fixture
+- `tests/fixtures/phase-id-fail/` — new, because: expected-fail PhaseId fixture
 
 **Approach** (advisory):
 
@@ -62,7 +62,7 @@ tech: skipped
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate skills/spec/scripts/fixtures/phase-id-fail/` exits non-zero
+- [ ] `/bin/sh skills/spec/scripts/validate tests/fixtures/phase-id-fail/` exits non-zero
 
 ### Gates
 

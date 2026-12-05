@@ -52,7 +52,7 @@ Only items a second slice depends on.
 
 <!-- include when: shared types change. Field tables are binding. A sketch next to the type is binding shape. -->
 
-### {{TypeName}}
+#### {{TypeName}}
 
 **Lands in:** `{{path}}` — {{extend `ExistingSymbol` / new}}
 
@@ -66,7 +66,7 @@ Only items a second slice depends on.
 
 <!-- include when: a shared command, API, or message exists. Omit ### Interfaces when none (R2 (omit or pin)). Each entry lists every Interface entry field in this order: Kind; Lands in; Command or route; Flags; Environment; Parameters; Exit or status; Format markers; Payload; Side effects. Kind is command, API, or message. A filled line MUST be an exact token or `n/a` — paraphrase MUST NOT replace the token (R1 (wire lines)). Format markers appear as literals. Guidance-only edits do not bump SCHEMA_VERSION (R6 (no schema hop)). -->
 
-### {{Name}}
+#### {{Name}}
 
 - **Kind:** {{command / API / message}} · **Lands in:** `{{path}}` › `{{symbol}}`
 - **Command or route:** {{exact command or route, or n/a}}
@@ -124,7 +124,7 @@ Only items a second slice depends on.
 
 <!-- include when: types or fields change in this slice. -->
 
-### {{TypeName}}
+#### {{TypeName}}
 
 **Lands in:** `{{path}}` — {{extend / new}}
 
@@ -144,7 +144,7 @@ export interface {{TypeName}} {
 
 <!-- include when: a command, API, or message is added or changed. Omit ### Interfaces when none (R2 (omit or pin)). Each entry lists every Interface entry field in this order: Kind; Lands in; Command or route; Flags; Environment; Parameters; Exit or status; Format markers; Payload; Side effects. Kind is command, API, or message. A filled line MUST be an exact token or `n/a` — paraphrase MUST NOT replace the token (R1 (wire lines)). Format markers appear as literals. Guidance-only edits do not bump SCHEMA_VERSION (R6 (no schema hop)). -->
 
-### {{Name}}
+#### {{Name}}
 
 - **Kind:** {{command / API / message}} · **Lands in:** `{{path}}` › `{{symbol}}`
 - **Command or route:** {{exact command or route, or n/a}}

@@ -8,20 +8,20 @@ progress: plan
 tech: skipped
 ---
 
-# Goal coverage fail
+# Plan or later ok
 
-- **Design:** [goal-coverage-fail.design.md](./goal-coverage-fail.design.md)
+- **Design:** [plan-or-later-ok.design.md](./plan-or-later-ok.design.md)
 - **Tech:** n/a
 
 ## Source
 
-> Fail fixture: Design goal absent from every Covers and Follow-ups.
+> Fixture seed for plan-stage root Phases validation with Status column.
 
 ## Code scope
 
 | Path | Area | Today | Change |
 | ---- | ---- | ----- | ------ |
-| this repo only | fixtures | goal-coverage-fail validate fixture | uncovered Design goal finding |
+| this repo only | fixtures | plan-or-later-ok validate fixture | keep Phases + Status green |
 
 ## Phases
 
@@ -31,15 +31,13 @@ tech: skipped
 
 ## Phase 1 — Fixture phase
 
-**Goal:** Prove uncovered Design goals become findings
+**Goal:** Prove plan-stage root Phases validate clean
 
-**Covers:**
-
-- (none)
+**Covers:** G1 (fixture goal)
 
 **Read first:**
 
-- [goal-coverage-fail.design.md › Goals](./goal-coverage-fail.design.md#goals-and-acceptance-criteria)
+- [plan-or-later-ok.design.md › G1 (fixture goal)](./plan-or-later-ok.design.md#g1-fixture-goal--exists-for-validate)
 
 **Tier reason:** Low — fixture-only markdown
 
@@ -47,30 +45,30 @@ tech: skipped
 
 **Deliverables:**
 
-- `skills/spec/scripts/fixtures/goal-coverage-fail/` — new, because: uncovered goal fail fixture
+- `tests/fixtures/plan-or-later-ok/` — new, because: plan-stage Phases fixture
 
 **Approach** (advisory):
 
-1. Leave G1 (orphan goal) out of Covers and Follow-ups.
+1. Keep root Phases with a Status column and no `phase_status`.
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Uncovered goal finding**
-  - Journey: —
+- [ ] **A1.1 — Phases with Status**
+  - Journey: Review root Phases, step 1
   - Check: automated
-  - Given this folder
+  - Given the plan-or-later-ok root
   - When validate runs
-  - Then exit 1 with a goal-coverage finding for G1 (orphan goal)
+  - Then the body Phases table has a Status column and no `phase_status`
 
 ### Done when
 
-- [ ] validate exits 1 naming G1 (orphan goal)
+- [ ] `/bin/sh skills/spec/scripts/validate tests/fixtures/plan-or-later-ok/` exits 0
 
 ### Gates
 
 | Check | Owner | Evidence |
 | ----- | ----- | -------- |
-| A1.1 | automated | validate exit 1 |
+| A1.1 | automated | validate exit 0 |
 
 **Ask-before:** —
 

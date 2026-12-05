@@ -21,7 +21,7 @@ When this PR changes contract paths (`skills/spec/templates/` seeds or the D1 ro
 ## Test plan
 
 - [ ] Exercised the affected `/spec` stage or path (or `/spec-local` if using the local-dev layout)
-- [ ] Confirmed Depth / Kind behaviour still matches `skills/spec` docs if those were touched
+- [ ] Confirmed Kind / progress behaviour still matches `skills/spec` docs if those were touched
 - [ ] README / CONTRIBUTING updated if the change affects install or contrib flow
 - [ ] Ran `./scripts/check-schema-version.sh` when contract paths, `SCHEMA_VERSION`, or `UPDATE_CHANGES.md` changed
 

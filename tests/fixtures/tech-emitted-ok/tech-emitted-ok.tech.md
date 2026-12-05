@@ -22,7 +22,7 @@ Design: [tech-emitted-ok.design.md](./tech-emitted-ok.design.md).
 
 **Location / opens from:** Fixture validate pass only — see G1 (fixture goal).
 
-**Component:** `skills/spec/scripts/fixtures/tech-emitted-ok/` — fixture-only because: proves optional UI subsection inside `.tech.md`.
+**Component:** `tests/fixtures/tech-emitted-ok/` — fixture-only because: proves optional UI subsection inside `.tech.md`.
 
 #### Interactions
 

@@ -129,134 +129,99 @@ MD_LIST=$(mktemp)
 trap 'rm -f "$OUT" "$NAMES" "$OVERVIEW" "$PHASE_CLOSE" "$CHECKS" "$CHECK_VALUES" "$GATE_MAP" "$GATES_OWNERS" "$EPIC_ROWS" "$DEP_NAMES" "$PREFLIGHT" "$MD_LIST"' EXIT
 find "$FOLDER" -type f \( -name '*.md' -o -name '*.MD' \) > "$MD_LIST" 2>/dev/null || true
 
-# Strip inline `code` spans so docs can mention {{…}} / [SUGGESTION: as examples.
-strip_inline_code() {
-  # Remove paired backtick spans; leave the rest of the line.
-  printf '%s' "$1" | sed -E 's/`[^`]*`//g'
-}
-
-# --- Placeholders, HTML comments, [SUGGESTION: ---
-while IFS= read -r f || [ -n "$f" ]; do
-  [ -n "$f" ] || continue
-  in_fence=0
-  lineno=0
-  while IFS= read -r line || [ -n "$line" ]; do
-    lineno=$((lineno + 1))
-    case "$line" in
-      \`\`\`*)
-        if [ "$in_fence" -eq 0 ]; then
-          in_fence=1
-        else
-          in_fence=0
-        fi
-        continue
-        ;;
-    esac
-    [ "$in_fence" -eq 1 ] && continue
-
-    plain=$(strip_inline_code "$line")
-
-    case "$plain" in
-      *'{{'*'}}'*)
-        emit "${f}:${lineno}: leftover {{…}} placeholder"
-        ;;
-      *'{{'*)
-        emit "${f}:${lineno}: leftover {{…}} placeholder"
-        ;;
-    esac
-
-    case "$plain" in
-      *'<!--'*)
-        emit "${f}:${lineno}: leftover HTML comment"
-        ;;
-    esac
-
-    case "$plain" in
-      *'[SUGGESTION:'*)
-        emit "${f}:${lineno}: unaccepted [SUGGESTION: marker"
-        ;;
-    esac
-  done < "$f"
-done < "$MD_LIST"
-
 # Fence opener/closer: optional indent then ``` (list-nested fences count).
+# Kept for Mirror / callers; prose scan below uses the same optional-indent rule.
 is_fence_line() {
   printf '%s' "$1" | grep -qE '^[[:space:]]*```'
 }
 
-# --- Bare G/R/D/Q/S citations ---
-# Acceptable: "G1 (short name)". Also accept en/em-dash ranges only when each
-# bound is written in full form elsewhere on the same line — otherwise flag.
-# Skip fenced code and inline `code` (letter-only examples like `G`/`R`).
-while IFS= read -r f || [ -n "$f" ]; do
-  [ -n "$f" ] || continue
-  in_fence=0
-  lineno=0
-  while IFS= read -r line || [ -n "$line" ]; do
-    lineno=$((lineno + 1))
-    if is_fence_line "$line"; then
-      if [ "$in_fence" -eq 0 ]; then
-        in_fence=1
-      else
-        in_fence=0
-      fi
-      continue
-    fi
-    [ "$in_fence" -eq 1 ] && continue
-
-    plain=$(strip_inline_code "$line")
-    # Longest-first mask: Shared/R…, SL…/R…, then SL…, then extract flats.
-    # Masking removes compounds so SL1/R1 cannot excuse a bare R1 via substring.
-    masked=$(printf '%s' "$plain" | sed -E 's/Shared\/R[0-9]+/ /g; s/SL[0-9]+\/R[0-9]+/ /g; s/SL[0-9]+/ /g')
-    compounds=$(printf '%s' "$plain" | grep -oE 'Shared/R[0-9]+|SL[0-9]+/R[0-9]+|SL[0-9]+' 2>/dev/null || true)
-    flats=$(printf '%s' "$masked" | grep -oE '[GRDQS][0-9]+' 2>/dev/null || true)
-    ids=$(printf '%s\n%s\n' "$compounds" "$flats" | sed '/^$/d')
-    [ -n "$ids" ] || continue
-    while IFS= read -r id || [ -n "$id" ]; do
-      [ -n "$id" ] || continue
-      # Full form: this identity (not a longer compound prefix) + (short name) with closing ).
-      # Same-line leniency is per identity key — another full-form does not excuse this bare.
-      id_re=$(printf '%s' "$id" | sed -E 's/\//\\\//g')
-      if printf '%s' "$plain" | grep -qE "(^|[^A-Za-z0-9/])${id_re}[[:space:]]*\\([^)]+\\)"; then
-        continue
-      fi
-      # Range shorthand R1–R3 / R1-R3 counts as bare (writing-style wants full form)
-      emit "${f}:${lineno}: bare citation ${id} (need '${id} (short name)')"
-    done <<EOF
-$ids
-EOF
-  done < "$f"
-done < "$MD_LIST"
-
-# --- Reused id with different short names ---
-# Skip fenced and inline code (same as bare scan). Identity key is the
-# compound or flat token before '(' (ScopedRuleId).
+# --- Prose scans (placeholders, bare citations, short-name pairs) ---
+# One awk pass per file (SL1/R1). Optional-indent fences match is_fence_line.
 : > "$NAMES"
 while IFS= read -r f || [ -n "$f" ]; do
   [ -n "$f" ] || continue
-  in_fence=0
-  while IFS= read -r line || [ -n "$line" ]; do
-    if is_fence_line "$line"; then
-      if [ "$in_fence" -eq 0 ]; then
-        in_fence=1
-      else
-        in_fence=0
-      fi
-      continue
-    fi
-    [ "$in_fence" -eq 1 ] && continue
-    plain=$(strip_inline_code "$line")
-    pairs=$(printf '%s' "$plain" | grep -oE 'Shared/R[0-9]+[[:space:]]*\([^)]+\)|SL[0-9]+/R[0-9]+[[:space:]]*\([^)]+\)|SL[0-9]+[[:space:]]*\([^)]+\)|[GRDQS][0-9]+[[:space:]]*\([^)]+\)' 2>/dev/null || true)
-    [ -n "$pairs" ] || continue
-    while IFS= read -r pair || [ -n "$pair" ]; do
-      [ -n "$pair" ] || continue
-      id=$(printf '%s' "$pair" | sed -E 's/[[:space:]]*\(.*//')
-      name=$(printf '%s' "$pair" | sed -E 's/^[^[:space:]]+[[:space:]]*\(([^)]+)\)$/\1/')
-      printf '%s\t%s\n' "$id" "$name" >> "$NAMES"
-    done <<EOF
-$pairs
-EOF
-  done < "$f"
+  awk -v file="$f" -v names_out="$NAMES" '
+    function strip_inline_code(s) {
+      gsub(/`[^`]*`/, "", s)
+      return s
+    }
+    function is_fence(s) {
+      return s ~ /^[[:space:]]*```/
+    }
+    function emit_finding(msg) {
+      printf "%s\n", msg
+    }
+    function extract_all(s, re,    out, n, pos, m) {
+      out = ""
+      n = 0
+      while (match(s, re)) {
+        m = substr(s, RSTART, RLENGTH)
+        if (n++) out = out "\n"
+        out = out m
+        s = substr(s, RSTART + RLENGTH)
+      }
+      return out
+    }
+    BEGIN { in_fence = 0 }
+    {
+      line = $0
+      sub(/\r$/, "", line)
+      if (is_fence(line)) {
+        in_fence = in_fence ? 0 : 1
+        next
+      }
+      if (in_fence) next
+
+      plain = strip_inline_code(line)
+
+      if (index(plain, "{{") > 0)
+        emit_finding(file ":" NR ": leftover {{…}} placeholder")
+      if (index(plain, "<!--") > 0)
+        emit_finding(file ":" NR ": leftover HTML comment")
+      if (index(plain, "[SUGGESTION:") > 0)
+        emit_finding(file ":" NR ": unaccepted [SUGGESTION: marker")
+
+      # Longest-first mask: Shared/R…, SL…/R…, then SL…, then extract flats.
+      # Pass regexes as strings — a /re/ arg is "$0 ~ /re/" (0/1) in awk.
+      masked = plain
+      gsub(/Shared\/R[0-9]+/, " ", masked)
+      gsub(/SL[0-9]+\/R[0-9]+/, " ", masked)
+      gsub(/SL[0-9]+/, " ", masked)
+      compounds = extract_all(plain, "Shared/R[0-9]+|SL[0-9]+/R[0-9]+|SL[0-9]+")
+      flats = extract_all(masked, "[GRDQS][0-9]+")
+      ids = compounds
+      if (flats != "") {
+        if (ids != "") ids = ids "\n"
+        ids = ids flats
+      }
+      nids = split(ids, ida, "\n")
+      for (i = 1; i <= nids; i++) {
+        id = ida[i]
+        if (id == "") continue
+        id_re = id
+        gsub(/\//, "\\/", id_re)
+        if (plain ~ "(^|[^A-Za-z0-9/])" id_re "[[:space:]]*\\([^)]+\\)")
+          continue
+        emit_finding(file ":" NR ": bare citation " id " (need '\''" id " (short name)'\'')")
+      }
+
+      pairs = extract_all(plain, "Shared/R[0-9]+[[:space:]]*\\([^)]+\\)|SL[0-9]+/R[0-9]+[[:space:]]*\\([^)]+\\)|SL[0-9]+[[:space:]]*\\([^)]+\\)|[GRDQS][0-9]+[[:space:]]*\\([^)]+\\)")
+      np = split(pairs, pa, "\n")
+      for (i = 1; i <= np; i++) {
+        pair = pa[i]
+        if (pair == "") continue
+        id = pair
+        sub(/[[:space:]]*\(.*$/, "", id)
+        name = pair
+        sub(/^[^[:space:]]+[[:space:]]*\(/, "", name)
+        sub(/\)$/, "", name)
+        printf "%s\t%s\n", id, name >> names_out
+      }
+    }
+  ' "$f" | while IFS= read -r finding || [ -n "$finding" ]; do
+    [ -n "$finding" ] || continue
+    emit "$finding"
+  done
 done < "$MD_LIST"
 
 BAD_IDS=$(sort -u "$NAMES" | awk -F'\t' '
@@ -1099,6 +1064,7 @@ root_phases_has_status_column() {
 check_root_tech() {
   root_file=$1
   tech_val=$(root_tech_value "$root_file")
+  progress_val=$(root_progress_value "$root_file")
   has_tech=0
   [ -f "$TECH" ] && has_tech=1
   case "$tech_val" in
@@ -1117,6 +1083,14 @@ check_root_tech() {
       ;;
     *)
       emit "${root_file}: tech must be pending, emitted, or skipped (got ${tech_val})"
+      ;;
+  esac
+  # SL1/R2: plan or implementing must not leave tech pending.
+  case "$progress_val" in
+    plan|implementing)
+      if [ "$tech_val" = "pending" ]; then
+        emit "${root_file}: tech is pending while progress is ${progress_val}"
+      fi
       ;;
   esac
 }

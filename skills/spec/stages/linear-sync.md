@@ -10,7 +10,7 @@ The repo is canonical. Linear holds Tracker Spec / Tracker Phase identity, brief
 
 Before any Linear write or create-from fetch that needs MCP:
 
-1. Read **Work items** under **Project conventions** in `spec_docs/README.md`. Require only the fields that operation uses (R1 (conventions gate)): fetch blurb for create-from; team/project for create; the relevant state map for a status update.
+1. Read **Work items** under **Project conventions** via Convention lookup ([create-spec.md](create-spec.md) › Convention lookup): home tree README first, then root `spec_docs/README.md` for empty `{{…}}` placeholders. Require only the fields that operation uses (R1 (conventions gate)): fetch blurb for create-from; team/project for create; the relevant state map for a status update.
 2. Linear MCP must be usable in this agent session (R21 (mcp session)). Cursor assign / `@Cursor` is not Linear MCP auth.
 3. Routine writes need a stored id (R22 (reference gate)): Tracker Spec updates need frontmatter `work_item: <id>`; Tracker Phase updates need `Tracker phase: <id>`. A routine hook MUST skip a field whose value is `n/a` (or missing) and MUST NOT create tracker work as a side effect. A field whose value is `pending` means an earlier create was interrupted: a routine hook MUST skip it the same way (do not create again, do not write status to it) and mention it once so the user can repair it (see the hook file's **Repairing a `pending` marker**).
 

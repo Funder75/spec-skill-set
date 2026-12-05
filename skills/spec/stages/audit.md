@@ -6,7 +6,7 @@ Read [analysis-checklist.md](../analysis-checklist.md) for pass/fail cues. When 
 
 ## When
 
-The user asked to audit or review a named spec. Do not run this as part of `/spec next`. If `spec_docs/README.md` is missing, report that there is no spec and stop. Do not bootstrap.
+The user asked to audit or review a named spec. Do not run this as part of `/spec next`. Resolve the home tree for the folder first. If that home tree’s `README.md` is missing, fall back to root `spec_docs/README.md` for conventions presence; if both are missing, report that there is no spec and stop. Do not bootstrap.
 
 Optional scope, when the user gives it: docs only, implementation only, one phase, pre-implement, or bloat. Default is docs plus implementation.
 
