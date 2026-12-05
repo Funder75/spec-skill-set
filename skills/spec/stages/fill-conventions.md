@@ -2,16 +2,20 @@
 
 Shared interview, called two ways: by Bootstrap on opt-in after the README copy, and directly by the `fill conventions` / `set up conventions` route in [SKILL.md](../SKILL.md) › Infer, otherwise ask — at any time, not only at first bootstrap. Do not invent a third fill path.
 
-**Direct entry.** If `spec_docs/README.md` does not exist yet, run [SKILL.md](../SKILL.md) › Bootstrap step 1 (copy the template, add `spec_docs/archive/.gitkeep`) first, then start this interview — skip the opt-in ask below; asking to fill conventions already is the opt-in. If the README exists, re-run the interview on request: re-ask every group (answers already filled may be confirmed with one reply of "keep" per group instead of restating them), and overwrite only the fields the user answers.
+**Which tree.** Fill or bootstrap the README for the author-chosen (or confirmed) `spec_docs` tree — not hard-coded root only. When several trees exist and the target is unclear, ask which tree before writing. When Bootstrap already resolved home, use that tree.
 
-Write only **Project conventions** in `spec_docs/README.md`. Strip HTML author comments as the template intends. Do not edit other README sections or the template on disk.
+**Direct entry.** If that tree’s `README.md` does not exist yet, run [SKILL.md](../SKILL.md) › Bootstrap step 1 for that tree (copy the template, stamp `schema_version` from [SCHEMA_VERSION](../SCHEMA_VERSION), add that tree’s `archive/.gitkeep`) first, then start this interview — skip the opt-in ask below; asking to fill conventions already is the opt-in. If the README exists, re-run the interview on request: re-ask every group (answers already filled may be confirmed with one reply of "keep" per group instead of restating them), and overwrite only the fields the user answers.
+
+Write only **Project conventions** in that tree’s `README.md` (the README under interview). Strip HTML author comments as the template intends. Do not edit other README sections or the template on disk. MUST NOT rewrite another tree’s conventions as a side effect (R5 (conventions by touch)). When this stage creates a new conventions file (via Bootstrap step 1), the stamped `schema_version` integer from [SCHEMA_VERSION](../SCHEMA_VERSION) MUST already be present — leaving `{{n}}` is a defect. If `SCHEMA_VERSION` was unreadable at copy time, stop as incomplete bootstrap rather than writing placeholders.
+
+**Multi-tree lookup (for other stages).** Create, plan, implement, and tech-specs resolve Project conventions by Convention lookup ([create-spec.md](create-spec.md) › Convention lookup, R5 (conventions by touch), Shared/R3 (read and lookup)). Before `<slug>.tech.md` exists, the agent may read the repo. Convention lookup reads the home tree README, then the root README for empty placeholders. After `<slug>.tech.md` exists, a package-tree README applies to **Lands in** paths under that package. There is no walk of a code-scope table. Home stays author-chosen. A path list must not decide home. This stage only fills one tree; it does not perform that cross-tree read/write.
 
 ## Rules
 
 **In short:** One explained question per turn. Leave placeholders when unsure. Chat answers win. Write once at the end.
 
 1. Ask exactly **one** question per turn while answers are still needed for the interview.
-2. Each question includes a short **why it matters** in plain language. Prefer multiple choice when options are clear.
+2. Each question includes a short **why it matters** in plain language. Prefer multiple choice when options are clear — present those via Fixed-choice asks (see [SKILL.md](../SKILL.md) › Fixed-choice asks). Keep freeform answers in normal chat.
 3. Every question allows **leave as placeholder / skip**. Unanswered fields stay `{{…}}` (or the None / empty-list shapes below).
 4. Chat answers win over drafts. Never invent secrets, tokens, private URLs, or Linear states not returned by Linear MCP or named by the user.
 5. Do not search the repo to invent conventions, except the **Before Q11 — Project skim** below (suggest-only Stack notes). For every other group, draft only from obvious project facts the user already confirmed, or from Linear MCP when this stage says to. Never silent-write from a skim.
@@ -214,7 +218,7 @@ After Q10 is settled and before the Q11 ask, run a bounded read-only skim of thi
 
 After the project skim, present each bullet as **Suggested** (draft + evidence paths) or **Unknown**. User keeps, edits, or skips per bullet. Prefer multiple choice when two libraries compete. Same propose-then-confirm shape as Linear status maps (Q4/Q5).
 
-**Why:** Used when filling `<slug>.contracts.md` and `<slug>.ui.md`. Skip any bullet you do not know yet (`{{…}}`).
+**Why:** Used when filling `<slug>.tech.md` UI subsections (and historical `<slug>.contracts.md` / legacy `<slug>.ui.md` dual-read). Skip any bullet you do not know yet (`{{…}}`).
 
 One turn covers all five. Fill what the user knows; leave the rest as placeholders. Do not split into five turns unless the user answers piecemeal across turns.
 
@@ -232,7 +236,7 @@ One turn covers all five. Fill what the user knows; leave the rest as placeholde
 - **Other markdown** — docs/…, CONTRIBUTING, changelog, or **none**
 - Optional one-line project-specific rule (for example “public exports only” or “no changelog”)
 
-**Why:** The planner adds matching Deliverables and Done when items on the phase that touches those surfaces. It does not put docs prose into the spec. Explicit `none` means no docs work by design; leaving a field as `{{…}}` means ask later.
+**Why:** When Documenting changes applies, the planner adds a **Done when** line on the phase that changes the surface. It does not add a landing row or a deliverables row for that update (SL3/R4 (docs on done when)). It does not put docs prose into the spec. Explicit `none` means no docs work by design; leaving a field as `{{…}}` means ask later.
 
 One turn covers Policy and the three location bullets (plus the optional prose line). Fill what the user knows; leave the rest as placeholders, or set a bullet / the whole group to `none`.
 
@@ -258,7 +262,7 @@ One turn covers Policy and the three location bullets (plus the optional prose l
 
 After the interview (or early done):
 
-1. Apply answers into **Project conventions** only in `spec_docs/README.md`.
+1. Apply answers into **Project conventions** only in the chosen tree’s `README.md` (the tree under interview). Do not write another tree’s README.
 2. Strip HTML author comments in that section as the template intends.
 3. Unanswered items stay `{{…}}` except: None tracker → no-tracker prose; Complexity hotspots none → empty list under the heading; Documenting changes may use explicit `none` per bullet or for Policy (do not treat `none` as an unresolved placeholder).
 4. Do not invent facts that contradict answers already given.

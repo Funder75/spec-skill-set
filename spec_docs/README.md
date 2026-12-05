@@ -2,89 +2,75 @@
 
 Planning documents for this repo. One folder per feature spec. The spec workflow skill reads **Project conventions** below when it needs a project fact. It does not use the rest of this file as its process.
 
+A repo may have more than one `spec_docs` tree (repo root and package trees). Home for a new folder is author-chosen at create. A path list does not decide home. Folder identity is the full repo-relative path under that tree. Slug uniqueness is per tree (active + that tree’s `archive/`); the same slug in another tree is fine.
+
 For a short first-read overview (folder role, write loop, tips), see the [project README](../README.md).
 
 | Path | Role |
 | ---- | ---- |
-| `<slug>/` | Active spec or epic. Start at `<slug>.spec.md`, or at `<slug>.epic.md` for an epic |
-| `<slug>/<slug>.spec.md` | Scope, gates, and the coarse work split (or bugfix behaviour lists). Body lines: `Progress` (gate), `Depth` (full / standard / lite), and `Kind` (feature / bugfix; missing → feature). Linear FKs (`work_item`, URLs) live in YAML frontmatter |
-| `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line and no Depth line. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
-| `<slug>/<slug>.logic.md` | Rules, workflows, state transitions (when needed) |
-| `<slug>/<slug>.contracts.md` | Types, API contracts, state ownership, storage (when needed) |
-| `<slug>/<slug>.ui.md` | Layout, interaction, states, copy (when needed) |
-| `<slug>/<slug>.plan.md` | Phases and the only phase status. Always emitted; for lite, written in the same create session as a thin 1-phase plan |
+| `<slug>/` | Active spec or epic. Start at `<slug>.design.md` + `<slug>.md`, or at `<slug>.epic.md` for an epic |
+| `<slug>/<slug>.md` | Progressive root from `templates/root.md`. Frontmatter holds `kind` / `epic` / `depends_on` / tracker FKs / `progress` / `tech` / `schema_version` (no `phase_status`). Body holds Design and Tech sibling links, and Source. A new root has no `## Code scope`. Plan-or-later extends in place with exactly one `## Phases` table and phase packets. Every feature or bugfix create writes it at `progress: design` and `tech: pending`, with `schema_version` from the skill’s `SCHEMA_VERSION`. Tech promote sets `tech: emitted`. Phases come after that. Epics have no progressive root and no folder schema stamp |
+| `<slug>/<slug>.design.md` | Quiet stakeholder Design (Proposal / Out of scope / goals / journeys or behaviour). New emits open on title and Proposal — no Kind / Epic / Depends / Source headers, no tracker FK YAML, no Progress / tech / Depth / Present? / Doc index, no Work split or code-path tables. Locked once Progress is past design |
+| `<slug>/<slug>.epic.md` | Epic overview. Kind is epic. No Progress line, no Depth line, and no Present? table. Suggested specs are numbered sections (`S1 (short name)`), each with its own Depends on. Tasks have no folder |
+| `<slug>/<slug>.tech.md` | Unified technical sibling (**Shared**, then vertical slices or a flat body; optional Cross-cutting; optional per-slice or flat **UI** subsections). Promote always writes it and sets `tech: emitted`. `pending` means the file is not written yet. A stored `skipped` still has no file until that write. New work does not choose skip |
+| `<slug>/<slug>.ui.md` | Historical standalone UI sibling — dual-read only; new work keeps UI in `<slug>.tech.md` subsections (no new seed) |
+| `<slug>/<slug>.logic.md` | Historical business-rules sibling — dual-read only; no new seed |
+| `<slug>/<slug>.contracts.md` | Historical types / API / storage sibling — dual-read only; no new seed |
 | `<slug>/<slug>.wire.html` | Optional Chalk wireframe (advisory). Offered once at create for UI-primary features. Styles via pinned chalk-css CDN |
-| `<slug>/<slug>.data.md` | Legacy data doc (same as contracts) after a hand rename of bare `data.md` |
-| `archive/<slug>/` | Finished specs |
+| `<slug>/<slug>.data.md` | Legacy data doc after a hand rename of bare `data.md` — dual-read exception |
+| `archive/<slug>/` | Finished specs. Not auto-migrated to the root/design model |
+
+## Folder lifecycle
+
+Coarse stages sit across the top; each labeled arrow is the gate on that transition (human review, or AI or human). Provenance sits in `<slug>.md` › **Source**, before Design. Create is Design plus a starter root, then a required technical spec, then phases on the root. A stored `tech: skipped` is not a finished skip.
+
+```mermaid
+sequenceDiagram
+  participant D as Design
+  participant T as Tech specs
+  participant P as Impl. phases
+  participant I as Implementing
+  participant A as Archive
+
+  D->>T: Human gate
+  T->>P: Human gate
+  P->>I: AI or human gate
+  I->>A: Human gate
+```
 
 ## How to use
 
-`Depth` in `<slug>.spec.md` chooses how many documents and review gates you walk:
+When this file and the **spec** skill disagree on process, the skill wins.
 
-| Depth | Path |
-| ----- | ---- |
-| **lite** | One approval → short human skim (`<slug>.spec.md` omits empty optionals; Constraints only real lines) + thin `<slug>.plan.md` (`Progress: plan`). Simple Low + Close automated → next offer is implement (no second plan-review gate). Say `create … as lite` to skip the Depth ask. |
-| **standard** | Design → fold tech / `not needed` (`Progress: tech`) → thin plan → implement. |
-| **full** | Design → tech siblings when the emit bar is met → plan → implement (default for older folders with no Depth line). |
+Paths in the table above are relative to **this** `spec_docs` tree. When only root exists, that is the usual layout. When several trees exist, cite folders by their full repo-relative path (`…/spec_docs/<slug>/`). At create, home defaults to root when omitted and only root is relevant; confirm when several trees are relevant.
 
-`Kind` in `<slug>.spec.md` is `feature` (default) or `bugfix`. Say `create … as bugfix` (alone or with a Depth) to set Kind without a recommend ask. Lite is recommended for many bugs, not required. Bugfix design uses behaviour lists and Root cause instead of User journeys and Work split. Older folders without Kind are treated as feature.
+For new work, `tech: pending` means no tech file yet, and `tech: emitted` means `<slug>.tech.md` is present. Promote always writes that file. Tech promote and phase promote each run a cold-reader pass on the written artifacts immediately before Stop (checklist in the skill’s `design-quality.md`). Do not move from Design to phases by skipping tech. A stored `skipped` means write the file before implement. Quiet Design omits routing chrome and Progress / tech / Depth / Present? / Doc index. Do not pick lite / standard / full as the sibling contract for new folders. Active stages do not dual-read retired `.gate.md` / `.spec.md` / `.plan.md`. Archive folders are not claimed migrated.
 
-`create epic` writes `<slug>.epic.md` only. Each suggested spec is a numbered section such as `S1 (short name)`. `/spec create spec for` an epic file adds one child from that section: the child's frontmatter `epic` and **Source** point back at the epic, and that section gets `**Status:** created`. Archiving the child sets that section's Status to `done`. Tasks that are not specs are done by hand or in a chat. They do not get a folder. `/spec next` on an epic (and a refuse of implement or promote on that epic) names each suggested section's Status from the epic (`created`, `done`, or absent). `/spec linear sync` asks whether the epic is a new Linear project or an issue, then pushes that choice. A project is not also created as an issue. Syncing a child whose `epic` is set nests its Tracker Spec as a sub-issue of the epic issue, or under the epic's Linear project. Tracker text is not pulled back.
+`kind` on the root is `feature` (default) or `bugfix`. Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and a plain-language Cause instead of User journeys. Feature and bugfix Design both omit Work split — implementation phases invent packets.
 
-Not sure a folder is needed? `/spec explore` is read-only: no-spec / Depth+slug / spike; nothing under `spec_docs/`. When create's Depth heuristics prefer lite, the Depth round also offers **no folder**.
-
-Full path:
-
-1. **Spec design** — `<slug>.spec.md` only (`Progress: design`). Iterate here.
-2. **Technical specs** — `<slug>.logic.md`, `<slug>.contracts.md`, and `<slug>.ui.md` when that concern needs its own file. Older folders may still have bare `data.md` until a person renames; after rename it is `<slug>.data.md` (same doc as contracts). Otherwise the notes stay in `<slug>.spec.md` under **Technical notes** (`Progress: tech`).
-3. **Implementation plan** — `<slug>.plan.md`: phases, Done when, phase status, and **Close** (`automated` or `human`) (`Progress: plan`).
-4. **Implement** one phase at a time (`Progress: implementing`). When the work is done, move the folder to `archive/` (`Progress: archived`).
-
-`Progress` in `<slug>.spec.md` is the gate: `design`, `tech`, `plan`, `implementing`, or `archived`. Phase status (`Not started` through `Done`, plus `Awaiting sign-off`, `Deferred`, and `Blocked`) lives only in `<slug>.plan.md`.
-
-Invoke the **spec** skill with `/spec`. Examples: `/spec explore`, create a spec from a note or a work item (optionally `as lite`, `as bugfix`, or both), `/spec next`, promote to tech specs, promote to an implementation plan, implement the next phase, audit or review a spec, archive, sync with Linear.
-
-To check a folder for mechanical doc defects without an audit, run `/bin/sh skills/spec/scripts/validate spec_docs/<slug>/` from the repo (or the same script under the installed skill root). Create-spec, plan, and audit call it first when they can; see the [project README](../README.md) › Validate a folder.
-
-Do not edit the skill to record progress.
+Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress.
 
 ## Reading these docs
 
 | Marker | Meaning |
 | ------ | ------- |
 | `[SUGGESTION: …]` | A draft. It is not accepted until the marker is removed |
-| `> **Open:** Q1 (name)` | Points at an open question in that spec's `<slug>.spec.md` |
+| `> **Open:** Q1 (name)` | Points at an open question — search `<slug>.design.md`, then `<slug>.tech.md` when present, then root `## Open questions` when present |
 | `(advisory)` | A hint. The implementer may deviate, and records the deviation in the phase **Close-out** |
 
-Binding, and what a review checks against: goals, rules, deliverables, acceptance scenarios, Done when, Close, Gates, and field tables. Approach, sketches, diagrams, and optional Chalk wireframe HTML are advisory.
+Binding: goals, rules, acceptance scenarios, Done when, Close, Gates, and field tables. Each **Lands in** line is the file contract. Medium and High implement sessions hard-stop on stale non-`new` Lands in paths or symbols before code. Review scores Diff vs Lands in, Rule-by-rule, Out of scope, Test assertion quality, and Close-out integrity; empty or tautological tests fail that point. A sketch next to the type it clarifies binds. **Approach** stays advisory when present. **Test plan** names new tests for executable phases; Done when stays verify-only. Executable behaviour under a Lands in line uses Gates owner `automated` with named committed tests — owner `agent` is for prose or observable layout/copy with Close-out evidence. Diagrams and optional Chalk wireframe HTML stay advisory.
 
-IDs carry a short name, for example `G1 (writing style)`:
-
-- **G** — goal and its acceptance criteria, in `<slug>.spec.md`.
-- **R** — rule, in `<slug>.logic.md` or in **Technical notes**.
-- **D** — decision, in `<slug>.spec.md`.
-- **Q** — open question, in `<slug>.spec.md`. **Blocks** names what cannot proceed.
-- **S** — suggested spec, in `<slug>.epic.md`. Cite as `S1 (short name)`.
-- **A2.1** — acceptance scenario 1 of phase 2. No name.
-- **C1 / W1 / O1** — critical, warning, and optimization findings in an audit report. No name.
-
-To find every citation of an ID, search for the ID and the opening parenthesis, for example `G1 (`. A plain `G1` search also hits `G10`.
-
-Phase status: `Not started`, `Started`, `Reviewing`, `Awaiting sign-off`, `Done`, `Deferred`, `Blocked`.
-
-**Tier** rates how hard a phase is to implement (Low / Medium / High) so the implementer can choose effort. It also selects the default verify row under **Project conventions**.
-
-**Close** on each plan phase is `automated` or `human`. The same word is in the progress overview. `automated` means verify and the agent review can mark the phase Done. `human` means after that review the phase moves to `Awaiting sign-off` until a person accepts (batched when the ready queue is empty). **Gates** names who runs each check. Owner may be `automated`, `agent` (in-session observation with Close-out evidence; counts as automated for Close), or `human` (required for auth, secrets, stored data, and migrations).
+IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule (flat or scoped), **SL** slice, **D** decision, **Q** open question, **S** suggested spec, **A2.1** acceptance scenario, **C1 / W1 / O1** audit findings. Scoped tech forms: `SL1 (short name)`, `SL1/R1 (short name)`, `Shared/R1 (short name)`; flat `R1 (short name)` stays valid for collapsed tech and historical logic. Search `G1 (` or `SL1/R1 (` to find citations (a plain `G1` also hits `G10`).
 
 ## Project conventions
+
+Create, plan, and implement read **Project conventions** from the home tree README first. Before the technical spec exists, the agent may read the repo, and lookup then uses the root README only for empty `{{…}}` placeholders. After the technical spec exists, a package-tree README applies to **Lands in** paths under that package. Home stays author-chosen. Fill-conventions writes only the README under interview.
+
+schema_version: 1
 
 ### Work items
 
 This repo has no work-item system. Specs come from chat or free text. If a future id scheme appears, keep title, description, and acceptance criteria, and map each criterion to a goal **Source** line (for example `WI AC2`).
-
-When a tracker is added, fill these maps next to Progress / phase-status maps (Close stays in the Tracker Phase body; the label is the glanceable signal):
-
-- **Close → label map:** human → {{label name or id}}; automated → {{label name or id}}
 
 ### Verify tiers
 
@@ -100,23 +86,24 @@ Run from the repo root. Replace `<slug>` with the folder name under `spec_docs/`
 
 ### Stack notes for spec docs
 
-The skill reads this when filling `<slug>.contracts.md` and `<slug>.ui.md`.
+The skill reads this when filling `<slug>.tech.md` UI subsections (and historical tech siblings when present).
 
-- **UI library:** {{component library, and where to look up props}}
-- **Data access:** {{how this repo calls APIs or storage}}
-- **Validation:** {{how untrusted data is checked at the boundary}}
-- **Errors:** {{the type used for expected failures}}
-- **i18n:** {{where user-facing copy lives, or "none"}}
+- **UI library:** none
+- **Data access:** none
+- **Validation:** none
+- **Errors:** none
+- **i18n:** none
 
 ### Documenting changes
 
 - **Policy:** always when behaviour changes
 - **Project docs:** `README.md` and related paths
 - **Code docs:** none
-- **Other markdown:** `spec_docs/README.md`, `skills/spec/templates/spec-docs-readme.md` when status lists or implement behaviour change
+- **Other markdown:** `spec_docs/README.md`, `skills/spec/templates/spec-docs-readme.md` when status lists, implement behaviour, multi-tree / free-home path wording, or conventions-by-touch wording change
 
 ### Other commands
 
 | Task | Command | Notes |
 | ---- | ------- | ----- |
 | Update user skill | `./scripts/update-user-spec-skill.sh` | Copies `skills/spec` into `~/.cursor/skills/spec` |
+| Check schema version (maintainers) | `./scripts/check-schema-version.sh` | Equal-ok / `main + 1` and hop-or-ack on contract paths; this-repo CI only |

@@ -12,14 +12,14 @@ body:
     attributes:
       label: What happened?
       description: What did you expect, and what actually happened?
-      placeholder: e.g. /spec create as lite wrote Progress: tech instead of plan
+      placeholder: e.g. /spec create as bugfix wrote progress: tech instead of plan
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Minimal steps, including the /spec command and any Depth/Kind flags.
+      description: Minimal steps, including the /spec command and any Kind or progress flags.
       placeholder: |
         1. /add-plugin …
         2. /spec create …
@@ -49,6 +49,6 @@ body:
     id: context
     attributes:
       label: Extra context
-      description: Logs, screenshots, or the slug/Depth/Kind of the folder involved.
+      description: Logs, screenshots, or the slug/Kind/progress of the folder involved.
     validations:
       required: false

@@ -1,0 +1,39 @@
+# Fixture epic
+
+**Kind:** epic
+
+## TL;DR
+
+Minimal epic for child-link fixture coverage.
+
+## Source
+
+> Fixture-only epic; not a product packet.
+
+## Goals
+
+- Keep child link validate green
+
+## Non-goals
+
+- Production skill edits
+
+## Suggested specs
+
+### S1 (active nodep) — Fixture child
+
+**Slug:** epic-child-active-nodep-ok
+**Depends on:** —
+
+- **What:** Child folder for epic-link validate
+- **Why:** Cover active or archived epic-child links
+- **Includes:** Root, Design, matching Depends on
+- **Excludes:** Unrelated production paths
+
+**Outcomes:**
+
+- Child validates against this epic
+
+## Tasks
+
+none

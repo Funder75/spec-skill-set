@@ -1,44 +1,86 @@
 #!/bin/sh
 # Validate mechanical defects in one spec_docs/<slug>/ folder.
-# Usage: validate <folder>
+# Usage: validate [--check-paths] <folder>
 # Exit 0 = clean. Non-zero = findings printed one per line.
 # Missing folder / bad argv → exit 2 (launch-style failure for stages).
-# An epic folder is checked from <slug>.epic.md and does not need <slug>.spec.md.
+# Optional --check-paths probes extend Lands in paths (before or after folder).
+# An epic folder is checked from <slug>.epic.md and does not need <slug>.design.md.
+#
+# Active feature/bugfix model (SL5/R3): ROOT=<slug>.md, DESIGN=<slug>.design.md,
+# optional TECH=<slug>.tech.md. Retired basenames (.gate.md / .spec.md / .plan.md)
+# are findings — no dual-read. Archive is not an acceptance target (D8).
+#
+# R4 (per tree slugs): slug and sibling checks are scoped to THIS folder's
+# home tree only (SPEC_DOCS = dirname of the folder, walking up past archive/).
+# Do NOT add a global cross-tree slug registry — the same slug in another
+# tree is allowed and must not be treated as a collision here.
 
 set -eu
 
 usage() {
-  echo "Usage: validate <folder>" >&2
+  echo "Usage: validate [--check-paths] <folder>" >&2
   exit 2
 }
 
-[ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ] && usage
-[ "$#" -eq 1 ] || usage
+CHECK_PATHS=0
+FOLDER=""
+ORIG_FOLDER_ARG=""
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help)
+      usage
+      ;;
+    --check-paths)
+      CHECK_PATHS=1
+      ;;
+    -*)
+      echo "validate: unknown option: $arg" >&2
+      usage
+      ;;
+    *)
+      if [ -n "$FOLDER" ]; then
+        echo "validate: unexpected argument: $arg" >&2
+        usage
+      fi
+      FOLDER=$arg
+      ORIG_FOLDER_ARG=$arg
+      ;;
+  esac
+done
+[ -n "$FOLDER" ] || usage
 
-FOLDER=$1
 case "$FOLDER" in
   */) ;;
   *) FOLDER="${FOLDER}/" ;;
 esac
 
 if [ ! -d "$FOLDER" ]; then
-  echo "validate: not a directory: $1" >&2
+  echo "validate: not a directory: ${ORIG_FOLDER_ARG}" >&2
   exit 2
 fi
 
 FOLDER=$(CDPATH= cd -- "$FOLDER" && pwd)
 FOLDER="${FOLDER}/"
 SLUG=$(basename "${FOLDER%/}")
-SPEC="${FOLDER}${SLUG}.spec.md"
-PLAN="${FOLDER}${SLUG}.plan.md"
+ROOT="${FOLDER}${SLUG}.md"
+DESIGN="${FOLDER}${SLUG}.design.md"
+TECH="${FOLDER}${SLUG}.tech.md"
 EPIC="${FOLDER}${SLUG}.epic.md"
+RETIRED_GATE="${FOLDER}${SLUG}.gate.md"
+RETIRED_SPEC="${FOLDER}${SLUG}.spec.md"
+RETIRED_PLAN="${FOLDER}${SLUG}.plan.md"
+# Tree scope (R4 (per tree slugs)): owning spec_docs tree only — not other trees.
 SPEC_DOCS=$(dirname "${FOLDER%/}")
 # An archived child lives under spec_docs/archive/<slug>/. Its epic is still a sibling of archive.
 if [ "$(basename "$SPEC_DOCS")" = "archive" ]; then
   SPEC_DOCS=$(dirname "$SPEC_DOCS")
 fi
+# Repo root for --check-paths probes (git root when inside a git repo, else parent of SPEC_DOCS).
+REPO_ROOT=$(git -C "$SPEC_DOCS" rev-parse --show-toplevel 2>/dev/null || dirname "$SPEC_DOCS")
 # Em dash. A Depends on cell of only this character has no targets.
 EMDASH=$(printf '\342\200\224')
+# Lands in site marker (U+203A). Passed into awk to avoid locale/multibyte class issues.
+LANDS_MARK=$(printf '\342\200\272')
 # Unit separator. Tab would drop an empty overview cell when read splits the row.
 ROW_FS=$(printf '\034')
 
@@ -63,120 +105,123 @@ emit() {
 }
 
 # --- Bare legacy basenames (D4) ---
-for base in implementation-plan.md spec.md business-logic.md contracts.md ui.md data.md; do
+# tech.md joins the stop list for unified vertical tech (RoleMapEntry).
+for base in implementation-plan.md spec.md business-logic.md contracts.md ui.md data.md tech.md; do
   if [ -e "${FOLDER}${base}" ]; then
     emit "${FOLDER}${base}: bare basename (use slug-prefixed D1 name)"
   fi
 done
+
+# --- Retired slug-prefixed basenames on active folders (SL5/R3 / G1) ---
+# Archive is not an acceptance target; still flag retired names when validate runs.
+if [ -f "$RETIRED_GATE" ]; then
+  emit "${RETIRED_GATE}: retired basename (use ${SLUG}.md progressive root)"
+fi
+if [ -f "$RETIRED_SPEC" ]; then
+  emit "${RETIRED_SPEC}: retired basename (use ${SLUG}.design.md)"
+fi
+if [ -f "$RETIRED_PLAN" ]; then
+  emit "${RETIRED_PLAN}: retired basename (phases live on ${SLUG}.md; no separate plan file)"
+fi
 
 # List markdown files into a stable list (avoid find|while FINDINGS issues).
 MD_LIST=$(mktemp)
 trap 'rm -f "$OUT" "$NAMES" "$OVERVIEW" "$PHASE_CLOSE" "$CHECKS" "$CHECK_VALUES" "$GATE_MAP" "$GATES_OWNERS" "$EPIC_ROWS" "$DEP_NAMES" "$PREFLIGHT" "$MD_LIST"' EXIT
 find "$FOLDER" -type f \( -name '*.md' -o -name '*.MD' \) > "$MD_LIST" 2>/dev/null || true
 
-# Strip inline `code` spans so docs can mention {{…}} / [SUGGESTION: as examples.
-strip_inline_code() {
-  # Remove paired backtick spans; leave the rest of the line.
-  printf '%s' "$1" | sed -E 's/`[^`]*`//g'
+# Fence opener/closer: optional indent then ``` (list-nested fences count).
+# Kept for Mirror / callers; prose scan below uses the same optional-indent rule.
+is_fence_line() {
+  printf '%s' "$1" | grep -qE '^[[:space:]]*```'
 }
 
-# --- Placeholders, HTML comments, [SUGGESTION: ---
-while IFS= read -r f || [ -n "$f" ]; do
-  [ -n "$f" ] || continue
-  in_fence=0
-  lineno=0
-  while IFS= read -r line || [ -n "$line" ]; do
-    lineno=$((lineno + 1))
-    case "$line" in
-      \`\`\`*)
-        if [ "$in_fence" -eq 0 ]; then
-          in_fence=1
-        else
-          in_fence=0
-        fi
-        continue
-        ;;
-    esac
-    [ "$in_fence" -eq 1 ] && continue
-
-    plain=$(strip_inline_code "$line")
-
-    case "$plain" in
-      *'{{'*'}}'*)
-        emit "${f}:${lineno}: leftover {{…}} placeholder"
-        ;;
-      *'{{'*)
-        emit "${f}:${lineno}: leftover {{…}} placeholder"
-        ;;
-    esac
-
-    case "$plain" in
-      *'<!--'*)
-        emit "${f}:${lineno}: leftover HTML comment"
-        ;;
-    esac
-
-    case "$plain" in
-      *'[SUGGESTION:'*)
-        emit "${f}:${lineno}: unaccepted [SUGGESTION: marker"
-        ;;
-    esac
-  done < "$f"
-done < "$MD_LIST"
-
-# --- Bare G/R/D/Q/S citations ---
-# Acceptable: "G1 (short name)". Also accept en/em-dash ranges only when each
-# bound is written in full form elsewhere on the same line — otherwise flag.
-# Skip fenced code and inline `code` (letter-only examples like `G`/`R`).
-while IFS= read -r f || [ -n "$f" ]; do
-  [ -n "$f" ] || continue
-  in_fence=0
-  lineno=0
-  while IFS= read -r line || [ -n "$line" ]; do
-    lineno=$((lineno + 1))
-    case "$line" in
-      \`\`\`*)
-        if [ "$in_fence" -eq 0 ]; then
-          in_fence=1
-        else
-          in_fence=0
-        fi
-        continue
-        ;;
-    esac
-    [ "$in_fence" -eq 1 ] && continue
-
-    plain=$(strip_inline_code "$line")
-    ids=$(printf '%s' "$plain" | grep -oE '[GRDQS][0-9]+' 2>/dev/null || true)
-    [ -n "$ids" ] || continue
-    while IFS= read -r id || [ -n "$id" ]; do
-      [ -n "$id" ] || continue
-      # Full form: id then optional space then (
-      if printf '%s' "$plain" | grep -qE "${id}[[:space:]]*\\("; then
-        continue
-      fi
-      # Range shorthand R1–R3 / R1-R3 counts as bare (writing-style wants full form)
-      emit "${f}:${lineno}: bare citation ${id} (need '${id} (short name)')"
-    done <<EOF
-$ids
-EOF
-  done < "$f"
-done < "$MD_LIST"
-
-# --- Reused id with different short names ---
+# --- Prose scans (placeholders, bare citations, short-name pairs) ---
+# One awk pass per file (SL1/R1). Optional-indent fences match is_fence_line.
 : > "$NAMES"
 while IFS= read -r f || [ -n "$f" ]; do
   [ -n "$f" ] || continue
-  pairs=$(grep -oE '[GRDQS][0-9]+[[:space:]]*\([^)]+\)' "$f" 2>/dev/null || true)
-  [ -n "$pairs" ] || continue
-  while IFS= read -r pair || [ -n "$pair" ]; do
-    [ -n "$pair" ] || continue
-    id=$(printf '%s' "$pair" | sed -E 's/[[:space:]]*\(.*//')
-    name=$(printf '%s' "$pair" | sed -E 's/^[GRDQS][0-9]+[[:space:]]*\(([^)]+)\)$/\1/')
-    printf '%s\t%s\n' "$id" "$name" >> "$NAMES"
-  done <<EOF
-$pairs
-EOF
+  awk -v file="$f" -v names_out="$NAMES" '
+    function strip_inline_code(s) {
+      gsub(/`[^`]*`/, "", s)
+      return s
+    }
+    function is_fence(s) {
+      return s ~ /^[[:space:]]*```/
+    }
+    function emit_finding(msg) {
+      printf "%s\n", msg
+    }
+    function extract_all(s, re,    out, n, pos, m) {
+      out = ""
+      n = 0
+      while (match(s, re)) {
+        m = substr(s, RSTART, RLENGTH)
+        if (n++) out = out "\n"
+        out = out m
+        s = substr(s, RSTART + RLENGTH)
+      }
+      return out
+    }
+    BEGIN { in_fence = 0 }
+    {
+      line = $0
+      sub(/\r$/, "", line)
+      if (is_fence(line)) {
+        in_fence = in_fence ? 0 : 1
+        next
+      }
+      if (in_fence) next
+
+      plain = strip_inline_code(line)
+
+      if (index(plain, "{{") > 0)
+        emit_finding(file ":" NR ": leftover {{…}} placeholder")
+      if (index(plain, "<!--") > 0)
+        emit_finding(file ":" NR ": leftover HTML comment")
+      if (index(plain, "[SUGGESTION:") > 0)
+        emit_finding(file ":" NR ": unaccepted [SUGGESTION: marker")
+
+      # Longest-first mask: Shared/R…, SL…/R…, then SL…, then extract flats.
+      # Pass regexes as strings — a /re/ arg is "$0 ~ /re/" (0/1) in awk.
+      masked = plain
+      gsub(/Shared\/R[0-9]+/, " ", masked)
+      gsub(/SL[0-9]+\/R[0-9]+/, " ", masked)
+      gsub(/SL[0-9]+/, " ", masked)
+      compounds = extract_all(plain, "Shared/R[0-9]+|SL[0-9]+/R[0-9]+|SL[0-9]+")
+      flats = extract_all(masked, "[GRDQS][0-9]+")
+      ids = compounds
+      if (flats != "") {
+        if (ids != "") ids = ids "\n"
+        ids = ids flats
+      }
+      nids = split(ids, ida, "\n")
+      for (i = 1; i <= nids; i++) {
+        id = ida[i]
+        if (id == "") continue
+        id_re = id
+        gsub(/\//, "\\/", id_re)
+        if (plain ~ "(^|[^A-Za-z0-9/])" id_re "[[:space:]]*\\([^)]+\\)")
+          continue
+        emit_finding(file ":" NR ": bare citation " id " (need '\''" id " (short name)'\'')")
+      }
+
+      pairs = extract_all(plain, "Shared/R[0-9]+[[:space:]]*\\([^)]+\\)|SL[0-9]+/R[0-9]+[[:space:]]*\\([^)]+\\)|SL[0-9]+[[:space:]]*\\([^)]+\\)|[GRDQS][0-9]+[[:space:]]*\\([^)]+\\)")
+      np = split(pairs, pa, "\n")
+      for (i = 1; i <= np; i++) {
+        pair = pa[i]
+        if (pair == "") continue
+        id = pair
+        sub(/[[:space:]]*\(.*$/, "", id)
+        name = pair
+        sub(/^[^[:space:]]+[[:space:]]*\(/, "", name)
+        sub(/\)$/, "", name)
+        printf "%s\t%s\n", id, name >> names_out
+      }
+    }
+  ' "$f" | while IFS= read -r finding || [ -n "$finding" ]; do
+    [ -n "$finding" ] || continue
+    emit "$finding"
+  done
 done < "$MD_LIST"
 
 BAD_IDS=$(sort -u "$NAMES" | awk -F'\t' '
@@ -220,6 +265,28 @@ frontmatter_epic() {
   ' "$1"
 }
 
+# depends_on from the first frontmatter block only. Empty when the key is absent.
+frontmatter_depends_on() {
+  awk '
+    BEGIN { state = 0 }
+    state == 0 && /^---[[:space:]]*$/ { state = 1; next }
+    state == 1 && /^---[[:space:]]*$/ { exit }
+    state == 1 && /^depends_on:/ {
+      val = $0
+      sub(/^depends_on:[[:space:]]*/, "", val)
+      sub(/\r$/, "", val)
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+      # Strip optional surrounding quotes
+      if (val ~ /^".*"$/) {
+        sub(/^"/, "", val)
+        sub(/"$/, "", val)
+      }
+      print val
+      exit
+    }
+  ' "$1"
+}
+
 # Body value of the first Depends on line. Empty when the line is absent.
 body_depends_on() {
   awk '
@@ -232,6 +299,29 @@ body_depends_on() {
       exit
     }
   ' "$1"
+}
+
+# Prefer progressive root epic / depends_on. $1 = design overview path.
+child_epic_ref() {
+  child_dir=$(dirname "$1")
+  child_slug=$(basename "$1" .design.md)
+  child_root="${child_dir}/${child_slug}.md"
+  if [ -f "$child_root" ]; then
+    frontmatter_epic "$child_root"
+  else
+    frontmatter_epic "$1"
+  fi
+}
+
+child_depends_raw() {
+  child_dir=$(dirname "$1")
+  child_slug=$(basename "$1" .design.md)
+  child_root="${child_dir}/${child_slug}.md"
+  if [ -f "$child_root" ]; then
+    frontmatter_depends_on "$child_root"
+  else
+    body_depends_on "$1"
+  fi
 }
 
 # 0 when a comma-separated Depends on value has an empty name.
@@ -415,8 +505,8 @@ parse_epic_sections() {
         }
         if (bullet_filled(line, "What")) { swhat = 1; next }
         if (bullet_filled(line, "Why")) { swhy = 1; next }
-        if (bullet_filled(line, "v1 includes")) { sinc = 1; next }
-        if (bullet_filled(line, "v1 excludes")) { sexc = 1; next }
+        if (bullet_filled(line, "Includes")) { sinc = 1; next }
+        if (bullet_filled(line, "Excludes")) { sexc = 1; next }
         if (sinout && index(line, "- ") == 1) {
           rest = substr(line, 3)
           gsub(/^[[:space:]]+|[[:space:]]+$/, "", rest)
@@ -468,10 +558,15 @@ depends_targets() {
 }
 
 # Rejoin a Depends on value with comma-space. Does not translate ids.
+# Treat n/a (and N/A) as equivalent to a lone em dash (no dependencies).
 canon_depends() {
   raw=$1
-  if [ "$raw" = "$EMDASH" ] || [ -z "$raw" ]; then
-    printf '%s' "$raw"
+  if [ -z "$raw" ]; then
+    printf '%s' ""
+    return
+  fi
+  if [ "$raw" = "$EMDASH" ] || [ "$raw" = "n/a" ] || [ "$raw" = "N/A" ]; then
+    printf '%s' "$EMDASH"
     return
   fi
   printf '%s' "$raw" | awk '
@@ -568,7 +663,7 @@ check_task_name_collision() {
     */*|""|.)
       ;;
     *)
-      if [ -f "${SPEC_DOCS}/${task_name}/${task_name}.spec.md" ] || [ -f "${SPEC_DOCS}/archive/${task_name}/${task_name}.spec.md" ]; then
+      if [ -f "${SPEC_DOCS}/${task_name}/${task_name}.design.md" ] || [ -f "${SPEC_DOCS}/archive/${task_name}/${task_name}.design.md" ]; then
         task_match=1
       fi
       ;;
@@ -587,15 +682,16 @@ check_listed_child() {
     emit "${child_spec}: frontmatter epic must be ${child_slug}"
     return
   fi
-  child_got=$(frontmatter_epic "$child_spec")
+  child_got=$(child_epic_ref "$child_spec")
   if [ "$child_got" != "$child_slug" ]; then
     emit "${child_spec}: frontmatter epic must be ${child_slug}"
   fi
-  child_have=$(canon_depends "$(body_depends_on "$child_spec")")
+  child_dep_raw=$(child_depends_raw "$child_spec")
+  child_have=$(canon_depends "$child_dep_raw")
   if [ "$child_have" != "$child_want" ]; then
     emit "${child_spec}: Depends on disagrees with the suggested spec"
   fi
-  if depends_has_empty_name "$(body_depends_on "$child_spec")"; then
+  if depends_has_empty_name "$child_dep_raw"; then
     emit "${child_spec}: Depends on has an empty name"
   fi
 }
@@ -611,7 +707,7 @@ maybe_check_child() {
     */*) return ;;
   esac
   if [ -d "${SPEC_DOCS}/${child_name}" ]; then
-    check_listed_child "${SPEC_DOCS}/${child_name}/${child_name}.spec.md" "$child_depends" "$SLUG"
+    check_listed_child "${SPEC_DOCS}/${child_name}/${child_name}.design.md" "$child_depends" "$SLUG"
   fi
 }
 
@@ -670,10 +766,10 @@ check_epic_sections() {
       emit "${EPIC}: suggested spec ${owner} missing Why"
     fi
     if [ "$sinc" != "1" ]; then
-      emit "${EPIC}: suggested spec ${owner} missing v1 includes"
+      emit "${EPIC}: suggested spec ${owner} missing Includes"
     fi
     if [ "$sexc" != "1" ]; then
-      emit "${EPIC}: suggested spec ${owner} missing v1 excludes"
+      emit "${EPIC}: suggested spec ${owner} missing Excludes"
     fi
     if [ "$shasout" != "1" ] || [ "$soutcomes" = "0" ]; then
       emit "${EPIC}: suggested spec ${owner} missing an outcome"
@@ -735,8 +831,11 @@ EOF
 }
 
 check_epic_folder() {
-  if [ -f "$SPEC" ]; then
-    emit "${SPEC}: not allowed in an epic folder"
+  if [ -f "$DESIGN" ]; then
+    emit "${DESIGN}: not allowed in an epic folder"
+  fi
+  if [ -f "$ROOT" ]; then
+    emit "${ROOT}: not allowed in an epic folder"
   fi
   check_epic_kind
   if grep -qE '^\*\*Progress:\*\*' "$EPIC"; then
@@ -748,94 +847,783 @@ check_epic_folder() {
   check_epic_sections
 }
 
-# Child folder whose frontmatter epic is set. Today's spec checks still apply.
+# Child folder whose root frontmatter epic is set.
 check_child_folder_links() {
-  [ -f "$SPEC" ] || return 0
-  epic_ref=$(frontmatter_epic "$SPEC")
+  [ -f "$DESIGN" ] || return 0
+  epic_ref=$(child_epic_ref "$DESIGN")
   [ -n "$epic_ref" ] || return 0
   if [ "$epic_ref" = "n/a" ]; then
     return 0
   fi
-  child_raw=$(body_depends_on "$SPEC")
+  child_raw=$(child_depends_raw "$DESIGN")
   child_have=$(canon_depends "$child_raw")
   case "$epic_ref" in
     */*|..|.*)
-      emit "${SPEC}: epic folder missing (${epic_ref})"
+      emit "${DESIGN}: epic folder missing (${epic_ref})"
       ;;
     *)
       epic_file="${SPEC_DOCS}/${epic_ref}/${epic_ref}.epic.md"
       if [ ! -f "$epic_file" ]; then
-        emit "${SPEC}: epic folder missing (${epic_ref})"
+        archived_epic="${SPEC_DOCS}/archive/${epic_ref}/${epic_ref}.epic.md"
+        if [ -f "$archived_epic" ]; then
+          epic_file="$archived_epic"
+        fi
+      fi
+      if [ ! -f "$epic_file" ]; then
+        emit "${DESIGN}: epic folder missing (${epic_ref})"
       else
         epic_result=$(suggested_depends_for "$epic_file" "$SLUG")
         epic_flag=$(printf '%s' "$epic_result" | awk -F '\t' '{ print $1; exit }')
         if [ "$epic_flag" = "omit" ]; then
-          emit "${SPEC}: suggested specs omit this child"
+          emit "${DESIGN}: suggested specs omit this child"
         else
           epic_cell=$(printf '%s' "$epic_result" | cut -f2-)
           if [ "$child_have" != "$epic_cell" ]; then
-            emit "${SPEC}: Depends on disagrees with the suggested spec"
+            emit "${DESIGN}: Depends on disagrees with the suggested spec"
           fi
         fi
       fi
       ;;
   esac
   if depends_has_empty_name "$child_raw"; then
-    emit "${SPEC}: Depends on has an empty name"
+    emit "${DESIGN}: Depends on has an empty name"
   fi
 }
 
-# --- Epic file, or design overview + Progress ---
-if [ -f "$EPIC" ]; then
-  check_epic_folder
-else
-  if [ ! -f "$SPEC" ]; then
-    emit "${SPEC}: missing design overview (expected ${SLUG}.spec.md)"
-  else
-    progress_count=$(grep -cE '^\*\*Progress:\*\*' "$SPEC" 2>/dev/null || true)
-    progress_count=$(echo "$progress_count" | tr -d '[:space:]')
-    progress_count=${progress_count:-0}
-    if [ "$progress_count" -eq 0 ]; then
-      emit "${SPEC}: missing Progress line"
-    elif [ "$progress_count" -gt 1 ]; then
-      emit "${SPEC}: duplicated Progress line (${progress_count} times)"
-    fi
-  fi
-fi
+# Proposal-led shape. ## Proposal on Design, or a legacy ## Code scope on the
+# root, turns the Design bans on. Absence or presence of ## Code scope is not
+# itself an error. root_has_code_scope stays a legacy detector beside
+# design_has_proposal. Do not fail a packet that still has Deliverables.
+# See SL5/R2 (validator reads skipped).
+design_has_proposal() {
+  grep -qE '^## Proposal[[:space:]]*$' "$1" 2>/dev/null
+}
 
-# --- Plan Close mismatch + Gates↔Check + defer-human-gates plan shape ---
-if [ -f "$PLAN" ]; then
-  # Overview rows: phase\tstatus\tclose\tdepends (depends may be empty)
+root_has_code_scope() {
+  [ -f "$1" ] && grep -qE '^## Code scope[[:space:]]*$' "$1" 2>/dev/null
+}
+
+check_proposal_led_design() {
+  # $1 = design overview, $2 = root path (may be missing)
+  spec_file=$1
+  root_file=$2
+  if ! design_has_proposal "$spec_file" && ! root_has_code_scope "$root_file"; then
+    return 0
+  fi
+  if grep -qE '^## TL;DR[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## TL;DR"
+  fi
+  if grep -qE '^## Proposed solution[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## Proposed solution"
+  fi
+  if grep -qE '^## Non-goals[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## Non-goals"
+  fi
+  if grep -qE '^## Touched paths[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## Touched paths"
+  fi
+  if grep -qE '^## Work split[[:space:]]*$' "$spec_file" 2>/dev/null; then
+    emit "${spec_file}: Proposal-led Design must not carry ## Work split"
+  fi
+}
+
+# --- Progressive root + quiet Design (SL5/R3) ---
+# Active folders: ROOT progress/tech; DESIGN quiet; Phases WITH Status on root;
+# forbid phase_status and separate plan; tech key ↔ .tech.md consistency.
+# No Present?/Depth/progress-on-design dual-read.
+
+frontmatter_value() {
+  # $1 = file, $2 = key
+  awk -v key="$2" '
+    BEGIN { in_fm = 0; done = 0 }
+    done { next }
+    NR == 1 && $0 == "---" { in_fm = 1; next }
+    in_fm && $0 == "---" { exit }
+    in_fm {
+      if ($0 ~ ("^" key ":[[:space:]]*")) {
+        sub("^" key ":[[:space:]]*", "")
+        gsub(/\r$/, "")
+        print
+        exit
+      }
+    }
+  ' "$1"
+}
+
+root_progress_value() {
+  frontmatter_value "$1" "progress"
+}
+
+root_tech_value() {
+  frontmatter_value "$1" "tech"
+}
+
+# Quiet Design (R3): Design must not carry Kind / Epic / Depends / Source /
+# Progress / tech / tracker FK YAML.
+check_quiet_design() {
+  design_file=$1
+  if [ -n "$(frontmatter_value "$design_file" "work_item")" ] || [ -n "$(frontmatter_value "$design_file" "tracker_spec_url")" ]; then
+    emit "${design_file}: quiet Design must not carry tracker FK YAML (work_item / tracker_spec_url)"
+  fi
+  if [ -n "$(frontmatter_value "$design_file" "progress")" ]; then
+    emit "${design_file}: quiet Design must not carry progress frontmatter (lives on root)"
+  fi
+  if [ -n "$(frontmatter_value "$design_file" "tech")" ]; then
+    emit "${design_file}: quiet Design must not carry tech frontmatter (lives on root)"
+  fi
+  if grep -qE '^\*\*Kind:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Kind header (lives on root)"
+  fi
+  if grep -qE '^\*\*Epic:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Epic header (lives on root)"
+  fi
+  if grep -qE '^\*\*Depends on:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Depends on header (lives on root)"
+  fi
+  if grep -qE '^\*\*Progress:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Progress line (lives on root)"
+  fi
+  if grep -qE '^\*\*Depth:\*\*' "$design_file" 2>/dev/null; then
+    emit "${design_file}: quiet Design must not carry Depth line (retired)"
+  fi
+  if awk '
+    BEGIN { before_body = 1 }
+    /^## Problem/ || /^## Goals/ || /^## Proposal/ { exit }
+    /^## Source[[:space:]]*$/ { found = 1; exit }
+    END { exit found ? 0 : 1 }
+  ' "$design_file"; then
+    emit "${design_file}: quiet Design must not carry top-of-doc Source section (lives on root)"
+  fi
+}
+
+root_has_phases_section() {
+  grep -qE '^## Phases[[:space:]]*$' "$1" 2>/dev/null
+}
+
+root_has_phase_status_key() {
   awk '
-    BEGIN { in_overview = 0 }
-    /^## Progress overview/ { in_overview = 1; next }
-    /^## / { if (in_overview) in_overview = 0 }
-    in_overview && /^\|/ {
+    BEGIN { in_fm = 0 }
+    NR == 1 && $0 == "---" { in_fm = 1; next }
+    in_fm && $0 == "---" { exit }
+    in_fm && /^phase_status:[[:space:]]*/ { found = 1; exit }
+    END { exit found ? 0 : 1 }
+  ' "$1"
+}
+
+root_phases_ids() {
+  awk '
+    BEGIN { in_phases = 0 }
+    /^## Phases[[:space:]]*$/ { in_phases = 1; next }
+    /^## / { if (in_phases) exit }
+    in_phases && /^\|/ {
       line = $0
       sub(/^\|[[:space:]]*/, "", line)
       n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
-      if (n < 5) next
+      if (n < 1) next
       phase = cells[1]
       gsub(/\*/, "", phase)
       gsub(/[[:space:]]/, "", phase)
       if (phase ~ /^-+$/) next
       if (phase == "Phase") next
-      if (phase !~ /^[0-9]+$/) next
-      status = cells[2]
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", status)
-      close_val = cells[5]
+      if (phase !~ /^[0-9]+(\.[0-9]+)?$/) next
+      print phase
+    }
+  ' "$1"
+}
+
+root_phases_has_status_column() {
+  awk '
+    BEGIN { in_phases = 0 }
+    /^## Phases[[:space:]]*$/ { in_phases = 1; next }
+    /^## / { if (in_phases) exit }
+    in_phases && /^\|/ {
+      line = $0
+      sub(/^\|[[:space:]]*/, "", line)
+      n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
+      if (n < 1) next
+      first = cells[1]
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", first)
+      gsub(/\*/, "", first)
+      if (first ~ /^-+$/) next
+      if (first != "Phase") next
+      for (i = 1; i <= n; i++) {
+        h = cells[i]
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", h)
+        gsub(/\*/, "", h)
+        if (h == "Status") { found = 1; exit }
+      }
+      exit
+    }
+    END { exit found ? 0 : 1 }
+  ' "$1"
+}
+
+# Stored tech stays pending, emitted, or skipped. Do not reject a stored
+# skipped. pending and skipped must not have a tech file. emitted must.
+# See Shared/R1 (tech values) and SL5/R2 (validator reads skipped).
+check_root_tech() {
+  root_file=$1
+  tech_val=$(root_tech_value "$root_file")
+  progress_val=$(root_progress_value "$root_file")
+  has_tech=0
+  [ -f "$TECH" ] && has_tech=1
+  case "$tech_val" in
+    pending|skipped)
+      if [ "$has_tech" -eq 1 ]; then
+        emit "${root_file}: tech=${tech_val} but ${SLUG}.tech.md exists"
+      fi
+      ;;
+    emitted)
+      if [ "$has_tech" -eq 0 ]; then
+        emit "${root_file}: tech=emitted but ${SLUG}.tech.md missing"
+      fi
+      ;;
+    "")
+      emit "${root_file}: missing tech frontmatter (pending | emitted | skipped)"
+      ;;
+    *)
+      emit "${root_file}: tech must be pending, emitted, or skipped (got ${tech_val})"
+      ;;
+  esac
+  # SL1/R2: plan or implementing must not leave tech pending.
+  case "$progress_val" in
+    plan|implementing)
+      if [ "$tech_val" = "pending" ]; then
+        emit "${root_file}: tech is pending while progress is ${progress_val}"
+      fi
+      ;;
+  esac
+}
+
+# Progressive Phases (SL3/R1 / SL5/R3):
+# - design / tech: ## Phases MUST be absent (lean interrupted at design+skipped MAY omit)
+# - plan / implementing / archived: require ## Phases WITH Status; forbid phase_status
+check_root_phases() {
+  root_file=$1
+  progress_val=$(root_progress_value "$root_file")
+  has_phases=0
+  if root_has_phases_section "$root_file"; then
+    has_phases=1
+  fi
+  if root_has_phase_status_key "$root_file"; then
+    emit "${root_file}: phase_status is forbidden (Status lives on ## Phases)"
+  fi
+
+  case "$progress_val" in
+    design|tech|"")
+      # design + tech:skipped may be mid-promote without Phases yet — allow absent.
+      # design + tech:pending / tech:emitted path at tech: Phases must be absent.
+      tech_val=$(root_tech_value "$root_file")
+      if [ "$progress_val" = "design" ] && [ "$tech_val" = "skipped" ]; then
+        :
+      elif [ "$has_phases" -eq 1 ]; then
+        emit "${root_file}: ## Phases must not appear before plan (progress=${progress_val:-empty})"
+      fi
+      return 0
+      ;;
+  esac
+
+  # plan / implementing / archived
+  if [ "$has_phases" -eq 0 ]; then
+    emit "${root_file}: missing ## Phases (required when progress is ${progress_val})"
+    return 0
+  fi
+
+  if ! root_phases_has_status_column "$root_file"; then
+    emit "${root_file}: ## Phases must include a Status column"
+  fi
+  ids=$(root_phases_ids "$root_file" | sort -u)
+  if [ -z "$ids" ]; then
+    emit "${root_file}: ## Phases has no phase rows"
+  fi
+}
+
+# --- Semantic validate (SL1) ---
+
+# Design goals under ## Goals and acceptance criteria as full G<n> (short name).
+design_goal_ids() {
+  [ -f "$1" ] || return 0
+  awk '
+    BEGIN { in_goals = 0 }
+    /^## Goals and acceptance criteria[[:space:]]*$/ { in_goals = 1; next }
+    /^## / { if (in_goals) exit }
+    in_goals && /^#{2,4}[[:space:]]+G[0-9]+[[:space:]]*\([^)]+\)/ {
+      line = $0
+      sub(/^#+[[:space:]]+/, "", line)
+      if (match(line, /G[0-9]+[[:space:]]*\([^)]+\)/)) {
+        id = substr(line, RSTART, RLENGTH)
+        gsub(/[[:space:]]+/, " ", id)
+        sub(/^ /, "", id)
+        print id
+      }
+    }
+  ' "$1"
+}
+
+# Full G<n> (short name) tokens named in Covers or Follow-ups on the root.
+root_goal_coverage_ids() {
+  [ -f "$1" ] || return 0
+  awk '
+    function trim(s) {
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+      return s
+    }
+    function emit_goals(text,    t) {
+      t = text
+      while (match(t, /G[0-9]+[[:space:]]*\([^)]+\)/)) {
+        id = substr(t, RSTART, RLENGTH)
+        gsub(/[[:space:]]+/, " ", id)
+        print id
+        t = substr(t, RSTART + RLENGTH)
+      }
+    }
+    BEGIN { mode = "" }
+    /^## / {
+      mode = ""
+      next
+    }
+    /^\*\*Covers:\*\*/ {
+      mode = "covers"
+      rest = $0
+      sub(/^\*\*Covers:\*\*[[:space:]]*/, "", rest)
+      if (trim(rest) != "") emit_goals(rest)
+      next
+    }
+    /^\*\*[A-Za-z]/ {
+      if (mode == "covers") mode = ""
+    }
+    /^### / {
+      if (mode == "covers") mode = ""
+    }
+    /^-[[:space:]]+\*\*Follow-ups:\*\*/ || /^-[[:space:]]+Follow-ups:/ {
+      mode = "followups"
+      rest = $0
+      sub(/^-[[:space:]]+\*\*Follow-ups:\*\*[[:space:]]*/, "", rest)
+      sub(/^-[[:space:]]+Follow-ups:[[:space:]]*/, "", rest)
+      if (trim(rest) != "") emit_goals(rest)
+      next
+    }
+    /^### Close-out/ {
+      mode = "closeout"
+      next
+    }
+    mode == "closeout" && /^-[[:space:]]+\*\*Follow-ups:\*\*/ {
+      mode = "followups"
+      rest = $0
+      sub(/^-[[:space:]]+\*\*Follow-ups:\*\*[[:space:]]*/, "", rest)
+      if (trim(rest) != "") emit_goals(rest)
+      next
+    }
+    mode == "closeout" && /^-[[:space:]]+(Verified|Deviations|Blocked|Ran while awaiting):/ {
+      next
+    }
+    mode == "followups" && /^-[[:space:]]+(Verified|Deviations|Blocked|Ran while awaiting):/ {
+      mode = "closeout"
+      next
+    }
+    mode == "covers" || mode == "followups" {
+      emit_goals($0)
+    }
+  ' "$1"
+}
+
+check_goal_coverage() {
+  [ -f "$DESIGN" ] || return 0
+  goals=$(design_goal_ids "$DESIGN")
+  [ -n "$goals" ] || return 0
+  covered=$(root_goal_coverage_ids "$ROOT")
+  while IFS= read -r goal || [ -n "$goal" ]; do
+    [ -n "$goal" ] || continue
+    if ! printf '%s\n' "$covered" | grep -Fxq -- "$goal"; then
+      emit "${DESIGN}: uncovered Design goal ${goal}"
+    fi
+  done <<EOF
+$goals
+EOF
+}
+
+# Tech ## SL<n> (short name) headings (flat-body tech yields none).
+tech_slice_ids() {
+  [ -f "$1" ] || return 0
+  awk '
+    /^## SL[0-9]+[[:space:]]*\([^)]+\)/ {
+      line = $0
+      sub(/^##[[:space:]]+/, "", line)
+      if (match(line, /SL[0-9]+[[:space:]]*\([^)]+\)/)) {
+        id = substr(line, RSTART, RLENGTH)
+        gsub(/[[:space:]]+/, " ", id)
+        print id
+      }
+    }
+  ' "$1"
+}
+
+check_slice_coverage() {
+  [ -f "$TECH" ] || return 0
+  [ -f "$ROOT" ] || return 0
+  tech_slice_ids "$TECH" > "$DEP_NAMES"
+  [ -s "$DEP_NAMES" ] || return 0
+  # Findings go to CHECK_VALUES; slice list is DEP_NAMES (no newlines in -v).
+  : > "$CHECK_VALUES"
+  awk -v slicelist="$DEP_NAMES" -v root="$ROOT" -v tech="$TECH" '
+    function trim(s) {
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+      return s
+    }
+    function flush(    i, id, n, j, linked) {
+      if (phase == "") return
+      for (i = 1; i <= nslice; i++) {
+        id = slice[i]
+        if (id == "" || index(covers, id) == 0) continue
+        covered[id] = 1
+        n = split(readfirst, lines, "\n")
+        linked = 0
+        for (j = 1; j <= n; j++) {
+          if (index(lines[j], id) > 0 && lines[j] ~ /\[[^\]]+\]\([^\)]+\)/) linked = 1
+        }
+        if (!linked) {
+          print root ": phase " phase " Covers " id " but Read first lacks a tech link naming that slice"
+        }
+      }
+      covers = ""
+      readfirst = ""
+    }
+    BEGIN {
+      nslice = 0
+      while ((getline line < slicelist) > 0) {
+        if (line == "") continue
+        nslice++
+        slice[nslice] = line
+      }
+      close(slicelist)
+      phase = ""
+      mode = ""
+      covers = ""
+      readfirst = ""
+    }
+    /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
+      flush()
+      phase = $0
+      sub(/^## Phase[[:space:]]+/, "", phase)
+      sub(/[[:space:]].*/, "", phase)
+      mode = ""
+      next
+    }
+    /^## / {
+      flush()
+      phase = ""
+      mode = ""
+      next
+    }
+    phase == "" { next }
+    /^\*\*Covers:\*\*/ {
+      mode = "covers"
+      rest = $0
+      sub(/^\*\*Covers:\*\*[[:space:]]*/, "", rest)
+      if (trim(rest) != "") covers = covers " " rest
+      next
+    }
+    /^\*\*Read first:\*\*/ {
+      mode = "readfirst"
+      next
+    }
+    /^\*\*[A-Za-z]/ {
+      mode = ""
+      next
+    }
+    /^### / {
+      mode = ""
+      next
+    }
+    mode == "covers" {
+      covers = covers " " $0
+      next
+    }
+    mode == "readfirst" {
+      readfirst = readfirst "\n" $0
+      next
+    }
+    END {
+      flush()
+      for (i = 1; i <= nslice; i++) {
+        id = slice[i]
+        if (id == "") continue
+        if (!(id in covered)) {
+          print tech ": uncovered tech slice " id
+        }
+      }
+    }
+  ' "$ROOT" > "$CHECK_VALUES"
+  while IFS= read -r finding || [ -n "$finding" ]; do
+    [ -n "$finding" ] || continue
+    emit "$finding"
+  done < "$CHECK_VALUES"
+}
+
+check_done_completion() {
+  [ -f "$ROOT" ] || return 0
+  [ -s "$OVERVIEW" ] || return 0
+  while IFS= read -r row || [ -n "$row" ]; do
+    [ -n "$row" ] || continue
+    phase=$(printf '%s' "$row" | cut -f1)
+    status=$(printf '%s' "$row" | cut -f2)
+    [ "$status" = "Done" ] || continue
+
+    awk -v p="$phase" '
+      BEGIN { in_phase = 0; in_done = 0; in_close = 0; verified = "" }
+      /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
+        cur = $0
+        sub(/^## Phase[[:space:]]+/, "", cur)
+        sub(/[[:space:]].*/, "", cur)
+        in_phase = (cur == p) ? 1 : 0
+        in_done = 0
+        in_close = 0
+        next
+      }
+      /^## / {
+        if (in_phase) {
+          in_phase = 0
+          in_done = 0
+          in_close = 0
+        }
+        next
+      }
+      !in_phase { next }
+      /^### Done when/ { in_done = 1; in_close = 0; next }
+      /^### Close-out/ { in_close = 1; in_done = 0; next }
+      /^### / { in_done = 0; if ($0 !~ /^### Close-out/) in_close = 0; next }
+      /^\*\*A[0-9]+(\.[0-9]+)+/ || /^- \*\*A[0-9]+(\.[0-9]+)+/ || /^- \[[ xX]\] \*\*A[0-9]+(\.[0-9]+)+/ {
+        if ($0 ~ /^- \[[xX]\] /) next
+        if (match($0, /A[0-9]+(\.[0-9]+)+/)) {
+          print "scenario\t" substr($0, RSTART, RLENGTH)
+        }
+        next
+      }
+      in_done && /^- / {
+        if ($0 ~ /^- \[[xX]\]/) next
+        print "donewhen\t1"
+        next
+      }
+      in_close && /^-[[:space:]]+\*\*Verified:\*\*/ {
+        val = $0
+        sub(/^-[[:space:]]+\*\*Verified:\*\*[[:space:]]*/, "", val)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+        verified = val
+        next
+      }
+      in_close && /^-[[:space:]]+Verified:/ {
+        val = $0
+        sub(/^-[[:space:]]+Verified:[[:space:]]*/, "", val)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+        verified = val
+        next
+      }
+      END {
+        print "verified\t" verified
+      }
+    ' "$ROOT" > "$CHECK_VALUES"
+
+    while IFS="$(printf '\t')" read -r kind val || [ -n "${kind:-}" ]; do
+      [ -n "${kind:-}" ] || continue
+      case "$kind" in
+        scenario)
+          emit "${ROOT}: phase ${phase} Done but scenario ${val} title checkbox is unchecked"
+          ;;
+        donewhen)
+          emit "${ROOT}: phase ${phase} Done but a Done-when checkbox is unchecked"
+          ;;
+        verified)
+          case "$val" in
+            ""|"—"|"–"|"n/a"|"N/A")
+              emit "${ROOT}: phase ${phase} Done but Close-out Verified is empty"
+              ;;
+          esac
+          ;;
+      esac
+    done < "$CHECK_VALUES"
+  done < "$OVERVIEW"
+}
+
+check_semantic_trace() {
+  [ -f "$ROOT" ] || return 0
+  if ! root_has_phases_section "$ROOT"; then
+    return 0
+  fi
+  check_goal_coverage
+  check_slice_coverage
+  check_done_completion
+}
+
+check_extend_paths() {
+  [ -f "$TECH" ] || return 0
+  # Emit extend Lands in path tokens (one per line). Skip lines without ›, marked new,
+  # or whose path token has < / {{ / whitespace.
+  awk -v mark="$LANDS_MARK" '
+    function trim(s) {
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+      return s
+    }
+    {
+      line = $0
+      mi = index(line, mark)
+      if (mi == 0) next
+      if (index(line, "Lands in") == 0) next
+      before = substr(line, 1, mi - 1)
+      after = substr(line, mi + length(mark))
+
+      says_extend = (index(line, "extend") > 0 || index(line, "Extend") > 0)
+      # Marked new: (new) after ›, or landing verb "new" (including backticked `new`) when extend is absent.
+      after_clean = after
+      gsub(/`/, "", after_clean)
+      is_new = 0
+      if (index(after_clean, "(new)") > 0) is_new = 1
+      if (!says_extend && after_clean ~ /(^|[[:space:]])new([[:space:],;)]|$)/) is_new = 1
+      # Default is extend; skip only when marked new and not also extend.
+      if (is_new && !says_extend) next
+
+      tmp = before
+      sub(/^.*Lands in:\*\*[[:space:]]*/, "", tmp)
+      sub(/^.*Lands in:[[:space:]]*/, "", tmp)
+      tmp = trim(tmp)
+
+      path = ""
+      if (tmp ~ /^`[^`]+`$/) {
+        path = tmp
+        gsub(/^`|`$/, "", path)
+        path = trim(path)
+      } else {
+        n = split(tmp, toks, /[[:space:]]+/)
+        for (i = 1; i <= n; i++) {
+          t = trim(toks[i])
+          gsub(/^`|`$/, "", t)
+          if (t != "" && (index(t, "/") > 0 || t ~ /\.[A-Za-z0-9]+$/)) {
+            path = t
+            break
+          }
+        }
+      }
+      if (path == "") next
+      if (index(path, "<") > 0) next
+      if (index(path, "{{") > 0) next
+      if (index(path, " ") > 0) next
+      print path
+    }
+  ' "$TECH" | sort -u > "$DEP_NAMES"
+  while IFS= read -r rel || [ -n "$rel" ]; do
+    [ -n "$rel" ] || continue
+    case "$rel" in
+      /*) target=$rel ;;
+      *) target="${REPO_ROOT}/${rel}" ;;
+    esac
+    if [ ! -e "$target" ]; then
+      emit "${TECH}: Lands in path missing: ${rel}"
+    fi
+  done < "$DEP_NAMES"
+}
+
+# R3 (feature ban): non-epic folders must not end with -epic.
+# R4 (legacy silent): epic folders missing -epic are not flagged.
+case "$SLUG" in
+  *-epic)
+    if [ ! -f "$EPIC" ]; then
+      emit "${FOLDER}: non-epic folder slug must not end with -epic"
+    fi
+    ;;
+esac
+
+if [ -f "$EPIC" ]; then
+  check_epic_folder
+else
+  if [ ! -f "$ROOT" ]; then
+    emit "${ROOT}: missing progressive root (expected ${SLUG}.md)"
+  fi
+  if [ ! -f "$DESIGN" ]; then
+    emit "${DESIGN}: missing design overview (expected ${SLUG}.design.md)"
+  fi
+  if [ -f "$ROOT" ]; then
+    progress_val=$(root_progress_value "$ROOT")
+    if [ -z "$progress_val" ]; then
+      emit "${ROOT}: missing progress frontmatter"
+    fi
+    case "$progress_val" in
+      ""|design|tech|plan|implementing|archived) ;;
+      *)
+        emit "${ROOT}: progress must be design, tech, plan, implementing, or archived (got ${progress_val})"
+        ;;
+    esac
+    if grep -qE '^\*\*Progress:\*\*' "$ROOT" 2>/dev/null; then
+      emit "${ROOT}: Progress must not appear as a body line (use frontmatter progress)"
+    fi
+    if grep -qE '^## Flow[[:space:]]*$' "$ROOT" 2>/dev/null; then
+      emit "${ROOT}: ## Flow is forbidden (use tech frontmatter)"
+    fi
+    if grep -qE '^## Present\?' "$ROOT" 2>/dev/null; then
+      emit "${ROOT}: ## Present? is forbidden (retired)"
+    fi
+    if grep -qE '^\*\*Depth:\*\*' "$ROOT" 2>/dev/null; then
+      emit "${ROOT}: Depth line is forbidden (retired)"
+    fi
+    check_root_tech "$ROOT"
+    check_root_phases "$ROOT"
+    if [ -f "$DESIGN" ]; then
+      check_quiet_design "$DESIGN"
+      check_proposal_led_design "$DESIGN" "$ROOT"
+    fi
+  elif [ -f "$DESIGN" ]; then
+    check_proposal_led_design "$DESIGN" ""
+  fi
+fi
+
+# --- Root Phases Close / Gates↔Check / Pre-flight (when ## Phases exists) ---
+if [ -f "$ROOT" ] && root_has_phases_section "$ROOT"; then
+  # Overview rows from root ## Phases: phase\tstatus\tclose\tdepends
+  awk '
+    BEGIN { in_phases = 0; status_col = 0; close_col = 0; depends_col = 0 }
+    /^## Phases[[:space:]]*$/ { in_phases = 1; next }
+    /^## / { if (in_phases) in_phases = 0 }
+    in_phases && /^\|/ {
+      line = $0
+      sub(/^\|[[:space:]]*/, "", line)
+      n = split(line, cells, /[[:space:]]*\|[[:space:]]*/)
+      if (n < 2) next
+      phase = cells[1]
+      gsub(/\*/, "", phase)
+      gsub(/[[:space:]]/, "", phase)
+      if (phase ~ /^-+$/) next
+      if (phase == "Phase") {
+        status_col = 0
+        close_col = 0
+        depends_col = 0
+        for (i = 1; i <= n; i++) {
+          h = cells[i]
+          gsub(/^[[:space:]]+|[[:space:]]+$/, "", h)
+          gsub(/\*/, "", h)
+          if (h == "Status") status_col = i
+          if (h == "Close") close_col = i
+          if (h == "Depends on") depends_col = i
+        }
+        next
+      }
+      if (phase !~ /^[0-9]+(\.[0-9]+)?$/) next
+      if (close_col < 1 || close_col > n) next
+      status = ""
+      if (status_col >= 1 && status_col <= n) {
+        status = cells[status_col]
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", status)
+      }
+      close_val = cells[close_col]
       gsub(/[[:space:]]/, "", close_val)
       depends = ""
-      if (n >= 6) {
-        depends = cells[6]
+      if (depends_col >= 1 && depends_col <= n) {
+        depends = cells[depends_col]
         gsub(/^[[:space:]]+|[[:space:]]+$/, "", depends)
       }
       print phase "\t" status "\t" close_val "\t" depends
     }
-  ' "$PLAN" > "$OVERVIEW" || true
+  ' "$ROOT" > "$OVERVIEW" || true
 
   awk '
-    /^## Phase[[:space:]]+[0-9]+/ {
+    /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
       phase = $0
       sub(/^## Phase[[:space:]]+/, "", phase)
       sub(/[[:space:]].*/, "", phase)
@@ -849,36 +1637,30 @@ if [ -f "$PLAN" ]; then
       gsub(/[[:space:]]/, "", val)
       print current "\t" val
     }
-  ' "$PLAN" > "$PHASE_CLOSE" || true
+  ' "$ROOT" > "$PHASE_CLOSE" || true
 
   while IFS= read -r row || [ -n "$row" ]; do
     [ -n "$row" ] || continue
     phase=$(printf '%s' "$row" | cut -f1)
     oclose=$(printf '%s' "$row" | cut -f3)
-    pclose=$(awk -F'\t' -v p="$phase" '$1==p { print $2; exit }' "$PHASE_CLOSE")
-    if [ -z "$pclose" ]; then
-      emit "${PLAN}: phase ${phase} has overview Close but no phase Close line"
-      continue
-    fi
-    if [ "$oclose" != "$pclose" ]; then
-      emit "${PLAN}: phase ${phase} Close mismatch (overview=${oclose} phase=${pclose})"
+    pclose=$(awk -F'\t' -v p="$phase" '$1 == ("" p) { print $2; exit }' "$PHASE_CLOSE")
+    # Packets MAY omit Close (lives on Phases). Only mismatch when both present.
+    if [ -n "$pclose" ] && [ "$oclose" != "$pclose" ]; then
+      emit "${ROOT}: phase ${phase} Close mismatch (Phases=${oclose} packet=${pclose})"
     fi
   done < "$OVERVIEW"
 
-  # Scenarios and every Check value. Keep the phase so Close can be derived
-  # from that phase's Gates owners. Missing and duplicate Check lines are
-  # validated after parsing instead of being silently skipped.
   awk -v values="$CHECK_VALUES" '
-    /^## Phase[[:space:]]+[0-9]+/ {
+    /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
       phase = $0
       sub(/^## Phase[[:space:]]+/, "", phase)
       sub(/[[:space:]].*/, "", phase)
       current = ""
       next
     }
-    /^\*\*A[0-9]+\.[0-9]+/ || /^- \*\*A[0-9]+\.[0-9]+/ || /^- \[[ xX]\] \*\*A[0-9]+\.[0-9]+/ {
+    /^\*\*A[0-9]+(\.[0-9]+)+/ || /^- \*\*A[0-9]+(\.[0-9]+)+/ || /^- \[[ xX]\] \*\*A[0-9]+(\.[0-9]+)+/ {
       line = $0
-      if (match(line, /A[0-9]+\.[0-9]+/)) {
+      if (match(line, /A[0-9]+(\.[0-9]+)+/)) {
         current = substr(line, RSTART, RLENGTH)
         print phase "\t" current
       }
@@ -894,10 +1676,8 @@ if [ -f "$PLAN" ]; then
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
       print phase "\t" current "\t" val >> values
     }
-  ' "$PLAN" > "$CHECKS" || true
+  ' "$ROOT" > "$CHECKS" || true
 
-  # Gates map: phase, expanded scenario id, owner. Expand a same-phase range
-  # such as A1.1–A1.3 so every scenario can be matched to its owner.
   awk -v owners="$GATES_OWNERS" '
     function emit_id(id, owner) {
       print phase "\t" id "\t" owner
@@ -905,16 +1685,17 @@ if [ -f "$PLAN" ]; then
     function id_phase(id, value) {
       value = id
       sub(/^A/, "", value)
-      sub(/\..*$/, "", value)
-      return value + 0
+      sub(/\.[0-9]+$/, "", value)
+      return value
     }
-    function id_number(id, value) {
+    function id_number(id, value, n, a) {
       value = id
-      sub(/^A[0-9]+\./, "", value)
-      return value + 0
+      sub(/^A/, "", value)
+      n = split(value, a, ".")
+      return a[n] + 0
     }
     BEGIN { in_gates = 0 }
-    /^## Phase[[:space:]]+[0-9]+/ {
+    /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
       phase = $0
       sub(/^## Phase[[:space:]]+/, "", phase)
       sub(/[[:space:]].*/, "", phase)
@@ -935,9 +1716,8 @@ if [ -f "$PLAN" ]; then
       if (owner == "" || owner == "Owner" || owner ~ /^-+$/) next
       print phase "\t" owner >> owners
 
-      # Normalize the documented UTF-8 en dash before expanding ranges.
       gsub(/–/, "-", checks)
-      while (match(checks, /A[0-9]+\.[0-9]+-A[0-9]+\.[0-9]+/)) {
+      while (match(checks, /A[0-9]+(\.[0-9]+)+-A[0-9]+(\.[0-9]+)+/)) {
         range = substr(checks, RSTART, RLENGTH)
         split(range, bounds, "-")
         first_phase = id_phase(bounds[1])
@@ -954,22 +1734,33 @@ if [ -f "$PLAN" ]; then
         }
         checks = substr(checks, 1, RSTART - 1) " " substr(checks, RSTART + RLENGTH)
       }
-      while (match(checks, /A[0-9]+\.[0-9]+/)) {
+      while (match(checks, /A[0-9]+(\.[0-9]+)+/)) {
         emit_id(substr(checks, RSTART, RLENGTH), owner)
         checks = substr(checks, RSTART + RLENGTH)
       }
     }
-  ' "$PLAN" | sort -u > "$GATE_MAP" || true
+  ' "$ROOT" | sort -u > "$GATE_MAP" || true
 
   while IFS= read -r srow || [ -n "$srow" ]; do
     [ -n "$srow" ] || continue
     sphase=$(printf '%s' "$srow" | cut -f1)
     sid=$(printf '%s' "$srow" | cut -f2)
-    check_count=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == p && $2 == s { count++ } END { print count + 0 }' "$CHECK_VALUES")
+    case "$sid" in
+      "A${sphase}."*)
+        rest=${sid#"A${sphase}."}
+        if ! printf '%s' "$rest" | grep -Eq '^[0-9]+$'; then
+          emit "${ROOT}: scenario ${sid} does not match phase ${sphase} (need A${sphase}.<n>)"
+        fi
+        ;;
+      *)
+        emit "${ROOT}: scenario ${sid} does not match phase ${sphase} (need A${sphase}.<n>)"
+        ;;
+    esac
+    check_count=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { count++ } END { print count + 0 }' "$CHECK_VALUES")
     if [ "$check_count" -eq 0 ]; then
-      emit "${PLAN}: scenario ${sid} missing Check"
+      emit "${ROOT}: scenario ${sid} missing Check"
     elif [ "$check_count" -gt 1 ]; then
-      emit "${PLAN}: scenario ${sid} has duplicate Check fields"
+      emit "${ROOT}: scenario ${sid} has duplicate Check fields"
     fi
 
     if [ "$check_count" -gt 0 ]; then
@@ -977,43 +1768,40 @@ if [ -f "$PLAN" ]; then
         case "$check" in
           automated|agent|human) ;;
           "")
-            emit "${PLAN}: scenario ${sid} Check must be automated, agent, or human (got empty)"
+            emit "${ROOT}: scenario ${sid} Check must be automated, agent, or human (got empty)"
             ;;
           *)
-            emit "${PLAN}: scenario ${sid} Check must be automated, agent, or human (got ${check})"
+            emit "${ROOT}: scenario ${sid} Check must be automated, agent, or human (got ${check})"
             ;;
         esac
       done <<EOF
-$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == p && $2 == s { print $3 }' "$CHECK_VALUES")
+$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { print $3 }' "$CHECK_VALUES")
 EOF
     fi
 
-    if ! awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == p && $2 == s { found = 1 } END { exit found ? 0 : 1 }' "$GATE_MAP"; then
-      emit "${PLAN}: scenario ${sid} Check has no matching Gates row"
+    if ! awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { found = 1 } END { exit found ? 0 : 1 }' "$GATE_MAP"; then
+      emit "${ROOT}: scenario ${sid} Check has no matching Gates row"
     elif [ "$check_count" -eq 1 ]; then
-      check=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == p && $2 == s { print $3; exit }' "$CHECK_VALUES")
+      check=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { print $3; exit }' "$CHECK_VALUES")
       if printf '%s' "$check" | grep -Eq '^(automated|agent|human)$' &&
-         awk -F'\t' -v p="$sphase" -v s="$sid" -v c="$check" '$1 == p && $2 == s && $3 != c { mismatch = 1 } END { exit mismatch ? 0 : 1 }' "$GATE_MAP"; then
-        owners=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == p && $2 == s { print $3 }' "$GATE_MAP" | sort -u | paste -sd ',' -)
-        emit "${PLAN}: scenario ${sid} Check owner ${check} disagrees with Gates owner ${owners}"
+         awk -F'\t' -v p="$sphase" -v s="$sid" -v c="$check" '$1 == ("" p) && $2 == ("" s) && $3 != c { mismatch = 1 } END { exit mismatch ? 0 : 1 }' "$GATE_MAP"; then
+        owners=$(awk -F'\t' -v p="$sphase" -v s="$sid" '$1 == ("" p) && $2 == ("" s) { print $3 }' "$GATE_MAP" | sort -u | paste -sd ',' -)
+        emit "${ROOT}: scenario ${sid} Check owner ${check} disagrees with Gates owner ${owners}"
       fi
     fi
   done < "$CHECKS"
 
-  # Gates Owner column: automated | agent | human only
   while IFS= read -r grow || [ -n "$grow" ]; do
     [ -n "$grow" ] || continue
     gowner=$(printf '%s' "$grow" | cut -f2)
     case "$gowner" in
       automated|agent|human) ;;
       *)
-        emit "${PLAN}: Gates owner must be automated, agent, or human (got ${gowner})"
+        emit "${ROOT}: Gates owner must be automated, agent, or human (got ${gowner})"
         ;;
     esac
   done < "$GATES_OWNERS"
 
-  # Close stays automated | human only (agent is a Check/Gates owner, not Close).
-  # Derive it from Gates owners and bind Awaiting sign-off to human Close.
   while IFS= read -r row || [ -n "$row" ]; do
     [ -n "$row" ] || continue
     phase=$(printf '%s' "$row" | cut -f1)
@@ -1022,48 +1810,47 @@ EOF
     case "$oclose" in
       automated|human) ;;
       *)
-        emit "${PLAN}: phase ${phase} Close must be automated or human (got ${oclose})"
+        emit "${ROOT}: phase ${phase} Close must be automated or human (got ${oclose})"
         ;;
     esac
     if [ "$status" = "Awaiting sign-off" ] && [ "$oclose" != "human" ]; then
-      emit "${PLAN}: phase ${phase} Awaiting sign-off requires Close human"
+      emit "${ROOT}: phase ${phase} Awaiting sign-off requires Close human"
     fi
 
-    phase_gate_count=$(awk -F'\t' -v p="$phase" '$1 == p { count++ } END { print count + 0 }' "$GATES_OWNERS")
-    phase_invalid_owner_count=$(awk -F'\t' -v p="$phase" '$1 == p && $2 !~ /^(automated|agent|human)$/ { count++ } END { print count + 0 }' "$GATES_OWNERS")
+    phase_gate_count=$(awk -F'\t' -v p="$phase" '$1 == ("" p) { count++ } END { print count + 0 }' "$GATES_OWNERS")
+    phase_invalid_owner_count=$(awk -F'\t' -v p="$phase" '$1 == ("" p) && $2 !~ /^(automated|agent|human)$/ { count++ } END { print count + 0 }' "$GATES_OWNERS")
     if [ "$phase_gate_count" -gt 0 ] && [ "$phase_invalid_owner_count" -eq 0 ]; then
-      if awk -F'\t' -v p="$phase" '$1 == p && $2 == "human" { found = 1 } END { exit found ? 0 : 1 }' "$GATES_OWNERS"; then
+      if awk -F'\t' -v p="$phase" '$1 == ("" p) && $2 == "human" { found = 1 } END { exit found ? 0 : 1 }' "$GATES_OWNERS"; then
         expected_close=human
       else
         expected_close=automated
       fi
       if [ "$oclose" = "automated" ] || [ "$oclose" = "human" ]; then
         if [ "$oclose" != "$expected_close" ]; then
-          emit "${PLAN}: phase ${phase} Close ${oclose} disagrees with Gates owners (expected ${expected_close})"
+          emit "${ROOT}: phase ${phase} Close ${oclose} disagrees with Gates owners (expected ${expected_close})"
         fi
       fi
     fi
   done < "$OVERVIEW"
 
-  # D4 (validate opt-in): scenario title ticks + slim Done when when any title checkbox appears
   scenario_tick_opt_in=0
-  if grep -Eq '^- \[[ xX]\] \*\*A[0-9]+\.[0-9]+' "$PLAN" 2>/dev/null; then
+  if grep -Eq '^- \[[ xX]\] \*\*A[0-9]+(\.[0-9]+)+' "$ROOT" 2>/dev/null; then
     scenario_tick_opt_in=1
   fi
   if [ "$scenario_tick_opt_in" -eq 1 ]; then
     awk '
-      /^\*\*A[0-9]+\.[0-9]+/ || /^- \*\*A[0-9]+\.[0-9]+/ || /^- \[[ xX]\] \*\*A[0-9]+\.[0-9]+/ {
+      /^\*\*A[0-9]+(\.[0-9]+)+/ || /^- \*\*A[0-9]+(\.[0-9]+)+/ || /^- \[[ xX]\] \*\*A[0-9]+(\.[0-9]+)+/ {
         id = $0
-        if (match(id, /A[0-9]+\.[0-9]+/)) {
+        if (match(id, /A[0-9]+(\.[0-9]+)+/)) {
           sid = substr(id, RSTART, RLENGTH)
           if (id !~ /^- \[[ xX]\] /) {
             print sid
           }
         }
       }
-    ' "$PLAN" | while IFS= read -r sid || [ -n "$sid" ]; do
+    ' "$ROOT" | while IFS= read -r sid || [ -n "$sid" ]; do
       [ -n "$sid" ] || continue
-      emit "${PLAN}: scenario ${sid} missing title checkbox (plan opted into scenario ticks)"
+      emit "${ROOT}: scenario ${sid} missing title checkbox (root opted into scenario ticks)"
     done
 
     awk '
@@ -1073,23 +1860,19 @@ EOF
       /^## / { if (in_done) in_done = 0 }
       in_done {
         line = $0
-        # Strip leading list / checkbox markers for the cue
         sub(/^[[:space:]]*-[[:space:]]*/, "", line)
         sub(/^\[[ xX]\][[:space:]]*/, "", line)
-        # One or more comma-separated scenario ids/ranges followed by pass:
-        # A2.3 pass; A2.1–A2.4 pass; A2.1, A2.3–A2.4 pass.
-        if (line ~ /^A[0-9]+\.[0-9]+([–-]A[0-9]+\.[0-9]+)?([[:space:]]*,[[:space:]]*A[0-9]+\.[0-9]+([–-]A[0-9]+\.[0-9]+)?)*[[:space:]]+pass[[:space:]]*$/) {
+        if (line ~ /^A[0-9]+(\.[0-9]+)+([–-]A[0-9]+(\.[0-9]+)+)?([[:space:]]*,[[:space:]]*A[0-9]+(\.[0-9]+)+([–-]A[0-9]+(\.[0-9]+)+)?)*[[:space:]]+pass[[:space:]]*$/) {
           print $0
         }
       }
-    ' "$PLAN" | while IFS= read -r dline || [ -n "$dline" ]; do
+    ' "$ROOT" | while IFS= read -r dline || [ -n "$dline" ]; do
       [ -n "$dline" ] || continue
       cue=$(printf '%s' "$dline" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//; s/^(.{60}).*/\1…/')
-      emit "${PLAN}: Done when has scenario pass line (opted-in plan): ${cue}"
+      emit "${ROOT}: Done when has scenario pass line (opted-in root): ${cue}"
     done
   fi
 
-  # D6 (validator checks): status, Depends on marker, Pre-flight
   has_human_close=0
   any_past_not_started=0
   while IFS= read -r row || [ -n "$row" ]; do
@@ -1099,20 +1882,23 @@ EOF
     oclose=$(printf '%s' "$row" | cut -f3)
     depends=$(printf '%s' "$row" | cut -f4)
 
-    case "$status" in
-      "Not started"|"Started"|"Reviewing"|"Awaiting sign-off"|"Done"|"Deferred"|"Blocked") ;;
-      *)
-        emit "${PLAN}: phase ${phase} unknown status (${status})"
-        ;;
-    esac
-    if [ "$status" != "Not started" ]; then
-      any_past_not_started=1
+    if [ -n "$status" ]; then
+      case "$status" in
+        "Not started"|"Started"|"Reviewing"|"Awaiting sign-off"|"Done"|"Deferred"|"Blocked") ;;
+        *)
+          emit "${ROOT}: phase ${phase} unknown status (${status})"
+          ;;
+      esac
+      if [ "$status" != "Not started" ]; then
+        any_past_not_started=1
+      fi
+    else
+      emit "${ROOT}: phase ${phase} missing Status"
     fi
     if [ "$oclose" = "human" ]; then
       has_human_close=1
     fi
 
-    # Tokenize Depends on: bare id or "<id> (needs sign-off)"; em dash / empty = none
     if [ -z "$depends" ] || [ "$depends" = "$EMDASH" ] || [ "$depends" = "—" ]; then
       continue
     fi
@@ -1130,29 +1916,28 @@ EOF
       fi
       target=""
       marked=0
-      if printf '%s' "$tok" | grep -Eq '^[0-9]+$'; then
+      if printf '%s' "$tok" | grep -Eq '^[0-9]+(\.[0-9]+)?$'; then
         target=$tok
-      elif printf '%s' "$tok" | grep -Eq '^[0-9]+ \(needs sign-off\)$'; then
-        target=$(printf '%s' "$tok" | sed -E 's/^([0-9]+) \(needs sign-off\)$/\1/')
+      elif printf '%s' "$tok" | grep -Eq '^[0-9]+(\.[0-9]+)? \(needs sign-off\)$'; then
+        target=$(printf '%s' "$tok" | sed -E 's/^([0-9]+(\.[0-9]+)?) \(needs sign-off\)$/\1/')
         marked=1
       else
-        emit "${PLAN}: phase ${phase} malformed Depends on token (${tok})"
+        emit "${ROOT}: phase ${phase} malformed Depends on token (${tok})"
         continue
       fi
-      if ! awk -F'\t' -v t="$target" '$1==t { found=1; exit } END { exit !found }' "$OVERVIEW"; then
-        emit "${PLAN}: phase ${phase} Depends on unknown phase ${target}"
+      if ! awk -F'\t' -v t="$target" '$1 == ("" t) { found=1; exit } END { exit !found }' "$OVERVIEW"; then
+        emit "${ROOT}: phase ${phase} Depends on unknown phase ${target}"
         continue
       fi
       if [ "$marked" -eq 1 ]; then
-        tclose=$(awk -F'\t' -v t="$target" '$1==t { print $3; exit }' "$OVERVIEW")
+        tclose=$(awk -F'\t' -v t="$target" '$1 == ("" t) { print $3; exit }' "$OVERVIEW")
         if [ "$tclose" = "automated" ]; then
-          emit "${PLAN}: phase ${phase} needs-sign-off on automated Close target ${target}"
+          emit "${ROOT}: phase ${phase} needs-sign-off on automated Close target ${target}"
         fi
       fi
     done < "$DEP_NAMES"
   done < "$OVERVIEW"
 
-  # Pre-flight section: rows as item\tanswer (empty answer allowed)
   awk '
     BEGIN { in_pf = 0 }
     /^## Pre-flight[[:space:]]*$/ { in_pf = 1; next }
@@ -1169,10 +1954,10 @@ EOF
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", answer)
       print item "\t" answer
     }
-  ' "$PLAN" > "$PREFLIGHT" || true
+  ' "$ROOT" > "$PREFLIGHT" || true
 
   has_preflight_heading=0
-  if grep -qE '^## Pre-flight[[:space:]]*$' "$PLAN"; then
+  if grep -qE '^## Pre-flight[[:space:]]*$' "$ROOT"; then
     has_preflight_heading=1
   fi
   preflight_rows=0
@@ -1181,10 +1966,9 @@ EOF
   fi
 
   if [ "$has_human_close" -eq 1 ] && [ "$has_preflight_heading" -eq 0 ]; then
-    emit "${PLAN}: missing Pre-flight section (Close human present)"
+    emit "${ROOT}: missing Pre-flight section (Close human present)"
   fi
 
-  # Collectable Ask-before: any phase Ask-before that is not em dash / empty
   collectable_ask=0
   ask_val=$(awk '
     /^\*\*Ask-before:\*\*/ {
@@ -1193,14 +1977,14 @@ EOF
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
       if (val != "" && val != "—" && val != "–") print val
     }
-  ' "$PLAN")
+  ' "$ROOT")
   if [ -n "$ask_val" ]; then
     collectable_ask=1
   fi
 
   if [ "$collectable_ask" -eq 1 ]; then
     if [ "$has_preflight_heading" -eq 0 ] || [ "${preflight_rows:-0}" -eq 0 ]; then
-      emit "${PLAN}: empty Pre-flight shape (collectable Ask-before present)"
+      emit "${ROOT}: empty Pre-flight shape (collectable Ask-before present)"
     fi
   fi
 
@@ -1209,7 +1993,7 @@ EOF
       [ -n "$pfrow" ] || continue
       ans=$(printf '%s' "$pfrow" | cut -f2)
       if [ -z "$ans" ]; then
-        emit "${PLAN}: unanswered Pre-flight item while a phase is past Not started"
+        emit "${ROOT}: unanswered Pre-flight item while a phase is past Not started"
         break
       fi
     done < "$PREFLIGHT"
@@ -1217,6 +2001,15 @@ EOF
 fi
 
 check_child_folder_links
+
+# Semantic goal/slice/done checks when Phases exist; optional path probes (SL1).
+# Epic folders skip (same early kind path as other feature-only checks).
+if [ ! -f "$EPIC" ]; then
+  check_semantic_trace
+  if [ "$CHECK_PATHS" -eq 1 ]; then
+    check_extend_paths
+  fi
+fi
 
 if [ -s "$OUT" ]; then
   # Deduplicate while preserving order

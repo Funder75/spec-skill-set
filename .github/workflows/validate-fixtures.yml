@@ -1,0 +1,61 @@
+name: Validate fixtures
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - skills/spec/scripts/validate
+      - tests/fixtures/**
+      - .github/workflows/validate-fixtures.yml
+  push:
+    branches:
+      - main
+    paths:
+      - skills/spec/scripts/validate
+      - tests/fixtures/**
+      - .github/workflows/validate-fixtures.yml
+
+jobs:
+  validate-fixtures:
+    name: validate-fixtures
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run fixture suite
+        run: |
+          set -eu
+          fail=0
+          for dir in tests/fixtures/*/; do
+            [ -d "$dir" ] || continue
+            slug=$(basename "$dir")
+            case "$slug" in
+              *-ok)
+                if ! /bin/sh skills/spec/scripts/validate "$dir"; then
+                  echo "FAIL: expected exit 0 for $slug" >&2
+                  fail=1
+                else
+                  echo "OK: $slug"
+                fi
+                ;;
+              *-fail)
+                args=""
+                case "$slug" in
+                  check-paths-fail) args="--check-paths" ;;
+                esac
+                # shellcheck disable=SC2086
+                if /bin/sh skills/spec/scripts/validate $args "$dir"; then
+                  echo "FAIL: expected non-zero for $slug" >&2
+                  fail=1
+                else
+                  echo "OK: $slug (non-zero as expected)"
+                fi
+                ;;
+              *)
+                echo "SKIP: $slug (support folder, not *-ok/*-fail)"
+                ;;
+            esac
+          done
+          exit "$fail"

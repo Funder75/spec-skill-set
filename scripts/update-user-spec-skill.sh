@@ -135,7 +135,10 @@ EOF
     echo
     echo "Destination-only files (not in source):"
     printf '%s' "$ORPHANS" | sed '/^$/d' | sed 's/^/  /'
-    if [ "$DRY_RUN" -eq 1 ]; then
+    if [ "$DRY_RUN" -eq 1 ] && [ "$YES" -eq 1 ]; then
+      # Preview would-delete lines without touching the filesystem (SL1/R5).
+      DELETE_ORPHANS=1
+    elif [ "$DRY_RUN" -eq 1 ]; then
       echo "(dry-run) would ask before deleting these"
     elif [ "$YES" -eq 1 ]; then
       DELETE_ORPHANS=1

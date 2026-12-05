@@ -6,12 +6,12 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
 
-- **Bugs** — skill stages that skip a gate, wrong Depth/Kind behaviour, or install/discovery issues. Use the Bug report issue template.
+- **Bugs** — skill stages that skip a gate, wrong Kind / progress behaviour, or install/discovery issues. Use the Bug report issue template.
 - **Ideas** — clearer stage copy, better templates, or workflow gaps. Use the Feature request template.
 - **Docs** — README, `spec_docs/README.md`, or stage markdown that confuses humans or agents.
 - **Code / skill changes** — edits under `skills/spec/` (stages, templates, checklists) and small supporting scripts.
 
-Prefer a focused PR over a large rewrite. Open an issue first if the change would alter gates, Depth paths, or Kind semantics.
+Prefer a focused PR over a large rewrite. Open an issue first if the change would alter gates, Kind, or progress semantics.
 
 ## Development setup
 
@@ -43,6 +43,8 @@ When the Spec plugin (or user-level `spec` skill) is already installed, Cursor w
    ln -s "$SRC/analysis-checklist.md" "$DEST/analysis-checklist.md"
    ln -s "$SRC/design-quality.md" "$DEST/design-quality.md"
    ln -s "$SRC/writing-style.md" "$DEST/writing-style.md"
+   ln -s "$SRC/SCHEMA_VERSION" "$DEST/SCHEMA_VERSION"
+   ln -s "$SRC/UPDATE_CHANGES.md" "$DEST/UPDATE_CHANGES.md"
    ln -s "$SRC/stages" "$DEST/stages"
    ln -s "$SRC/templates" "$DEST/templates"
    ln -s "$SRC/scripts" "$DEST/scripts"
@@ -78,6 +80,19 @@ GitHub installs can stay pinned to the first-install commit; see the README **Up
 3. Match existing stage and template style (gates stay explicit; do not invent process in tip bullets alone).
 4. If you change agent behaviour, update the relevant file under `skills/spec/stages/` (or related skill docs), not only the top-level README.
 5. Fill out the PR template and link any related issue.
+
+### Schema version and contract paths
+
+`skills/spec/SCHEMA_VERSION` may match `main` on ordinary PRs (equal-ok). If the integer changes, it MUST be exactly `main + 1` — jumps and downgrades fail CI.
+
+**Contract paths** for hop-or-acknowledge are only:
+
+- `skills/spec/templates/` (seed files)
+- the emitted role map (**D1 (role map)**) in `skills/spec/SKILL.md`
+
+When a PR changes those paths, either append a new hop block in `skills/spec/UPDATE_CHANGES.md` (and bump `SCHEMA_VERSION` when the hop advances the integer) **or** check the **No schema bump** box in the PR template. Run `./scripts/check-schema-version.sh` locally before merge; `.github/workflows/schema-version.yml` runs the same check on PRs to `main`.
+
+This merge discipline stays in this repository. Do not put it in the shipped consumer skill Help body.
 
 ## Security
 
