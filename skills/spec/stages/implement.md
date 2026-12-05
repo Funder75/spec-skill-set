@@ -149,7 +149,7 @@ Do not auto-assign Cursor. MUST NOT require or create `<slug>.plan.md` for new w
 
 ## Phase status
 
-**Write home:** Patch the root `## Phases` Status column only (Shared/R4 (phase status values), SL3/R1 (single phases table), SL3/R3 (implement write home)). MUST NOT write frontmatter `phase_status`. MUST NOT patch a separate `<slug>.plan.md` for new work. Sub-task Status cells (when present) stay on the root packet.
+**Write home:** Patch the root `## Phases` Status column only (Shared/R4 (phase status values), SL3/R1 (single phases table)). MUST NOT write frontmatter `phase_status`. Sub-task Status cells (when present) stay on the root packet.
 
 Use these values:
 

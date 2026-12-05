@@ -1,6 +1,6 @@
 # Create spec
 
-Write or resume lean `<slug>.design.md` plus starter `<slug>.md` under the home tree’s full path `…/spec_docs/<slug>/` (SL1/R1 (emitted filenames), SL1/R2 (create emit pair), R3 (path identity)). Do **not** ask lite / standard / full. Do **not** create `<slug>.gate.md`, `<slug>.spec.md`, or `<slug>.plan.md`.
+Write or resume lean `<slug>.design.md` plus starter `<slug>.md` under the home tree’s full path `…/spec_docs/<slug>/` (SL1/R2 (create emit pair), R3 (path identity)). Do **not** ask lite / standard / full. Do **not** create `<slug>.gate.md`, `<slug>.spec.md`, or `<slug>.plan.md` (SL1/R1 (emitted filenames)).
 
 **Write path (SL1/R1 (no lean packet)):** Ordinary create and create-spec-for write lean quiet Design from [templates/design.md](../templates/design.md) and a starter root from [templates/root.md](../templates/root.md) in the same turn (`progress: design`, `tech: pending`; sibling Design link + Source; no `## Flow`; no `## Code scope`; no Phases; no `<slug>.tech.md`) (Shared/R1 (root frontmatter keys), Shared/R1 (tech values), SL2/R1 (starter body), SL2/R3 (no flow checklist)). That turn then stops. Promote writes the technical spec later ([tech-specs.md](tech-specs.md)). There is no lean-packet branch, no skip-tech choice, and no create-time "no folder" offer.
 

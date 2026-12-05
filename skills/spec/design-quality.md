@@ -63,14 +63,14 @@ Before handing the folder to an implement session:
 | **Cross-cutting readiness** | When tech has **Cross-cutting boundaries and rollout**: every migration, secret, authentication, stored-data, accessibility, responsive breakpoint, or iframe / host UI boundary maps to at least one Pre-flight row, Ask-before stop, or Gates / Close owner. Prefer `agent` for observable visual, layout, or copy checks; keep `human` for auth, host, device, non-observable behaviour, secrets, stored-data, and migrations — a Pre-flight note MUST NOT replace required human Close (R11 (crosscut to gates)). Skip when no Cross-cutting section exists |
 | **Failure modes** | Empty, error, and permission (or an explicit "n/a") where the work touches users or stored data |
 | **Phase sizing** | As few phases as safely possible; verify for the phase tier passes at the end; split only for a real reason — see [Phase sizing](#phase-sizing) |
-| **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone, and the gate Phases / plan overview label matches the phase block — see [Phase tier](#phase-tier) |
-| **Close** | Gate Phases **Close** (and the plan overview cell) is `automated` or `human` and matches the phase line. Every scenario **Check** appears in **Gates**. `automated` only when every owner is `automated` or `agent` — see [Phase close](#phase-close) |
+| **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone, and the root Phases Tier label matches the phase block — see [Phase tier](#phase-tier) |
+| **Close** | Root Phases **Close** is `automated` or `human` and matches the packet. Every scenario **Check** appears in **Gates**. `automated` only when every owner is `automated` or `agent` — see [Phase close](#phase-close) |
 | **Executable owner** | Scenario **Check** / Gates owner is not `agent` when the subject is executable behaviour under a **Lands in** line; the **Test plan** names the committed automated tests |
 | **Non-goals are real** | Out-of-scope names concrete deferrals |
 | **Concrete paths** | **Lands in** lines name real modules discovered while exploring (SL2/R1 (lines bind)) |
-| **New files justified** | Every **Lands in** line that says new has a one-line reason. Default is extend (SL2/R1 (lines bind)) |
+| **New files justified** | Every **Lands in** line that says new has a one-line reason. Default is extend |
 | **Risks are selective** | Risks only list items that change approach, sequencing, or testing |
-| **Spec and siblings agree** | No scope, glossary, or non-goal drift between `<slug>.spec.md` and the other docs |
+| **Spec and siblings agree** | No scope, glossary, or non-goal drift between `<slug>.design.md` and the other docs |
 | **Open questions Blocks** | A Tech (or root) Q item MAY remain only when its **Blocks** line does not include phase 1 (SL2/R4 (phase one blocks)). Ready checks look at Tech Open questions (and root when present) — not Design product Open questions |
 | **Loose wire contract** | Each wire line is an exact token or `n/a` |
 | **Missing branch evidence** | Each multi-condition rule has a table or two examples |
@@ -97,9 +97,9 @@ Multi-phase serial implement expects a brief-sized phase packet (linked **Read f
 - It feels tidier to use one phase per file or per layer when those layers always ship together.
 - Vertical tech has one slice per capability — slices inform phases; they MUST NOT force one phase per slice (D10 (slice phase cardinality)). Combine small or coupled slices by default. Split one slice into dotted `N.M` sub-phases only for verify or human-close boundaries. MUST NOT invent a Shared-only / types-only phase (R9 (phases from slices)).
 
-A typical spec lands in **2–5 phases**. More than that needs a one-line reason under the gate body **Phases** table (and the plan packet-index overview that mirrors it). No reason is a finding for an audit.
+A typical spec lands in **2–5 phases**. More than that needs a one-line reason under the root **Phases** table. No reason is a finding for an audit.
 
-Name true siblings in **Combinable with** so a later implement session can combine them. **Depends on** is the order gate. Add a Mermaid graph only when there are more than four phases; the gate **Phases** table is the structural source of truth when present (plan overview Status is not — see R7 (packets on plan)).
+Name true siblings in **Combinable with** so a later implement session can combine them. **Depends on** is the order gate. Add a Mermaid graph only when there are more than four phases; the root **Phases** table is the structural source of truth (see R7 (packets on plan)).
 
 Place human-checked work as late as **Depends on** allows. A migration, auth, or secrets phase that a later automated phase does not need can sit after that automated work, so person sign-off does not stall independent units.
 
@@ -155,7 +155,7 @@ The tier selects the default row in **Verify tiers**. A phase that needs a stron
 
 **Close** says whether this phase can finish with no person. Tier is how hard the work is. Close is who must sign off.
 
-The gate Phases **Close** cell, the plan overview **Close** cell, and the phase **Close** line use the same word.
+The root Phases **Close** cell is the binding Close value for that phase.
 
 - **automated.** The implementer runs the **Verify tiers** command and the scenario checks owned `automated` or `agent`. The parent runs one review subagent. On pass, the parent marks `Done` and may start the next ready unit.
 - **human.** The same agent verify and review run first. On pass, status moves to `Awaiting sign-off` until a person accepts. The runner may start other ready units meanwhile.
@@ -177,7 +177,7 @@ The gate Phases **Close** cell, the plan overview **Close** cell, and the phase 
 
 ### Needs-sign-off on Depends on
 
-When a later phase must wait for person accept of an earlier **Close** `human` phase, mark that dependency in the gate Phases **Depends on** cell (and the matching plan overview cell) with the suffix on the phase id: `1 (needs sign-off)`. Do not add a new column.
+When a later phase must wait for person accept of an earlier **Close** `human` phase, mark that dependency in the root Phases **Depends on** cell with the suffix on the phase id: `1 (needs sign-off)`. Do not add a new column.
 
 - **Default needs-sign-off** when the earlier phase is a migration, stored-data change, auth, or secrets work — later phases that truly need that accept should wait.
 - **Default unmarked** when the earlier phase is visual or copy still owned `human` — `Awaiting sign-off` on that phase can still satisfy **Depends on**, and sign-off can wait. Prefer owner `agent` for those checks when the agent can observe, so Close stays `automated` and no sign-off wait is needed.
@@ -210,7 +210,7 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 | --- | ---- |
 | Phase 1 schema, Phase 2 API, Phase 3 UI — always shipped and reviewed together | One phase: schema, API, and UI for the create flow |
 | One phase that also includes empty states and a full accessibility pass | Phase 1: schema and repository; Phase 2: command, validation, and the composer UI |
-| 7 phases, no reason | 7 phases — noted under gate Phases / plan packet index: migration needs a backfill check before enforcing NOT NULL |
+| 7 phases, no reason | 7 phases — noted under root Phases: migration needs a backfill check before enforcing NOT NULL |
 | One phase per vertical slice by default; Shared-only types phase first | Combine small/coupled slices; Shared rides with the first phase that exercises it; dotted `1.1` / `1.2` only for verify or human-close splits |
 
 ### Landing lines
@@ -275,4 +275,4 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 2. Prefer one sentence over a padded subsection. Prefer no section over an empty one.
 3. Default a new file to "no" until there is a concrete reason.
 4. Re-read as someone starting phase 1. Anything you would ask in chat becomes a doc fix or a **Q** item.
-5. Keep glossary terms the same in `<slug>.spec.md`, the tech docs, and `<slug>.plan.md`. If `<slug>.spec.md` changes later, update the siblings that reference the change before calling the edit done.
+5. Keep glossary terms the same in `<slug>.design.md`, the tech docs, and the progressive root. If `<slug>.design.md` changes later, update the siblings that reference the change before calling the edit done.

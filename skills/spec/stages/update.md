@@ -2,7 +2,7 @@
 
 Apply pending schema hops to active feature/bugfix folders and project-settings stamps only (G3 (update action), Shared/R3 (active targets only), SL3 (update action)). Explicit ask only — open this stage from [SKILL.md](../SKILL.md) › Infer when the author says `/spec update`, `update specs`, or a clear equivalent (SL3/R1 (route update)).
 
-MUST NOT run as a silent side effect of create, promote, implement, or archive (SL3/R1 (route update)). MUST NOT invent hop blocks in [UPDATE_CHANGES.md](../UPDATE_CHANGES.md). MUST NOT put maintainer CI, check scripts, or project-rule process in this consumer stage (D4 (product vs maintainer)).
+MUST NOT run as a silent side effect of create, promote, implement, or archive. MUST NOT invent hop blocks in [UPDATE_CHANGES.md](../UPDATE_CHANGES.md). MUST NOT put maintainer CI, check scripts, or project-rule process in this consumer stage (D4 (product vs maintainer)).
 
 ## When
 

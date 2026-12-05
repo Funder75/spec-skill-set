@@ -71,9 +71,9 @@ This branch contains a major overhaul of everything - with more to come in near 
 
 We need to:
 - Write the above
+- Clean up the Archive folder (Create a summed description of the changes in branch, then delete everything else - also earlier specs)
+- Review project - not just the changes
 - Create a PR with good detailed description
-- Clean up the Archive folder (delete everything)
-- Review the PR
 
 
 ## /spec status across active folders
