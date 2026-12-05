@@ -4,15 +4,15 @@ epic: n/a
 depends_on: n/a
 work_item: n/a
 tracker_spec_url: n/a
-progress: design
-tech: pending
+progress: tech
+tech: emitted
 schema_version: 1
 ---
 
 # Public release hardening
 
 - **Design:** [public-release-hardening.design.md](./public-release-hardening.design.md)
-- **Tech:** n/a
+- **Tech:** [public-release-hardening.tech.md](./public-release-hardening.tech.md)
 
 ## Source
 

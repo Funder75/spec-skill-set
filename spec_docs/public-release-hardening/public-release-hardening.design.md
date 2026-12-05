@@ -154,4 +154,4 @@ Covers: G7 (clean repo hygiene), G8 (public release polish)
 
 - **Date:** 2026-12-05 · **Area:** Packaging
 - **Why:** This hardening slice is the public-release gate; shipping it under a higher semver (`0.2.0`) signals a release milestone alongside complete author, repository, and homepage fields in the manifest.
-- **Rejected:** Keeping `0.1.0` while only filling metadata (Q1 option A).
+- **Rejected:** Keeping `0.1.0` while only filling metadata (Q1 (manifest version metadata) option A).
