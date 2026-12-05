@@ -39,25 +39,25 @@ Prefer **clear and ours** over **clever and contested**.
 
 | # | Settled |
 | - | ------- |
-| 1 | **No Spec signal required.** Leaving Spec* is fine if the metaphor/name is stronger. Specmill is not privileged for containing “Spec.” |
+| 1 | **Spec signal optional, not banned.** A Spec* / *spec name is still fully in play if it clears collisions and wins on sayability + ownability + prefix. Spec is not *required*; Specmill is not privileged just for containing “Spec.” Non-Spec and Spec* compete on equal footing. |
 | 3 | **Short prefix matters a lot.** Invented or shortened forms are OK when memorable and clear; every command should read as belonging to the same skill (`/<prefix>-create`, `/<prefix>-implement`, …). Opaque-short beats long-readable when those conflict. |
 | 4 | **Agent-agnostic.** Name and positioning must not lock to Cursor (see `todos.md` › Agent-agnostic). |
 
 ---
 
-## Crowded neighborhoods (avoid as primary hunt lanes)
+## Crowded neighborhoods (harder ownability — not automatic kills)
 
-These semantic areas are heavily claimed by adjacent tools. Hunting only here produces frustration and collisions:
+These semantic areas are heavily claimed by adjacent tools. Hunting *only* here produces frustration; that does **not** mean Spec* / *spec is ruled out.
 
-| Lane | Why it’s burned |
-| ---- | ---------------- |
-| Spec* compounds | OpenSpec, Spec Kit, SpecForge, SpecRail, ReSpec (W3C), cospec (multiple), … — and we do **not** need a Spec signal anyway |
-| Rail / Jig / Forge | SpecRail, CodeRail, AgentRail, Jig (agent harnesses), SpecForge |
-| Ghost / stealth coder | Interview-cheating / invisible assistants |
-| Hold / stop / gate-as-pain | Reads as friction to the coder; wrong emotional sell |
-| Rudder / Helm | Rudder = major agent harness; Helm already skipped earlier |
+| Lane | Status | Why careful |
+| ---- | ------ | ----------- |
+| Spec* / *spec | **Still in play** — crowded, higher ownability bar | OpenSpec, Spec Kit, SpecForge, SpecRail, ReSpec (W3C), cospec (multiple), … Known collisions stay dead; new Spec* coins / compounds can still win if freer + stronger on spoken test + prefix |
+| Rail / Jig / Forge | Avoid as primary | SpecRail, CodeRail, AgentRail, Jig (agent harnesses), SpecForge |
+| Ghost / stealth coder | Avoid | Interview-cheating / invisible assistants |
+| Hold / stop / gate-as-pain | Avoid | Reads as friction to the coder; wrong emotional sell |
+| Rudder / Helm | Avoid | Rudder = major agent harness; Helm already skipped earlier |
 
-Leaving Spec* is the default freedom now. A Spec* name only wins if it still clears collisions and beats non-Spec options on the other criteria.
+**Spec* policy:** optional signal, equal competition with non-Spec. Prefer a coined Spec* that we can own over a contested dictionary Spec* neighbor. Do not treat “left Spec*” as a goal in itself.
 
 ---
 
@@ -111,8 +111,8 @@ Not a shortlist vote. Capture reactions and open questions.
 - **Idea:** Spec + mill (precision shaping / CAD-to-code machining).
 - **Slash sketch:** `/smill-*` (5 chars).
 - **Pros:** Precision metaphor; `/smill-*` is short and family-clear; likely freer than Ghost/reSpec/cospec.
-- **Cons:** Spec* neighborhood (and Spec signal is no longer a requirement); “mill” may feel colder than ritual/steer metaphors; easy to over-weight because it’s familiar.
-- **Status:** Provisional working title for docs that already say Specmill — **not accepted as final.** Compete on equal footing with non-Spec names.
+- **Cons:** Spec* neighborhood is crowded (higher collision bar, not a ban); “mill” may feel colder than ritual/steer metaphors; easy to over-weight because it’s familiar.
+- **Status:** Provisional working title for docs that already say Specmill — **not accepted as final.** Compete on equal footing with other Spec* and non-Spec candidates.
 
 Draft promotion thoughts *if* Specmill won (do not treat as decided scope):
 
@@ -144,6 +144,17 @@ Aligned with ritual/canon + precision + steer/harness/refine; pain-words and exo
 
 **Deep-check next:** pick 2–3 that survive the spoken test *“run this through ___ before implement,”* then re-check domains / npm / GitHub / slash collisions.
 
+### Blind / informed sparks (stems, not finals)
+
+Post–blind + informed rounds: few keepers. Treat these as **stems for coinage**, not shortlist winners.
+
+| Spark | Keep as | Notes |
+| ----- | ------- | ----- |
+| Arch | Stem only | Strong structure / intentional-form charge; spoken test OK; `/arch-*` clean. Bare **Arch** almost certainly fails ownability (Arch Linux, architecture-as-category, crowded product space). Mutate or blend — don’t ship naked Arch. |
+| Praxis | Stem / shorten | Metaphorically close (practice vs theory → design → verified build). Fights “everyday English > exotic jargon.” Full `/praxis-*` hits the 6-char ceiling. Prefer opaque-short (**Prax** / `/prax-*`) or a coin from the stem over the lecture-hall form. |
+
+Do not deep-check bare Arch or bare Praxis until a coined/shortened form beats them on ownability + prefix.
+
 ### Earlier ideas (parked or rejected)
 
 | Name | Status |
@@ -159,8 +170,8 @@ Aligned with ritual/canon + precision + steer/harness/refine; pain-words and exo
 
 ## Open questions
 
-1. ~~Must the name keep a Spec signal?~~ → Settled: no. See Criteria.
-2. Which 2–3 active shortlist names (or new non-Spec metaphors) survive saying them out loud — and yield a short, memorable, family-clear prefix?
+1. ~~Must the name keep a Spec signal?~~ → Settled: optional, not banned. Spec* / *spec still compete. See Criteria.
+2. Which 2–3 names (Spec* or non-Spec, including coins from Arch/Praxis/Spec stems) survive saying them out loud — and yield a short, memorable, family-clear prefix?
 3. ~~Opaque-short vs long-readable prefix?~~ → Settled: short + family-recognisable; invent/shorten OK. See Criteria.
 4. ~~Agent-agnostic?~~ → Settled: yes. See Criteria.
 5. When chosen: plugin id, repo name, artifact extension (`.spec.md` vs new), and `/spec` alias policy.
@@ -169,11 +180,12 @@ Aligned with ritual/canon + precision + steer/harness/refine; pain-words and exo
 
 ## How to continue
 
-1. Bias the hunt **away from Spec***; score candidates on metaphor + short brandable prefix.
-2. React to the active shortlist (keep / kill / add); invent prefixes early (`/<x>-implement` test).
-3. Deep-check survivors; append to Collision log.
-4. Draft logline + slash map only for names still standing (host-agnostic copy).
-5. Choose → write rebrand promotion scope → promote implementation work from `todos.md`.
+1. Score **Spec* and non-Spec equally** on metaphor + spoken test + short brandable prefix + ownability. Spec* is crowded, not ruled out.
+2. **Coinage is the active route** after blind/informed rounds: stem → mutate/blend → spoken + prefix filter → deep-check only survivors. Prefer clear-and-ours invented forms over contested dictionary brands. Spec is a valid stem alongside Arch / Praxis.
+3. React to the active shortlist + Arch / Praxis / Spec stems (keep / kill / coin); invent prefixes early (`/<x>-implement` test).
+4. Deep-check at most 5–8 survivors; append to Collision log.
+5. Draft logline + slash map only for names still standing (host-agnostic copy).
+6. Choose → write rebrand promotion scope → promote implementation work from `todos.md`.
 
 ---
 
@@ -243,16 +255,14 @@ Emotional don’ts
 - No bare category words alone (Harness, Framework, Process, Driven)
 - No names that only make sense after a long explanation
 
-Crowded / burned lanes (do not hunt here as primary)
-- Spec* compounds (OpenSpec, Spec Kit, SpecForge, SpecRail, ReSpec/W3C, cospec, …) — Spec signal is NOT required; Spec* only wins if it clears collisions and beats non-Spec options
-- Rail / Jig / Forge
-- Rudder / Helm
-- Ghost* ; Hold / Gate-as-pain
+Crowded / burned lanes
+- Spec* / *spec: crowded neighborhood, NOT ruled out. Known dead: reSpec/ReSpec, cospec, SpecForge, SpecRail. New Spec* names still compete if ownable + sayable + strong prefix. Spec signal is optional, not banned.
+- Avoid as primary: Rail / Jig / Forge; Rudder / Helm; Ghost*; Hold / Gate-as-pain
 Known dead or burned nearby: Ghost Coder, reSpec/ReSpec, cospec, Rudder, Signoff, Jig, SpecForge/SpecRail/AgentRail/CodeRail, Hone/Steward/Marshal; avoid Coldread-as-brand; Kerf/Datum-as-CAD if metaphor-only
 
 Active metaphor sparks already on the table (compete with; do not treat as winners)
 Course, Bearing, Rein, Rig, Temper, Gauge, Charter, Score, Caliber, Conductor
-Also: Specmill as working title only — equal footing with non-Spec names.
+Also: Specmill as working title only — equal footing with other Spec* and non-Spec names.
 
 Hard naming constraints
 - Prefer short. One word ideal. If two words, they MUST contract cleanly into one brandable form (like SpecMill → Specmill / SpecMill), sayable as a single name
@@ -268,11 +278,63 @@ How to work (use these as tools, not decoration)
 4. Prefer names that pass the spoken test AND own a clean prefix over names that are merely clever
 
 Output
-1. 20 NEW names across at least 5 metaphor families you did not already lean on in prior rounds (label the family). Include at most 3 Spec*-shaped names, and only if they clearly beat non-Spec options on sayability + ownability
+1. 20 NEW names across at least 5 metaphor families you did not already lean on in prior rounds (label the family). Include a mix of Spec*-shaped and non-Spec names (roughly balanced is fine); Spec* is allowed and competitive — skip only known-dead collisions (reSpec, cospec, SpecForge, SpecRail, …)
 2. For each: name · contracted one-word form (if needed) · 3–6 letter prefix · one-line fit to product · spoken-test verdict (pass/fail + why) · one collision/tone risk
-3. Kill list: 8 names you almost suggested but rejected (and why — usually spoken test, contraction, or burned lane)
-4. Top 8 ranked for: spoken-test strength, short-name/contraction quality, prefix family strength, distinctiveness from burned neighbors
+3. Kill list: 8 names you almost suggested but rejected (and why — usually spoken test, contraction, or known-dead collision)
+4. Top 8 ranked for: spoken-test strength, short-name/contraction quality, prefix family strength, distinctiveness from burned neighbors (Spec* and non-Spec ranked in one list)
 5. For the top 3 only: draft the one-liner in the form “___ — …” matching the product positioning (host-agnostic)
 
-Do not rehash Ghost/Hold/Promptbook/Collet/Datum/Rudder/Rail/Jig/Forge. Do not pad with long uncontractable two-word phrases. The spoken test is the best filter we have — use it ruthlessly.
+Do not rehash Ghost/Hold/Promptbook/Collet/Datum/Rudder/Rail/Jig/Forge. Do not pad with long uncontractable two-word phrases. Do not avoid Spec* on principle. The spoken test is the best filter we have — use it ruthlessly.
+```
+
+---
+
+## Coinage prompt (paste after blind / informed — active route)
+
+Use when dictionary hunts and blind/informed rounds stalled. Goal: **ownable invented or shortened one-word brands** from stems, not more contested English nouns.
+
+```text
+You are a brand naming partner doing a COINAGE pass. Do not hunt for another perfect existing English word. Invent and mutate.
+
+Context
+- Product: repo-canonical, stage-gated spec-to-code workflow and execution harness for AI coding agents (design → tech → plan → implement → archive; human review/Close)
+- Wanted feeling: ritual/canon of stages; precision/refinement; human steers while power carries the work
+- Avoid as primary: Rail/Jig/Forge, Rudder/Helm, Ghost*, Hold/Gate-as-pain
+- Spec* / *spec: still fully in play. Neighborhood is crowded (higher ownability bar), not banned. Spec signal is optional — Spec* and non-Spec compete equally
+- Everyday English metaphors beat exotic jargon — but opaque-short coined forms are explicitly OK when memorable
+- Prefer clear and ours over clever and contested
+- Working title Specmill is NOT privileged — compete on equal footing with other Spec* and non-Spec coins
+
+Stems already on the table (use as material, not as final answers)
+- Arch — keep the structure/intentional-form charge; bare Arch fails ownability; mutate or blend
+- Praxis — practice-vs-theory charge; full form is too academic / prefix-long; prefer Prax-class shorts or coins from the stem
+- Spec — valid stem for coinage (Spec* / *spec / blends with Arch, Prax, etc.). Skip known-dead collisions only (reSpec, cospec, SpecForge, SpecRail, …)
+- Earlier metaphor sparks (optional material only): Course, Bearing, Rein, Rig, Temper, Gauge, Charter, Score, Caliber, Conductor
+
+What to invent
+- Truncations, light mutations, blends of two feeling-stems, or small affix twists
+- One-word brands that sound natural when spoken, even if not in the dictionary
+- Each must support a 3–6 letter slash-family prefix (/____-create, /____-implement)
+- Opaque-short beats long-readable when those conflict
+
+Hard don’ts
+- No bare Arch or bare Praxis as “the answer”
+- Do not avoid Spec* on principle; do not pad with known-dead Spec* neighbors
+- No Hold/Stop/Gate/Ghost/Rail/Jig/Forge/Rudder/Helm
+- No long uncontractable two-word phrases
+- No names that only work after a lecture
+
+How to filter (ruthless)
+1. Spoken test: “run this through ___ before we finish.” Awkward / bureaucratic / painful / category-generic → kill
+2. Prefix sketch immediately; weak prefix → kill
+3. Ownability gut-check: if it is a common product noun or famous brand stem, mutate further — don’t stop at the dictionary form. Spec* coins get the same gut-check, not a free pass and not an auto-kill
+
+Output
+1. 24 coined or heavily shortened names across at least 6 different construction tactics (label the tactic: truncate / mutate / blend / affix / respell / other). At least 6 from Arch or Praxis/Prax stems; at least 6 Spec*-shaped or Spec-stem blends; the rest from new or other stems.
+2. For each: name · prefix (3–6) · stem/tactic · spoken-test verdict (pass/fail + why) · one collision/tone risk
+3. Kill list: 10 near-misses you rejected (and why)
+4. Top 10 ranked for: spoken-test strength, prefix family strength, distinctiveness/ownability gut-check (one ranking — Spec* and non-Spec together)
+5. For top 3 only: one-liner “___ — …” (host-agnostic product positioning)
+
+Do not pad with real words that are already crowded brands. Coinage means invent something we can own — including Spec* forms we can own.
 ```

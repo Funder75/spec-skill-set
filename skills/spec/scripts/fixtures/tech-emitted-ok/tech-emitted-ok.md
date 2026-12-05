@@ -28,12 +28,13 @@ schema_version: 1
 
 **Goal:** Prove compound IDs and dotted PhaseId validate clean
 
-**Covers:** G1 (fixture goal), SL1 (fixture slice), SL1/R1 (local rule), Shared/R1 (shared helper)
+**Covers:** G1 (fixture goal), SL1 (fixture slice), SL1/R1 (local rule), SL2 (second slice), SL2/R1 (another rule), Shared/R1 (shared helper)
 
 **Read first:**
 
 - [tech-emitted-ok.tech.md › Shared](./tech-emitted-ok.tech.md#shared)
 - [tech-emitted-ok.tech.md › SL1 (fixture slice)](./tech-emitted-ok.tech.md#sl1-fixture-slice)
+- [tech-emitted-ok.tech.md › SL2 (second slice)](./tech-emitted-ok.tech.md#sl2-second-slice)
 
 **Tier reason:** Low — fixture-only markdown
 

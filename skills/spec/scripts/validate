@@ -1,8 +1,9 @@
 #!/bin/sh
 # Validate mechanical defects in one spec_docs/<slug>/ folder.
-# Usage: validate <folder>
+# Usage: validate [--check-paths] <folder>
 # Exit 0 = clean. Non-zero = findings printed one per line.
 # Missing folder / bad argv → exit 2 (launch-style failure for stages).
+# Optional --check-paths probes extend Lands in paths (before or after folder).
 # An epic folder is checked from <slug>.epic.md and does not need <slug>.design.md.
 #
 # Active feature/bugfix model (SL5/R3): ROOT=<slug>.md, DESIGN=<slug>.design.md,
@@ -17,21 +18,44 @@
 set -eu
 
 usage() {
-  echo "Usage: validate <folder>" >&2
+  echo "Usage: validate [--check-paths] <folder>" >&2
   exit 2
 }
 
-[ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ] && usage
-[ "$#" -eq 1 ] || usage
+CHECK_PATHS=0
+FOLDER=""
+ORIG_FOLDER_ARG=""
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help)
+      usage
+      ;;
+    --check-paths)
+      CHECK_PATHS=1
+      ;;
+    -*)
+      echo "validate: unknown option: $arg" >&2
+      usage
+      ;;
+    *)
+      if [ -n "$FOLDER" ]; then
+        echo "validate: unexpected argument: $arg" >&2
+        usage
+      fi
+      FOLDER=$arg
+      ORIG_FOLDER_ARG=$arg
+      ;;
+  esac
+done
+[ -n "$FOLDER" ] || usage
 
-FOLDER=$1
 case "$FOLDER" in
   */) ;;
   *) FOLDER="${FOLDER}/" ;;
 esac
 
 if [ ! -d "$FOLDER" ]; then
-  echo "validate: not a directory: $1" >&2
+  echo "validate: not a directory: ${ORIG_FOLDER_ARG}" >&2
   exit 2
 fi
 
@@ -51,8 +75,12 @@ SPEC_DOCS=$(dirname "${FOLDER%/}")
 if [ "$(basename "$SPEC_DOCS")" = "archive" ]; then
   SPEC_DOCS=$(dirname "$SPEC_DOCS")
 fi
+# Repo root for --check-paths probes (parent of the owning SPEC_DOCS tree).
+REPO_ROOT=$(dirname "$SPEC_DOCS")
 # Em dash. A Depends on cell of only this character has no targets.
 EMDASH=$(printf '\342\200\224')
+# Lands in site marker (U+203A). Passed into awk to avoid locale/multibyte class issues.
+LANDS_MARK=$(printf '\342\200\272')
 # Unit separator. Tab would drop an empty overview cell when read splits the row.
 ROW_FS=$(printf '\034')
 
@@ -1125,6 +1153,386 @@ check_root_phases() {
   fi
 }
 
+# --- Semantic validate (SL1) ---
+
+# Design goals under ## Goals and acceptance criteria as full G<n> (short name).
+design_goal_ids() {
+  [ -f "$1" ] || return 0
+  awk '
+    BEGIN { in_goals = 0 }
+    /^## Goals and acceptance criteria[[:space:]]*$/ { in_goals = 1; next }
+    /^## / { if (in_goals) exit }
+    in_goals && /^#{2,4}[[:space:]]+G[0-9]+[[:space:]]*\([^)]+\)/ {
+      line = $0
+      sub(/^#+[[:space:]]+/, "", line)
+      if (match(line, /G[0-9]+[[:space:]]*\([^)]+\)/)) {
+        id = substr(line, RSTART, RLENGTH)
+        gsub(/[[:space:]]+/, " ", id)
+        sub(/^ /, "", id)
+        print id
+      }
+    }
+  ' "$1"
+}
+
+# Full G<n> (short name) tokens named in Covers or Follow-ups on the root.
+root_goal_coverage_ids() {
+  [ -f "$1" ] || return 0
+  awk '
+    function trim(s) {
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+      return s
+    }
+    function emit_goals(text,    t) {
+      t = text
+      while (match(t, /G[0-9]+[[:space:]]*\([^)]+\)/)) {
+        id = substr(t, RSTART, RLENGTH)
+        gsub(/[[:space:]]+/, " ", id)
+        print id
+        t = substr(t, RSTART + RLENGTH)
+      }
+    }
+    BEGIN { mode = "" }
+    /^## / {
+      mode = ""
+      next
+    }
+    /^\*\*Covers:\*\*/ {
+      mode = "covers"
+      rest = $0
+      sub(/^\*\*Covers:\*\*[[:space:]]*/, "", rest)
+      if (trim(rest) != "") emit_goals(rest)
+      next
+    }
+    /^\*\*[A-Za-z]/ {
+      if (mode == "covers") mode = ""
+    }
+    /^### / {
+      if (mode == "covers") mode = ""
+    }
+    /^-[[:space:]]+\*\*Follow-ups:\*\*/ || /^-[[:space:]]+Follow-ups:/ {
+      mode = "followups"
+      rest = $0
+      sub(/^-[[:space:]]+\*\*Follow-ups:\*\*[[:space:]]*/, "", rest)
+      sub(/^-[[:space:]]+Follow-ups:[[:space:]]*/, "", rest)
+      if (trim(rest) != "") emit_goals(rest)
+      next
+    }
+    /^### Close-out/ {
+      mode = "closeout"
+      next
+    }
+    mode == "closeout" && /^-[[:space:]]+\*\*Follow-ups:\*\*/ {
+      mode = "followups"
+      rest = $0
+      sub(/^-[[:space:]]+\*\*Follow-ups:\*\*[[:space:]]*/, "", rest)
+      if (trim(rest) != "") emit_goals(rest)
+      next
+    }
+    mode == "closeout" && /^-[[:space:]]+(Verified|Deviations|Blocked|Ran while awaiting):/ {
+      next
+    }
+    mode == "followups" && /^-[[:space:]]+(Verified|Deviations|Blocked|Ran while awaiting):/ {
+      mode = "closeout"
+      next
+    }
+    mode == "covers" || mode == "followups" {
+      emit_goals($0)
+    }
+  ' "$1"
+}
+
+check_goal_coverage() {
+  [ -f "$DESIGN" ] || return 0
+  goals=$(design_goal_ids "$DESIGN")
+  [ -n "$goals" ] || return 0
+  covered=$(root_goal_coverage_ids "$ROOT")
+  while IFS= read -r goal || [ -n "$goal" ]; do
+    [ -n "$goal" ] || continue
+    if ! printf '%s\n' "$covered" | grep -Fxq -- "$goal"; then
+      emit "${DESIGN}: uncovered Design goal ${goal}"
+    fi
+  done <<EOF
+$goals
+EOF
+}
+
+# Tech ## SL<n> (short name) headings (flat-body tech yields none).
+tech_slice_ids() {
+  [ -f "$1" ] || return 0
+  awk '
+    /^## SL[0-9]+[[:space:]]*\([^)]+\)/ {
+      line = $0
+      sub(/^##[[:space:]]+/, "", line)
+      if (match(line, /SL[0-9]+[[:space:]]*\([^)]+\)/)) {
+        id = substr(line, RSTART, RLENGTH)
+        gsub(/[[:space:]]+/, " ", id)
+        print id
+      }
+    }
+  ' "$1"
+}
+
+check_slice_coverage() {
+  [ -f "$TECH" ] || return 0
+  [ -f "$ROOT" ] || return 0
+  tech_slice_ids "$TECH" > "$DEP_NAMES"
+  [ -s "$DEP_NAMES" ] || return 0
+  # Findings go to CHECK_VALUES; slice list is DEP_NAMES (no newlines in -v).
+  : > "$CHECK_VALUES"
+  awk -v slicelist="$DEP_NAMES" -v root="$ROOT" -v tech="$TECH" '
+    function trim(s) {
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+      return s
+    }
+    function flush(    i, id, n, j, linked) {
+      if (phase == "") return
+      for (i = 1; i <= nslice; i++) {
+        id = slice[i]
+        if (id == "" || index(covers, id) == 0) continue
+        covered[id] = 1
+        n = split(readfirst, lines, "\n")
+        linked = 0
+        for (j = 1; j <= n; j++) {
+          if (index(lines[j], id) > 0 && lines[j] ~ /\[[^\]]+\]\([^\)]+\)/) linked = 1
+        }
+        if (!linked) {
+          print root ": phase " phase " Covers " id " but Read first lacks a tech link naming that slice"
+        }
+      }
+      covers = ""
+      readfirst = ""
+    }
+    BEGIN {
+      nslice = 0
+      while ((getline line < slicelist) > 0) {
+        if (line == "") continue
+        nslice++
+        slice[nslice] = line
+      }
+      close(slicelist)
+      phase = ""
+      mode = ""
+      covers = ""
+      readfirst = ""
+    }
+    /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
+      flush()
+      phase = $0
+      sub(/^## Phase[[:space:]]+/, "", phase)
+      sub(/[[:space:]].*/, "", phase)
+      mode = ""
+      next
+    }
+    /^## / {
+      flush()
+      phase = ""
+      mode = ""
+      next
+    }
+    phase == "" { next }
+    /^\*\*Covers:\*\*/ {
+      mode = "covers"
+      rest = $0
+      sub(/^\*\*Covers:\*\*[[:space:]]*/, "", rest)
+      if (trim(rest) != "") covers = covers " " rest
+      next
+    }
+    /^\*\*Read first:\*\*/ {
+      mode = "readfirst"
+      next
+    }
+    /^\*\*[A-Za-z]/ {
+      mode = ""
+      next
+    }
+    /^### / {
+      mode = ""
+      next
+    }
+    mode == "covers" {
+      covers = covers " " $0
+      next
+    }
+    mode == "readfirst" {
+      readfirst = readfirst "\n" $0
+      next
+    }
+    END {
+      flush()
+      for (i = 1; i <= nslice; i++) {
+        id = slice[i]
+        if (id == "") continue
+        if (!(id in covered)) {
+          print tech ": uncovered tech slice " id
+        }
+      }
+    }
+  ' "$ROOT" > "$CHECK_VALUES"
+  while IFS= read -r finding || [ -n "$finding" ]; do
+    [ -n "$finding" ] || continue
+    emit "$finding"
+  done < "$CHECK_VALUES"
+}
+
+check_done_completion() {
+  [ -f "$ROOT" ] || return 0
+  [ -s "$OVERVIEW" ] || return 0
+  while IFS= read -r row || [ -n "$row" ]; do
+    [ -n "$row" ] || continue
+    phase=$(printf '%s' "$row" | cut -f1)
+    status=$(printf '%s' "$row" | cut -f2)
+    [ "$status" = "Done" ] || continue
+
+    awk -v p="$phase" '
+      BEGIN { in_phase = 0; in_done = 0; in_close = 0; verified = "" }
+      /^## Phase[[:space:]]+[0-9]+(\.[0-9]+)?/ {
+        cur = $0
+        sub(/^## Phase[[:space:]]+/, "", cur)
+        sub(/[[:space:]].*/, "", cur)
+        in_phase = (cur == p) ? 1 : 0
+        in_done = 0
+        in_close = 0
+        next
+      }
+      /^## / {
+        if (in_phase) {
+          in_phase = 0
+          in_done = 0
+          in_close = 0
+        }
+        next
+      }
+      !in_phase { next }
+      /^### Done when/ { in_done = 1; in_close = 0; next }
+      /^### Close-out/ { in_close = 1; in_done = 0; next }
+      /^### / { in_done = 0; if ($0 !~ /^### Close-out/) in_close = 0; next }
+      /^\*\*A[0-9]+(\.[0-9]+)+/ || /^- \*\*A[0-9]+(\.[0-9]+)+/ || /^- \[[ xX]\] \*\*A[0-9]+(\.[0-9]+)+/ {
+        if ($0 ~ /^- \[[xX]\] /) next
+        if (match($0, /A[0-9]+(\.[0-9]+)+/)) {
+          print "scenario\t" substr($0, RSTART, RLENGTH)
+        }
+        next
+      }
+      in_done && /^- / {
+        if ($0 ~ /^- \[[xX]\]/) next
+        print "donewhen\t1"
+        next
+      }
+      in_close && /^-[[:space:]]+\*\*Verified:\*\*/ {
+        val = $0
+        sub(/^-[[:space:]]+\*\*Verified:\*\*[[:space:]]*/, "", val)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+        verified = val
+        next
+      }
+      in_close && /^-[[:space:]]+Verified:/ {
+        val = $0
+        sub(/^-[[:space:]]+Verified:[[:space:]]*/, "", val)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+        verified = val
+        next
+      }
+      END {
+        print "verified\t" verified
+      }
+    ' "$ROOT" > "$CHECK_VALUES"
+
+    while IFS="$(printf '\t')" read -r kind val || [ -n "${kind:-}" ]; do
+      [ -n "${kind:-}" ] || continue
+      case "$kind" in
+        scenario)
+          emit "${ROOT}: phase ${phase} Done but scenario ${val} title checkbox is unchecked"
+          ;;
+        donewhen)
+          emit "${ROOT}: phase ${phase} Done but a Done-when checkbox is unchecked"
+          ;;
+        verified)
+          case "$val" in
+            ""|"—"|"–"|"n/a"|"N/A")
+              emit "${ROOT}: phase ${phase} Done but Close-out Verified is empty"
+              ;;
+          esac
+          ;;
+      esac
+    done < "$CHECK_VALUES"
+  done < "$OVERVIEW"
+}
+
+check_semantic_trace() {
+  [ -f "$ROOT" ] || return 0
+  if ! root_has_phases_section "$ROOT"; then
+    return 0
+  fi
+  check_goal_coverage
+  check_slice_coverage
+  check_done_completion
+}
+
+check_extend_paths() {
+  [ -f "$TECH" ] || return 0
+  # Emit extend Lands in path tokens (one per line). Skip lines without ›, marked new,
+  # or whose path token has < / {{ / whitespace.
+  awk -v mark="$LANDS_MARK" '
+    function trim(s) {
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+      return s
+    }
+    {
+      line = $0
+      mi = index(line, mark)
+      if (mi == 0) next
+      if (index(line, "Lands in") == 0) next
+      before = substr(line, 1, mi - 1)
+      after = substr(line, mi + length(mark))
+
+      says_extend = (index(line, "extend") > 0 || index(line, "Extend") > 0)
+      # Marked new: (new) after ›, or landing verb "new" when extend is absent.
+      is_new = 0
+      if (index(after, "(new)") > 0) is_new = 1
+      if (!says_extend && after ~ /(^|[[:space:]])new([[:space:],]|$)/) is_new = 1
+      # Default is extend; skip only when marked new and not also extend.
+      if (is_new && !says_extend) next
+
+      path = ""
+      if (match(before, /`[^`]+`[[:space:]]*$/)) {
+        path = substr(before, RSTART, RLENGTH)
+        gsub(/^`/, "", path)
+        gsub(/`[[:space:]]*$/, "", path)
+        path = trim(path)
+      } else {
+        tmp = before
+        sub(/^.*Lands in:\*\*[[:space:]]*/, "", tmp)
+        sub(/^.*Lands in:[[:space:]]*/, "", tmp)
+        n = split(tmp, toks, /[[:space:]]+/)
+        for (i = 1; i <= n; i++) {
+          t = trim(toks[i])
+          gsub(/^`|`$/, "", t)
+          if (t != "" && t ~ /[A-Za-z0-9_.-]/) {
+            path = t
+            break
+          }
+        }
+      }
+      if (path == "") next
+      if (index(path, "<") > 0) next
+      if (index(path, "{{") > 0) next
+      if (index(path, " ") > 0) next
+      print path
+    }
+  ' "$TECH" | sort -u > "$DEP_NAMES"
+  while IFS= read -r rel || [ -n "$rel" ]; do
+    [ -n "$rel" ] || continue
+    case "$rel" in
+      /*) target=$rel ;;
+      *) target="${REPO_ROOT}/${rel}" ;;
+    esac
+    if [ ! -e "$target" ]; then
+      emit "${TECH}: Lands in path missing: ${rel}"
+    fi
+  done < "$DEP_NAMES"
+}
+
 # R3 (feature ban): non-epic folders must not end with -epic.
 # R4 (legacy silent): epic folders missing -epic are not flagged.
 case "$SLUG" in
@@ -1605,6 +2013,15 @@ EOF
 fi
 
 check_child_folder_links
+
+# Semantic goal/slice/done checks when Phases exist; optional path probes (SL1).
+# Epic folders skip (same early kind path as other feature-only checks).
+if [ ! -f "$EPIC" ]; then
+  check_semantic_trace
+  if [ "$CHECK_PATHS" -eq 1 ]; then
+    check_extend_paths
+  fi
+fi
 
 if [ -s "$OUT" ]; then
   # Deduplicate while preserving order

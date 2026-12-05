@@ -99,7 +99,7 @@ Feature and bugfix folders walk the same loop the skill enforces. An epic stays 
 2. **Tech** — Promote always writes `<slug>.tech.md` (UI detail in optional subsections) and sets `tech: emitted` and `progress: tech`. One concern stays a short flat document. A body that only restates Design is rewritten. There is no skip.
 3. **Implementation phases** — Extend `<slug>.md` in place with a single `## Phases` table (Status column) and packets (Goal through Close-out). Set `progress: plan`. Packets cite the technical spec and do not list files. **Approach** appears only when slice flows do not already order the work. Executable phases add a **Test plan**; doc-only phases omit it or mark n/a. Do not write a separate `<slug>.plan.md` or `phase_status`.
 4. **Implement** — One phase (or one combinable group) at a time; patch Status on the root Phases table (`progress: implementing`).
-5. **Archive** — Move the folder under `archive/` when the work is done (root `progress: archived`).
+5. **Archive** — After Status/Deferred gates, run a read-only Converge (writes `## As built` on the root; gaps also go to Follow-ups), then Fixed-choice confirm that names every gap, then move under `archive/` (`progress: archived`).
 
 More detail is in [`spec_docs/README.md`](spec_docs/README.md).
 
@@ -109,9 +109,10 @@ Create-spec, plan, and audit run a mechanical check first when the skill can lau
 
 ```bash
 /bin/sh skills/spec/scripts/validate spec_docs/<slug>/
+/bin/sh skills/spec/scripts/validate --check-paths spec_docs/<slug>/
 ```
 
-Exit `0` means no mechanical findings. Non-zero prints one finding per line (placeholders, bare ID citations, Close/Gates mismatches, legacy bare basenames, and related checks). The script does not judge design quality. If it is missing or fails to launch, those stages fall back to their manual checklists; a findings exit is not a fallback.
+Exit `0` means no mechanical findings. Non-zero prints one finding per line (placeholders, bare ID citations, Close/Gates mismatches, legacy bare basenames, semantic coverage / Done-completion gaps when Phases exist, and related checks). Optional `--check-paths` (before or after the folder) also probes `extend` Lands in paths in `<slug>.tech.md`; omit it for the default folder-only invoke. The script does not judge design quality. If it is missing or fails to launch, those stages fall back to their manual checklists; a findings exit is not a fallback.
 
 ### Tips
 

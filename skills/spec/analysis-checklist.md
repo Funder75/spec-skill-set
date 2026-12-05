@@ -69,6 +69,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **UI vs rules** | `<slug>.tech.md` UI subsections (historical: `<slug>.ui.md`) show a flow the rules forbid |
 | **Packets vs siblings** | A phase packet contradicts `<slug>.design.md` or a resolved decision, or it lists files beside **Lands in** lines |
 | **Spec drift** | `<slug>.design.md` scope, Out of scope, or glossary no longer match a sibling |
+| **Empty as-built** | Any phase Close-out records a deviation and `## As built` is missing or has no gap bullets for those deviations |
 | **Covers vs goals** | A phase **Covers** a goal the Design does not list and does not say why. Keep goal-ID **Covers** traceability; do not expect a Design **Work split** |
 | **Glossary** | The same term means different things across files |
 | **Resolved vs Open** | A **D** item and a **Q** item contradict, or two **D** items contradict |
