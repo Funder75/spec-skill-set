@@ -65,17 +65,6 @@ Once promoted to a spec - we should remove it entirely from here.
 | Multi-host smoke | Medium | Skill loads + equivalent verbs per host |
 | Subagent/cloud parity | Larger | Optional; serial SDD needs a non-subagent mode anyway |
 
-## Create plan for mergin this branch into main
-
-This branch contains a major overhaul of everything - with more to come in near future. We should not only create a change description and good change log, but also inform in the readme about theses changes and that are more to (Rebrand, non-cursor compat (claude code), generic tracker)
-
-We need to:
-- Write the above
-- Clean up the Archive folder (Create a summed description of the changes in branch, then delete everything else - also earlier specs)
-- Review project - not just the changes
-- Create a PR with good detailed description
-
-
 ## /spec status across active folders
 
 **Borrowed from:** GSD `STATE.md` and `/gsd-progress`, and the OpenSpec dashboard.
