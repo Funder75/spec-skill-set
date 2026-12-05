@@ -49,9 +49,9 @@ Before handing the folder to an implement session:
 | **Three-bucket complete** | Every finding is tighten, ask-person, or safe-local with an artifact record |
 | **Phase-1 Blocks clear** | No unresolved Tech or root Open question Blocks phase 1 after phase promote |
 | **Implementer test** | Someone who was not in the chat can run phase 1 using only the plan, the linked sections, and the **Lands in** lines |
-| **Decisions closed or Open** | Every architecture, persistence, or UX fork is a **D** or a **Q** item |
+| **Decisions closed or Open** | Every architecture, persistence, or UX fork is a **D** or a `QDn` / `QTn` / `Qn` item by home |
 | **Traceability** | Each goal is in a **Covers** line; phases list their rules, scenarios, and Done when |
-| **Named IDs** | Every `G`, `R`, `D`, `Q` citation uses the full form, such as `G1 (short name)` (including scoped `SL…/R…` / `Shared/R…` when vertical tech is present) |
+| **Named IDs** | Every `G`, `R`, `D`, `QD` / `QT` / `Q` citation uses the full form, such as `G1 (short name)` or `QD1 (short name)` (including scoped `SL…/R…` / `Shared/R…` when vertical tech is present) |
 | **Journey trace** | **Feature / missing Kind:** each acceptance scenario has a title-line checkbox, names its journey step or `Journey: —`, and a **Check** of `automated`, `agent`, or `human`; for UI-bearing features with `<slug>.tech.md`, screen-touching steps cite the owning tech **UI** subsection (or Shared UI) when binding states exist without restating Design layout. **Kind: bugfix:** each scenario Traces 1:1 to a behaviour-list item; at least one scenario is marked Regression; the regression Close-out shape (red-before-green) is noted for implement |
 | **Read first** | Each phase links whole slices, or the flat tech document when there are no slices. Multi-slice vertical tech: whole contiguous slices (**Shared** when needed, plus target slices). Flat body: one document-level tech cite spanning first content heading through end (or through **Cross-cutting**) — R10 (contiguous read first), SL3/R3 (read first cites tech). MUST NOT invent fake `SL` wrappers for flat tech. Do not cite Design because `tech` was `skipped`. Historical `.logic.md`, `.contracts.md`, and `.ui.md` keep per-section anchors until a person converts them |
 | **Approach UI wiring** | Component and state detail stays in the tech **UI** subsection. **Approach**, when present, does not restate UI tables and does not use a file-path list that replaces Lands in. Symbol-level wiring notes are allowed (SL3/R2 (approach optional)) |
@@ -71,7 +71,7 @@ Before handing the folder to an implement session:
 | **New files justified** | Every **Lands in** line that says new has a one-line reason. Default is extend |
 | **Risks are selective** | Risks only list items that change approach, sequencing, or testing |
 | **Spec and siblings agree** | No scope, glossary, or non-goal drift between `<slug>.design.md` and the other docs |
-| **Open questions Blocks** | A Tech (or root) Q item MAY remain only when its **Blocks** line does not include phase 1 (SL2/R4 (phase one blocks)). Ready checks look at Tech Open questions (and root when present) — not Design product Open questions |
+| **Open questions Blocks** | A Tech `QTn` (or root `Qn`) item MAY remain only when its **Blocks** line does not include phase 1 (SL2/R4 (phase one blocks)). Ready checks look at Tech Open questions (and root when present) — not Design product `QDn` items |
 | **Loose wire contract** | Each wire line is an exact token or `n/a` |
 | **Missing branch evidence** | Each multi-condition rule has a table or two examples |
 | **Empty pin** | No empty Interfaces block, branch table, or caller callout |
@@ -274,5 +274,5 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 1. Prefill from the code, then cut anything the implementer does not need.
 2. Prefer one sentence over a padded subsection. Prefer no section over an empty one.
 3. Default a new file to "no" until there is a concrete reason.
-4. Re-read as someone starting phase 1. Anything you would ask in chat becomes a doc fix or a **Q** item.
+4. Re-read as someone starting phase 1. Anything you would ask in chat becomes a doc fix or a `QDn` / `QTn` / `Qn` item by home.
 5. Keep glossary terms the same in `<slug>.design.md`, the tech docs, and the progressive root. If `<slug>.design.md` changes later, update the siblings that reference the change before calling the edit done.
