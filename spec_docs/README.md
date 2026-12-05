@@ -55,18 +55,18 @@ Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress
 | Marker | Meaning |
 | ------ | ------- |
 | `[SUGGESTION: …]` | A draft. It is not accepted until the marker is removed |
-| `> **Open:** Q1 (name)` | Points at an open question — search `<slug>.design.md`, then `<slug>.tech.md` when present, then root `## Open questions` when present |
+| `> **Open:** QD1 (name)` / `QT1` / `Q1` | Points at an open question by home — `QDn` → `<slug>.design.md`, `QTn` → `<slug>.tech.md`, `Qn` → root `## Open questions` |
 | `(advisory)` | A hint. The implementer may deviate, and records the deviation in the phase **Close-out** |
 
 Binding: goals, rules, acceptance scenarios, Done when, Close, Gates, and field tables. Each **Lands in** line is the file contract. Medium and High implement sessions hard-stop on stale non-`new` Lands in paths or symbols before code. Review scores Diff vs Lands in, Rule-by-rule, Out of scope, Test assertion quality, and Close-out integrity; empty or tautological tests fail that point. A sketch next to the type it clarifies binds. **Approach** stays advisory when present. **Test plan** names new tests for executable phases; Done when stays verify-only. Executable behaviour under a Lands in line uses Gates owner `automated` with named committed tests — owner `agent` is for prose or observable layout/copy with Close-out evidence. Diagrams and optional Chalk wireframe HTML stay advisory.
 
-IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule (flat or scoped), **SL** slice, **D** decision, **Q** open question, **S** suggested spec, **A2.1** acceptance scenario, **C1 / W1 / O1** audit findings. Scoped tech forms: `SL1 (short name)`, `SL1/R1 (short name)`, `Shared/R1 (short name)`; flat `R1 (short name)` stays valid for collapsed tech and historical logic. Search `G1 (` or `SL1/R1 (` to find citations (a plain `G1` also hits `G10`).
+IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule (flat or scoped), **SL** slice, **D** decision, **QD** / **QT** / **Q** open question (Design / Tech / root), **S** suggested spec, **A2.1** acceptance scenario, **C1 / W1 / O1** audit findings. Scoped tech forms: `SL1 (short name)`, `SL1/R1 (short name)`, `Shared/R1 (short name)`; flat `R1 (short name)` stays valid for collapsed tech and historical logic. Search `G1 (` or `SL1/R1 (` to find citations (a plain `G1` also hits `G10`).
 
 ## Project conventions
 
 Create, plan, and implement read **Project conventions** from the home tree README first. Before the technical spec exists, the agent may read the repo, and lookup then uses the root README only for empty `{{…}}` placeholders. After the technical spec exists, a package-tree README applies to **Lands in** paths under that package. Home stays author-chosen. Fill-conventions writes only the README under interview.
 
-schema_version: 1
+schema_version: 3
 
 ### Work items
 

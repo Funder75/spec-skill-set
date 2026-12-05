@@ -182,13 +182,14 @@ while IFS= read -r f || [ -n "$f" ]; do
         emit_finding(file ":" NR ": unaccepted [SUGGESTION: marker")
 
       # Longest-first mask: Shared/R…, SL…/R…, then SL…, then extract flats.
+      # Open-question homes: QD… / QT… before bare Q… / D… (else QD1 reads as D1).
       # Pass regexes as strings — a /re/ arg is "$0 ~ /re/" (0/1) in awk.
       masked = plain
       gsub(/Shared\/R[0-9]+/, " ", masked)
       gsub(/SL[0-9]+\/R[0-9]+/, " ", masked)
       gsub(/SL[0-9]+/, " ", masked)
       compounds = extract_all(plain, "Shared/R[0-9]+|SL[0-9]+/R[0-9]+|SL[0-9]+")
-      flats = extract_all(masked, "[GRDQS][0-9]+")
+      flats = extract_all(masked, "QD[0-9]+|QT[0-9]+|[GRDQS][0-9]+")
       ids = compounds
       if (flats != "") {
         if (ids != "") ids = ids "\n"
@@ -205,7 +206,7 @@ while IFS= read -r f || [ -n "$f" ]; do
         emit_finding(file ":" NR ": bare citation " id " (need '\''" id " (short name)'\'')")
       }
 
-      pairs = extract_all(plain, "Shared/R[0-9]+[[:space:]]*\\([^)]+\\)|SL[0-9]+/R[0-9]+[[:space:]]*\\([^)]+\\)|SL[0-9]+[[:space:]]*\\([^)]+\\)|[GRDQS][0-9]+[[:space:]]*\\([^)]+\\)")
+      pairs = extract_all(plain, "Shared/R[0-9]+[[:space:]]*\\([^)]+\\)|SL[0-9]+/R[0-9]+[[:space:]]*\\([^)]+\\)|SL[0-9]+[[:space:]]*\\([^)]+\\)|QD[0-9]+[[:space:]]*\\([^)]+\\)|QT[0-9]+[[:space:]]*\\([^)]+\\)|[GRDQS][0-9]+[[:space:]]*\\([^)]+\\)")
       np = split(pairs, pa, "\n")
       for (i = 1; i <= np; i++) {
         pair = pa[i]

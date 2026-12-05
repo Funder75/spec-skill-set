@@ -32,7 +32,7 @@ Every finding MUST land in exactly one bucket. Apply or record all findings befo
 | Condition | Bucket | Action |
 | --------- | ------ | ------ |
 | Gap belongs in the technical sibling or phase packet and the answer is already known from Design or cited contracts | Tighten docs | Edit `<slug>.tech.md` or the phase packet in the same promote session |
-| Gap needs a person (product, behaviour, or irreversible choice) | Ask person | Add `Qn (short name)` under Tech or root Open questions with Priority, Blocks, Owner |
+| Gap needs a person (product, behaviour, or irreversible choice) | Ask person | Add `QTn (short name)` under Tech or `Qn (short name)` under root Open questions with Priority, Blocks, Owner |
 | Gap is a reversible implementer detail with no product fork | Safe local choice | Write the choice into the artifact with an explicit local-choice marker; do not leave it only in chat |
 
 Findings that would block phase 1 MUST set **Blocks** to that phase (or the gate it would cross). A silent “already fine” with no record is a defect when a look-for fired.

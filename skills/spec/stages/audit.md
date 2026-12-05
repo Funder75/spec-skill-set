@@ -84,7 +84,7 @@ After the report lands in chat, consider a session auto-continue offer only when
 
 - The audit was a **full** audit (default docs-plus-implementation scope, or an equivalent full pass — not a narrow one-phase / docs-only slice that cannot speak for the folder).
 - The folder is still **pre-implement** and can advance toward implement (`progress` is `design` or `tech`, or `plan` / `implementing` only when Phases are missing so the next legal stage is still a promote — not already ready to implement per [SKILL.md](../SKILL.md) › Stage detection › Session auto-continue, and not archive-eligible).
-- No concrete `Qn (short name)` remains when scanning Design, then Tech when present, then root `## Open questions` when present (skill open-cite resolve order).
+- No concrete open-question items remain when scanning Design for `QDn (short name)`, then Tech when present for `QTn (short name)`, then root `## Open questions` when present for `Qn (short name)` (skill open-cite resolve order).
 
 **Withhold (still report; do not arm mode):**
 

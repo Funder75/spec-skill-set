@@ -53,7 +53,7 @@ When implementation conflicts with locked design, stop (SL4/R2 (conflict stop)).
 1. **Record a design deviation** — leave design unchanged; create root `## Design deviations` on first use; append an entry with date, what departed, why, and affected goal / journey / behaviour IDs (SL4/R3 (design deviation record)).
 2. **Unlock and update design** — explicit person approval; amend design; update dependent siblings in the same session; remind Linear refresh when linked; leave `progress` unchanged (D7 (unlock keeps progress)).
 
-MUST NOT invent a third silent path. After Design locks, new product or behaviour questions go under root `## Open questions`, continuing design question numbering (Shared/R3 (post-lock product root), SL4/R4 (post promotion questions)). New technical or phase-blocking questions go under Tech `## Open questions` (SL2/R2 (discover to tech)). MUST NOT add Q items to locked `<slug>.design.md` on the routine path. Point at them with `> **Open:** Qn (short name)` from packets as needed.
+MUST NOT invent a third silent path. After Design locks, new product or behaviour questions go under root `## Open questions` as `Qn (short name)` (root sequence; Shared/R3 (post-lock product root), SL4/R4 (post promotion questions)). New technical or phase-blocking questions go under Tech `## Open questions` as `QTn (short name)` (SL2/R2 (discover to tech)). MUST NOT add `QDn` items to locked `<slug>.design.md` on the routine path. Point at them with `> **Open:** Qn (short name)` or `> **Open:** QTn (short name)` from packets as needed.
 
 If implementation shows scope, non-goals, or glossary are wrong, use the conflict stop above — do not silently patch Design and continue.
 

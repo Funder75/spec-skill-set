@@ -167,6 +167,6 @@ Optimizations are not blockers unless they hide a Critical or Warning issue.
 1. Read root Progress and `tech`; then `<slug>.design.md`. Confirm Design opens on Proposal and Out of scope and stays locked once Progress is past design. Confirm no retired basenames on active folders. When `<slug>.tech.md` is sliced, also check slice coverage, Cross-cutting map, and Bad slice smells (Warnings, non-blocking). Do not open `spec_docs/archive/` unless asked — archive is not claimed migrated.
 2. Write the report in chat. Do not create a canvas or a report file.
 3. Build a traceability table when `## Phases` exists.
-4. Cite a file and a section. Distinguish draft (`[SUGGESTION: …]`), decided (a **D** item), and blocked (a **Q** item, or `> **Open:** Q1 (short name)` pointing at one).
+4. Cite a file and a section. Distinguish draft (`[SUGGESTION: …]`), decided (a **D** item), and blocked (a `QDn` / `QTn` / `Qn` item by home, or `> **Open:** QD1 (short name)` pointing at one).
 5. Describe each finding in plain words. A check name from this file is not the explanation.
 6. End with one next step.
