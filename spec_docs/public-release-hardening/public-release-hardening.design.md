@@ -60,8 +60,6 @@ A full pre-release review surfaced thirteen non-critical gaps across scripts, sk
 
 ### G8 (public release polish) — Packaging metadata, public README, and wireframe link are release-ready
 
-> **Open:** Q1 (manifest version metadata)
-
 - The plugin manifest includes complete author, repository, and homepage metadata alongside the agreed release version.
 - Dense lifecycle paragraphs in the public README are broken into concise, scannable sections without losing accuracy.
 - The optional wireframe stylesheet reference pairs its pinned package version with subresource integrity verification.
@@ -127,15 +125,6 @@ Covers: G7 (clean repo hygiene), G8 (public release polish)
 - **Performance:** Validation on a typical spec folder must finish in under one second in G1 (fast accurate validator).
 - **Security:** External stylesheet references in optional wireframes must pin an exact version and include subresource integrity attributes in G8 (public release polish).
 
-## Open questions
-
-### Q1 (manifest version metadata) — Target release version and manifest metadata values
-
-- **Priority:** — · **Owner:** author
-- **Options:**
-  - **A.** Keep version `0.1.0` for initial public release and populate author, repository, and homepage metadata from the repository owner and URL.
-  - **B.** Bump to a higher release version (for example `0.2.0` or `1.0.0`) alongside the author, repository, and homepage metadata.
-
 ## Notes
 
 - **Candidate vertical slices:** The three review categories map cleanly to three vertical slices at technical-spec promote: Scripts and CI covering G1 (fast accurate validator) through G3 (clean plugin bundle), Skill templates and stages covering G4 (consistent templates schema) through G6 (lean public prompts), and Packaging, repo hygiene, and public docs covering G7 (clean repo hygiene) and G8 (public release polish).
@@ -160,3 +149,9 @@ Covers: G7 (clean repo hygiene), G8 (public release polish)
 - **Date:** 2026-12-05 · **Area:** Repository hygiene
 - **Why:** Keeping existing naming brainstorm and to-do notes preserves author context in the repository while still completing active spec archival and conventions cleanup before release.
 - **Rejected:** Deleting both files from git before release, or deleting only the to-do list.
+
+### D4 (bump manifest version) — Bump plugin version above `0.1.0` with full metadata
+
+- **Date:** 2026-12-05 · **Area:** Packaging
+- **Why:** This hardening slice is the public-release gate; shipping it under a higher semver (`0.2.0`) signals a release milestone alongside complete author, repository, and homepage fields in the manifest.
+- **Rejected:** Keeping `0.1.0` while only filling metadata (Q1 option A).
