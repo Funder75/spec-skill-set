@@ -1,8 +1,41 @@
 # Design quality
 
-Judgment bar for an implementation plan. Read only while writing or revising `<slug>.plan.md` (R9 (helper doc cites)). The short checklist also lives in [stages/plan.md](stages/plan.md).
+Judgment bar for promote readiness and implementation phases. Tech promote and phase promote read [Cold-reader pass](#cold-reader-pass) immediately before Stop. Phase promote and audits that rate sizing, tier, or close also use the Ready and phase sections below (R9 (helper doc cites)). The short Ready walk also lives in [stages/plan.md](stages/plan.md).
 
 Do not copy this file into `spec_docs/<slug>/`. Spec folders use the templates.
+
+---
+
+## Cold-reader pass
+
+**In short:** After the promote write, re-read only the written artifacts. Triage every finding before Stop.
+
+Tech promote and phase promote run this pass immediately before Stop in [stages/tech-specs.md](stages/tech-specs.md) and [stages/plan.md](stages/plan.md). Stages cite this section. They MUST NOT paste a second full checklist.
+
+### Checklist
+
+Evaluate only the written promote artifacts plus cited Design or Tech contracts those artifacts already name. MUST NOT fill gaps from chat memory.
+
+Look-fors:
+
+- Missing interface, rule branch, or Lands in detail an implementer would have to invent
+- Unstated error, empty, permission, or bootstrap edge the artifact touches
+- Caller or mirror gap when a contract changes
+- Product or behaviour fork with no Open question and no explicit local choice
+
+MUST NOT invent product scope. Surface missing contracts, edges, and implementer guesses only.
+
+### Three-bucket triage
+
+Every finding MUST land in exactly one bucket. Apply or record all findings before the Stop reply. Phase promote MUST finish this before phase 1 may start.
+
+| Condition | Bucket | Action |
+| --------- | ------ | ------ |
+| Gap belongs in the technical sibling or phase packet and the answer is already known from Design or cited contracts | Tighten docs | Edit `<slug>.tech.md` or the phase packet in the same promote session |
+| Gap needs a person (product, behaviour, or irreversible choice) | Ask person | Add `Qn (short name)` under Tech or root Open questions with Priority, Blocks, Owner |
+| Gap is a reversible implementer detail with no product fork | Safe local choice | Write the choice into the artifact with an explicit local-choice marker; do not leave it only in chat |
+
+Findings that would block phase 1 MUST set **Blocks** to that phase (or the gate it would cross). A silent “already fine” with no record is a defect when a look-for fired.
 
 ---
 
@@ -12,6 +45,9 @@ Before handing the folder to an implement session:
 
 | Check | Pass when |
 | ----- | --------- |
+| **Cold-reader before Stop** | Tech promote and phase promote each record a completed cold-reader pass before Stop |
+| **Three-bucket complete** | Every finding is tighten, ask-person, or safe-local with an artifact record |
+| **Phase-1 Blocks clear** | No unresolved Tech or root Open question Blocks phase 1 after phase promote |
 | **Implementer test** | Someone who was not in the chat can run phase 1 using only the plan, the linked sections, and the **Lands in** lines |
 | **Decisions closed or Open** | Every architecture, persistence, or UX fork is a **D** or a **Q** item |
 | **Traceability** | Each goal is in a **Covers** line; phases list their rules, scenarios, and Done when |

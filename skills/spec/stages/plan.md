@@ -211,6 +211,19 @@ Frontmatter `work_item` is a real id (not `n/a`), Work items conventions for cre
 
 Do not create Tracker Phases before `## Phases` exists. Do not invent a skill Cloud Agent launcher or auto-assign Cursor (R16 (human gated launch)). Routine promote hooks stay selective — they MUST NOT run full explicit sync (R8 (direct and selective update), R12 (selective tracker writes)).
 
+## Cold-reader pass
+
+After Phases and packets are written (and Mechanical validate / Ready walks for this promote are done), and immediately before Stop, run the cold-reader pass in [design-quality.md](../design-quality.md) › Cold-reader pass.
+
+**Artifact under review:** the written root `## Phases` plus packets, linked against `<slug>.tech.md` contracts.
+
+**Host:**
+
+- When Task or subagent tools exist in the session, MAY spawn exactly one read-only cold-reader for that pass. The cold-reader MAY propose doc edits; the parent applies triage. MUST NOT edit application code. MUST NOT replace the per-phase implement review subagent under [implement.md](implement.md) › Review gate.
+- When those tools do not exist, the parent MUST run the same checklist in-session as a bound cold re-read. Same-session mode MUST still produce an explicit triage list. It MUST NOT invent Ask-person answers during the fallback.
+
+Triage every finding into tighten-docs, ask-person, or safe-local per that section. Apply or record all findings before the Stop reply. Finish triage before phase 1 may start. This pass MUST NOT replace soft-promote, proposal waits, or archive approvals. Existing Stop chat duties stay after the pass.
+
 ## Stop
 
 Tell the user the folder path, the first phase, its tier and the reason, its **Close**, its Done when, remaining open questions, and that implementation is `/spec` implement on this folder — one phase per session unless the packets mark phases combinable.

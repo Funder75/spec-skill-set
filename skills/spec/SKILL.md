@@ -21,7 +21,7 @@ One skill for the spec workflow. Never edit this skill, its stages, or its templ
 7. [analysis-checklist.md](analysis-checklist.md) only during an explicit audit.
 8. On a Linear-linked folder (frontmatter `work_item` not `n/a`), [stages/linear-sync.md](stages/linear-sync.md) only for its Preconditions and hook index, then only the one hook file a stage names (`linear-sync/tracker-phases.md`, `linear-sync/status.md`, or `linear-sync/link-document.md`) — never the whole doctrine for a routine write.
 
-Subagents only for serial implement under [stages/implement.md](stages/implement.md) › Serial SDD. Create, promote, and audit MUST NOT spawn subagents. Do not read `spec_docs/archive/` unless the user asks about an archived spec, or Archive is updating Status on a parent epic that already lives under `archive/`.
+Subagents only for serial implement under [stages/implement.md](stages/implement.md) › Serial SDD, plus the optional read-only cold-reader on tech promote and phase promote ([design-quality.md](design-quality.md) › Cold-reader pass; [stages/tech-specs.md](stages/tech-specs.md) / [stages/plan.md](stages/plan.md) immediately before Stop). Create and audit MUST NOT spawn subagents. Promote MUST NOT spawn subagents for any other reason. Do not read `spec_docs/archive/` unless the user asks about an archived spec, or Archive is updating Status on a parent epic that already lives under `archive/`.
 
 ## Progress
 

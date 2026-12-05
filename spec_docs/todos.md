@@ -51,9 +51,9 @@ Once promoted to a spec - we should remove it entirely from here.
    - Cloud / remote runner → host-neutral “remote agent” + env checklist (user/global skill dirs may be absent)
    - Kickoff assign → “tracker assign to coding agent” instead of `@Cursor`
 3. **Packaging per target:** generalize the update script (`--host cursor|claude|…` or multi-dest); add `docs/hosts/*.md`. Claude Code likely `.claude/skills/spec`; Antigravity/others once their skill path is known.
-4. **Docs / positioning:** README as agent-agnostic workflow + per-host install; CONTRIBUTING not Cursor-only; align with Specmill rebrand + generic tracker todos. Positioning should say “AI coding agents,” not “for Cursor” alone.
+4. **Docs / positioning:** README as agent-agnostic workflow + per-host install; CONTRIBUTING not Cursor-only; align with eventual rebrand ([`rebrand-naming.md`](./rebrand-naming.md)) + generic tracker todos. Positioning should say “AI coding agents,” not “for Cursor” alone.
 
-**Defer:** full multi-marketplace publish; perfect AskQuestion/subagent parity (fallbacks enough for v1); generic tracker (orthogonal); splitting `/spec` into `/smill-*` (helps UX everywhere, not required for agnosticism).
+**Defer:** full multi-marketplace publish; perfect AskQuestion/subagent parity (fallbacks enough for v1); generic tracker (orthogonal); splitting `/spec` into sibling skills / new slash prefix (helps UX everywhere, not required for agnosticism; prefix TBD in rebrand note).
 
 ### Effort sketch
 
@@ -69,31 +69,11 @@ Once promoted to a spec - we should remove it entirely from here.
 
 This branch contains a major overhaul of everything - with more to come in near future. We should not only create a change description and good change log, but also inform in the readme about theses changes and that are more to (Rebrand, non-cursor compat (claude code), generic tracker)
 
-## Rebrand: **Specmill** (product + slash prefix)
-Here is your updated rebrand and promotion scope doc using Specmill as the plugin display name and /smill-* for slash commands and file artifacts:
-Rebrand: Specmill (product + /smill-* slash prefix)
-Decision: Product and plugin display name Specmill. User-facing slash commands use the short prefix /smill-* (5 chars, autocomplete-friendly, zero ecosystem collisions, aligns with <slug>.smill.md and gated design → tech → plan → implement → archive).
-Why: Combines immediate specification clarity (Spec) with precision CAD-to-code machining (mill), evoking a structured harness that shapes ambiguous ideas into verified specs before code is generated. Distinct from generic "Spec" tools and repo name spec-skill-set; matches core promises — explicit stage checkpoints (#2) and human vs automated Close / sign-off (#6). Avoids crowded or colliding names (Gate, Specframe, SpecX, Cadence, Spine, Brief, Helm).
-Direction (pairs with multi-command todo above): Split the monolithic /spec skill into sibling skills under one plugin — e.g. smill-explore, smill-create, smill-promote, smill-plan, smill-implement, smill-next, smill-archive, smill-audit, smill-linear-sync, smill-fill-conventions (exact set TBD when promoted). Cursor skill ids: lowercase, kebab-case, hyphens only (no underscores).
-Promotion scope (draft):
-.cursor-plugin/plugin.json — displayName (Specmill), description, keywords; repo / marketplace id (e.g. specmill or specmill-cursor vs keep GitHub repo name).
-skills/ tree — rename or duplicate spec → smill-* skills; shared stages/templates/helpers stay one copy or a thin shared package (decide at spec time).
-README, CONTRIBUTING, install path (/add-plugin …), scripts/update-user-spec-skill.sh, fixtures and validate paths in docs.
-In-skill and README user copy: /spec → /smill-*; optional transitional alias doc for one release.
-spec_docs/README.md and templates — "invoke Specmill" / "smill skills" where today says "spec skill"; artifact naming <slug>.smill.md; Project conventions unchanged unless we rename the folder convention (default: keep spec_docs/ path for compatibility).
-Positioning line: "Specmill — repo-canonical spec-to-code workflow and execution harness for Cursor."
-Open before spec:
-One release with /spec deprecated alias vs hard cut.
-Plugin repo rename on GitHub (specmill / specmill-cursor) vs brand-only rename.
-Whether disable-model-invocation stays on all smill-* skills or only on routing skill.
+## Rebrand / product naming (open)
 
-### Logline, hook and one liner
+Name, slash prefix, and positioning are **not decided**. Working exploration (criteria, collision log, shortlist, open questions) lives in [`rebrand-naming.md`](./rebrand-naming.md). Specmill is a provisional working title there only — update that file, not this section, while exploring.
 
-Add the following to wherever it fits
-
-**Logline:** Specmill — Stage-gated specification workflow and execution harness for AI coding agents.
-**Hook:** Move from rough concept to verified implementation without losing control of your codebase. Specmill guides you and your AI agent through explicit, reviewable stages—design spec, technical spec, implementation plan, and code execution—catching design flaws upstream and keeping autonomous coding strictly aligned with your decisions.
-**Oneliner:** Specmill — repo-canonical, stage-gated spec-to-code workflow and execution harness for AI coding agents. 
+When a name is chosen: promote a real rebrand scope from that note, then remove this pointer (or replace it with the implementation todo).
 
 ## converge before archive, plus an "As built" note
 
@@ -131,22 +111,7 @@ Today, archive moves the folder once every phase is Done or Deferred. Nothing ch
 
 ## Builder check on full-Depth specs
 
-**Borrowed from:** the Superpowers brainstorming builder check.
-
-Before asking for file review of a `full` spec, a fresh reader looks at it as the implementer would. Its questions are sorted into three piles:
-
-- **Answered already:** written into the spec.
-- **Minor:** settled by the agent and marked as its call.
-- **Theirs:** asked in one batched message.
-
-This catches the class of gap that the audit currently finds only after the fact.
-
-**Bound conflict:** `SKILL.md` says create, promote, and audit **must not** spawn subagents. There are two ways to resolve it:
-
-- Allow exactly one read-only builder-check subagent at `full` Depth.
-- Do what Superpowers does when no subagent tool is available, and have the parent "read the document as that builder" as an extra self-review step.
-
-The second option keeps the bound intact. This is the user's decision.
+**Superseded** by `spec_docs/cold-reader-ambiguity-gate/`. That folder owns the cold-reader promote gate (optional read-only subagent with same-session fallback) on every tech and phase promote. Depth-gated full-only wording is not an independent open decision.
 
 ## Red flags and rationalisation tables
 

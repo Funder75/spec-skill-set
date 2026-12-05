@@ -199,6 +199,19 @@ When `progress` is already `plan` or later, keep that value and still set `tech:
 
 When this update **actually changes** `Progress` (for example `design` → `tech`), run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)). A write that leaves Progress unchanged MUST NOT run a Progress→Tracker write. Update **only** the Tracker Spec by its stored frontmatter `work_item` id. On a real Progress delta, append a progress-log comment; no-op → none (R13 (progress log)). MUST NOT run full explicit sync for a routine root change. `work_item: n/a` (or missing) → skip (R22 (reference gate)). MCP / map missing → warn once; skip write-back (R1 (conventions gate), R21 (mcp session)). Linear MUST NOT drive Progress (G7 (repo canonical)). If this stage rewrites `## Proposal`, `## Out of scope`, or goals on a linked folder, the Linear description is stale: tell the user to run `/spec linear sync` ([linear-sync/link-document.md](linear-sync/link-document.md) › Description › Refresh).
 
+## Cold-reader pass
+
+After the technical sibling write and root update, and immediately before Stop, run the cold-reader pass in [design-quality.md](../design-quality.md) › Cold-reader pass.
+
+**Artifact under review:** the written `<slug>.tech.md` (root Tech link / `tech: emitted` already applied).
+
+**Host:**
+
+- When Task or subagent tools exist in the session, MAY spawn exactly one read-only cold-reader for that pass. The cold-reader MAY propose doc edits; the parent applies triage. MUST NOT edit application code. MUST NOT replace the per-phase implement review subagent under [implement.md](implement.md) › Review gate.
+- When those tools do not exist, the parent MUST run the same checklist in-session as a bound cold re-read. Same-session mode MUST still produce an explicit triage list. It MUST NOT invent Ask-person answers during the fallback.
+
+Triage every finding into tighten-docs, ask-person, or safe-local per that section. Apply or record all findings before the Stop reply. This pass MUST NOT replace soft-promote, proposal waits, or archive approvals. Soft-promote and proposal waits stay before the write; existing Stop chat duties stay after the pass.
+
 ## Stop
 
 Tell the user `<slug>.tech.md` was written, whether it is a short flat document or sliced, which template sections did not apply, and the open questions — **Priority** `high` first. Do not report a skip outcome. When `progress` was already `plan` or later, say it was left unchanged. Wait for review before implementation phases.

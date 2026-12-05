@@ -116,6 +116,7 @@ Source: Chat critical analysis of `skills/spec/` (2026-12-04)
 ### S3 (ambiguity gate) — Add a cold-reader ambiguity check before locking tech and phases
 
 **Slug:** cold-reader-ambiguity-gate
+**Status:** done
 **Depends on:** S1 (tech precision), S2 (execution blueprint)
 
 - **What:** Require a cold-reader ambiguity pass before finishing technical promote and implementation-phase promote so omitted contracts and edge cases are caught before coding starts.
