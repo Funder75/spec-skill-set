@@ -41,7 +41,6 @@ body:
         - GitHub /add-plugin
         - Local ~/.cursor/plugins/local/spec-skill-set
         - User-level ~/.cursor/skills/spec
-        - Project .cursor/skills/spec-local (dev)
         - Other / unsure
     validations:
       required: true

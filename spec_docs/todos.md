@@ -23,7 +23,6 @@ Once promoted to a spec - we should remove it entirely from here.
 - `.cursor-plugin/plugin.json` — Cursor plugin manifest
 - README / CONTRIBUTING — `/add-plugin`, Marketplace, Cursor 2.5+, `~/.cursor/plugins/local/…`
 - `scripts/update-user-spec-skill.sh` — defaults to `~/.cursor/skills/spec` + Agent Store under `~/Library/Application Support/Cursor/AgentStores/…`
-- Local-dev recipe — `.cursor/skills/spec-local/` + Reload Window
 
 **Discovery / invocation (medium):**
 - Frontmatter `name: spec` + `disable-model-invocation: true` — Cursor skill metadata; other hosts use different loaders

@@ -17,53 +17,29 @@ Prefer a focused PR over a large rewrite. Open an issue first if the change woul
 
 Requires [Cursor](https://cursor.com) 2.5+.
 
-### Try skill changes in another project
+### Mechanical checks
 
-When the Spec plugin (or user-level `spec` skill) is already installed, Cursor will not reliably prefer a project copy that reuses the same skill name. A bare symlink of `skills/spec` into a project also fails when the folder name and frontmatter `name` disagree.
-
-1. In the target project, create `.cursor/skills/spec-local/` as a **real directory** (not a symlink of the whole skill folder).
-2. Copy `skills/spec/SKILL.md` into that directory and set frontmatter so `name` matches the folder:
-
-   ```yaml
-   ---
-   name: spec-local
-   description: >-
-     LOCAL DEV copy of the spec skill. Invoke with /spec-local.
-   disable-model-invocation: true
-   ---
-   ```
-
-3. Symlink the shared assets from this repo:
-
-   ```bash
-   SRC=/absolute/path/to/spec-skill-set/skills/spec
-   DEST=/absolute/path/to/<project>/.cursor/skills/spec-local
-   mkdir -p "$DEST"
-   # After placing SKILL.md with name: spec-local, link the rest:
-   ln -s "$SRC/analysis-checklist.md" "$DEST/analysis-checklist.md"
-   ln -s "$SRC/design-quality.md" "$DEST/design-quality.md"
-   ln -s "$SRC/writing-style.md" "$DEST/writing-style.md"
-   ln -s "$SRC/SCHEMA_VERSION" "$DEST/SCHEMA_VERSION"
-   ln -s "$SRC/UPDATE_CHANGES.md" "$DEST/UPDATE_CHANGES.md"
-   ln -s "$SRC/stages" "$DEST/stages"
-   ln -s "$SRC/templates" "$DEST/templates"
-   ln -s "$SRC/scripts" "$DEST/scripts"
-   ln -s "$SRC/assets" "$DEST/assets"
-   ```
-
-4. Reload the window or open a new Agent chat, then invoke `/spec-local`.
-
-Use `/spec` for the installed plugin/user skill and `/spec-local` for this checkout. Edits under `stages/`, `templates/`, `scripts/`, and the linked markdown files show up through the symlinks. Changes to `SKILL.md` itself must be re-copied into the project (with `name: spec-local` kept) because that file is not symlinked.
-
-Do not commit `.cursor/skills/spec-local/` unless the team wants that layout shared.
-
-### Update the user-level skill from this checkout
+Run the validate fixture suite locally the same way CI does (see `.github/workflows/validate-fixtures.yml`):
 
 ```bash
-./scripts/update-user-spec-skill.sh
+# expected exit 0 for tests/fixtures/*-ok/, non-zero for *-fail/
+/bin/sh skills/spec/scripts/validate tests/fixtures/<slug>/
 ```
 
-Use `--dry-run` to preview, `--yes` to skip delete prompts. Reload the window afterward. This copies into `~/.cursor/skills/spec` and, when present, into Cursor Agent Store `…/files/skills/spec` trees (manually attached skills often load from those). This does not change a Spec plugin install under `~/.cursor/plugins/`.
+When contract paths, `SCHEMA_VERSION`, or `UPDATE_CHANGES.md` change, also run `./scripts/check-schema-version.sh`.
+
+### Try skill changes live (`/spec`)
+
+Prefer one of these — both load as `/spec`, not a renamed skill:
+
+1. **Local plugin copy** — clone or copy this repo into `~/.cursor/plugins/local/spec-skill-set` (a real directory; a symlink elsewhere is rejected), then Developer: Reload Window. See the README **Updates** section.
+2. **User-level skill** — from this checkout:
+
+   ```bash
+   ./scripts/update-user-spec-skill.sh
+   ```
+
+   Use `--dry-run` to preview, `--yes` to skip delete prompts. Reload the window afterward. This copies into `~/.cursor/skills/spec` and, when present, into Cursor Agent Store `…/files/skills/spec` trees (manually attached skills often load from those). This does not change a Spec plugin install under `~/.cursor/plugins/`.
 
 ### Install from GitHub (smoke-test)
 
