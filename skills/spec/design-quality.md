@@ -65,6 +65,7 @@ Before handing the folder to an implement session:
 | **Phase sizing** | As few phases as safely possible; verify for the phase tier passes at the end; split only for a real reason — see [Phase sizing](#phase-sizing) |
 | **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone, and the gate Phases / plan overview label matches the phase block — see [Phase tier](#phase-tier) |
 | **Close** | Gate Phases **Close** (and the plan overview cell) is `automated` or `human` and matches the phase line. Every scenario **Check** appears in **Gates**. `automated` only when every owner is `automated` or `agent` — see [Phase close](#phase-close) |
+| **Executable owner** | Scenario **Check** / Gates owner is not `agent` when the subject is executable behaviour under a **Lands in** line; the **Test plan** names the committed automated tests |
 | **Non-goals are real** | Out-of-scope names concrete deferrals |
 | **Concrete paths** | **Lands in** lines name real modules discovered while exploring (SL2/R1 (lines bind)) |
 | **New files justified** | Every **Lands in** line that says new has a one-line reason. Default is extend (SL2/R1 (lines bind)) |
@@ -163,8 +164,9 @@ The gate Phases **Close** cell, the plan overview **Close** cell, and the phase 
 
 - Set each acceptance scenario **Check** to `automated`, `agent`, or `human`.
 - **automated** when a command, a test, or the review can show the result from the repo.
-- **agent** when the implementer can observe the result in-session and record evidence (for example a browser layout or on-screen copy the tools can show). Prefer `agent` over `human` for visual or copy checks the agent can observe.
+- **agent** when the implementer can observe the result in-session and record evidence (for example a browser layout or on-screen copy the tools can show). Prefer `agent` over `human` for visual or copy checks the agent can observe. When owner is `agent`, Close-out MUST name the check and an evidence ref (path, screenshot, or artifact); a missing evidence ref fails that row at review.
 - **human** when a person must judge or accept: a host or device the agent cannot run, auth or secrets sign-off, persisted data that must keep working, or a migration. Auth, secrets, stored-data, and migration checks MUST stay `human` — do not recommend `agent` for them.
+- When the subject is executable behaviour under a **Lands in** line (rules, scripts, or other runnable logic), **Check** / Gates owner MUST be `automated` and the phase **Test plan** MUST name the committed tests. Owner `agent` MUST NOT satisfy that gate. Throwaway manual runs (ad-hoc REPL, one-off shell, uncommitted scratch) MUST NOT count as `automated` evidence. A Verify tiers row of `none` MUST NOT authorize owner `agent` for that executable behaviour.
 - Put pass state on the scenario title checkbox. **Gates** lists those checks. Owner matches **Check**. One row may cover a range that shares an owner. Do not add a Gates tick column.
 - **Done when** lists the tier verify, any stronger command, and phase-specific regressions only — not `A2.1–A2.4 pass` or lone scenario-id pass lines.
 - **Close** is `human` if any owner is `human`. Otherwise `automated`. Owner `agent` counts as automated for Close. Close MUST remain only `automated` or `human` (no third Close value).
@@ -250,6 +252,9 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 | A UI sheet marked `automated` because typecheck passes | `agent` when the agent can screenshot the layout; `human` only when a person must still judge |
 | A layout check left `human` though the agent can observe it | Prefer `agent` with Close-out evidence; Close stays `automated` |
 | Auth or migration Check set to `agent` | `human` — auth, secrets, stored data, and migrations stay with a person |
+| Executable behaviour under Lands in with Check `agent` | `automated` with **Test plan** naming committed tests; `agent` MUST NOT close that gate |
+| Owner `agent` Close-out says "looks fine" with no path | Close-out names the check and a path, screenshot, or artifact ref |
+| Verify tiers `none` used to set owner `agent` for runnable logic | `none` does not authorize `agent` for executable Lands in behaviour; keep `automated` with named tests |
 | **Close** `human` on a rename because the tier is High | `automated` — typecheck catches misses; no person check |
 | "Manual test" in **Done when**, and **Close** `automated` | **Gates** owner `human`, and **Close** `human` |
 | Every phase `human` with no person check named | `automated` or `agent` where those owners cover the scenarios; `human` only for a named person check |

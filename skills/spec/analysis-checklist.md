@@ -54,6 +54,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Phase partial** | A `Done` phase has unchecked Done-when items, or the behaviour is not observable |
 | **Dependency** | The Design depends on another slug's outcome that is not in the code |
 | **Close-out** | A `Done` or `Reviewing` phase has no **Close-out** record of what was verified. A `Done` phase with a human **Gates** row has no note that a person accepted it. **Kind: bugfix:** a `Done` or `Reviewing` phase with a Regression scenario has no red-before-green evidence (failed without the fix; passed with it) for that scenario |
+| **Assertion quality** | Required automated tests assert only `true`, have empty bodies, or cannot fail for the behaviour under test. Such tests MUST NOT satisfy Review gate test assertion quality |
 
 ---
 

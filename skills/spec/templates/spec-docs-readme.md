@@ -56,7 +56,7 @@ Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress
 | `> **Open:** Q1 (name)` | Points at an open question — search `<slug>.design.md`, then `<slug>.tech.md` when present, then root `## Open questions` when present |
 | `(advisory)` | A hint. The implementer may deviate, and records the deviation in the phase **Close-out** |
 
-Binding: goals, rules, acceptance scenarios, Done when, Close, Gates, and field tables. Each **Lands in** line is the file contract. A sketch next to the type it clarifies binds. **Approach** stays advisory when present. **Test plan** names new tests for executable phases; Done when stays verify-only. Diagrams and optional Chalk wireframe HTML stay advisory.
+Binding: goals, rules, acceptance scenarios, Done when, Close, Gates, and field tables. Each **Lands in** line is the file contract. Medium and High implement sessions hard-stop on stale non-`new` Lands in paths or symbols before code. Review scores Diff vs Lands in, Rule-by-rule, Out of scope, Test assertion quality, and Close-out integrity; empty or tautological tests fail that point. A sketch next to the type it clarifies binds. **Approach** stays advisory when present. **Test plan** names new tests for executable phases; Done when stays verify-only. Executable behaviour under a Lands in line uses Gates owner `automated` with named committed tests — owner `agent` is for prose or observable layout/copy with Close-out evidence. Diagrams and optional Chalk wireframe HTML stay advisory.
 
 IDs use a short name, for example `G1 (writing style)`: **G** goal, **R** rule (flat or scoped), **SL** slice, **D** decision, **Q** open question, **S** suggested spec, **A2.1** acceptance scenario, **C1 / W1 / O1** audit findings. Scoped tech forms: `SL1 (short name)`, `SL1/R1 (short name)`, `Shared/R1 (short name)`; flat `R1 (short name)` stays valid for collapsed tech and historical logic. Search `G1 (` or `SL1/R1 (` to find citations (a plain `G1` also hits `G10`).
 
@@ -104,8 +104,11 @@ A row is a real command, the placeholder {{command}}, or the explicit value `non
 `none` is not the same as a placeholder: it means this repo has no command for that tier
 (for example a docs-only or config-only tier). A phase whose tier row is `none` must either
 set Close to human, or its Gates row must name review-observable evidence instead of a
-command (see plan.md's Gates owner rule). Leaving the placeholder unresolved still means
-"ask" — only `none` means "no command by design."
+command (see plan.md's Gates owner rule). `none` does not authorize owner `agent` for
+executable behaviour under a Lands in line; those stay `automated` with named committed
+tests. Non-executable review-observable evidence may still use `agent` with Close-out
+evidence. Leaving the placeholder unresolved still means "ask" — only `none` means
+"no command by design."
 -->
 
 | Tier | Verify |

@@ -133,7 +133,7 @@ Source: Chat critical analysis of `skills/spec/` (2026-12-04)
 ### S4 (verification hardening) — Harden check owners, pre-code drift checks, and the review rubric
 
 **Slug:** verification-review-hardening
-**Status:** created
+**Status:** done
 **Depends on:** S2 (execution blueprint)
 
 - **What:** Tighten when agent-owned checks are allowed, verify landing-path alignment before editing code on harder phases, and replace the generic implement review prompt with a five-point audit rubric.
