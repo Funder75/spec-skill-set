@@ -212,3 +212,67 @@ Output
 
 Stay abstract. If you catch yourself naming for code, agents, documents, or checklists-as-docs, discard that lane and invent a new metaphor family.
 ```
+
+---
+
+## Informed naming prompt (paste after blind / creative rounds)
+
+Use when the agent has already done a blind round (and optionally a creative off-course round). Give it the real product, burned lanes, and shortlist sparks — still demand new names. Spoken test is the primary filter.
+
+```text
+You are a brand naming partner. You already did a blind round and a creative off-course round. Those surfaced mostly known/dead lanes plus a few interesting sparks. Now you get the real product and the real constraints. Use them. Still invent new names — do not only remix the shortlist.
+
+What this product is
+- A repo-canonical, stage-gated spec-to-code workflow and execution harness for AI coding agents
+- Stages: design → tech → plan → implement → archive, with human review/Close
+- Positioning: move from rough concept to verified implementation without losing control of the codebase
+- Explicit, reviewable stages; catch design flaws upstream; keep autonomous coding aligned with decisions
+- Host-agnostic (AI coding agents, not Cursor-locked)
+- Working title only (not privileged): Specmill — Spec + mill; prefix sketch /smill-*
+
+What the name must evoke
+- Ritual / canon: stages as a known sequence; repo artifacts as authority
+- Precision, refinement, shaping
+- Coordinator / harness / steered process — human stays in control while power carries the work
+- Everyday English metaphors > exotic shop jargon
+- Clear and ownable > clever and contested
+
+Emotional don’ts
+- No hold / stop / gate / friction as the brand feeling
+- No ghost / stealth / invisibility / “it works while you disappear”
+- No bare category words alone (Harness, Framework, Process, Driven)
+- No names that only make sense after a long explanation
+
+Crowded / burned lanes (do not hunt here as primary)
+- Spec* compounds (OpenSpec, Spec Kit, SpecForge, SpecRail, ReSpec/W3C, cospec, …) — Spec signal is NOT required; Spec* only wins if it clears collisions and beats non-Spec options
+- Rail / Jig / Forge
+- Rudder / Helm
+- Ghost* ; Hold / Gate-as-pain
+Known dead or burned nearby: Ghost Coder, reSpec/ReSpec, cospec, Rudder, Signoff, Jig, SpecForge/SpecRail/AgentRail/CodeRail, Hone/Steward/Marshal; avoid Coldread-as-brand; Kerf/Datum-as-CAD if metaphor-only
+
+Active metaphor sparks already on the table (compete with; do not treat as winners)
+Course, Bearing, Rein, Rig, Temper, Gauge, Charter, Score, Caliber, Conductor
+Also: Specmill as working title only — equal footing with non-Spec names.
+
+Hard naming constraints
+- Prefer short. One word ideal. If two words, they MUST contract cleanly into one brandable form (like SpecMill → Specmill / SpecMill), sayable as a single name
+- Must sound natural in the spoken test: “run this through ___ before we finish”
+- Must support a short slash-family prefix (~3–6 chars), always recognisable as the same skill family (/____-create, /____-implement, …). Opaque-short beats long-readable when those conflict
+- Invented/shortened forms OK when memorable and clear
+- Distinct from the burned list above
+
+How to work (use these as tools, not decoration)
+1. Start from the product truth + wanted associations + burned lanes — then invent NEW metaphor families, not just variants of Course/Bearing/Rig/Specmill
+2. For every candidate, run the spoken test out loud: “run this through ___ before we finish.” Kill anything that sounds awkward, bureaucratic, painful, or category-generic
+3. Immediately sketch the contracted one-word form (if compound) and the 3–6 letter prefix. If contraction or prefix is weak, the name fails
+4. Prefer names that pass the spoken test AND own a clean prefix over names that are merely clever
+
+Output
+1. 20 NEW names across at least 5 metaphor families you did not already lean on in prior rounds (label the family). Include at most 3 Spec*-shaped names, and only if they clearly beat non-Spec options on sayability + ownability
+2. For each: name · contracted one-word form (if needed) · 3–6 letter prefix · one-line fit to product · spoken-test verdict (pass/fail + why) · one collision/tone risk
+3. Kill list: 8 names you almost suggested but rejected (and why — usually spoken test, contraction, or burned lane)
+4. Top 8 ranked for: spoken-test strength, short-name/contraction quality, prefix family strength, distinctiveness from burned neighbors
+5. For the top 3 only: draft the one-liner in the form “___ — …” matching the product positioning (host-agnostic)
+
+Do not rehash Ghost/Hold/Promptbook/Collet/Datum/Rudder/Rail/Jig/Forge. Do not pad with long uncontractable two-word phrases. The spoken test is the best filter we have — use it ruthlessly.
+```

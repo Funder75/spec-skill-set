@@ -150,6 +150,7 @@ Source: Chat critical analysis of `skills/spec/` (2026-12-04)
 ### S5 (validate and converge) — Add semantic validation checks and pre-archive converge
 
 **Slug:** semantic-validate-converge
+**Status:** created
 **Depends on:** S1 (tech precision), S2 (execution blueprint), S4 (verification hardening)
 
 - **What:** Extend the folder validation script with semantic traceability and completion checks, and add a read-only whole-spec converge pass before archiving.
