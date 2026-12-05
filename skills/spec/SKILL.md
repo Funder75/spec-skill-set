@@ -100,7 +100,7 @@ The binding file list is each **Lands in** line in `<slug>.tech.md` (Shared/R2 (
 
 Templates are a starting shape. When promoting to tech specs, skip a section that does not apply, or replace it when another shape fits the feature better. Binding facts stay; the heading does not.
 
-Tables (binding): a cell holds a name, ID, status, value, or path, in about 10 words. Anything longer goes in a per-item list. Goals, decisions, open questions, work split, glossary, acceptance scenarios, risks, and external contracts are lists, not tables.
+Tables (binding): a cell holds a name, ID, status, value, or path, in about 10 words. Anything longer goes in a per-item list. Goals, decisions, open questions, glossary, acceptance scenarios, risks, and external contracts are lists, not tables.
 
 Tech docs (when emitted): `<slug>.tech.md` only (unified vertical with optional UI subsections; see [stages/tech-specs.md](stages/tech-specs.md) › Sibling emit bar). Historical folders may still carry `<slug>.ui.md`, `<slug>.logic.md` / `<slug>.contracts.md` (dual-read). An older folder may still have bare `data.md` until a person renames; do not rename it as a side effect. After a hand rename that sibling is `<slug>.data.md`.
 

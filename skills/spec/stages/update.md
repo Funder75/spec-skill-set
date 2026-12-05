@@ -55,7 +55,7 @@ Pending hops for a target are catalog blocks whose start integer is ≥ the targ
 2. **Confirm.** Wait for author confirm before any hop write or restamp. Without confirm, stop with no writes (SL3/R2 (confirm then apply)).
 3. **Apply hops in order.** For each hop, follow that block’s Detect / Change — specs / Change — settings / Human stops / Done when. When **Human stops** is not `—`, pause, ask, then resume or abort. Abort leaves already-written hops as written; do not invent a rollback.
 4. **Restamp.** After the chain for a target finishes (including an empty pending list that still needs a missing stamp), set that target’s stamp to the skill’s current `SCHEMA_VERSION` (folder frontmatter or settings line).
-5. **Validate.** For each touched **active folder**, run `/bin/sh skills/spec/scripts/validate` on that folder’s full path. Settings-only hops MAY restamp the README line without validating a folder (SL3/R2 (confirm then apply)). On validate fail: report fail; leave stamps as written; do not invent a fix (SL3 Errors).
+5. **Validate.** For each touched **active folder**, resolve `<skill-root>/scripts/validate` (skill-root is the directory that contains `SKILL.md` and `stages/`) and run it on that folder’s full path. Settings-only hops MAY restamp the README line without validating a folder (SL3/R2 (confirm then apply)). On validate fail: report fail; leave stamps as written; do not invent a fix (SL3 Errors).
 
 ## Bounds
 

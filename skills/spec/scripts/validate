@@ -75,8 +75,8 @@ SPEC_DOCS=$(dirname "${FOLDER%/}")
 if [ "$(basename "$SPEC_DOCS")" = "archive" ]; then
   SPEC_DOCS=$(dirname "$SPEC_DOCS")
 fi
-# Repo root for --check-paths probes (parent of the owning SPEC_DOCS tree).
-REPO_ROOT=$(dirname "$SPEC_DOCS")
+# Repo root for --check-paths probes (git root when inside a git repo, else parent of SPEC_DOCS).
+REPO_ROOT=$(git -C "$SPEC_DOCS" rev-parse --show-toplevel 2>/dev/null || dirname "$SPEC_DOCS")
 # Em dash. A Depends on cell of only this character has no targets.
 EMDASH=$(printf '\342\200\224')
 # Lands in site marker (U+203A). Passed into awk to avoid locale/multibyte class issues.
@@ -593,10 +593,15 @@ depends_targets() {
 }
 
 # Rejoin a Depends on value with comma-space. Does not translate ids.
+# Treat n/a (and N/A) as equivalent to a lone em dash (no dependencies).
 canon_depends() {
   raw=$1
-  if [ "$raw" = "$EMDASH" ] || [ -z "$raw" ]; then
-    printf '%s' "$raw"
+  if [ -z "$raw" ]; then
+    printf '%s' ""
+    return
+  fi
+  if [ "$raw" = "$EMDASH" ] || [ "$raw" = "n/a" ] || [ "$raw" = "N/A" ]; then
+    printf '%s' "$EMDASH"
     return
   fi
   printf '%s' "$raw" | awk '
@@ -893,6 +898,12 @@ check_child_folder_links() {
       ;;
     *)
       epic_file="${SPEC_DOCS}/${epic_ref}/${epic_ref}.epic.md"
+      if [ ! -f "$epic_file" ]; then
+        archived_epic="${SPEC_DOCS}/archive/${epic_ref}/${epic_ref}.epic.md"
+        if [ -f "$archived_epic" ]; then
+          epic_file="$archived_epic"
+        fi
+      fi
       if [ ! -f "$epic_file" ]; then
         emit "${DESIGN}: epic folder missing (${epic_ref})"
       else
@@ -1487,28 +1498,31 @@ check_extend_paths() {
       after = substr(line, mi + length(mark))
 
       says_extend = (index(line, "extend") > 0 || index(line, "Extend") > 0)
-      # Marked new: (new) after ›, or landing verb "new" when extend is absent.
+      # Marked new: (new) after ›, or landing verb "new" (including backticked `new`) when extend is absent.
+      after_clean = after
+      gsub(/`/, "", after_clean)
       is_new = 0
-      if (index(after, "(new)") > 0) is_new = 1
-      if (!says_extend && after ~ /(^|[[:space:]])new([[:space:],]|$)/) is_new = 1
+      if (index(after_clean, "(new)") > 0) is_new = 1
+      if (!says_extend && after_clean ~ /(^|[[:space:]])new([[:space:],;)]|$)/) is_new = 1
       # Default is extend; skip only when marked new and not also extend.
       if (is_new && !says_extend) next
 
+      tmp = before
+      sub(/^.*Lands in:\*\*[[:space:]]*/, "", tmp)
+      sub(/^.*Lands in:[[:space:]]*/, "", tmp)
+      tmp = trim(tmp)
+
       path = ""
-      if (match(before, /`[^`]+`[[:space:]]*$/)) {
-        path = substr(before, RSTART, RLENGTH)
-        gsub(/^`/, "", path)
-        gsub(/`[[:space:]]*$/, "", path)
+      if (tmp ~ /^`[^`]+`$/) {
+        path = tmp
+        gsub(/^`|`$/, "", path)
         path = trim(path)
       } else {
-        tmp = before
-        sub(/^.*Lands in:\*\*[[:space:]]*/, "", tmp)
-        sub(/^.*Lands in:[[:space:]]*/, "", tmp)
         n = split(tmp, toks, /[[:space:]]+/)
         for (i = 1; i <= n; i++) {
           t = trim(toks[i])
           gsub(/^`|`$/, "", t)
-          if (t != "" && t ~ /[A-Za-z0-9_.-]/) {
+          if (t != "" && (index(t, "/") > 0 || t ~ /\.[A-Za-z0-9]+$/)) {
             path = t
             break
           }

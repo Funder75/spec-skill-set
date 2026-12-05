@@ -43,6 +43,8 @@ When the Spec plugin (or user-level `spec` skill) is already installed, Cursor w
    ln -s "$SRC/analysis-checklist.md" "$DEST/analysis-checklist.md"
    ln -s "$SRC/design-quality.md" "$DEST/design-quality.md"
    ln -s "$SRC/writing-style.md" "$DEST/writing-style.md"
+   ln -s "$SRC/SCHEMA_VERSION" "$DEST/SCHEMA_VERSION"
+   ln -s "$SRC/UPDATE_CHANGES.md" "$DEST/UPDATE_CHANGES.md"
    ln -s "$SRC/stages" "$DEST/stages"
    ln -s "$SRC/templates" "$DEST/templates"
    ln -s "$SRC/scripts" "$DEST/scripts"

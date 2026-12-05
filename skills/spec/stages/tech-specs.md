@@ -113,10 +113,6 @@ Unresolved smells are audit Warnings later; do not hard-block promote on a smell
 
 **Scoped ids (R8 (scoped rule ids)):** Multi-slice tech uses `SL<n> (short name)` headings, `SL<n>/R<m> (short name)` slice-local rules, and `Shared/R<m> (short name)` shared rules. Flat `R<m> (short name)` remains valid for collapsed single-slice tech. Every citation uses the full form. Promoting a local rule into Shared, splitting, or merging MUST rename affected ids and update every citation in the folder in the same session (R15 (id rename on restructure)).
 
-### Standard skip (caller path)
-
-[plan.md](plan.md) › Preconditions may still call this subsection when promoting straight to implementation phases from `design`. This path does not write `tech: skipped`. Write `<slug>.tech.md`, set `tech: emitted`, and update per **Update root** before returning to the caller. **MUST NOT** fold into Design. One concern stays a short flat document. A body that only restates Design is rewritten. Do not ask lite / standard / full as a tech pick here. When `progress` is already `plan` or later, leave it unchanged.
-
 ## Close to the code
 
 A tech doc is specific enough to implement from. Length follows the feature.

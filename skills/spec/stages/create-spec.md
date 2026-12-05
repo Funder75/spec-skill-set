@@ -92,7 +92,7 @@ Before writing, work out how the input becomes a review-ready `<slug>.design.md`
 - What the input already decides, and what it leaves open.
 - How today's code constrains this slice: existing flows, APIs, and persistence.
 - Scope and non-goals implied by the input and by what the code already does.
-- For feature (or Kind still unset): the user journeys — who starts where, the steps from their side, the end state, and what goes wrong — and a coarse work split (ordered slices, goals each covers, main surface).
+- For feature (or Kind still unset): the user journeys — who starts where, the steps from their side, the end state, and what goes wrong.
 - For bugfix (once Kind is settled or clearly headed there): the three behaviour lists (current / expected / unchanged) and a plain-language cause — not journeys or Work split.
 - Edge cases each goal must handle.
 - Decisions that still need a person, versus assumptions safe to record.

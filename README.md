@@ -66,7 +66,7 @@ Say `create … as bugfix` to set Kind without a recommend ask. When Kind is uns
 
 ### Epic
 
-Use an epic when one implementable spec would be too large, or when some of the work should stay outside a spec. Say `create epic`, with a name or a note. The skill writes `spec_docs/<slug>/<slug>.epic.md` only: no `<slug>.spec.md`, no tech siblings, and no plan. That file carries `Kind: epic` and omits Depth and Progress. Explore does not offer an epic, so say `create epic` yourself.
+Use an epic when one implementable spec would be too large, or when some of the work should stay outside a spec. Say `create epic`, with a name or a note. The skill writes `spec_docs/<slug>/<slug>.epic.md` only: no `<slug>.design.md`, no progressive root, no tech siblings, and no plan. That file carries `Kind: epic` and omits Depth and Progress. Explore does not offer an epic, so say `create epic` yourself.
 
 The epic lists suggested specs. Each one is its own section, with a number and a name such as `S3 (invoice export)`, a slug, and enough description to promote into a real spec. `Depends on` sits in that section. It names other suggested specs in full form, or a task, or `—` when the spec can start alone. There is no dependency table. Optional `**Status:**` on a section is `created` after `/spec create spec for`, then `done` when that child is archived. New seeds omit Status. Child Progress (`design` through `archived`) lives on the child's `<slug>.md` written at create. The epic itself still has no Progress line and no progressive root.
 
@@ -81,7 +81,7 @@ The epic lists suggested specs. Each one is its own section, with a number and a
 
 `implement`, `promote to tech specs`, and `promote to implementation phases` on the epic are refused. The reply names the suggested specs the same way as `/spec next` (including each section's Status), plus the tasks. When a child is finished, archive that child the usual way; archive sets that section's Status to `done` on the parent epic. The epic itself has no Progress archive rule.
 
-Epic sync is one way, repo to Linear. `/spec linear sync` on an epic asks whether to open a new Linear project or a Linear issue. A project is not also filed as an issue. When the target is an issue or project, the same sync asks how to set the Linear description: full overview, TL;DR abstract, custom text, or skip. Feature and bugfix sync asks that description question too. Syncing a child whose frontmatter `epic` is set creates or repairs its Tracker Spec as a sub-issue of the epic issue, or under the epic's Linear project. Linear prose is not copied back into the file, and an epic does not get Tracker Phases. If create epic is given a work-item id, that id is stored as an issue and the project question is skipped. The issue body is not copied into the epic.
+Epic sync is one way, repo to Linear. `/spec linear sync` on an epic asks whether to open a new Linear project or a Linear issue. A project is not also filed as an issue. When the target is an issue or project, the same sync asks how to set the Linear description: full overview, abstract (Proposal for specs, TL;DR for epics), custom text, or skip. Feature and bugfix sync asks that description question too. Syncing a child whose frontmatter `epic` is set creates or repairs its Tracker Spec as a sub-issue of the epic issue, or under the epic's Linear project. Linear prose is not copied back into the file, and an epic does not get Tracker Phases. If create epic is given a work-item id, that id is stored as an issue and the project question is skipped. The issue body is not copied into the epic.
 
 ### Packet path (new work)
 
@@ -109,11 +109,11 @@ More detail is in [`spec_docs/README.md`](spec_docs/README.md).
 
 ### Validate a folder
 
-Create-spec, plan, and audit run a mechanical check first when the skill can launch it. You can run the same check by hand on any `spec_docs/<slug>/` folder:
+Create-spec, plan, and audit run a mechanical check first when the skill can launch it. You can run the same script by hand on any `spec_docs/<slug>/` folder — inside this plugin checkout it lives at `skills/spec/scripts/validate`; in a consumer project use `<installed-skill-path>/scripts/validate` (for example under `~/.cursor/plugins/local/spec-skill-set/skills/spec/scripts/validate` or `~/.cursor/skills/spec/scripts/validate`):
 
 ```bash
-/bin/sh skills/spec/scripts/validate spec_docs/<slug>/
-/bin/sh skills/spec/scripts/validate --check-paths spec_docs/<slug>/
+/bin/sh <skill-root>/scripts/validate spec_docs/<slug>/
+/bin/sh <skill-root>/scripts/validate --check-paths spec_docs/<slug>/
 ```
 
 Exit `0` means no mechanical findings. Non-zero prints one finding per line (placeholders, bare ID citations, Close/Gates mismatches, legacy bare basenames, semantic coverage / Done-completion gaps when Phases exist, and related checks). Optional `--check-paths` (before or after the folder) also probes `extend` Lands in paths in `<slug>.tech.md`; omit it for the default folder-only invoke. The script does not judge design quality. If it is missing or fails to launch, those stages fall back to their manual checklists; a findings exit is not a fallback.
@@ -123,10 +123,9 @@ Exit `0` means no mechanical findings. Non-zero prints one finding per line (pla
 - **Explore first when unsure.** `/spec explore` restates the ask and exits with no folder, a named folder, or a spike — without writing `spec_docs/`.
 - **Pick Kind on purpose.** Use `as bugfix` for defect fixes so create skips journeys. Leave feature (or omit Kind) for new behaviour. Neither Kind emits a Design Work split — plan invents phases.
 - **Group a large effort as an epic.** Say `create epic` when the work should become several specs, or when some of it should stay a task. Add each child with `/spec create spec for` the epic file, then implement that child on its own. See [Epic](#epic).
-- **Pick Depth on purpose.** Use `lite` for small, low-risk work (including many bugfixes). Use `standard` when you want that historical label as advisory context. Reserve `full` when you want the same advisory label for a larger effort. New create does not write **Depth**, and it does not skip the technical spec. These labels are historical dual-read on older folders unless you say `as lite` / `as standard` / `as full` for advisory context.
 - **Keep tabs readable.** New folders use slug-prefixed names (`<slug>.md`, `<slug>.design.md`, optional `<slug>.tech.md`, or `<slug>.epic.md` for an epic). Older archived folders may still use retired or bare basenames until someone renames them by hand — archive is not auto-migrated.
 - **Wireframes are optional.** A Chalk `<slug>.wire.html` is a sketch for humans and implementers. It is never Done when or Gates material; decline the create offer when layout is already clear.
-- **Validate before you ask.** Run `skills/spec/scripts/validate` on a slug folder when you want a fast mechanical pass without starting an audit.
+- **Validate before you ask.** Run `<skill-root>/scripts/validate` on a slug folder when you want a fast mechanical pass without starting an audit.
 - **Fill conventions early.** On first bootstrap, opt in to fill **Project conventions** while context is fresh. Later stages otherwise hit placeholders when they need a project fact. Say `/spec fill conventions` any time afterward to fill or update them — it is not limited to first bootstrap, and a stage that hits a placeholder will offer the same flow.
 - **Repo stays canonical.** Edit the markdown in `spec_docs/`. Linear (when used) mirrors links and status; do not treat tracker text as binding acceptance criteria.
 - **One open unit.** Implement one phase or combinable group at a time. Multi-phase plans dispatch fresh context per unit; do not parallelize implementers. A phase waiting on a person is `Awaiting sign-off` and does not hold the active slot — independent work may continue; when nothing else is ready, sign-off is batched.
@@ -137,7 +136,7 @@ Exit `0` means no mechanical findings. Non-zero prints one finding per line (pla
 
 Optional tracker integration for linked `spec_docs/` folders. The repo stays canonical; Linear holds links, status, Tracker Phases, and a description mirror of the spec or epic.
 
-- **Connect Linear MCP in the IDE.** Tracker write-back (create-from fetch, link-back, Tracker Phases, status, description, `/spec linear sync`) runs only when Linear MCP works in the current agent session (D19 (mcp session)). Cursor’s Linear product assign / `@Cursor` is kickoff, not MCP auth.
+- **Connect Linear MCP in the IDE.** Tracker write-back (create-from fetch, link-back, Tracker Phases, status, description, `/spec linear sync`) runs only when Linear MCP works in the current agent session. Cursor’s Linear product assign / `@Cursor` is kickoff, not MCP auth.
 - **Phase blockers.** Tracker Phase `blockedBy` mirrors readiness from root body Phases **Depends on**. Open upstream phases block. `Done` / `Deferred` phases do not. `Awaiting sign-off` blocks only a dependency marked `needs sign-off`; an unmarked awaiting dependency is removed so Linear agrees that independent work may run, and it is re-added if the upstream reopens. Combinable phases share one issue. A dependency with no Tracker Phase yet is filled on the next sync, and blockers a person added to unrelated issues are left in place.
 - **Fill Project conventions.** Under `spec_docs/README.md` › Work items, set Linear project, team, fetch blurb, Progress / phase-status maps, and the Close → label map (plus optional design label and default `[repo=…]`). Until those are filled, the skill warns once and skips write-back rather than inventing a team. Tracker Phase create/update sync applies the mapped Close label and removes the other; a missing or placeholder Close map skips that label write and still writes body Close.
 - **Create-from and sync locally.** Prefer a local IDE session with Linear MCP for `/spec create from …` and `/spec linear sync`. Do not expect a Linear-started cloud run alone to sync tracker fields back to Linear.
