@@ -203,3 +203,10 @@ schema_version: 1
 - Follow-ups: Cosmetic Depth wording leftovers in `CONTRIBUTING.md` / PR template Test plan (named in merge-readiness notes).
 - Blocked: —
 - Ran while awaiting: —
+
+## As built
+
+- **Archive.** `spec_docs/archive/flow-redux-overhaul.md` holds the durable overhaul story and merge-readiness notes; archive root is summary + `.gitkeep` only.
+- **README.** Lead **Current shape** / **Upcoming (not done)** names rebrand, non-Cursor hosts, and generic tracker as roadmap.
+- **PR.** https://github.com/Funder75/spec-skill-set/pull/10 stays open into `main` from `flow-redux` (unmerged); Related `n/a`.
+- **Follow-ups left.** Cosmetic Depth wording in `CONTRIBUTING.md` / PR template Test plan (Phase 2 Close-out).
