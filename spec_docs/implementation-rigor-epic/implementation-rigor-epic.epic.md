@@ -171,6 +171,7 @@ Source: Chat critical analysis of `skills/spec/` (2026-12-04)
 ### S6 (skill prose cleanup) — De-bloat runtime skill prose and fix stale references
 
 **Slug:** skill-prose-cleanup
+**Status:** created
 **Depends on:** —
 
 - **What:** Remove historical spec-authoring citation clutter from runtime skill instructions and fix stale references to retired filenames and dropped sections.

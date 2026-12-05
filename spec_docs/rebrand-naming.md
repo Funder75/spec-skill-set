@@ -20,6 +20,18 @@ Rough positioning (name-agnostic):
 - Move from rough concept to verified implementation without losing control of the codebase.
 - Explicit, reviewable stages; catch design flaws upstream; keep autonomous coding aligned with decisions.
 
+## In play
+
+- Arch Spec
+- Arcrite Spec
+- Archway Spec
+- Chartr Spec 
+- Arka Spec
+- Arqis Spec
+- Arqen Spec
+- Arxen Spec
+- Arx Spec
+- Arken Spec
 ---
 
 ## Criteria (draft)
@@ -291,7 +303,7 @@ Do not rehash Ghost/Hold/Promptbook/Collet/Datum/Rudder/Rail/Jig/Forge. Do not p
 
 ## Coinage prompt (paste after blind / informed — active route)
 
-Use when dictionary hunts and blind/informed rounds stalled. Goal: **ownable invented or shortened one-word brands** from stems, not more contested English nouns.
+Use when dictionary hunts and blind/informed rounds stalled. Goal: **ownable invented or shortened stems** that pair cleanly with Spec as the product name — e.g. **Chartr Spec** (coin + Spec). Slash commands are deferred (later: `/chartr` from the coin alone); do not optimize for prefix in this pass.
 
 ```text
 You are a brand naming partner doing a COINAGE pass. Do not hunt for another perfect existing English word. Invent and mutate.
@@ -300,41 +312,44 @@ Context
 - Product: repo-canonical, stage-gated spec-to-code workflow and execution harness for AI coding agents (design → tech → plan → implement → archive; human review/Close)
 - Wanted feeling: ritual/canon of stages; precision/refinement; human steers while power carries the work
 - Avoid as primary: Rail/Jig/Forge, Rudder/Helm, Ghost*, Hold/Gate-as-pain
-- Spec* / *spec: still fully in play. Neighborhood is crowded (higher ownability bar), not banned. Spec signal is optional — Spec* and non-Spec compete equally
+- Product-name pattern for this pass: **[Coin] Spec** — invent a short ownable coin, then combine with Spec (Chartr Spec, Prax Spec, …). Spec is the category signal; the coin carries ownability + identity
+- Bare Spec* compounds (Specmill-style) and non-Spec-only names are still allowed if strong — but prefer coins that work as “[Coin] Spec”
 - Everyday English metaphors beat exotic jargon — but opaque-short coined forms are explicitly OK when memorable
 - Prefer clear and ours over clever and contested
-- Working title Specmill is NOT privileged — compete on equal footing with other Spec* and non-Spec coins
+- Working title Specmill is NOT privileged — compete on equal footing
+- Slash / skill-command prefix is OUT OF SCOPE for this pass — ignore /____-* for now
 
 Stems already on the table (use as material, not as final answers)
 - Arch — keep the structure/intentional-form charge; bare Arch fails ownability; mutate or blend
-- Praxis — practice-vs-theory charge; full form is too academic / prefix-long; prefer Prax-class shorts or coins from the stem
-- Spec — valid stem for coinage (Spec* / *spec / blends with Arch, Prax, etc.). Skip known-dead collisions only (reSpec, cospec, SpecForge, SpecRail, …)
+- Praxis — practice-vs-theory charge; full form is too academic; prefer Prax-class shorts or coins from the stem
+- Spec — the pairing half of “[Coin] Spec,” not something to invent around. Skip known-dead collisions only (reSpec, cospec, SpecForge, SpecRail, …)
 - Earlier metaphor sparks (optional material only): Course, Bearing, Rein, Rig, Temper, Gauge, Charter, Score, Caliber, Conductor
 
 What to invent
 - Truncations, light mutations, blends of two feeling-stems, or small affix twists
-- One-word brands that sound natural when spoken, even if not in the dictionary
-- Each must support a 3–6 letter slash-family prefix (/____-create, /____-implement)
+- Short coined stems that sound natural when spoken with Spec: “run this through Chartr Spec before we finish”
+- The coin alone should be sayable and brandable; Spec is the fixed partner word
 - Opaque-short beats long-readable when those conflict
 
 Hard don’ts
 - No bare Arch or bare Praxis as “the answer”
-- Do not avoid Spec* on principle; do not pad with known-dead Spec* neighbors
+- Do not pad with known-dead Spec* neighbors
 - No Hold/Stop/Gate/Ghost/Rail/Jig/Forge/Rudder/Helm
-- No long uncontractable two-word phrases
+- No long multi-word phrases beyond the “[Coin] Spec” pattern (coin itself should be one short token)
 - No names that only work after a lecture
+- Do not spend cycles on slash prefixes or command maps
 
 How to filter (ruthless)
-1. Spoken test: “run this through ___ before we finish.” Awkward / bureaucratic / painful / category-generic → kill
-2. Prefix sketch immediately; weak prefix → kill
-3. Ownability gut-check: if it is a common product noun or famous brand stem, mutate further — don’t stop at the dictionary form. Spec* coins get the same gut-check, not a free pass and not an auto-kill
+1. Spoken test with Spec attached: “run this through ___ Spec before we finish.” Awkward / bureaucratic / painful / category-generic → kill
+2. Coin alone: short, ownable, memorable — if the stem is a common product noun or famous brand, mutate further
+3. Ownability gut-check on the full “[Coin] Spec” form — Spec* neighborhood is crowded; the coin must carry distinctiveness. Not a free pass because Spec is in the name
 
 Output
-1. 24 coined or heavily shortened names across at least 6 different construction tactics (label the tactic: truncate / mutate / blend / affix / respell / other). At least 6 from Arch or Praxis/Prax stems; at least 6 Spec*-shaped or Spec-stem blends; the rest from new or other stems.
-2. For each: name · prefix (3–6) · stem/tactic · spoken-test verdict (pass/fail + why) · one collision/tone risk
+1. 24 coined stems across at least 6 different construction tactics (label the tactic: truncate / mutate / blend / affix / respell / other). At least 6 from Arch or Praxis/Prax stems; the rest from new or other stems. Present each as “[Coin] Spec” (and note if a bare Spec* or coin-only form is stronger)
+2. For each: full product form ([Coin] Spec) · coin alone · stem/tactic · spoken-test verdict (pass/fail + why) · one collision/tone risk
 3. Kill list: 10 near-misses you rejected (and why)
-4. Top 10 ranked for: spoken-test strength, prefix family strength, distinctiveness/ownability gut-check (one ranking — Spec* and non-Spec together)
-5. For top 3 only: one-liner “___ — …” (host-agnostic product positioning)
+4. Top 10 ranked for: spoken-test strength with Spec, coin distinctiveness/ownability, sayability of the pair
+5. For top 3 only: one-liner “[Coin] Spec — …” (host-agnostic product positioning)
 
-Do not pad with real words that are already crowded brands. Coinage means invent something we can own — including Spec* forms we can own.
+Do not pad with real words that are already crowded brands. Coinage means invent a stem we can own; Spec is the partner word, not the invention.
 ```
