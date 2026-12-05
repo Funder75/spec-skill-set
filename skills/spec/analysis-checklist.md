@@ -33,7 +33,7 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Done when gaps** | A phase that changes a **Lands in** path has no testable Done when. A doc update named by Documenting changes has no Done when line |
 | **Phase close** | No **Close** on the Phases row, a scenario has no **Check**, **Check** and the **Gates** owner disagree, or **Close** is `automated` while any owner is `human`. A person-only result ("manual", "eyes", a host the agent cannot run) with **Close** `automated` |
 | **Traceability** | A goal ID is in no phase **Covers** line, or **Covers** names an ID the Design does not define |
-| **Open vs blocker** | A Tech or root **Q** item **Blocks** the active phase (Design product Open questions are not phase Blocks by default), or `> **Open:**` points at a question that does |
+| **Open vs blocker** | A Tech `QTn` or root `Qn` item **Blocks** the active phase (Design product `QDn` items are not phase Blocks by default), or `> **Open:**` points at a question that does |
 | **Placeholders** | `{{…}}` or an unaccepted `[SUGGESTION:` left in docs the folder treats as ready |
 | **Loose wire contract** | A wire line is a paraphrase instead of an exact token or `n/a` |
 | **Missing branch evidence** | A multi-condition rule has neither a table nor two examples |
@@ -65,14 +65,14 @@ Do not copy this file into `spec_docs/<slug>/`.
 | **Scope** | Goals contradict Out of scope, or a phase delivers an out-of-scope item |
 | **Rules** | Within `<slug>.tech.md`, Shared and slice rules disagree; or historical `<slug>.logic.md` disagrees with `<slug>.contracts.md` |
 | **Persistence** | Schema disagrees with types in the same tech sibling (`<slug>.tech.md` or historical `<slug>.contracts.md`) |
-| **Tech doc decides** | A tech doc settles a behaviour `<slug>.design.md` does not decide, instead of pointing at a **Q** item |
+| **Tech doc decides** | A tech doc settles a behaviour `<slug>.design.md` does not decide, instead of pointing at a `QDn` / `QTn` / `Qn` item by home |
 | **UI vs rules** | `<slug>.tech.md` UI subsections (historical: `<slug>.ui.md`) show a flow the rules forbid |
 | **Packets vs siblings** | A phase packet contradicts `<slug>.design.md` or a resolved decision, or it lists files beside **Lands in** lines |
 | **Spec drift** | `<slug>.design.md` scope, Out of scope, or glossary no longer match a sibling |
 | **Empty as-built** | Any phase Close-out records a deviation and `## As built` is missing or has no gap bullets for those deviations |
 | **Covers vs goals** | A phase **Covers** a goal the Design does not list and does not say why. Keep goal-ID **Covers** traceability; do not expect a Design **Work split** |
 | **Glossary** | The same term means different things across files |
-| **Resolved vs Open** | A **D** item and a **Q** item contradict, or two **D** items contradict |
+| **Resolved vs Open** | A **D** item and a `QDn` / `QTn` / `Qn` item contradict, or two **D** items contradict |
 | **Phase order** | A later phase assumes something an earlier phase deferred, and **Depends on** does not say so |
 | **Shared-only phase** | Root invents an unverifiable Shared-only or types-only phase when vertical tech is present (R9 (phases from slices)) |
 
@@ -167,6 +167,6 @@ Optimizations are not blockers unless they hide a Critical or Warning issue.
 1. Read root Progress and `tech`; then `<slug>.design.md`. Confirm Design opens on Proposal and Out of scope and stays locked once Progress is past design. Confirm no retired basenames on active folders. When `<slug>.tech.md` is sliced, also check slice coverage, Cross-cutting map, and Bad slice smells (Warnings, non-blocking). Do not open `spec_docs/archive/` unless asked — archive is not claimed migrated.
 2. Write the report in chat. Do not create a canvas or a report file.
 3. Build a traceability table when `## Phases` exists.
-4. Cite a file and a section. Distinguish draft (`[SUGGESTION: …]`), decided (a **D** item), and blocked (a **Q** item, or `> **Open:** Q1 (short name)` pointing at one).
+4. Cite a file and a section. Distinguish draft (`[SUGGESTION: …]`), decided (a **D** item), and blocked (a `QDn` / `QTn` / `Qn` item by home, or `> **Open:** QD1 (short name)` pointing at one).
 5. Describe each finding in plain words. A check name from this file is not the explanation.
 6. End with one next step.

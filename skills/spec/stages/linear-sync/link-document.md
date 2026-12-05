@@ -65,7 +65,7 @@ When `## Proposal`, `## Out of scope`, or `## Goals and acceptance criteria` cha
 
 - Treat the Linear description as editable AC truth.
 - Write the description from create-spec, link-back, or a routine hook.
-- Require a body-hash fingerprint field in `<slug>.design.md` (D16 (no linear edits), Q1 (auto detect) open).
+- Require a body-hash fingerprint field in `<slug>.design.md` (D16 (no linear edits), QD1 (auto detect) open).
 - Push secrets (R19 (no secrets)).
 
 ## Conflict

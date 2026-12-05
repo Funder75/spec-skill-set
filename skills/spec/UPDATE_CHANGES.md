@@ -52,3 +52,25 @@ On each tree README that uses the current conventions shape: if `schema_version`
 ### Done when
 
 No active root still carries a starter Stages table or empty Implementation-plan placeholder without Phases. Affected tree READMEs show `schema_version: 2` (not `{{n}}`). Root stamps that carry `schema_version` read `2`. `./scripts/check-schema-version.sh` passes on the introducing branch.
+
+## 2 → 3
+
+### Detect
+
+Active feature/bugfix folder still defines Design or Tech open questions as unprefixed `Qn (short name)` (for example `### Q1 (` under `<slug>.design.md` or `<slug>.tech.md` Open questions), or still cites Design/Tech questions as bare `Q…` without the home prefix. Folder `schema_version` frontmatter is `2` or missing while the skill integer is `3`. Tree README under **Project conventions** still has `schema_version: 2` (or `{{n}}` / missing on an otherwise current-shaped conventions file).
+
+### Change — specs
+
+On each active feature/bugfix folder: under `<slug>.design.md` › **Open questions**, rename each `Qn` → `QDn` (keep the number and short name); under `<slug>.tech.md` › **Open questions**, rename each `Qn` → `QTn`; leave root `## Open questions` items as `Qn`. Update every citation and `> **Open:**` pointer in the folder to the new full form. Each home keeps its own numbering sequence going forward — do not re-share one sequence across Design, Tech, and root. Set root frontmatter `schema_version` to `3` when present or missing on a current-shaped root.
+
+### Change — settings
+
+On each tree README that uses the current conventions shape: if `schema_version` is still `2`, `{{n}}`, or missing, stamp the integer `3`. Do not invent other settings edits in this hop.
+
+### Human stops
+
+—
+
+### Done when
+
+No active Design or Tech Open questions section still defines unprefixed `Qn` items. Citations use `QDn` / `QTn` / `Qn` by home. Affected tree READMEs show `schema_version: 3`. Root stamps that carry `schema_version` read `3`. `./scripts/check-schema-version.sh` passes on the introducing branch.

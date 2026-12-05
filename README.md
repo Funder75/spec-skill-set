@@ -169,7 +169,7 @@ Optional tracker integration for linked `spec_docs/` folders. The repo stays can
 
 ## Contribute
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local-dev layout, the user-skill update script, and PR expectations. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports go through [`SECURITY.md`](SECURITY.md), not public issues.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for fixture checks, trying changes via a local plugin copy or the user-skill update script, and PR expectations. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports go through [`SECURITY.md`](SECURITY.md), not public issues.
 
 ## License
 
