@@ -75,3 +75,27 @@ Number findings `C1`, `W1`, `O1` per severity. They take no parenthetical name. 
 | **Optimization** | Clearer phasing, less duplication, a thin doc that should fold back |
 
 End with one next step: fix docs, fix code, a product decision, or continue with implement. If the findings are fixable here, ask before editing.
+
+### Session auto-continue offer
+
+**In short:** After the read-only report, a full audit on a pre-implement folder MAY offer the same session runway. Open questions and already-ready folders withhold the offer. Critical needs an explicit continue-anyway.
+
+After the report lands in chat, consider a session auto-continue offer only when **all** of these hold:
+
+- The audit was a **full** audit (default docs-plus-implementation scope, or an equivalent full pass — not a narrow one-phase / docs-only slice that cannot speak for the folder).
+- The folder is still **pre-implement** and can advance toward implement (`progress` is `design` or `tech`, or `plan` / `implementing` only when Phases are missing so the next legal stage is still a promote — not already ready to implement per [SKILL.md](../SKILL.md) › Stage detection › Session auto-continue, and not archive-eligible).
+- No concrete `Qn (short name)` remains when scanning Design, then Tech when present, then root `## Open questions` when present (skill open-cite resolve order).
+
+**Withhold (still report; do not arm mode):**
+
+- Any concrete open question remains at audit time — report findings; do not offer a runway that would halt on the next tick.
+- The folder is already ready to implement (or archive-eligible) — name that next step; do not offer auto-continue.
+- The audit was not a full folder audit under the bullets above.
+
+**When offering with no Critical findings:** use Fixed-choice asks when available (lettered chat otherwise). Options: keep going until ready to implement (session auto-continue); decline (stay interactive). Keep the Recommended next step visible; do not replace the report with a bare “continue?”.
+
+**When any Critical finding is present:** the Critical verdict MUST stay visible in the report. MUST NOT offer a bare continue that hides it. MAY offer session auto-continue only together with an explicit **continue anyway** confirm (Fixed-choice when available). Do not subclass “safe to advance” Critical. Open questions still withhold even with continue-anyway.
+
+**On accept / continue anyway:** arm session auto-continue for this run and chain under [SKILL.md](../SKILL.md) › Stage detection › Session auto-continue from the folder’s current Progress. Audit itself stays read-only until that accept.
+
+**On decline, or when the offer was withheld:** write nothing beyond the audit report in chat. Do not edit spec docs or code unless the user separately asks to fix findings.

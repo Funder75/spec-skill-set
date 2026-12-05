@@ -18,12 +18,35 @@ Extend existing `<slug>.md` under the folder’s full path `…/spec_docs/<slug>
 - **Phases already present.** If `<slug>.md` already has `## Phases` at `progress: plan`, resume or edit that root only; do not regenerate from scratch without asking. If Phases are missing and `<slug>.tech.md` is missing, leave that interrupted create at a design-stage root (`progress: design`, `tech: pending`) and offer writing the technical spec first. Do not write phases or a technical spec from this branch. Do not write Progress onto Design. Do not create `<slug>.plan.md`.
 - **Tech sibling present (new work).** When `<slug>.tech.md` exists, `Progress` should be `tech` or later and `tech: emitted`. If Progress is still `design` with `tech: pending`, ask whether to finish or re-read tech before promoting — do not plan as if tech were skipped.
 - `<slug>.design.md` has no `{{…}}` left and no `[SUGGESTION:`. If a suggestion is still there, the user has not accepted it — stop and ask.
+- **Soft promote.** Promote MAY run while Tech or root still have open questions. When any Tech **Open questions** item or root `## Open questions` item remains, list each remaining `Qn (short name)` with its one-line ask before extending the root or changing `progress`. Ask the author to confirm they still want to promote (Fixed-choice asks when available; lettered chat otherwise). Without that explicit confirm, stop — no Phases write and Progress unchanged. A silent continue is a defect. Prefer answering those questions first when practical. Design product Open questions are not re-listed here when Design is already locked (they were gated at tech promote).
 - **Locked design (SL4/R1 (lock after design)).** Once this promote will leave `progress` at `plan` (or Progress is already past `design`), `<slug>.design.md` is locked for routine edits. This stage MUST NOT silently amend locked design. If extending phases conflicts with locked design, stop and offer only record deviation or unlock-and-update (see [Locked design conflict](#locked-design-conflict)).
 - Read [design-quality.md](../design-quality.md) before drafting. Do not read it on other actions.
 
 ## What to write
 
 Follow [writing-style.md](../writing-style.md). Extend [templates/root.md](../templates/root.md) in place — use the plan-or-later fragment (Phases + packets). Invent phases per [Phases from tech slices](#phases-from-tech-slices) when `<slug>.tech.md` is present — never requiring a Design **Work split** (R3 (plan invents phases), D4 (no design work split), R9 (phases from slices)). Point at goals by ID in **Covers**. Once `<slug>.tech.md` exists, each **Lands in** line is the file contract (Shared/R2 (one file contract)). Do not read paths from root `## Code scope`, and do not put a file list on the packet. An older root may still contain `## Code scope`; keep it and do not bulk-delete it. Do not cite Design as **Read first** because `tech` was `skipped`.
+
+**In short:** Analyse → propose the Phases glance with a short reason → wait → extend the root. Do not write Phases, packets, or change `progress` before the author settles the proposal. Soft-promote confirm (when open questions remain) shares that same wait. Resume of an already-present Phases table (fix gaps only) does not re-run the full propose wait unless the author asked to regenerate from scratch.
+
+### Propose the implementation phases
+
+1. Analyse Design goals and `<slug>.tech.md` (slices or flat body) against [Phases from tech slices](#phases-from-tech-slices) and the phase rules below.
+2. Propose the Phases glance in chat: for each phase — id, Name, Tier, Close, Depends on, Combinable with — plus a short reason for the split or combine. Include which Pre-flight / human Close items the draft expects when known.
+3. Chat shape — glance + reason. A proposal without a reason MUST NOT count as meeting the propose step.
+4. MUST NOT write the root, invent Progress, or append packets before settlement.
+5. MUST NOT ask lite / standard / full as a phase-shape pick.
+
+### Wait for approve or edit
+
+- MUST wait for the author to approve or edit the proposed Phases glance before extending `<slug>.md` or updating `progress` for this promote.
+- When Tech or root still have open questions, the soft-promote confirm from Preconditions MUST be settled in the same wait — list each remaining `Qn (short name)` with its one-line ask, then Fixed-choice confirm to proceed. Without that confirm, stop with no Phases write and Progress unchanged.
+- An edited choice stays a phases write, with an updated glance and reason.
+- Reject lite / standard / full if offered as the phase-shape pick — return to the proposal.
+- **Session auto-continue:** When the author has opted into session auto-continue for this run, and no open questions remain (scan Design when still relevant, then Tech when present, then root `## Open questions` when present — only concrete `Qn (short name)` items; Tech/root are the usual homes at this stage), treat the opt-in as settlement of the proposal — do not pause for a separate approve/edit (MAY still show the glance as progress). When any remain, stop and list each item; do **not** offer soft-promote-confirm to proceed past them under auto-continue. After the cold-reader pass, finish three-bucket triage; ask-person leftovers halt the chain the same way. Hard human needs (missing conventions that block writing, unlock-vs-deviate conflict, surprise SCM ask, or similar) still stop — they are not soft waits. When phases land and the folder is ready to implement, report that next step and MUST NOT start implement or archive. Opt-in off keeps the wait above. Auto-continue never starts implement or archive.
+
+### Extend after settlement
+
+**Soft promote confirm.** After the author settles the proposal — and after soft-promote confirm when any Tech or root Open question remains (or when none remain) — extend the root. Confirm MUST NOT invent answers to the listed questions. Without soft-promote confirm when those Qs remain, do not write Phases or change Progress.
 
 **Extend in place (SL2/R2 (extend in place)):**
 
@@ -222,7 +245,7 @@ After Phases and packets are written (and Mechanical validate / Ready walks for 
 - When Task or subagent tools exist in the session, MAY spawn exactly one read-only cold-reader for that pass. The cold-reader MAY propose doc edits; the parent applies triage. MUST NOT edit application code. MUST NOT replace the per-phase implement review subagent under [implement.md](implement.md) › Review gate.
 - When those tools do not exist, the parent MUST run the same checklist in-session as a bound cold re-read. Same-session mode MUST still produce an explicit triage list. It MUST NOT invent Ask-person answers during the fallback.
 
-Triage every finding into tighten-docs, ask-person, or safe-local per that section. Apply or record all findings before the Stop reply. Finish triage before phase 1 may start. This pass MUST NOT replace soft-promote, proposal waits, or archive approvals. Existing Stop chat duties stay after the pass.
+Triage every finding into tighten-docs, ask-person, or safe-local per that section. Apply or record all findings before the Stop reply. Finish triage before phase 1 may start. This pass MUST NOT replace soft-promote, proposal waits, or archive approvals. Soft-promote and proposal waits stay before the write; existing Stop chat duties stay after the pass.
 
 ## Stop
 

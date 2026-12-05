@@ -142,6 +142,8 @@ Ask if unclear: primary surface, dependencies, milestone for a real user test.
 
 Default assumptions when the user skips Q&A: scope is the smallest shippable slice; no new packages without asking; follow patterns already in the touched code.
 
+**Session auto-continue (careful asks):** When auto-continue is on for this run, ask only clarifying questions Design still needs before writing or chaining. Prefer settling answers in the session over recording open questions that would halt later stages. MUST NOT invent filler questions that block the runway.
+
 **MUST:**
 
 - Ask only missing clarifying questions after Investigate, Analysis, and Packet path.
@@ -183,23 +185,36 @@ Run after Clarify is complete. Finish this round before Chat design approval. Sk
 
 ## Chat design approval
 
-**create epic:** The author approves the epic shape in chat, including each suggested spec when they know it. A task may be included. Hold the write until that shape is approved. Do not present a `<slug>.design.md` design.
+**create epic:** The author approves the epic shape in chat, including each suggested spec when they know it. A task may be included. Hold the write until that shape is approved. Do not present a `<slug>.design.md` design. `create epic` MUST NOT offer the Session auto-continue Fixed-choice below.
+
+### Session auto-continue Fixed-choice
+
+Ordinary create and `/spec create spec for` (feature / bugfix) MUST offer a Fixed-choice auto-continue ask unless the author already opted in with clear wording in this run. Timing: after Kind / home / must-asks are settling, before or with Chat design approval — not after Design is already written without the ask when opt-in was still unknown. Options (interactive recommended first):
+
+- **Interactive (Recommended)** — stop after Design + starter root; finish create as today (including today’s Chat design approval wait); do not chain.
+- **Auto-continue** — keep going until ready to implement; echo that mode is on for this run, then apply careful asks and design-approve skip below, then stage chaining under [SKILL.md](../SKILL.md) › Stage detection › Session auto-continue.
+
+When already armed by clear wording in this run, MUST NOT ask this Fixed-choice again.
 
 Present the design in short chat sections scaled to complexity. Ask for approval after sections, not only after a file exists. Approval covers the design. It does not approve phases or a technical spec. This turn writes neither (SL1/R1 (no lean packet)).
 
+### Session auto-continue (design approve skip)
+
+After auto-continue is on and Clarify › Session auto-continue (careful asks) has settled what Design needs, create MUST write Design + starter root and chain without a separate Chat design approval pause. Interactive path (opt-in off) keeps today’s Chat design approval wait unchanged.
+
 **MUST:**
 
-- Get approval of the design shape in chat before creating `<slug>.design.md`, unless the assumptions path applies.
-- Hold the Write step until the user approves, or until the assumptions path has recorded unsettled items.
+- Get approval of the design shape in chat before creating `<slug>.design.md`, unless the assumptions path applies or Session auto-continue (design approve skip) applies.
+- Hold the Write step until the user approves, or until the assumptions path has recorded unsettled items, or until design-approve skip applies under opt-in.
 
 **MUST NOT:**
 
-- Write `<slug>.design.md` before chat approval or the assumptions path.
+- Write `<slug>.design.md` before chat approval or the assumptions path (except under design-approve skip when auto-continue is on).
 - Open Write in the same turn as an unanswered design-section question.
 - Pair this approval with phases or `<slug>.tech.md`.
 - Ask lite / standard / full as part of approval.
 
-If a section is rejected, revise that section in chat and ask again. Do not create the file until the design shape is approved (or the assumptions path applies).
+If a section is rejected, revise that section in chat and ask again. Do not create the file until the design shape is approved (or the assumptions path applies, or design-approve skip applies).
 
 ## Write `<slug>.design.md`
 
@@ -207,7 +222,7 @@ If a section is rejected, revise that section in chat and ask again. Do not crea
 
 Only after Chat design approval, or after the assumptions path recorded unsettled items. Create the folder under the resolved home tree at `…/spec_docs/<slug>/` and write lean quiet `<slug>.design.md` from [templates/design.md](../templates/design.md), filled to review-ready quality. Design opens on the title and `## Proposal` (What, Why, short prose), then `## Out of scope`, then Goals — no `## TL;DR`, `## Proposed solution`, `## Non-goals`, Kind / Epic / Depends on header cluster, top-of-doc Source, or tracker FK YAML (R3 (quiet design)). Standalone create sets root `epic: n/a` — do not attach because a related epic exists (R11 (no auto epic expand)). Do **not** write Progress, tech, or a Doc index onto Design. Path is `…/spec_docs/<slug>/<slug>.design.md` under home — never bare `design.md` (SL1/R1 (emitted filenames), R3 (path identity)). Feature and bugfix only.
 
-- **Ordinary create and create-spec-for:** After Design, write starter `<slug>.md` from [templates/root.md](../templates/root.md) in the same turn with frontmatter `kind` (settled), `epic: n/a` on a standalone create, `depends_on`, `work_item` / `tracker_spec_url` as known, `progress: design`, `tech: pending`, `schema_version` set to the integer in [SCHEMA_VERSION](../SCHEMA_VERSION), Design sibling link, and body **Source**. A create-spec-for child sets `epic` and `depends_on` from the suggested spec. MUST NOT emit `## Flow` or `## Code scope` (SL2/R3 (no flow checklist), SL1/R1 (no lean packet)). MUST NOT invent `## Phases` or `phase_status` (SL2/R1 (starter body)). Do not write `<slug>.tech.md`, other tech siblings, `.gate.md`, `.spec.md`, or `.plan.md`. That turn then stops. Never fold tech or UI into Design (**Technical notes (folded)** is historical only — do not emit on new work). Create MUST NOT stamp epics (epics have no progressive root).
+- **Ordinary create and create-spec-for:** After Design, write starter `<slug>.md` from [templates/root.md](../templates/root.md) in the same turn with frontmatter `kind` (settled), `epic: n/a` on a standalone create, `depends_on`, `work_item` / `tracker_spec_url` as known, `progress: design`, `tech: pending`, `schema_version` set to the integer in [SCHEMA_VERSION](../SCHEMA_VERSION), Design sibling link, and body **Source**. A create-spec-for child sets `epic` and `depends_on` from the suggested spec. MUST NOT emit `## Flow` or `## Code scope` (SL2/R3 (no flow checklist), SL1/R1 (no lean packet)). MUST NOT invent `## Phases` or `phase_status` (SL2/R1 (starter body)). Do not write `<slug>.tech.md`, other tech siblings, `.gate.md`, `.spec.md`, or `.plan.md`. Interactive path: that turn then stops. Under session auto-continue: after this emit, the parent chains the next legal pre-implement stages (tech promote, then implementation phases) per [SKILL.md](../SKILL.md) › Stage detection › Session auto-continue — create itself still writes neither tech nor Phases. Never fold tech or UI into Design (**Technical notes (folded)** is historical only — do not emit on new work). Create MUST NOT stamp epics (epics have no progressive root).
 
 
 Follow [writing-style.md](../writing-style.md). Design text targets a non-technical primary reader (R8 (design reader)).

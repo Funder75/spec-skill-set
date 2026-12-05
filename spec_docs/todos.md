@@ -6,9 +6,8 @@ Once promoted to a spec - we should remove it entirely from here.
 
 ## Small to-do's (or features that needs elaboration)
 
+- We need to differentiate on the id where open questions is. Like QD* for design, QT for tech, just Q for root (though i'm not we have open questions in root).
 - Steer off the "one skill to rule them all" and go a into a direction of spec_promote, spec_implement, spec_bootstrap etc. - as this will give the user a clear view of possibilities as well as "auto spell" for less typing.
-- Stages in root doc, wait for * promote on all gates
-- Vibe-coders delight: Make it possible to automate spec creation all the way until ready for implementation - also option in full spec review. Only stop if there are open questions or other needs that requires human intercation. Should use agent coordinater and sub agents
 - Better collaboration tools
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
@@ -66,25 +65,6 @@ Once promoted to a spec - we should remove it entirely from here.
 | Multi-host smoke | Medium | Skill loads + equivalent verbs per host |
 | Subagent/cloud parity | Larger | Optional; serial SDD needs a non-subagent mode anyway |
 
-## /spec status across active folders
-
-**Borrowed from:** GSD `STATE.md` and `/gsd-progress`, and the OpenSpec dashboard.
-
-`/spec next` answers the question for one slug. Teams with several folders have no overview.
-
-- Add a read-only **status** action. It lists each `spec_docs/<slug>/` with Progress, Depth, Kind, the active phase and its status, any Blocked reason, and pending human Gates rows. It never opens `archive/`.
-- It is read-only and keeps no new state file. The plan stays the only status store, as required by R5 (plan body authority).
-
-## Project principles and create-time convention options
-
-**Borrowed from:** the Spec Kit constitution, Kiro steering, OpenSpec `config.yaml`, and BMAD's verified `AGENTS.md` block.
-
-**Project conventions** already holds facts such as tracker and verify tiers, but nothing holds non-negotiables, and nothing tells create which extras to always include or offer.
-
-- Add an optional **Principles** subsection to `templates/spec-docs-readme.md`, for example "no new runtime dependencies" or "every API change needs a contract test". Add a matching question to `fill-conventions.md`.
-- `plan.md` › Ready to implement and the review packet then cite any principle a phase touches.
-- In the same subsection, *point at* existing `AGENTS.md` or `.cursor/rules/` files instead of duplicating them.
-- Also capture **create-time options** the interview should always include or offer (for example: docs on public interfaces; update `README.md` and related docs). Principles bind later reviews; options shape the create packet.
 
 ## Builder check on full-Depth specs
 
