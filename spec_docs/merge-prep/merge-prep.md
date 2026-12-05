@@ -43,7 +43,7 @@ schema_version: 1
 | Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
 | 1 | Durable docs | Done | Low | automated | — | — | n/a |
-| 2 | Review and PR | Started | High | automated | 1 | — | n/a |
+| 2 | Review and PR | Done | High | automated | 1 | — | n/a |
 
 ## Phase 1 — Durable docs
 
@@ -118,13 +118,9 @@ schema_version: 1
 
 ### Close-out
 
-- Verified:
-  - A1.1: `spec_docs/archive/flow-redux-overhaul.md` written (overhaul narrative + R4 (whole-project review) scan-theme outline + retired folder index; no SHA-only trail; not a changelog).
-  - A1.2: `spec_docs/archive/` listing after cleanup — only `.gitkeep` and `flow-redux-overhaul.md` (40 child dirs and `.DS_Store` removed).
-  - A1.3 / A1.4: `README.md` lead — **Current shape** (shipped overhaul + archive summary link) and **Upcoming (not done)** (rebrand, non-Cursor hosts, generic tracker). Install, `/spec` actions, Epic, Linear, Contribute, License unchanged.
-  - Validate: `/bin/sh skills/spec/scripts/validate spec_docs/merge-prep/` → exit `0`.
+- Verified: A1.1 `spec_docs/archive/flow-redux-overhaul.md`; A1.2 archive = summary + `.gitkeep` only; A1.3/A1.4 README Current shape + Upcoming (not done); validate exit `0`.
 - Deviations: —
-- Follow-ups: Phase 2 — R4 (whole-project review) fold-ins, commit/push, open/edit PR (not started).
+- Follow-ups: —
 - Blocked: —
 - Ran while awaiting: —
 
@@ -153,28 +149,28 @@ schema_version: 1
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Whole-project review folded in**
+- [x] **A2.1 — Whole-project review folded in**
   - Journey: Author prepares merge materials, step 4
   - Check: agent
   - Given durable docs from phase 1 exist
   - When the implementer reviews beyond `git diff main...HEAD` per R4 (whole-project review)
   - Then merge-relevant findings appear in the archive summary and/or the pull request body
 
-- [ ] **A2.2 — Detailed PR open, unmerged**
+- [x] **A2.2 — Detailed PR open, unmerged**
   - Journey: Author prepares merge materials, step 5
   - Check: agent
   - Given docs are committed and pushed on `flow-redux`
   - When the implementer runs `gh pr create` or `gh pr edit`
   - Then one open PR targets `main` with a detailed overhaul Summary and is not merged
 
-- [ ] **A2.3 — Reviewer reads overhaul story**
+- [x] **A2.3 — Reviewer reads overhaul story**
   - Journey: Reviewer understands shipped vs upcoming, step 1
   - Check: agent
   - Given the open PR from A2.2
   - When a reviewer reads the PR description
   - Then the overhaul story is in Summary (not commit lists alone) under the template headings
 
-- [ ] **A2.4 — Reviewer can open archive summary**
+- [x] **A2.4 — Reviewer can open archive summary**
   - Journey: Reviewer understands shipped vs upcoming, step 3
   - Check: agent
   - Given the archive summary remains after cleanup
@@ -183,9 +179,9 @@ schema_version: 1
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/merge-prep/`
-- [ ] Docs committed and pushed on `flow-redux` before PR create or edit (only archive summary/deletions, `README.md`, and R4 (whole-project review) fold-ins — no unrelated dirty paths)
-- [ ] Open PR into `main` from `flow-redux` exists and remains unmerged (`gh pr view`; Related `n/a`)
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/merge-prep/`
+- [x] Docs committed and pushed on `flow-redux` before PR create or edit (only archive summary/deletions, `README.md`, and R4 (whole-project review) fold-ins — no unrelated dirty paths)
+- [x] Open PR into `main` from `flow-redux` exists and remains unmerged (`gh pr view`; Related `n/a`)
 
 ### Gates
 
@@ -202,8 +198,8 @@ schema_version: 1
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: A2.1 merge notes in `spec_docs/archive/flow-redux-overhaul.md` › Merge readiness notes + PR #10 Summary; A2.2/A2.3 https://github.com/Funder75/spec-skill-set/pull/10 OPEN unmerged base `main` head `flow-redux`; A2.4 summary path present; validate exit `0`; PR left open (no merge/delete). Failure modes: summary existed before cleanup; commit `929b0b9` then push then `gh pr create`; Related `n/a`.
+- Deviations: Staged `spec_docs/merge-prep/merge-prep.md` with the durable-docs commit so implement Status/Close-out travels with the branch (R5 (open pr stop) Lands in list names archive + README + R4 (whole-project review) fold-ins; progressive root is implement write-home).
+- Follow-ups: Cosmetic Depth wording leftovers in `CONTRIBUTING.md` / PR template Test plan (named in merge-readiness notes).
+- Blocked: —
 - Ran while awaiting: —
