@@ -4,7 +4,7 @@ epic: implementation-rigor-epic
 depends_on: —
 work_item: n/a
 tracker_spec_url: n/a
-progress: implementing
+progress: archived
 tech: emitted
 schema_version: 1
 ---

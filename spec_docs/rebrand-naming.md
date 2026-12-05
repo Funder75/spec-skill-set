@@ -22,16 +22,10 @@ Rough positioning (name-agnostic):
 
 ## In play
 
-- Arch Spec
-- Arcrite Spec
-- Archway Spec
-- Chartr Spec 
-- Arka Spec
-- Arqis Spec
-- Arqen Spec
-- Arxen Spec
-- Arx Spec
-- Arken Spec
+1. **Arcrite Spec** — Best of the list. Arch + rite hits ritual/canon without sounding academic. Spoken: “run this through Arcrite Spec…” lands. Coin feels inventable; no hard hit in a quick search. Risk: “rite” can read religious/ceremonial to some ears; still the clearest wanted-feeling match.
+2. **Arqis Spec** — Clean opaque coin; /q/ gives distinctiveness vs Arch*. Spoken is OK if you commit to “AR-kiss” or “AR-kwis” and stick to it. Metaphor is thinner (structure via Arch echo only). Ownability looks freer than Arqen/Arxen. Risk: spelling → pronunciation drift.
+3. **Arken Spec** — Sayable, brand-y, soft Arch echo. Spoken test passes. Risk: Tolkien Arkenstone gravity; also generic fantasy-product vibes. Worth a deep-check only if you want more English-feeling than Arqis.
+4. **Arka Spec** — Short and sayable, but the coin is thin: Arka is a real name/word in several languages. Feels less “ours” than Arcrite/Arqis. Borderline — mutate further or drop.
 ---
 
 ## Criteria (draft)
