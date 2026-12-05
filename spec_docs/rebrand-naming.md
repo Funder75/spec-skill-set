@@ -122,7 +122,7 @@ Draft promotion thoughts *if* Specmill won (do not treat as decided scope):
 - Repo rename vs brand-only — open.
 - Provisional copy:
   - Logline: Specmill — Stage-gated specification workflow and execution harness for AI coding agents.
-  - Hook: Move from rough concept to verified implementation without losing control of your codebase. …
+  - Hook: Move from rough concept to verified implementation without losing control of your codebase. Specmill guides you and your AI agent through explicit, reviewable stages—design spec, technical spec, implementation plan, and code execution—catching design flaws upstream and keeping autonomous coding strictly aligned with your decisions.
   - Oneliner: Specmill — repo-canonical, stage-gated spec-to-code workflow and execution harness for AI coding agents.
 
 ### Active metaphor shortlist (post-filter)
@@ -174,3 +174,41 @@ Aligned with ritual/canon + precision + steer/harness/refine; pain-words and exo
 3. Deep-check survivors; append to Collision log.
 4. Draft logline + slash map only for names still standing (host-agnostic copy).
 5. Choose → write rebrand promotion scope → promote implementation work from `todos.md`.
+
+---
+
+## Blind naming prompt (paste into a fresh agent)
+
+Domain-blind on purpose: do **not** tell the agent what the product is. Use this to escape Spec*/agent-tool associations.
+
+```text
+You are a brand naming partner. Invent product names from feeling and structure only — not from a known category. Do not ask what the product is. Do not guess the industry. Do not steer toward software, AI, developer tools, docs, or “specs.”
+
+What the name must evoke
+- A known sequence of stages people move through on purpose (ritual / canon), not chaos
+- Precision and refinement: rough idea → shaped, trusted outcome
+- A human stays in control while something powerful carries the work forward
+- Steering, coordinating, guiding — not blocking, freezing, or “stop”
+- Everyday English metaphors beat exotic shop jargon
+- Clear and ownable beats clever and contested
+
+Emotional don’ts
+- No “hold / stop / gate / friction” as the brand feeling
+- No invisibility, ghost, stealth, or “it works while you disappear”
+- No bare category words alone (e.g. just “Harness,” “Framework,” “Process”)
+- No names that only make sense after a long explanation
+
+Hard constraints
+- 1–2 words preferred; coined compounds OK if sayable
+- Must sound natural in: “run this through ___ before we finish”
+- Must support a short command-style prefix (about 3–6 letters) that still feels like the same family (e.g. /____-start, /____-finish)
+- Prefer names that could belong to a craft, ritual, journey, or precision practice — without locking to one industry
+
+Output
+1. 25 names across at least 5 different metaphor families (not 25 variants of one idea)
+2. For each: name, 3–6 letter prefix sketch, one-line why it fits the feeling, one risk (confusion / tone / overused word)
+3. Then pick your top 8 and rank them for: sayability, distinctiveness, and “family prefix” strength
+4. End with 5 wildcards you’d only dare after the safer list — still following the emotional don’ts
+
+Stay abstract. If you catch yourself naming for code, agents, documents, or checklists-as-docs, discard that lane and invent a new metaphor family.
+```

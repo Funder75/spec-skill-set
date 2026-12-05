@@ -133,6 +133,7 @@ Source: Chat critical analysis of `skills/spec/` (2026-12-04)
 ### S4 (verification hardening) — Harden check owners, pre-code drift checks, and the review rubric
 
 **Slug:** verification-review-hardening
+**Status:** created
 **Depends on:** S2 (execution blueprint)
 
 - **What:** Tighten when agent-owned checks are allowed, verify landing-path alignment before editing code on harder phases, and replace the generic implement review prompt with a five-point audit rubric.
@@ -161,6 +162,10 @@ Source: Chat critical analysis of `skills/spec/` (2026-12-04)
 - Running `validate` catches uncovered goals, uncovered slices, incomplete `Done` phases, and optionally nonexistent `extend` landing paths.
 - Archiving a spec runs a read-only whole-spec converge check and either proceeds with a compact as-built note or records concrete follow-up gaps.
 - Existing valid fixtures and archived specs remain unbroken.
+
+#### Notes
+- See if we can delete the similar point in the todos.md
+
 
 ### S6 (skill prose cleanup) — De-bloat runtime skill prose and fix stale references
 

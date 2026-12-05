@@ -69,12 +69,6 @@ Once promoted to a spec - we should remove it entirely from here.
 
 This branch contains a major overhaul of everything - with more to come in near future. We should not only create a change description and good change log, but also inform in the readme about theses changes and that are more to (Rebrand, non-cursor compat (claude code), generic tracker)
 
-## Rebrand / product naming (open)
-
-Name, slash prefix, and positioning are **not decided**. Working exploration (criteria, collision log, shortlist, open questions) lives in [`rebrand-naming.md`](./rebrand-naming.md). Specmill is a provisional working title there only — update that file, not this section, while exploring.
-
-When a name is chosen: promote a real rebrand scope from that note, then remove this pointer (or replace it with the implementation todo).
-
 ## converge before archive, plus an "As built" note
 
 **Borrowed from:** Spec Kit `converge`, OpenSpec `sync`/`archive`, GSD `VERIFICATION.md`, and Superpowers' final whole-branch review.
