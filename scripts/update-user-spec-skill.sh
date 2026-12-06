@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Copy this checkout's skills/spec into ~/.cursor/skills/spec, and into any
 # Cursor Agent Store skills/spec trees (manually attached skills often load
-# from those, not from ~/.cursor/skills).
+# from those, not from ~/.cursor/skills). When destination is omitted, also
+# discover sibling skills/spec_*/ peers and sync each the same way.
 set -euo pipefail
 
 usage() {
@@ -12,8 +13,11 @@ Usage: update-user-spec-skill.sh [--yes] [--dry-run] [source] [destination]
   destination  Defaults to ~/.cursor/skills/spec
                When omitted, also updates every
                ~/Library/Application Support/Cursor/AgentStores/*/files/skills/spec
-               that already exists (macOS Agent Store copies). An explicit
-               destination updates only that path.
+               that already exists (macOS Agent Store copies), and syncs each
+               sibling skills/spec_*/ peer (with SKILL.md) into
+               ~/.cursor/skills/<peer>/ and matching Agent Store siblings.
+               An explicit destination updates only that path (umbrella only;
+               no peer discovery).
 
   --yes        Delete destination-only files without prompting
   --dry-run    Show what would change; do not copy or delete
@@ -103,12 +107,36 @@ discover_agent_store_dests() {
     | sort -u
 }
 
+# Discover sibling peer folders next to skills/spec (name = token; must have SKILL.md).
+discover_peers() {
+  local skills_parent="$1"
+  local dir base
+  if [ ! -d "$skills_parent" ]; then
+    return 0
+  fi
+  for dir in "$skills_parent"/spec_*/; do
+    [ -d "$dir" ] || continue
+    base="$(basename "$dir")"
+    case "$base" in
+      spec_*) ;;
+      *) continue ;;
+    esac
+    if [ ! -f "${dir}SKILL.md" ]; then
+      continue
+    fi
+    printf '%s\n' "$base"
+  done | sort -u
+}
+
+# Sync one source tree into one destination. expected_name is frontmatter name to warn on.
 sync_one_dest() {
-  local DEST="$1"
+  local SRC="$1"
+  local DEST="$2"
+  local EXPECTED_NAME="$3"
   local SOURCE_LIST DEST_LIST SOURCE_COUNT ORPHANS ORPHAN_COUNT DELETE_ORPHANS
   local answer f
 
-  SOURCE_LIST="$(list_files "$SOURCE")"
+  SOURCE_LIST="$(list_files "$SRC")"
   DEST_LIST="$(list_files "$DEST")"
   SOURCE_COUNT="$(printf '%s\n' "$SOURCE_LIST" | sed '/^$/d' | wc -l | tr -d ' ')"
 
@@ -126,7 +154,7 @@ $DEST_LIST
 EOF
   fi
 
-  echo "Source:      $SOURCE"
+  echo "Source:      $SRC"
   echo "Destination: $DEST"
   echo "Files to copy: $SOURCE_COUNT"
 
@@ -165,9 +193,9 @@ EOF
     mkdir -p "$DEST"
     # Copy tree; do not use --delete so orphans stay until confirmed.
     if command -v rsync >/dev/null 2>&1; then
-      rsync -a --exclude '.DS_Store' "$SOURCE"/ "$DEST"/
+      rsync -a --exclude '.DS_Store' "$SRC"/ "$DEST"/
     else
-      (cd "$SOURCE" && tar cf - --exclude='.DS_Store' .) | (cd "$DEST" && tar xf -)
+      (cd "$SRC" && tar cf - --exclude='.DS_Store' .) | (cd "$DEST" && tar xf -)
     fi
 
     if [ "$DELETE_ORPHANS" -eq 1 ]; then
@@ -180,9 +208,9 @@ EOF
       find "$DEST" -type d -empty -delete 2>/dev/null || true
     fi
 
-    # Keep user-skill identity; never rename the skill or rewrite content.
-    if ! grep -qE '^name:[[:space:]]*spec[[:space:]]*$' "$DEST/SKILL.md"; then
-      echo "Warning: $DEST/SKILL.md frontmatter name is not 'spec'." >&2
+    # Keep skill identity; never rename the skill or rewrite content.
+    if ! grep -qE "^name:[[:space:]]*${EXPECTED_NAME}[[:space:]]*$" "$DEST/SKILL.md"; then
+      echo "Warning: $DEST/SKILL.md frontmatter name is not '${EXPECTED_NAME}'." >&2
       echo "Fix it manually; this script does not rewrite skill content." >&2
     fi
   fi
@@ -200,9 +228,34 @@ if [ "$EXPLICIT_DEST" -eq 0 ]; then
 fi
 
 for DEST in "${DESTS[@]}"; do
-  sync_one_dest "$DEST"
+  sync_one_dest "$SOURCE" "$DEST" "spec"
   echo
 done
+
+# Peer discovery when destination is omitted (including custom source only).
+if [ "$EXPLICIT_DEST" -eq 0 ]; then
+  SKILLS_PARENT="$(cd "$SOURCE/.." && pwd)"
+  while IFS= read -r peer; do
+    [ -z "$peer" ] && continue
+    PEER_SRC="$SKILLS_PARENT/$peer"
+    PEER_PRIMARY="$HOME/.cursor/skills/$peer"
+    PEER_DESTS=("$PEER_PRIMARY")
+    while IFS= read -r agent_spec_dest; do
+      [ -z "$agent_spec_dest" ] && continue
+      # Sibling beside an existing skills/spec in that store.
+      agent_peer_dest="$(cd "$(dirname "$agent_spec_dest")" && pwd)/$peer"
+      if [ "$agent_peer_dest" = "$PEER_PRIMARY" ]; then
+        continue
+      fi
+      PEER_DESTS+=("$agent_peer_dest")
+    done < <(discover_agent_store_dests)
+
+    for PEER_DEST in "${PEER_DESTS[@]}"; do
+      sync_one_dest "$PEER_SRC" "$PEER_DEST" "$peer"
+      echo
+    done
+  done < <(discover_peers "$SKILLS_PARENT")
+fi
 
 REVISION="unknown"
 if git -C "$REPO_ROOT" rev-parse --short HEAD >/dev/null 2>&1; then

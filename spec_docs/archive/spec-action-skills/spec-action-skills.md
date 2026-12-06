@@ -4,7 +4,7 @@ epic: n/a
 depends_on: n/a
 work_item: n/a
 tracker_spec_url: n/a
-progress: plan
+progress: archived
 tech: emitted
 schema_version: 3
 ---
@@ -24,8 +24,8 @@ schema_version: 3
 
 | Phase | Name | Status | Tier | Close | Depends on | Combinable with | Tracker phase |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- | ------------- |
-| 1 | Thin peers and umbrella allow | Not started | Medium | automated | — | — | n/a |
-| 2 | Ship docs list peers | Not started | Low | automated | 1 | — | n/a |
+| 1 | Thin peers and umbrella allow | Done | Medium | automated | — | — | n/a |
+| 2 | Ship docs list peers | Done | Low | automated | 1 | — | n/a |
 
 ## Phase 1 — Thin peers and umbrella allow
 
@@ -65,42 +65,42 @@ schema_version: 3
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — Full peer inventory on disk**
+- [x] **A1.1 — Full peer inventory on disk**
   - Journey: Discover and run a stage peer, step 2
   - Check: agent
   - Given Shared/R1 (inventory complete) lists the v1 peer tokens
   - When the implementer lists `skills/spec_*/SKILL.md`
   - Then every inventory token exists with frontmatter `name` equal to that token and `disable-model-invocation: true`
 
-- [ ] **A1.2 — Peer redirects into the shared tree**
+- [x] **A1.2 — Peer redirects into the shared tree**
   - Journey: Discover and run a stage peer, step 4
   - Check: agent
   - Given a peer such as `spec_implement`
   - When its body is read
   - Then it points at `../spec/SKILL.md` and the matching Infer / stage home, and does not copy `stages/` or `templates/`
 
-- [ ] **A1.3 — Promote routes by Progress**
+- [x] **A1.3 — Promote routes by Progress**
   - Journey: Discover and run a stage peer, step 4
   - Check: agent
   - Given `skills/spec_promote/SKILL.md`
   - When Progress is `design` vs `tech` vs epic / already planned, or an odd Progress/`tech` combo
   - Then the body matches SL1/R2 (promote routes by progress): happy-path tech-specs / plan / refuse, no-tree halt, and fall-throughs defer to shared Stage detection
 
-- [ ] **A1.4 — User-skill sync discovers peers**
+- [x] **A1.4 — User-skill sync discovers peers**
   - Journey: —
   - Check: automated
   - Given sibling peer folders next to `skills/spec` in a fixture checkout
   - When the sync script runs with destination omitted (dry-run ok), including custom source only
   - Then each peer with `SKILL.md` is listed for sync into `~/.cursor/skills/<peer>/` and Agent Store siblings beside existing `skills/spec`, and explicit source plus destination keeps umbrella-only behaviour
 
-- [ ] **A1.5 — Bounds allow listed peers**
+- [x] **A1.5 — Bounds allow listed peers**
   - Journey: Discover and run a stage peer, step 4
   - Check: agent
   - Given `skills/spec/SKILL.md` › Bounds
   - When One-skill is updated
   - Then adaptations stay in `skills/spec/`, Shared/R1 (inventory complete) peers are allowed, and brainstorming / planning / TDD peer trees stay forbidden
 
-- [ ] **A1.6 — Umbrella help and freeform stay**
+- [x] **A1.6 — Umbrella help and freeform stay**
   - Journey: Keep using the umbrella, step 2
   - Check: agent
   - Given Help after the peer edit
@@ -109,9 +109,9 @@ schema_version: 3
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/spec-action-skills/`
-- [ ] New sync peer-discovery tests under `tests/update-user-spec-skill/` pass (new command — confirm before running)
-- [ ] No peer folder copies `stages/`, `templates/`, or validate scripts
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/spec-action-skills/`
+- [x] New sync peer-discovery tests under `tests/update-user-spec-skill/` pass (new command — confirm before running)
+- [x] No peer folder copies `stages/`, `templates/`, or validate scripts
 
 ### Gates
 
@@ -128,10 +128,21 @@ schema_version: 3
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: validate exit 0; peer tests 16/16; A1.1–A1.6 evidenced (details below)
+  - Validate: `/bin/sh skills/spec/scripts/validate spec_docs/spec-action-skills/` → exit 0
+  - Peer-discovery tests: `/bin/sh tests/update-user-spec-skill/run.sh` → 16 Passed, 0 Failed
+  - No peer `stages/`, `templates/`, or validate copies under `skills/spec_*/`
+  - **A1.1** paths (each `name:` == token, `disable-model-invocation: true`):
+    `skills/spec_explore/SKILL.md`, `skills/spec_create/SKILL.md`, `skills/spec_create_epic/SKILL.md`, `skills/spec_fill_conventions/SKILL.md`, `skills/spec_update/SKILL.md`, `skills/spec_promote/SKILL.md`, `skills/spec_next/SKILL.md`, `skills/spec_auto_continue/SKILL.md`, `skills/spec_implement/SKILL.md`, `skills/spec_archive/SKILL.md`, `skills/spec_audit/SKILL.md`, `skills/spec_linear_sync/SKILL.md`, `skills/spec_bootstrap/SKILL.md`
+  - **A1.2** `skills/spec_implement/SKILL.md`: “Read the shared skill at `../spec/SKILL.md`” + Infer/stage → `../spec/stages/implement.md`; peer folders hold only `SKILL.md`
+  - **A1.3** `skills/spec_promote/SKILL.md`: no-tree halt; epic Refusal; missing-tech/`pending`/`skipped` → tech-specs; `progress: design` → tech-specs; `progress: tech` → plan; `plan`+ with tech emitted → next-step refuse; other combos defer to shared Stage detection
+  - **A1.4** automated evidence: `tests/update-user-spec-skill/run.sh` (destination-omitted dry-run peers + Agent Store siblings; custom source only; explicit source+dest umbrella-only; skip folder without `SKILL.md`; wrong-name warn without rewrite; store-without skipped)
+  - **A1.5** Bounds One-skill: “Adaptations stay in this shared `skills/spec/` tree… Thin peer entry skills listed in Shared/R1 (inventory complete)… allowed beside `/spec`… MUST NOT duplicate stage files. Do not add separate skill trees or peer skills for brainstorming, planning, or TDD…”
+  - **A1.6** Help: “Slash peers exist beside `/spec`… share this one workflow body… Full peer inventory lives in Shared/R1 (inventory complete)…”; bare `/spec` / `/spec help` stop blurb unchanged; Infer table still in shared skill
+  - Re-validate after Close-out citation fix: `/bin/sh skills/spec/scripts/validate spec_docs/spec-action-skills/` → exit 0
+- Deviations: none
+- Follow-ups: —
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Ship docs list peers
@@ -157,21 +168,21 @@ n/a — prose-only doc updates; no executable Lands in behaviour in this phase.
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Project README lists peers**
+- [x] **A2.1 — Project README lists peers**
   - Journey: Discover and run a stage peer, step 2
   - Check: agent
   - Given phase 1 peers exist
   - When `README.md` › How to use / Main actions is read
   - Then peer tokens from Shared/R1 (inventory complete) appear next to `/spec`, and the text says peers are thin entries over `skills/spec/`
 
-- [ ] **A2.2 — CONTRIBUTING mentions peers and sync**
+- [x] **A2.2 — CONTRIBUTING mentions peers and sync**
   - Journey: —
   - Check: agent
   - Given `CONTRIBUTING.md` › Try skill changes live
   - When that section is updated
   - Then it names `skills/spec_*/` peers, local plugin reload, and that `scripts/update-user-spec-skill.sh` syncs peers
 
-- [ ] **A2.3 — spec_docs README (and seed) name peers**
+- [x] **A2.3 — spec_docs README (and seed) name peers**
   - Journey: —
   - Check: agent
   - Given `spec_docs/README.md` › How to use and Other commands › Update user skill
@@ -180,8 +191,8 @@ n/a — prose-only doc updates; no executable Lands in behaviour in this phase.
 
 ### Done when
 
-- [ ] `/bin/sh skills/spec/scripts/validate spec_docs/spec-action-skills/`
-- [ ] Project docs / other markdown updated per Documenting changes (`README.md`, `CONTRIBUTING.md`, `spec_docs/README.md` How to use + Other commands Update user skill, `skills/spec/templates/spec-docs-readme.md` when the invoke line matches)
+- [x] `/bin/sh skills/spec/scripts/validate spec_docs/spec-action-skills/`
+- [x] Project docs / other markdown updated per Documenting changes (`README.md`, `CONTRIBUTING.md`, `spec_docs/README.md` How to use + Other commands Update user skill, `skills/spec/templates/spec-docs-readme.md` when the invoke line matches)
 
 ### Gates
 
@@ -195,8 +206,20 @@ n/a — prose-only doc updates; no executable Lands in behaviour in this phase.
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: validate exit 0; A2.1–A2.3 evidenced (details below)
+  - Validate: `/bin/sh skills/spec/scripts/validate spec_docs/spec-action-skills/` → exit 0
+  - **A2.1** `README.md` › How to use: “Slash peers are thin entries over the same shared `skills/spec/` workflow”; Main actions lists Shared/R1 (inventory complete) tokens (`/spec_explore` … `/spec_bootstrap`) next to `/spec` (already present before this phase; no edit needed)
+  - **A2.2** `CONTRIBUTING.md` › Try skill changes live: names `skills/spec_*/` peers, local plugin reload exposing peers with the umbrella, and `./scripts/update-user-spec-skill.sh` syncing peers when destination is omitted
+  - **A2.3** `spec_docs/README.md` › How to use names peer slash skills beside `/spec` and shared-body note; Other commands › Update user skill notes peer sync; `skills/spec/templates/spec-docs-readme.md` How to use invoke line updated the same way (seed Other commands stays placeholder — no Update user skill row there)
+- Deviations: none
+- Follow-ups: template seed edit may need PR **No schema bump** (or hop) per maintainer schema-version rule — not a phase defect
+- Blocked: —
 - Ran while awaiting: —
+
+## As built
+
+- All Shared/R1 (inventory complete) peers live under `skills/<token>/SKILL.md` as thin redirects into `skills/spec/`.
+- `scripts/update-user-spec-skill.sh` discovers and syncs `skills/spec_*/` peers when destination is omitted; tests under `tests/update-user-spec-skill/`.
+- Umbrella Bounds allows those peers; Help names them without pasting the full inventory.
+- Project README, CONTRIBUTING, `spec_docs/README.md`, and the seed How-to-use line list peers next to `/spec` and note the shared body.
+- Follow-up: PR that touches `skills/spec/templates/spec-docs-readme.md` should mark **No schema bump** (or add a hop) per maintainer schema-version rule.

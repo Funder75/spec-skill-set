@@ -48,7 +48,7 @@ For new work, `tech: pending` means no tech file yet, and `tech: emitted` means 
 
 `kind` on the root is `feature` (default) or `bugfix`. Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and a plain-language Cause instead of User journeys. Feature and bugfix Design both omit Work split — implementation phases invent packets.
 
-Invoke the **spec** skill with `/spec`. Do not edit the skill to record progress.
+Invoke the **spec** skill with `/spec`, or a thin peer slash skill beside it (`/spec_promote`, `/spec_implement`, and the other Shared/R1 (inventory complete) tokens). Peers share one workflow body under `skills/spec/`. Do not edit the skill to record progress.
 
 ## Reading these docs
 
@@ -105,5 +105,5 @@ The skill reads this when filling `<slug>.tech.md` UI subsections (and historica
 
 | Task | Command | Notes |
 | ---- | ------- | ----- |
-| Update user skill | `./scripts/update-user-spec-skill.sh` | Copies `skills/spec` into `~/.cursor/skills/spec` |
+| Update user skill | `./scripts/update-user-spec-skill.sh` | Copies `skills/spec` into `~/.cursor/skills/spec`; when destination is omitted, also syncs discovered `skills/spec_*/` peers |
 | Check schema version (maintainers) | `./scripts/check-schema-version.sh` | Equal-ok / `main + 1` and hop-or-ack on contract paths; this-repo CI only |
