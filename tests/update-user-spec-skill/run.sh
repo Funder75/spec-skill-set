@@ -111,6 +111,7 @@ trap cleanup EXIT
 setup_fixture
 
 # --- Case 1: destination omitted dry-run discovers peers + Agent Store siblings ---
+# Missing destinations still print; identical Agent Store umbrella stays quiet.
 OUT="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" 2>&1)" || true
 
 assert_contains "$OUT" "Destination: $HOME/.cursor/skills/spec" \
@@ -129,6 +130,18 @@ assert_not_contains "$OUT" "spec_orphan_empty" \
   "folder without SKILL.md is skipped"
 assert_not_contains "$OUT" "store-without/files/skills/spec_" \
   "Agent Store root without skills/spec is skipped for peers"
+# store-with umbrella already matches fixture → quiet skip (exact Destination line absent).
+STORE_UMBRELLA_DEST="$HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec"
+if printf '%s\n' "$OUT" | grep -Fxq -- "Destination: $STORE_UMBRELLA_DEST"; then
+  FAIL=$((FAIL + 1))
+  echo "FAIL: identical Agent Store umbrella is quiet on dry-run" >&2
+  echo "  expected NOT to contain exact Destination line for store-with umbrella" >&2
+else
+  PASS=$((PASS + 1))
+  echo "PASS: identical Agent Store umbrella is quiet on dry-run"
+fi
+assert_contains "$OUT" "Would update 5 destination(s), skipped 1 already up to date." \
+  "dry-run summary counts missing peers/primary and skipped identical store umbrella"
 
 # --- Case 2: custom source only still peer-discovers ---
 OUT2="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" 2>&1)" || true
@@ -137,6 +150,7 @@ assert_contains "$OUT2" "Destination: $HOME/.cursor/skills/spec_promote" \
 
 # --- Case 3: explicit source + destination = umbrella only ---
 EXPLICIT_DEST="$(mktemp -d "${TMPDIR:-/tmp}/uus-explicit.XXXXXX")"
+EXPLICIT_DEST="$(cd "$EXPLICIT_DEST" && pwd)"
 OUT3="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" "$EXPLICIT_DEST" 2>&1)" || true
 assert_contains "$OUT3" "Destination: $EXPLICIT_DEST" \
   "explicit dest syncs umbrella"
@@ -144,6 +158,8 @@ assert_not_contains "$OUT3" "spec_promote" \
   "explicit source+dest does not peer-discover"
 assert_not_contains "$OUT3" "spec_implement" \
   "explicit source+dest does not list implement peer"
+assert_contains "$OUT3" "Would update 1 destination(s), skipped 0 already up to date." \
+  "explicit dest dry-run summary is umbrella-only"
 rm -rf "$EXPLICIT_DEST"
 
 # --- Case 4: wrong frontmatter name warns; content not rewritten ---
@@ -162,6 +178,14 @@ assert_eq "$(test -f "$HOME/Library/Application Support/Cursor/AgentStores/store
   "sync creates Agent Store peer sibling"
 assert_eq "$(test -e "$HOME/Library/Application Support/Cursor/AgentStores/store-without/files/skills/spec_promote" && echo yes || echo no)" "no" \
   "store-without does not gain peer folders"
+
+# --- Case 6: second run stays quiet when everything already matches ---
+QUIET_OUT="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" 2>&1)" || true
+assert_not_contains "$QUIET_OUT" "Destination:" \
+  "dry-run after sync prints no Destination lines when everything matches"
+assert_contains "$QUIET_OUT" "Would update 0 destination(s), skipped 8 already up to date." \
+  "dry-run after sync reports all destinations skipped"
+# 8 = primary + store-with umbrella + 3 peers × 2 locations (promote, implement, warnme)
 
 echo
 echo "Passed: $PASS  Failed: $FAIL"
