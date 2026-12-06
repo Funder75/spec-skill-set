@@ -6,7 +6,6 @@ Once promoted to a spec - we should remove it entirely from here.
 
 ## Small to-do's (or features that needs elaboration)
 
-- Steer off the "one skill to rule them all" and go a into a direction of spec_promote, spec_implement, spec_bootstrap etc. - as this will give the user a clear view of possibilities as well as "auto spell" for less typing.
 - Better collaboration tools
 - Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
@@ -51,7 +50,7 @@ Once promoted to a spec - we should remove it entirely from here.
 3. **Packaging per target:** generalize the update script (`--host cursor|claude|…` or multi-dest); add `docs/hosts/*.md`. Claude Code likely `.claude/skills/spec`; Antigravity/others once their skill path is known.
 4. **Docs / positioning:** README as agent-agnostic workflow + per-host install; CONTRIBUTING not Cursor-only; align with eventual rebrand ([`rebrand-naming.md`](./rebrand-naming.md)) + generic tracker todos. Positioning should say “AI coding agents,” not “for Cursor” alone.
 
-**Defer:** full multi-marketplace publish; perfect AskQuestion/subagent parity (fallbacks enough for v1); generic tracker (orthogonal); splitting `/spec` into sibling skills / new slash prefix (helps UX everywhere, not required for agnosticism; prefix TBD in rebrand note).
+**Defer:** full multi-marketplace publish; perfect AskQuestion/subagent parity (fallbacks enough for v1); generic tracker (orthogonal); new slash prefix after rebrand (prefix TBD in rebrand note). Sibling action skills: `spec_docs/spec-action-skills/`.
 
 ### Effort sketch
 
