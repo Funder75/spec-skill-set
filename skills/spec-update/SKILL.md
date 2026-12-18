@@ -1,5 +1,5 @@
 ---
-name: spec_update
+name: spec-update
 description: >-
   Apply pending schema hops to active spec folders.
 disable-model-invocation: true

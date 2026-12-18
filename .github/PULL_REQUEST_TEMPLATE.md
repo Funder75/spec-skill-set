@@ -14,7 +14,7 @@
 
 Branch `skills/spec/SCHEMA_VERSION` may equal `main`. If it differs, it MUST be exactly `main + 1` (no jumps or downgrades).
 
-When this PR changes contract paths (`skills/spec/templates/` seeds or the D1 role map in `skills/spec/SKILL.md`), either add a new hop in `skills/spec/UPDATE_CHANGES.md` (with a matching bump when the hop advances the integer) **or** check the box below.
+When this PR changes contract paths (`skills/spec/templates/` seeds or the D1 role map in `skills/spec/spec-docs.md`), either add a new hop in `skills/spec/UPDATE_CHANGES.md` (with a matching bump when the hop advances the integer) **or** check the box below.
 
 - [ ] **No schema bump** — contract paths changed without a new `UPDATE_CHANGES` hop (acknowledge non-breaking)
 

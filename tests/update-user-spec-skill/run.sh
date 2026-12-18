@@ -90,17 +90,22 @@ setup_fixture() {
   HOME_FAKE="$(cd "$HOME_FAKE" && pwd)"
   export HOME="$HOME_FAKE"
   make_umbrella "$FIXTURE/skills/spec"
-  make_peer "$FIXTURE/skills/spec_promote" "spec_promote"
-  make_peer "$FIXTURE/skills/spec_implement" "spec_implement"
+  make_peer "$FIXTURE/skills/spec-promote" "spec-promote"
+  make_peer "$FIXTURE/skills/spec-implement" "spec-implement"
   # Folder matching glob but missing SKILL.md — must be skipped.
-  mkdir -p "$FIXTURE/skills/spec_orphan_empty"
-  echo "not-a-skill" >"$FIXTURE/skills/spec_orphan_empty/README.md"
+  mkdir -p "$FIXTURE/skills/spec-orphan-empty"
+  echo "not-a-skill" >"$FIXTURE/skills/spec-orphan-empty/README.md"
   # Agent Store with skills/spec present.
   STORE_WITH="$HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec"
   make_umbrella "$STORE_WITH"
   # Agent Store without skills/spec — peers must skip this root.
   mkdir -p "$HOME/Library/Application Support/Cursor/AgentStores/store-without/files/skills"
   echo "other" >"$HOME/Library/Application Support/Cursor/AgentStores/store-without/files/skills/other.txt"
+  # Cloud Agent sync tree with skills/spec present.
+  CLOUD_WITH="$HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-with/files/skills/spec"
+  make_umbrella "$CLOUD_WITH"
+  # Cloud store without files/skills — must be skipped.
+  mkdir -p "$HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-without/files/other"
 }
 
 cleanup() {
@@ -116,19 +121,27 @@ OUT="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" 2>&1)" || true
 
 assert_contains "$OUT" "Destination: $HOME/.cursor/skills/spec" \
   "dry-run lists primary umbrella dest"
-assert_contains "$OUT" "Destination: $HOME/.cursor/skills/spec_promote" \
-  "dry-run lists ~/.cursor/skills/spec_promote"
-assert_contains "$OUT" "Destination: $HOME/.cursor/skills/spec_implement" \
-  "dry-run lists ~/.cursor/skills/spec_implement"
+assert_contains "$OUT" "Destination: $HOME/.cursor/skills/spec-promote" \
+  "dry-run lists ~/.cursor/skills/spec-promote"
+assert_contains "$OUT" "Destination: $HOME/.cursor/skills/spec-implement" \
+  "dry-run lists ~/.cursor/skills/spec-implement"
 assert_contains "$OUT" \
-  "Destination: $HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec_promote" \
+  "Destination: $HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec-promote" \
   "dry-run lists Agent Store peer sibling for store-with"
 assert_contains "$OUT" \
-  "Destination: $HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec_implement" \
+  "Destination: $HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec-implement" \
   "dry-run lists Agent Store implement peer for store-with"
-assert_not_contains "$OUT" "spec_orphan_empty" \
+assert_contains "$OUT" \
+  "Destination: $HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-with/files/skills/spec-promote" \
+  "dry-run lists Cloud Agent sync peer sibling for cloud-with"
+assert_contains "$OUT" \
+  "Destination: $HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-with/files/skills/spec-implement" \
+  "dry-run lists Cloud Agent sync implement peer for cloud-with"
+assert_not_contains "$OUT" "cloud-without" \
+  "Cloud Agent store without files/skills is skipped"
+assert_not_contains "$OUT" "spec-orphan-empty" \
   "folder without SKILL.md is skipped"
-assert_not_contains "$OUT" "store-without/files/skills/spec_" \
+assert_not_contains "$OUT" "store-without/files/skills/spec-" \
   "Agent Store root without skills/spec is skipped for peers"
 # store-with umbrella already matches fixture → quiet skip (exact Destination line absent).
 STORE_UMBRELLA_DEST="$HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec"
@@ -140,12 +153,21 @@ else
   PASS=$((PASS + 1))
   echo "PASS: identical Agent Store umbrella is quiet on dry-run"
 fi
-assert_contains "$OUT" "Would update 5 destination(s), skipped 1 already up to date." \
-  "dry-run summary counts missing peers/primary and skipped identical store umbrella"
+CLOUD_UMBRELLA_DEST="$HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-with/files/skills/spec"
+if printf '%s\n' "$OUT" | grep -Fxq -- "Destination: $CLOUD_UMBRELLA_DEST"; then
+  FAIL=$((FAIL + 1))
+  echo "FAIL: identical Cloud Agent umbrella is quiet on dry-run" >&2
+  echo "  expected NOT to contain exact Destination line for cloud-with umbrella" >&2
+else
+  PASS=$((PASS + 1))
+  echo "PASS: identical Cloud Agent umbrella is quiet on dry-run"
+fi
+assert_contains "$OUT" "Would update 7 destination(s), skipped 2 already up to date." \
+  "dry-run summary counts missing peers/primary and skipped identical store umbrellas"
 
 # --- Case 2: custom source only still peer-discovers ---
 OUT2="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" 2>&1)" || true
-assert_contains "$OUT2" "Destination: $HOME/.cursor/skills/spec_promote" \
+assert_contains "$OUT2" "Destination: $HOME/.cursor/skills/spec-promote" \
   "custom source only still discovers peers"
 
 # --- Case 3: explicit source + destination = umbrella only ---
@@ -154,38 +176,44 @@ EXPLICIT_DEST="$(cd "$EXPLICIT_DEST" && pwd)"
 OUT3="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" "$EXPLICIT_DEST" 2>&1)" || true
 assert_contains "$OUT3" "Destination: $EXPLICIT_DEST" \
   "explicit dest syncs umbrella"
-assert_not_contains "$OUT3" "spec_promote" \
+assert_not_contains "$OUT3" "spec-promote" \
   "explicit source+dest does not peer-discover"
-assert_not_contains "$OUT3" "spec_implement" \
+assert_not_contains "$OUT3" "spec-implement" \
   "explicit source+dest does not list implement peer"
+assert_not_contains "$OUT3" "cursor_agent_stores" \
+  "explicit source+dest does not update the Cloud Agent sync folder"
 assert_contains "$OUT3" "Would update 1 destination(s), skipped 0 already up to date." \
   "explicit dest dry-run summary is umbrella-only"
 rm -rf "$EXPLICIT_DEST"
 
 # --- Case 4: wrong frontmatter name warns; content not rewritten ---
-make_peer "$FIXTURE/skills/spec_warnme" "not_warnme"
+make_peer "$FIXTURE/skills/spec-warnme" "not-warnme"
 WARN_OUT="$(bash "$SCRIPT" --yes "$FIXTURE/skills/spec" 2>&1)" || true
-assert_contains "$WARN_OUT" "frontmatter name is not 'spec_warnme'" \
+assert_contains "$WARN_OUT" "frontmatter name is not 'spec-warnme'" \
   "wrong frontmatter name warns"
-AFTER_WARN="$(cat "$HOME/.cursor/skills/spec_warnme/SKILL.md")"
-assert_contains "$AFTER_WARN" "name: not_warnme" \
+AFTER_WARN="$(cat "$HOME/.cursor/skills/spec-warnme/SKILL.md")"
+assert_contains "$AFTER_WARN" "name: not-warnme" \
   "wrong name content is not rewritten by the script"
 
 # --- Case 5: live sync creates peer folders beside Agent Store skills/spec ---
-assert_eq "$(test -f "$HOME/.cursor/skills/spec_promote/SKILL.md" && echo yes || echo no)" "yes" \
-  "sync creates ~/.cursor/skills/spec_promote/SKILL.md"
-assert_eq "$(test -f "$HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec_promote/SKILL.md" && echo yes || echo no)" "yes" \
+assert_eq "$(test -f "$HOME/.cursor/skills/spec-promote/SKILL.md" && echo yes || echo no)" "yes" \
+  "sync creates ~/.cursor/skills/spec-promote/SKILL.md"
+assert_eq "$(test -f "$HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec-promote/SKILL.md" && echo yes || echo no)" "yes" \
   "sync creates Agent Store peer sibling"
-assert_eq "$(test -e "$HOME/Library/Application Support/Cursor/AgentStores/store-without/files/skills/spec_promote" && echo yes || echo no)" "no" \
+assert_eq "$(test -e "$HOME/Library/Application Support/Cursor/AgentStores/store-without/files/skills/spec-promote" && echo yes || echo no)" "no" \
   "store-without does not gain peer folders"
+assert_eq "$(test -f "$HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-with/files/skills/spec-promote/SKILL.md" && echo yes || echo no)" "yes" \
+  "sync creates Cloud Agent sync peer sibling"
+assert_eq "$(test -e "$HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-without/files/skills" && echo yes || echo no)" "no" \
+  "cloud-without does not gain a skills directory"
 
 # --- Case 6: second run stays quiet when everything already matches ---
 QUIET_OUT="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" 2>&1)" || true
 assert_not_contains "$QUIET_OUT" "Destination:" \
   "dry-run after sync prints no Destination lines when everything matches"
-assert_contains "$QUIET_OUT" "Would update 0 destination(s), skipped 8 already up to date." \
+assert_contains "$QUIET_OUT" "Would update 0 destination(s), skipped 12 already up to date." \
   "dry-run after sync reports all destinations skipped"
-# 8 = primary + store-with umbrella + 3 peers × 2 locations (promote, implement, warnme)
+# 12 = primary + store-with + cloud-with umbrellas + 3 peers × 3 locations (promote, implement, warnme)
 
 echo
 echo "Passed: $PASS  Failed: $FAIL"

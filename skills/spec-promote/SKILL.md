@@ -1,5 +1,5 @@
 ---
-name: spec_promote
+name: spec-promote
 description: >-
   Promote to tech specs or implementation phases (by Progress).
 disable-model-invocation: true

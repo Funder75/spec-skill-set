@@ -35,19 +35,19 @@ Slash peers are thin entries over the same shared `skills/spec/` workflow. Bare 
 Main actions:
 
 - `/spec` — help and freeform asks (`/spec help` points at the project’s `spec_docs/README.md` when that file exists)
-- `/spec_explore` — read-only: decide whether an ask needs a spec folder (no folder / folder / spike); writes nothing under `spec_docs/`
-- `/spec_create` — create or resume a feature or bugfix design folder
-- `/spec_create_epic` — create an epic overview (suggested specs and tasks). See [Epic](#epic)
-- `/spec_fill_conventions` — fill or update Project conventions in a `spec_docs` README
-- `/spec_update` — apply pending schema hops to active folders and project settings only (list, confirm, restamp, validate); not a side effect of create / promote / implement / archive
-- `/spec_promote` — promote to tech specs or implementation phases (routes by Progress)
-- `/spec_next` — name the next gate and ask before continuing (on an epic, name the suggested specs instead)
-- `/spec_auto_continue` — arm session auto-continue and chain soft stops until the folder is ready to implement (never starts implement or archive)
-- `/spec_implement` — implement the next open phase (or continue)
-- `/spec_archive` — archive a finished spec folder after confirmation
-- `/spec_audit` — read-only audit or review of a spec folder
-- `/spec_linear_sync` — create or repair Linear tracker links for a folder
-- `/spec_bootstrap` — bootstrap a missing `spec_docs` tree README and archive
+- `/spec-explore` — read-only: decide whether an ask needs a spec folder (no folder / folder / spike); writes nothing under `spec_docs/`
+- `/spec-create` — create or resume a feature or bugfix design folder
+- `/spec-create-epic` — create an epic overview (suggested specs and tasks). See [Epic](#epic)
+- `/spec-fill-conventions` — fill or update Project conventions in a `spec_docs` README
+- `/spec-update` — apply pending schema hops to active folders and project settings only (list, confirm, restamp, validate); not a side effect of create / promote / implement / archive
+- `/spec-promote` — promote to tech specs or implementation phases (routes by Progress)
+- `/spec-next` — name the next gate and ask before continuing (on an epic, name the suggested specs instead)
+- `/spec-auto-continue` — arm session auto-continue and chain soft stops until the folder is ready to implement (never starts implement or archive)
+- `/spec-implement` — implement the next open phase (or continue)
+- `/spec-archive` — archive a finished spec folder after confirmation
+- `/spec-audit` — read-only audit or review of a spec folder
+- `/spec-linear-sync` — create or repair Linear tracker links for a folder
+- `/spec-bootstrap` — bootstrap a missing `spec_docs` tree README and archive
 
 ### Create
 
