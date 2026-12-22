@@ -1,5 +1,5 @@
 ---
-name: spec_explore
+name: spec-explore
 description: >-
   Decide whether an ask needs a spec folder (read-only).
 disable-model-invocation: true

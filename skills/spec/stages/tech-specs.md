@@ -1,14 +1,14 @@
 # Promote to technical specs
 
-Create the technical docs under the folder’s full path `…/spec_docs/<slug>/` using the D1 (role map) names in [SKILL.md](../SKILL.md) › Spec docs (SL1/R1 (emitted filenames), R3 (path identity)). Do not write `<slug>.plan.md`, `<slug>.gate.md`, or `<slug>.spec.md`. Do not invent `## Phases` or `## Flow`. Do not rename existing bare siblings (R4 (no auto migrate)).
+Create the technical docs under the folder’s full path `…/spec_docs/<slug>/` using the D1 (role map) names in [spec-docs.md](../spec-docs.md) › Spec docs (SL1/R1 (emitted filenames), R3 (path identity)). Do not write `<slug>.plan.md`, `<slug>.gate.md`, or `<slug>.spec.md`. Do not invent `## Phases` or `## Flow`. Do not rename existing bare siblings (R4 (no auto migrate)).
 
 **Folder path.** Open, refuse, and write under that full path — not root-only `spec_docs/<slug>/` when the folder lives elsewhere. When only one tree exists, root `spec_docs/<slug>/` is the path. When the author gives only a bare slug and more than one tree has that folder, ask which full path before continuing.
 
 ## Preconditions
 
-- **Epic folder.** When `<slug>.epic.md` is present under the resolved folder path, stop here, before the checks below (R4 (refuse gates)). Reply with [SKILL.md](../SKILL.md) › Stage detection › Refusal, naming each suggested spec and the task names, or none. Do not write a tech doc, set Progress, or change the folder. A child slug is its own folder and is not stopped here.
+- **Epic folder.** When `<slug>.epic.md` is present under the resolved folder path, stop here, before the checks below (R4 (refuse gates)). Reply with [stage-detection.md](../stage-detection.md) › Stage detection › Refusal, naming each suggested spec and the task names, or none. Do not write a tech doc, set Progress, or change the folder. A child slug is its own folder and is not stopped here.
 - The user asked to promote to tech specs, or confirmed that step after `/spec next`, including when `tech` is `skipped` and `<slug>.tech.md` is missing (SL1/R3 (skipped is resume)). A stored skip does not block this stage (SL1/R2 (promote writes tech)).
-- Resolve Progress per [SKILL.md](../SKILL.md) › Stage detection (root `<slug>.md` frontmatter `progress` / `tech`). Ordinary promote starts at `progress: design`. If `<slug>.tech.md` is already present, resume missing docs only. Do not wipe existing files. Do not wipe an existing root. When `progress` is already `plan` or later, leave it unchanged after the write.
+- Resolve Progress per [stage-detection.md](../stage-detection.md) › Stage detection (root `<slug>.md` frontmatter `progress` / `tech`). Ordinary promote starts at `progress: design`. If `<slug>.tech.md` is already present, resume missing docs only. Do not wipe existing files. Do not wipe an existing root. When `progress` is already `plan` or later, leave it unchanged after the write.
 - If `<slug>.design.md` is still a draft the user has not accepted, ask before generating siblings.
 - **Soft promote (SL3/R1 (list and ask)).** Promote MAY run while Design still has open questions. When any Design **Open questions** item remains, list each remaining `QDn (short name)` with its one-line ask before writing `<slug>.tech.md` or changing root `progress` / `tech`. Ask the author to confirm they still want to promote (Fixed-choice asks when available; lettered chat otherwise). Without that explicit confirm, stop — no Tech write and Progress unchanged. A silent continue is a defect. Prefer answering Design questions first when practical.
 
@@ -130,7 +130,7 @@ Do not add a feature `README.md`. `<slug>.design.md` is the overview.
 
 ## Writing
 
-Follow [writing-style.md](../writing-style.md) and the table rule in `SKILL.md`. Start from [templates/tech.md](../templates/tech.md). It is a guideline, not a required outline. Skip a section that this feature does not need. Replace a section when another shape is clearer. Keep the binding facts (rules, shapes, interfaces, UI tables when used). Match the Design's scope, glossary, and non-goals. Replace every `{{…}}` placeholder. Strip every HTML comment.
+Follow [writing-style.md](../writing-style.md) and the table rule in [spec-docs.md](../spec-docs.md) › Spec docs. Start from [templates/tech.md](../templates/tech.md). It is a guideline, not a required outline. Skip a section that this feature does not need. Replace a section when another shape is clearer. Keep the binding facts (rules, shapes, interfaces, UI tables when used). Match the Design's scope, glossary, and non-goals. Replace every `{{…}}` placeholder. Strip every HTML comment.
 
 **Tech chrome (R12 (no tech chrome)):** `<slug>.tech.md` MUST NOT require a top TL;DR summary block or an emitted `> Created because:` callout.
 
@@ -171,7 +171,7 @@ This promote writes the technical spec. Do not write `tech: skipped` (Shared/R1 
   - body **Source** (from session provenance; include epic path when a child). Do not write `## Code scope`
   - MUST NOT write `## Flow`, Present?, Depth, `## Phases`, or `phase_status` (tech never invents Phases)
 - When the root already exists:
-  - Set `tech: emitted`. Set `progress: tech` only when the current value is `design` (monotonic — [SKILL.md](../SKILL.md) › Progress). When `progress` is already `plan`, `implementing`, or `archived`, leave it unchanged. Refresh the Tech sibling link to `./<slug>.tech.md` in the **same write**.
+  - Set `tech: emitted`. Set `progress: tech` only when the current value is `design` (monotonic — [progress-and-kinds.md](../progress-and-kinds.md) › Progress). When `progress` is already `plan`, `implementing`, or `archived`, leave it unchanged. Refresh the Tech sibling link to `./<slug>.tech.md` in the **same write**.
   - Do not wipe Kind or epic. MUST NOT invent `## Flow`, `## Phases`, or `phase_status`. MUST NOT set `tech: skipped`.
 - Root frontmatter when this write moves `design` to `tech`:
 
@@ -211,4 +211,4 @@ Triage every finding into tighten-docs, ask-person, or safe-local per that secti
 
 ## Stop
 
-Tell the user `<slug>.tech.md` was written, whether it is a short flat document or sliced, which template sections did not apply, and the open questions — **Priority** `high` first. Do not report a skip outcome. When `progress` was already `plan` or later, say it was left unchanged. Interactive path: wait for review before implementation phases. Under session auto-continue: when the open-questions scan is clear and cold-reader ask-person leftovers are none, the parent chains the next legal pre-implement stage (implementation phases) per [SKILL.md](../SKILL.md) › Stage detection › Session auto-continue — MUST NOT wait for a separate tech-review pause, and MUST NOT start implement or archive. When any open question or ask-person leftover remains, stop and list each item; do not chain.
+Tell the user `<slug>.tech.md` was written, whether it is a short flat document or sliced, which template sections did not apply, and the open questions — **Priority** `high` first. Do not report a skip outcome. When `progress` was already `plan` or later, say it was left unchanged. Interactive path: wait for review before implementation phases. Under session auto-continue: when the open-questions scan is clear and cold-reader ask-person leftovers are none, the parent chains the next legal pre-implement stage (implementation phases) per [stage-detection.md](../stage-detection.md) › Stage detection › Session auto-continue — MUST NOT wait for a separate tech-review pause, and MUST NOT start implement or archive. When any open question or ask-person leftover remains, stop and list each item; do not chain.

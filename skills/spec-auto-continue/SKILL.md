@@ -1,5 +1,5 @@
 ---
-name: spec_auto_continue
+name: spec-auto-continue
 description: >-
   Arm session auto-continue and chain until ready to implement.
 disable-model-invocation: true

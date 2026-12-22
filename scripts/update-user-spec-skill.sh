@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Copy this checkout's skills/spec into ~/.cursor/skills/spec, and into any
+# Copy this checkout's skills/spec into ~/.cursor/skills/spec, into any
 # Cursor Agent Store skills/spec trees (manually attached skills often load
-# from those, not from ~/.cursor/skills). When destination is omitted, also
-# discover sibling skills/spec_*/ peers and sync each the same way.
+# from those, not from ~/.cursor/skills), and into Cloud Agent sync trees
+# under ~/.grok/agent-host-daemon/cursor_agent_stores/*/files/skills.
+# When destination is omitted, also discover sibling skills/spec-*/ peers
+# and sync each the same way.
 # Destinations that already match source stay quiet; only real changes print.
 # A single stderr progress line shows Working... n/total while a TTY is attached.
 set -euo pipefail
@@ -15,9 +17,13 @@ Usage: update-user-spec-skill.sh [--yes] [--dry-run] [source] [destination]
   destination  Defaults to ~/.cursor/skills/spec
                When omitted, also updates every
                ~/Library/Application Support/Cursor/AgentStores/*/files/skills/spec
-               that already exists (macOS Agent Store copies), and syncs each
-               sibling skills/spec_*/ peer (with SKILL.md) into
-               ~/.cursor/skills/<peer>/ and matching Agent Store siblings.
+               that already exists (macOS Agent Store copies), and every
+               ~/.grok/agent-host-daemon/cursor_agent_stores/*/files/skills/spec
+               whose files/skills directory already exists (Cloud Agent sync
+               copies). Syncs each sibling skills/spec-*/ peer (with SKILL.md)
+               into ~/.cursor/skills/<peer>/ and matching store siblings.
+               Writing the Cloud Agent folder is what gets uploaded; ~/.cursor/skills
+               is not watched again after Sync Skills for Cloud Agents is turned on.
                An explicit destination updates only that path (umbrella only;
                no peer discovery).
                Already-up-to-date destinations are skipped quietly; the run
@@ -144,6 +150,21 @@ discover_agent_store_dests() {
     | sort -u
 }
 
+# Discover Cloud Agent sync trees. Sync watches this folder, not ~/.cursor/skills,
+# once "Sync Skills for Cloud Agents" has moved skills here. A files/skills
+# directory means that store is already syncing; spec may not exist in it yet.
+discover_cloud_spec_dests() {
+  local stores_root="$HOME/.grok/agent-host-daemon/cursor_agent_stores"
+  local skills_dir
+  if [ ! -d "$stores_root" ]; then
+    return 0
+  fi
+  while IFS= read -r skills_dir; do
+    [ -z "$skills_dir" ] && continue
+    printf '%s\n' "$skills_dir/spec"
+  done < <(find "$stores_root" -type d -path '*/files/skills' 2>/dev/null | sort -u)
+}
+
 # Discover sibling peer folders next to skills/spec (name = token; must have SKILL.md).
 discover_peers() {
   local skills_parent="$1"
@@ -151,11 +172,11 @@ discover_peers() {
   if [ ! -d "$skills_parent" ]; then
     return 0
   fi
-  for dir in "$skills_parent"/spec_*/; do
+  for dir in "$skills_parent"/spec-*/; do
     [ -d "$dir" ] || continue
     base="$(basename "$dir")"
     case "$base" in
-      spec_*) ;;
+      spec-*) ;;
       *) continue ;;
     esac
     if [ ! -f "${dir}SKILL.md" ]; then
@@ -312,6 +333,7 @@ JOB_SRCS=()
 JOB_DESTS=()
 JOB_NAMES=()
 AGENT_STORE_DESTS=()
+CLOUD_INCLUDED=0
 
 add_job() {
   JOB_SRCS+=("$1")
@@ -324,11 +346,16 @@ progress_message "Preparing..."
 
 add_job "$SOURCE" "$PRIMARY_DEST" "spec"
 if [ "$EXPLICIT_DEST" -eq 0 ]; then
-  # Cache Agent Store umbrella paths once; reuse for peer siblings.
+  # Cache store umbrella paths once; reuse for peer siblings.
   while IFS= read -r agent_dest; do
     [ -z "$agent_dest" ] && continue
     AGENT_STORE_DESTS+=("$agent_dest")
   done < <(discover_agent_store_dests)
+  while IFS= read -r agent_dest; do
+    [ -z "$agent_dest" ] && continue
+    AGENT_STORE_DESTS+=("$agent_dest")
+    CLOUD_INCLUDED=1
+  done < <(discover_cloud_spec_dests)
 
   for agent_dest in "${AGENT_STORE_DESTS[@]+"${AGENT_STORE_DESTS[@]}"}"; do
     [ -z "$agent_dest" ] && continue
@@ -378,4 +405,7 @@ else
   echo "Updated $CHANGED_COUNT destination(s), skipped $SKIPPED_COUNT already up to date."
   echo "Copied revision: $REVISION"
   echo "Reload the window or open a new Agent chat, then invoke /spec."
+  if [ "$CLOUD_INCLUDED" -eq 1 ]; then
+    echo "Cloud skill copies were updated. Start a new Cloud Agent after this app has been open a couple of minutes."
+  fi
 fi

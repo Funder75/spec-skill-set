@@ -30,7 +30,7 @@ When contract paths, `SCHEMA_VERSION`, or `UPDATE_CHANGES.md` change, also run `
 
 ### Try skill changes live (`/spec`)
 
-Prefer one of these — both load `/spec` and the thin `skills/spec_*/` peer skills beside it (not a renamed skill):
+Prefer one of these — both load `/spec` and the thin `skills/spec-*/` peer skills beside it (not a renamed skill):
 
 1. **Local plugin copy** — clone or copy this repo into `~/.cursor/plugins/local/spec-skill-set` (a real directory; a symlink elsewhere is rejected), then Developer: Reload Window. Plugin `"skills": "./skills/"` exposes the umbrella and peer folders together. See the README **Updates** section.
 2. **User-level skill** — from this checkout:
@@ -39,7 +39,7 @@ Prefer one of these — both load `/spec` and the thin `skills/spec_*/` peer ski
    ./scripts/update-user-spec-skill.sh
    ```
 
-   Use `--dry-run` to preview, `--yes` to skip delete prompts. Reload the window afterward. This copies `skills/spec` into `~/.cursor/skills/spec` and, when destination is omitted, also syncs discovered `skills/spec_*/` peers into `~/.cursor/skills/<peer>/` (and Agent Store siblings beside an existing `skills/spec`). This does not change a Spec plugin install under `~/.cursor/plugins/`.
+   Use `--dry-run` to preview, `--yes` to skip delete prompts. Reload the window afterward. This copies `skills/spec` into `~/.cursor/skills/spec` and, when destination is omitted, also syncs discovered `skills/spec-*/` peers into `~/.cursor/skills/<peer>/`, Agent Store siblings beside an existing `skills/spec`, and `~/.grok/agent-host-daemon/cursor_agent_stores/*/files/skills/` when that Cloud Agent sync folder already exists. `~/.cursor/skills` is not uploaded again after Sync Skills for Cloud Agents is turned on; the grok folder is the copy Cloud Agents read. This does not change a Spec plugin install under `~/.cursor/plugins/`. Start a new Cloud Agent after the app has been open a couple of minutes.
 
 ### Install from GitHub (smoke-test)
 
@@ -64,7 +64,7 @@ GitHub installs can stay pinned to the first-install commit; see the README **Up
 **Contract paths** for hop-or-acknowledge are only:
 
 - `skills/spec/templates/` (seed files)
-- the emitted role map (**D1 (role map)**) in `skills/spec/SKILL.md`
+- the emitted role map (**D1 (role map)**) in `skills/spec/spec-docs.md`
 
 When a PR changes those paths, either append a new hop block in `skills/spec/UPDATE_CHANGES.md` (and bump `SCHEMA_VERSION` when the hop advances the integer) **or** check the **No schema bump** box in the PR template. Run `./scripts/check-schema-version.sh` locally before merge; `.github/workflows/schema-version.yml` runs the same check on PRs to `main`.
 

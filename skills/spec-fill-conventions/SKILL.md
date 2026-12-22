@@ -1,5 +1,5 @@
 ---
-name: spec_fill_conventions
+name: spec-fill-conventions
 description: >-
   Fill or update Project conventions in a spec_docs README.
 disable-model-invocation: true

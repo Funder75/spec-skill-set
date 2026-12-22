@@ -1,5 +1,5 @@
 ---
-name: spec_create
+name: spec-create
 description: >-
   Create or resume a feature or bugfix design folder.
 disable-model-invocation: true
