@@ -1,6 +1,6 @@
 ---
 description: Schema version and hop-or-ack when editing contract paths
-globs: skills/spec/templates/**,skills/spec/SKILL.md,skills/spec/SCHEMA_VERSION,skills/spec/UPDATE_CHANGES.md
+globs: skills/spec/templates/**,skills/spec/spec-docs.md,skills/spec/SCHEMA_VERSION,skills/spec/UPDATE_CHANGES.md
 alwaysApply: false
 ---
 
@@ -9,7 +9,7 @@ alwaysApply: false
 When you edit **contract paths** in this repo:
 
 - `skills/spec/templates/` (seed files)
-- the **D1 (role map)** table in `skills/spec/SKILL.md`
+- the **D1 (role map)** table in `skills/spec/spec-docs.md`
 
 do one of:
 

@@ -1,16 +1,16 @@
 ---
-name: spec_archive
+name: spec-create-epic
 description: >-
-  Archive a finished spec folder after confirmation.
+  Create an epic overview (suggested specs and tasks).
 disable-model-invocation: true
 ---
 
-# Spec archive
+# Spec create epic
 
-Thin entry for archive. Does not own stage behaviour.
+Thin entry for `create epic`. Does not own stage behaviour.
 
 1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run Infer / Stage detection for **archive** → [`../spec/stages/implement.md`](../spec/stages/implement.md) › Archive.
+2. Run Infer / Stage detection for **`create epic`** → [`../spec/stages/create-spec.md`](../spec/stages/create-spec.md) › Write branch by Kind.
 3. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
 
 Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.

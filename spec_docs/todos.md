@@ -7,9 +7,7 @@ Once promoted to a spec - we should remove it entirely from here.
 ## Small to-do's (or features that needs elaboration)
 
 - Better collaboration tools
-- Generic tracker support - not just linear (if possible). Also now we sometime refer to it as linear and other times as tracker. It should be "tracker"
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
-- Tracker frontmatter fields should be named so it is obvious they both are tracker fields (work_item and tracker_spec_url)
 - Spec ids from epic should be named Spec* ([name of spec]) instead of just S*
 
 ## Agent-agnostic / non-Cursor hosts (Claude Code, Antigravity, etc.)
@@ -21,7 +19,7 @@ Once promoted to a spec - we should remove it entirely from here.
 **Packaging & install (hard):**
 - `.cursor-plugin/plugin.json` — Cursor plugin manifest
 - README / CONTRIBUTING — `/add-plugin`, Marketplace, Cursor 2.5+, `~/.cursor/plugins/local/…`
-- `scripts/update-user-spec-skill.sh` — defaults to `~/.cursor/skills/spec` + Agent Store under `~/Library/Application Support/Cursor/AgentStores/…`
+- `scripts/update-user-spec-skill.sh` — defaults to `~/.cursor/skills/spec` + Agent Store under `~/Library/Application Support/Cursor/AgentStores/…` + Cloud Agent sync under `~/.grok/agent-host-daemon/cursor_agent_stores/…`
 
 **Discovery / invocation (medium):**
 - Frontmatter `name: spec` + `disable-model-invocation: true` — Cursor skill metadata; other hosts use different loaders

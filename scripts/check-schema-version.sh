@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Maintainer gate: equal-ok / main+1 on SCHEMA_VERSION, and hop-or-ack when
-# contract paths change (skills/spec/templates/ + SKILL.md role map).
+# contract paths change (skills/spec/templates/ + spec-docs.md role map).
 # This-repo only — not part of the shipped consumer /spec update stage.
 set -euo pipefail
 
 SCHEMA_PATH="skills/spec/SCHEMA_VERSION"
 CATALOG_PATH="skills/spec/UPDATE_CHANGES.md"
-SKILL_PATH="skills/spec/SKILL.md"
+SKILL_PATH="skills/spec/spec-docs.md"
 TEMPLATES_PATH="skills/spec/templates"
 
 # Checked form of the PR-template no-bump box (D8 (no-bump form)).
@@ -21,7 +21,7 @@ Usage: check-schema-version.sh
   main+1. Jump, downgrade, or a missing SCHEMA_VERSION on either side fails.
 
   When contract paths change vs BASE_REF (templates/ seeds, or the D1 role map in
-  SKILL.md), require a new UPDATE_CHANGES hop (with matching bump when the hop
+  spec-docs.md), require a new UPDATE_CHANGES hop (with matching bump when the hop
   advances the integer) or a checked "**No schema bump**" box in the PR body.
 
 Env:
@@ -118,7 +118,7 @@ else
 fi
 
 extract_role_map() {
-  # D7 (contract paths): emitted role map table under D1 (role map) in SKILL.md
+  # D7 (contract paths): emitted role map table under D1 (role map) in spec-docs.md
   awk '
     /^\*\*D1 \(role map\)/ { keep=1 }
     keep {
@@ -164,7 +164,7 @@ if templates_changed; then
   CONTRACT_CHANGED=1
 fi
 if role_map_changed; then
-  echo "contract paths: SKILL.md D1 (role map) changed vs $BASE"
+  echo "contract paths: spec-docs.md D1 (role map) changed vs $BASE"
   CONTRACT_CHANGED=1
 fi
 
