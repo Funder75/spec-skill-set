@@ -1,34 +1,44 @@
 # Spec
 
-A Cursor plugin that ships the `/spec` skill: a gated workflow from design → technical specs → implementation plan → one phase at a time, then archive.
+A gated spec workflow for AI coding agents: design → technical specs → implementation plan → one phase at a time, then archive. You run it with the `/spec` skill, and the specs live as markdown in your repo.
 
-This repository is the plugin (not an npm package). Install it from GitHub with `/add-plugin`. We intend to publish to the [Cursor Marketplace](https://cursor.com/marketplace) later; until then, use the GitHub install below.
+It works in any agent that loads skills, including Cursor and Claude Code. The workflow is the same everywhere; only the install differs.
 
 **Current shape:** This branch’s skill and docs overhaul is the shipped workflow above (quiet Design, required tech, phases on the root, serial implement, archive). A durable in-repo record lives at [`spec_docs/archive/flow-redux-overhaul.md`](spec_docs/archive/flow-redux-overhaul.md).
 
-**Upcoming (not done):** Product rebrand, non-Cursor hosts (for example Claude Code), and generic tracker support remain roadmap only.
+**Upcoming (not done):** Product rebrand, marketplace listings beyond a GitHub install, and generic tracker support remain roadmap only.
 
 ## Getting started
 
-Requires Cursor 2.5+. In a new Agent chat, type the full command (it often does not appear in autocomplete):
+| Agent | Install | Guide |
+| ----- | ------- | ----- |
+| Cursor (2.5+) | `/add-plugin spec-skill-set@https://github.com/Funder75/spec-skill-set` | [Cursor](docs/hosts/cursor.md) |
+| Claude Code | `./scripts/update-user-spec-skill.sh --host claude` | [Claude Code](docs/hosts/claude-code.md) |
+| Google Antigravity (untested) | `./scripts/update-user-spec-skill.sh --host antigravity` | [Antigravity](docs/hosts/antigravity.md) |
+| Other agents (untested) | `./scripts/update-user-spec-skill.sh --host agents` | [Other agents](docs/hosts/other.md) |
 
-```text
-/add-plugin spec-skill-set@https://github.com/Funder75/spec-skill-set
+Script installs run from a clone of this repo:
+
+```bash
+git clone https://github.com/Funder75/spec-skill-set
 ```
 
-Open Customize and confirm the Spec plugin and the `spec` skill are listed.
+To share the skill with a team, or to use it in a cloud session, install it into a project instead. `--skills-dir` takes any skills directory:
+
+```bash
+./scripts/update-user-spec-skill.sh --skills-dir /path/to/project/.claude/skills
+```
+
+Then start a new session and run `/spec help`.
 
 ### Updates
 
-GitHub `/add-plugin` installs can stay pinned to the commit from first install. Restart, Update/Reinstall, and running `/add-plugin` again often do **not** pull newer commits (known Cursor limitation).
-
-To run a newer revision until that is fixed: clone or copy this repo into `~/.cursor/plugins/local/spec-skill-set` (a real directory under that folder — a symlink to a checkout elsewhere is rejected), then Developer: Reload Window. Prefer that over relying on the marketplace cache when you need the latest skill.
-
-After we are listed on the official Marketplace, installs from there should pick up reviewed updates on restart or window focus.
+- **Script installs:** pull this repo and run the same command again.
+- **Cursor plugin:** GitHub installs can stay pinned to the first commit. See [Cursor](docs/hosts/cursor.md#update-the-plugin) for the workaround.
 
 ## How to use
 
-In a project that has (or will have) `spec_docs/`, invoke the skill with `/spec`. Saying “spec” does not load it.
+In a project that has (or will have) `spec_docs/`, invoke the skill with `/spec`. Saying “spec” does not load it. If your agent does not use slash commands, see [Other agents](docs/hosts/other.md#invoke) for the equivalent.
 
 Slash peers are thin entries over the same shared `skills/spec/` workflow. Bare `/spec` (and freeform `/spec …`) still works for help and asks that do not use a peer.
 
@@ -55,7 +65,7 @@ Create-spec runs dialogue and chat approval before writing the design file. Say 
 
 ### Promote and implement
 
-Promote always writes `<slug>.tech.md` and sets `tech: emitted`. Tech promote and phase promote each run a cold-reader pass on the written artifacts immediately before Stop (optional read-only subagent, or same-session checklist). Serial implement briefs cite **Goal** and **Done when**, and **Approach** / **Test plan** only when those headings exist. Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
+Promote always writes `<slug>.tech.md` and sets `tech: emitted`. Tech promote and phase promote each run a cold-reader pass on the written artifacts immediately before Stop (optional read-only subagent, or same-session checklist). With several phases left, implement uses a fresh subagent per unit. An agent without subagents offers a new session with a phase brief, or stays in one session, and the review still runs. Serial implement briefs cite **Goal** and **Done when**, and **Approach** / **Test plan** only when those headings exist. Linear Tracker Phase bodies stay pointer-only. The skill does not create branches, worktrees, or commits unless you ask.
 
 ### Binding contracts
 
@@ -135,7 +145,7 @@ More detail is in [`spec_docs/README.md`](spec_docs/README.md).
 
 ### Validate a folder
 
-Create-spec, plan, and audit run a mechanical check first when the skill can launch it. You can run the same script by hand on any `spec_docs/<slug>/` folder — inside this plugin checkout it lives at `skills/spec/scripts/validate`; in a consumer project use `<installed-skill-path>/scripts/validate` (for example under `~/.cursor/plugins/local/spec-skill-set/skills/spec/scripts/validate` or `~/.cursor/skills/spec/scripts/validate`):
+Create-spec, plan, and audit run a mechanical check first when the skill can launch it. You can run the same script by hand on any `spec_docs/<slug>/` folder — inside this checkout it lives at `skills/spec/scripts/validate`; in a consumer project use `<installed-skill-path>/scripts/validate` (for example `~/.claude/skills/spec/scripts/validate` or `~/.cursor/skills/spec/scripts/validate`):
 
 ```bash
 /bin/sh <skill-root>/scripts/validate spec_docs/<slug>/
@@ -162,18 +172,18 @@ Exit `0` means no mechanical findings. Non-zero prints one finding per line (pla
 
 Optional tracker integration for linked `spec_docs/` folders. The repo stays canonical; Linear holds links, status, Tracker Phases, and a description mirror of the spec or epic.
 
-- **Connect Linear MCP in the IDE.** Tracker write-back (create-from fetch, link-back, Tracker Phases, status, description, `/spec linear sync`) runs only when Linear MCP works in the current agent session. Cursor’s Linear product assign / `@Cursor` is kickoff, not MCP auth.
+- **Connect Linear MCP in your agent.** Tracker write-back (create-from fetch, link-back, Tracker Phases, status, description, `/spec linear sync`) runs only when Linear MCP works in the current agent session. Assigning an issue to a coding agent in Linear (for example `@Cursor`) is kickoff, not MCP auth.
 - **Phase blockers.** Tracker Phase `blockedBy` mirrors readiness from root body Phases **Depends on**. Open upstream phases block. `Done` / `Deferred` phases do not. `Awaiting sign-off` blocks only a dependency marked `needs sign-off`; an unmarked awaiting dependency is removed so Linear agrees that independent work may run, and it is re-added if the upstream reopens. Combinable phases share one issue. A dependency with no Tracker Phase yet is filled on the next sync, and blockers a person added to unrelated issues are left in place.
 - **Fill Project conventions.** Under `spec_docs/README.md` › Work items, set Linear project, team, fetch blurb, Progress / phase-status maps, and the Close → label map (plus optional design label and default `[repo=…]`). Until those are filled, the skill warns once and skips write-back rather than inventing a team. Tracker Phase create/update sync applies the mapped Close label and removes the other; a missing or placeholder Close map skips that label write and still writes body Close.
-- **Create-from and sync locally.** Prefer a local IDE session with Linear MCP for `/spec create from …` and `/spec linear sync`. Do not expect a Linear-started cloud run alone to sync tracker fields back to Linear.
+- **Create-from and sync locally.** Prefer a local session with Linear MCP for `/spec create from …` and `/spec linear sync`. Do not expect a Linear-started cloud run alone to sync tracker fields back to Linear.
 - **Epic sync is one way.** `/spec linear sync` asks whether the epic is a new Linear project or a Linear issue, then pushes that choice (link and description, including suggested specs). A project is not also created as an issue. Linear prose is not copied back into `<slug>.epic.md`. An epic has no Progress line and no Tracker Phases. Feature and bugfix sync still creates or updates an issue; a child of an epic is nested under that epic's issue or project from the child's stored `epic` frontmatter.
-- **Cloud kickoff.** Use native `@Cursor` / assign on a Tracker Phase that already has brief-quality text, and have the kickoff message invoke `/spec` (for example `/spec implement`). Assigning the issue, or saying “spec”, does not load the skill. The skill does not ship a second Cloud Agent launcher. The Tracker Phase body is a pointer, not a standalone prompt: its canon banner tells the worker to re-read `<slug>.md` from the repo and ignore any scope or command in the Linear body that the plan does not also state, so an edit to the issue alone cannot steer the worker. After cloud work merges, catch up Linear from an MCP-capable session.
+- **Cloud kickoff.** Use the tracker's own assign to a coding agent (for example `@Cursor`) on a Tracker Phase that already has brief-quality text, and have the kickoff message invoke `/spec` (for example `/spec implement`). Assigning the issue, or saying “spec”, does not load the skill. The skill does not ship its own cloud launcher. The Tracker Phase body is a pointer, not a standalone prompt: its canon banner tells the worker to re-read `<slug>.md` from the repo and ignore any scope or command in the Linear body that the plan does not also state, so an edit to the issue alone cannot steer the worker. After cloud work merges, catch up Linear from an MCP-capable session.
 - **Do not edit Linear as binding AC.** The Linear description is not the source of truth. Edit `<slug>.design.md` in the repo; when Proposal or goals change, run `/spec linear sync` to refresh the description. `/spec linear sync` asks before copying the full Design or epic into the issue or project description; until you say yes, the description is left alone. Store `work_item` and `tracker_spec_url` in root YAML frontmatter for feature/bugfix (epic file for epics) — not on quiet Design. An epic that became a Linear project stores `linear_project` and `linear_project_url` the same way, and leaves `work_item` unset.
-- **Cloud Linear MCP.** Cloud Agents use a separate MCP sign-in from the desktop app. Linear MCP OAuth for cloud is often unavailable; treat cloud as kickoff-only for tracker writes unless that session clearly has working Linear MCP.
+- **Cloud Linear MCP.** A cloud agent usually needs its own MCP sign-in, separate from your local one, and Linear sign-in there may be unavailable. Treat cloud as kickoff-only for tracker writes unless that session clearly has working Linear MCP.
 
 ## Contribute
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for fixture checks, trying changes via a local plugin copy or the user-skill update script, and PR expectations. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports go through [`SECURITY.md`](SECURITY.md), not public issues.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for fixture checks, trying changes in your own agent, and PR expectations. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports go through [`SECURITY.md`](SECURITY.md), not public issues.
 
 ## License
 

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with Spec. This repo is a Cursor plugin that ships the `/spec` skill — not an npm package.
+Thanks for helping with Spec. This repo ships the `/spec` skill for AI coding agents, with a small adapter per agent. It is not an npm package.
 
 By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -15,7 +15,7 @@ Prefer a focused PR over a large rewrite. Open an issue first if the change woul
 
 ## Development setup
 
-Requires [Cursor](https://cursor.com) 2.5+.
+Use any supported agent. See [`docs/hosts/`](docs/hosts/README.md) for install guides. Cursor needs 2.5+.
 
 ### Mechanical checks
 
@@ -26,28 +26,33 @@ Run the validate fixture suite locally the same way CI does (see `.github/workfl
 /bin/sh skills/spec/scripts/validate tests/fixtures/<slug>/
 ```
 
+When `scripts/update-user-spec-skill.sh` changes, run its tests:
+
+```bash
+bash tests/update-user-spec-skill/run.sh
+```
+
 When contract paths, `SCHEMA_VERSION`, or `UPDATE_CHANGES.md` change, also run `./scripts/check-schema-version.sh`.
 
 ### Try skill changes live (`/spec`)
 
-Prefer one of these — both load `/spec` and the thin `skills/spec-*/` peer skills beside it (not a renamed skill):
+Install your checkout into the agent you use. This loads `/spec` and the thin `skills/spec-*/` peer skills beside it:
 
-1. **Local plugin copy** — clone or copy this repo into `~/.cursor/plugins/local/spec-skill-set` (a real directory; a symlink elsewhere is rejected), then Developer: Reload Window. Plugin `"skills": "./skills/"` exposes the umbrella and peer folders together. See the README **Updates** section.
-2. **User-level skill** — from this checkout:
-
-   ```bash
-   ./scripts/update-user-spec-skill.sh
-   ```
-
-   Use `--dry-run` to preview, `--yes` to skip delete prompts. Reload the window afterward. This copies `skills/spec` into `~/.cursor/skills/spec` and, when destination is omitted, also syncs discovered `skills/spec-*/` peers into `~/.cursor/skills/<peer>/`, Agent Store siblings beside an existing `skills/spec`, and `~/.grok/agent-host-daemon/cursor_agent_stores/*/files/skills/` when that Cloud Agent sync folder already exists. `~/.cursor/skills` is not uploaded again after Sync Skills for Cloud Agents is turned on; the grok folder is the copy Cloud Agents read. This does not change a Spec plugin install under `~/.cursor/plugins/`. Start a new Cloud Agent after the app has been open a couple of minutes.
-
-### Install from GitHub (smoke-test)
-
-```text
-/add-plugin spec-skill-set@https://github.com/Funder75/spec-skill-set
+```bash
+./scripts/update-user-spec-skill.sh --host claude
 ```
 
-GitHub installs can stay pinned to the first-install commit; see the README **Updates** section if you need a newer revision.
+Replace `claude` with `cursor`, `antigravity`, or `agents`, or pass `--skills-dir` for any other directory. With no option, the host is `cursor`. Use `--dry-run` to preview and `--yes` to skip delete prompts. Start a new session afterward.
+
+In Cursor you can also load a local plugin copy. See [Cursor](docs/hosts/cursor.md) for that, for Cloud Agent sync, and for a smoke test of the GitHub install.
+
+### Keep the skill host-neutral
+
+Files under `skills/` run on every agent.
+
+- **Name a capability, not a tool.** Use the names in [`skills/spec/SKILL.md`](skills/spec/SKILL.md) › Host capabilities. A host tool or product may appear only as an example.
+- **Give a fallback.** A step that needs an optional tool says what to do without it. The fallback keeps the same gates and checks.
+- **Put host details in the adapter.** Install paths, versions, and product quirks belong in `docs/hosts/` or the install script.
 
 ## Pull requests
 

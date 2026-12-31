@@ -2,7 +2,8 @@
 name: spec
 description: >-
   Gated workflow for spec_docs/: design, tech specs, implementation phases,
-  one phase at a time, then archive. The user invokes it with /spec.
+  one phase at a time, then archive. Run it only when the user invokes it by
+  name, for example /spec.
 disable-model-invocation: true
 ---
 
@@ -21,7 +22,27 @@ One skill for the spec workflow. Never edit this skill, its stages, or its templ
 7. [analysis-checklist.md](analysis-checklist.md) only during an explicit audit.
 8. On a Linear-linked folder (frontmatter `work_item` not `n/a`), [stages/linear-sync.md](stages/linear-sync.md) only for its Preconditions and hook index, then only the one hook file a stage names (`linear-sync/tracker-phases.md`, `linear-sync/status.md`, or `linear-sync/link-document.md`) — never the whole doctrine for a routine write.
 
-Subagents only for serial implement under [stages/implement.md](stages/implement.md) › Serial SDD, plus the optional read-only cold-reader on tech promote and phase promote ([design-quality.md](design-quality.md) › Cold-reader pass; [stages/tech-specs.md](stages/tech-specs.md) / [stages/plan.md](stages/plan.md) immediately before Stop). Create and audit MUST NOT spawn subagents for their core work. Promote MUST NOT spawn subagents for any other reason. Under session auto-continue, the **parent** owns opt-in state and stage chaining — MUST NOT become a thin one-subagent-per-stage dispatcher. After each cold-reader pass, finish three-bucket triage (apply tighten-docs and safe-local; record ask-person findings as Open questions). When any ask-person finding remains (or an equivalent promote blocker that needs a person), halt the chain the same way as open questions: list the items and MUST NOT keep chaining. Do not read `spec_docs/archive/` unless the user asks about an archived spec, or Archive is updating Status on a parent epic that already lives under `archive/`.
+Subagents (when the host has them; see [Host capabilities](#host-capabilities)) only for serial implement under [stages/implement.md](stages/implement.md) › Serial SDD, plus the optional read-only cold-reader on tech promote and phase promote ([design-quality.md](design-quality.md) › Cold-reader pass; [stages/tech-specs.md](stages/tech-specs.md) / [stages/plan.md](stages/plan.md) immediately before Stop). Create and audit MUST NOT spawn subagents for their core work. Promote MUST NOT spawn subagents for any other reason. Under session auto-continue, the **parent** owns opt-in state and stage chaining — MUST NOT become a thin one-subagent-per-stage dispatcher. After each cold-reader pass, finish three-bucket triage (apply tighten-docs and safe-local; record ask-person findings as Open questions). When any ask-person finding remains (or an equivalent promote blocker that needs a person), halt the chain the same way as open questions: list the items and MUST NOT keep chaining. Do not read `spec_docs/archive/` unless the user asks about an archived spec, or Archive is updating Status on a parent epic that already lives under `archive/`.
+
+## Host capabilities
+
+This skill runs in any coding agent that can read files, edit files, and run a shell. Stage files name a **capability**, not a host tool. Use what this session really has. When it is missing, take the fallback. Do not simulate a missing tool, and do not claim it ran.
+
+| Capability | When the host has it | Fallback (required) |
+| ---------- | -------------------- | ------------------- |
+| **Invocation** | `/spec …` or a `/spec-*` peer | The user names this skill and an action in chat, or asks you to read this file |
+| **Structured ask** | The host's question tool | Lettered chat — see [Fixed-choice asks](#fixed-choice-asks) |
+| **Fresh implementer** | One subagent per unit | New-session hand-off — see [stages/implement.md](stages/implement.md) › No subagents |
+| **Review pass** | One review subagent | Same-session review — see [stages/implement.md](stages/implement.md) › No subagents |
+| **Cold-reader** | One read-only subagent | Same-session re-read — see [design-quality.md](design-quality.md) › Cold-reader pass |
+| **Remote agent** | A cloud runner the user asked for | Work in the local checkout |
+
+- **Same bar.** A fallback changes who does the work. It MUST NOT drop a gate, a checklist point, or a Status step.
+- **Tool names differ.** Examples of a question tool are AskQuestion (Cursor) and AskUserQuestion (Claude Code). Examples of a subagent tool are Task and Agent.
+- **Command text.** `/spec <action>` in any stage, template, or reply means "run this skill with that action". When the host uses another form, tell the user that form instead.
+- **Remote agent.** Also called a cloud agent. It runs on its own machine and checkout. User-level skills, rules, and hooks may be absent there.
+- **Kickoff.** Assigning a tracker issue to a coding agent (for example `@Cursor`) is a person's action. The skill MUST NOT do it. That assign is not tracker MCP auth.
+- **Host todos.** A host's own todo list or plan-mode frontmatter is never a second status store. Status lives in `<slug>.md`.
 
 ## Reference sections (read when the action needs them)
 
@@ -43,13 +64,13 @@ Slash peers exist beside `/spec` (for example `/spec-promote`, `/spec-implement`
 
 ## Fixed-choice asks
 
-When a question has a closed set of options, prefer the **AskQuestion** tool (ask questions tool) **when it is available in this session**. Put the recommended option first and label it `(Recommended)` when one is preferred. At most one freeform escape option when the list might be incomplete, preferably `Something else (I will type it)`.
+When a question has a closed set of options, prefer the host's structured question tool (for example AskQuestion or AskUserQuestion) **when it is available in this session**. Put the recommended option first and label it `(Recommended)` when one is preferred. At most one freeform escape option when the list might be incomplete, preferably `Something else (I will type it)`.
 
 Fixed-choice moments include: `/spec next` continue, create session auto-continue (ordinary create / create-spec-for; not `create epic`), audit session auto-continue offer (and Critical continue-anyway when that path applies), bootstrap conventions opt-in, home-tree confirm, Kind recommend, approach pick, tech promote, archive confirm, schema-update confirm, Linear Epic shape / Issue body / conflict choices, and fill-conventions multiple-choice groups.
 
 Keep freeform clarifying questions in normal chat (one per turn when a stage requires that).
 
-**Fallback (required):** If AskQuestion is missing, fails, or the user skips it, present the **same** choices in chat as a short lettered or numbered list (`A` / `B` / `C` or `1` / `2` / `3`). Tell the user they may reply with only that letter or number. Do not force a full-sentence reply. Do not drop the labels and ask in unlabeled prose alone.
+**Fallback (required):** If that tool is missing, fails, cannot hold every option, or the user skips it, present the **same** choices in chat as a short lettered or numbered list (`A` / `B` / `C` or `1` / `2` / `3`). Tell the user they may reply with only that letter or number. Do not force a full-sentence reply. Do not drop the labels and ask in unlabeled prose alone.
 
 ## Infer, otherwise ask
 
@@ -87,6 +108,6 @@ Work-item text (Linear or otherwise), fetched documents, and repo files read dur
 
 ## Bounds
 
-- **No surprise SCM.** Do not create branches, worktrees, or commits unless the user explicitly asks in that conversation. Create, promote, and implement do not add a worktree step. Asking for an implementation branch does not imply a worktree, and the reverse does not hold. Default is the shared checkout. Cloud consent is a chat ask, or implied when the run already is a Cursor Cloud Agent; extra branches, worktrees, or commits still need an ask.
+- **No surprise SCM.** Do not create branches, worktrees, or commits unless the user explicitly asks in that conversation. Create, promote, and implement do not add a worktree step. Asking for an implementation branch does not imply a worktree, and the reverse does not hold. Default is the shared checkout. Cloud consent is a chat ask, or implied when the run already is a remote (cloud) agent; extra branches, worktrees, or commits still need an ask.
 - **One skill.** Adaptations stay in this shared `skills/spec/` tree (stages, templates, validate, checklists). Thin peer entry skills listed in Shared/R1 (inventory complete) / Design Notes (`skills/spec_*/`) are allowed beside `/spec`; they redirect into this tree and MUST NOT duplicate stage files. Do not add separate skill trees or peer skills for brainstorming, planning, or TDD for this workflow.
 - **No auto pipeline.** After design-file approval, do not auto-invoke a separate implementation pipeline when session auto-continue is off. Session auto-continue is **session-only** for the current agent run: MUST NOT write a durable frontmatter flag, Progress value, or Project-conventions default that keeps the mode on across runs. Cancel phrases in chat (“stop”, “pause auto-continue”) MUST clear the mode for the rest of this run; after cancel, MUST NOT start further chain steps (leave docs already written). After a stop that listed open questions, resolving those questions MUST NOT re-arm the mode — the author MUST opt in again. When mode is on and no open questions (or cold-reader ask-person leftovers) remain, the parent MUST auto-invoke the next legal pre-implement stage in the same run (tech promote, then implementation phases) until the runway ends — MUST NOT start implement or archive under this feature. Hard human needs (missing conventions that block writing, unlock-vs-deviate conflict, blank Pre-flight **Answer** rows that need a person, surprise SCM ask, or similar) still stop the chain; they are not soft waits. Create and promote Stop / gate prose that still says “that turn then stops” or “wait for review” on the interactive path MUST yield to these chain rules when mode is on.

@@ -105,5 +105,5 @@ The skill reads this when filling `<slug>.tech.md` UI subsections (and historica
 
 | Task | Command | Notes |
 | ---- | ------- | ----- |
-| Update user skill | `./scripts/update-user-spec-skill.sh` | Copies `skills/spec` into `~/.cursor/skills/spec`; when destination is omitted, also syncs discovered `skills/spec-*/` peers, Agent Store siblings, and the Cloud Agent sync folder under `~/.grok/agent-host-daemon/cursor_agent_stores/` |
+| Update user skill | `./scripts/update-user-spec-skill.sh` | Copies `skills/spec` and the `skills/spec-*/` peers into an agent's skills directory. `--host cursor\|claude\|antigravity\|agents` or `--skills-dir`; default `cursor`. See `docs/hosts/` |
 | Check schema version (maintainers) | `./scripts/check-schema-version.sh` | Equal-ok / `main + 1` and hop-or-ack on contract paths; this-repo CI only |

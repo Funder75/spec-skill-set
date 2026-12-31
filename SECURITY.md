@@ -19,13 +19,13 @@ You should get an acknowledgement within a few days. If the report is accepted, 
 
 In scope for this repository:
 
-- The Cursor plugin and `/spec` skill content under `skills/spec/`
+- The skill content under `skills/`, and the agent adapters (`.cursor-plugin/`, `docs/hosts/`)
 - Scripts in this repo that run on a contributor or maintainer machine
 - Supply-chain concerns in published plugin metadata (for example misleading install instructions that could lead users to a malicious fork)
 
 Out of scope:
 
-- Third-party tools the skill mentions (Cursor, Linear, GitHub, and so on)
+- Third-party tools the skill mentions (Cursor, Claude Code, Linear, GitHub, and so on)
 - Misuse of the skill to generate insecure application code in a consumer project — report that in the consumer project when it matters
 - Social engineering or physical attacks
 

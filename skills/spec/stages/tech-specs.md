@@ -204,8 +204,8 @@ After the technical sibling write and root update, and immediately before Stop, 
 
 **Host:**
 
-- When Task or subagent tools exist in the session, MAY spawn exactly one read-only cold-reader for that pass. The cold-reader MAY propose doc edits; the parent applies triage. MUST NOT edit application code. MUST NOT replace the per-phase implement review subagent under [implement.md](implement.md) › Review gate.
-- When those tools do not exist, the parent MUST run the same checklist in-session as a bound cold re-read. Same-session mode MUST still produce an explicit triage list. It MUST NOT invent Ask-person answers during the fallback.
+- When the session has a subagent tool, MAY spawn exactly one read-only cold-reader for that pass. The cold-reader MAY propose doc edits; the parent applies triage. MUST NOT edit application code. MUST NOT replace the per-phase implement review pass under [implement.md](implement.md) › Review gate.
+- When it does not, the parent MUST run the same checklist in-session as a bound cold re-read. Same-session mode MUST still produce an explicit triage list. It MUST NOT invent Ask-person answers during the fallback.
 
 Triage every finding into tighten-docs, ask-person, or safe-local per that section. Apply or record all findings before the Stop reply. This pass MUST NOT replace soft-promote, proposal waits, or archive approvals. Soft-promote and proposal waits stay before the write; existing Stop chat duties stay after the pass.
 

@@ -40,7 +40,7 @@ Match the session to the tier:
 - **Medium.** Before writing code on a Medium phase (or combinable group whose highest tier is Medium or High), confirm each Lands in path inside the unit's Read first range that is not marked `new` exists in the working tree, and each named non-`new` symbol still resolves where the tech doc says (exact heading segment or identifier string after ›; no AST). Skip path existence and symbol resolve when the Lands in symbol or mode is `new`. On a miss with no intentional departure: stop; do not edit code; set Status `Blocked`; fill Close-out **Blocked** with reason, date, and check id; command line `n/a — pre-code Lands in`; free the active slot. Soft warn-and-continue without a recorded Close-out departure MUST NOT be used. Fix the packet or tech Lands in line, or record an explicit Close-out departure naming the new path or symbol, then resume. After that pre-code check passes (or the line is `new`), read the linked tech section, and check the failure-mode scenarios before closing.
 - **High.** Same pre-code Lands in hard stop as Medium (including combinable groups whose highest tier is Medium or High). Before writing code, also state the approach and how it handles the deciding factor. Read the callers of any contract that changes. Ask before any fork. Record in **Close-out** how each failure mode was checked.
 
-Match the session to **Close**. Run the **Gates** rows owned `automated` or `agent`. Leave rows owned `human` unchecked. Do not treat a human check as passed because the review subagent was satisfied. For each `agent` row: observe in-session, record Close-out evidence (short note plus path or artifact ref), then mark passed. If required observation tools are unavailable, MUST NOT pass the row — stop and ask, or retag it `human` and record that under Close-out.
+Match the session to **Close**. Run the **Gates** rows owned `automated` or `agent`. Leave rows owned `human` unchecked. Do not treat a human check as passed because the review pass was satisfied. For each `agent` row: observe in-session, record Close-out evidence (short note plus path or artifact ref), then mark passed. If required observation tools are unavailable, MUST NOT pass the row — stop and ask, or retag it `human` and record that under Close-out.
 
 If the rating turns out wrong, update the Tier label on the Phases row (and optional packet Tier reason), and record the change under **Close-out** deviations. If the work needs a person and **Close** says `automated`, set **Close** to `human` on the Phases row and record it under **Close-out**. Do not change `human` to `automated` unless the user asks.
 
@@ -61,17 +61,36 @@ If implementation shows scope, non-goals, or glossary are wrong, use the conflic
 
 **In short:** Multi-unit plans dispatch one fresh implementer at a time. One-phase (or one combinable unit) stays in the parent. Parallel implementers are forbidden.
 
+Steps below assume the host has subagents. When it does not, apply [No subagents](#no-subagents) to the dispatch and review steps.
+
 1. Count remaining dispatch units (each open phase, or one combinable group as one unit). Prefer one active spec at a time unless the user is explicitly working on another.
 2. **More than one unit left** → serial subagent-driven development (SDD): the parent MUST dispatch a fresh implementer for the next legal unit and MUST NOT keep implementing the next unit in the same bloated parent session. Soft escapes stay rare (already-started unit; short clarification; research-only) and MUST NOT become a second default.
 3. **One phase, or already one combinable unit** → the parent implements in the current session (or one cloud paste). Serial multi-agent ceremony MUST NOT be required.
 4. Parallel implementers MUST NOT run. Only one unit may be `Started` or `Reviewing` (R4 (active slot)). `Blocked` and `Awaiting sign-off` MUST NOT count against that set. A unit starts only when Phase selection › **Depends on** is satisfied (unmarked `Awaiting sign-off` may satisfy; needs-sign-off and `Blocked` targets do not).
 5. Default checkout is the shared working tree. Cloud, implementation branch, and worktree are separate Ask-before items (see below). Branch consent does not imply worktree, and the reverse does not hold.
 
+### No subagents
+
+**In short:** The unit order, the brief, the statuses, and the review bar stay the same. A new session replaces the implementer subagent, and the current session does the review.
+
+Use this only when the session has no working subagent tool ([SKILL.md](../SKILL.md) › Host capabilities). Do not use it because dispatch feels heavy.
+
+**Fresh implementer.** When **More than one unit left** applies, ask once per run (Fixed-choice asks):
+
+- **Open a new session with this phase brief (Recommended).** Set the unit to `Started`, print the full phase brief as one paste block, and stop. The first line of the block invokes this skill's implement action on the folder in the host's own form. The new session works in the same checkout, so it needs no integration step.
+- **Continue in this session.** Re-read the active packet and its **Read first** ranges from disk before each unit. Do not rely on chat memory of an earlier unit. This choice holds for the rest of the run, and Stop and resume still applies between units.
+
+**Worker session.** A session started from a pasted phase brief is the worker for that one unit. It stops at `Reviewing` with **Close-out** filled, and tells the user to return to the first session (or open another) and say continue. It MUST NOT mark `Done`, review its own unit, or start the next one.
+
+**Review pass.** The session that finds the unit at `Reviewing` runs the [Review gate](#review-gate) itself. Prefer a session that did not write the code. First re-read the packet, the cited rules, and the diff from disk. Then write out a result for each of the five points before the verdict. Record `review: same-session` in **Close-out** when the same session wrote the code.
+
+**Autofix.** On `fail`, the reviewing session makes the one bounded fix itself, re-runs the automated **Gates** rows, updates **Close-out**, and re-checks only its findings. The fix budget does not change.
+
 ### Phase brief
 
 **In short:** Before each dispatch, the parent builds a chat-only phase brief: control fields in the body, content fields as root-path cites (**Goal** and **Done when**, plus **Approach** and **Test plan** only when those headings exist) with line ranges when known, plus a bounded JIT context block. Cloud adds an env checklist. The worker follows those cites and **Read first** — not every phase packet. **Scoped paths** are the **Lands in** lines inside the **Read first** range. Tracker Phase bodies in Linear reuse the durable pointer fields only ([linear-sync/tracker-phases.md](linear-sync/tracker-phases.md) › Tracker Phase body).
 
-Before dispatching an implementer (local subagent or cloud paste), the parent MUST assemble a phase brief that covers at least:
+Before dispatching an implementer (local subagent, new-session paste, or cloud paste), the parent MUST assemble a phase brief that covers at least:
 
 | Field | Required | In brief |
 | ----- | -------- | -------- |
@@ -99,20 +118,23 @@ Before dispatching an implementer (local subagent or cloud paste), the parent MU
 
 **JIT context (R4 (chat only jit), R10 (contiguous read first)).** Right before dispatch, the parent MUST compile a bounded JIT block into the chat-only brief: short Read-first reminder bullets with full scoped identifiers (flat `R…`, or `SL…/R…` / `Shared/R…` when vertical tech is present — R8 (scoped rule ids)), plus concise UI state / interaction reminders drawn only from cited slice **UI** subsections when present, and relevant prior-phase **Close-out** deviations only. About five to eight bullets total. MUST NOT restate full Design, full technical prose, or paste UI interaction/state/copy tables from tech. MUST NOT write a durable brief file under the spec folder. Ephemeral JIT and prior deviations stay out of Linear Tracker Phase bodies (R5 (linear pointer only)).
 
-The brief is chat-only (or paste text for cloud). The parent MUST NOT write a durable brief file under the spec folder. The implementer MUST NOT be required to read every phase packet — only the brief, its path cites (prefer cited line ranges; heading fallback on drift), and the linked **Read first** sections.
+The brief is chat-only (or paste text for a new session or cloud). The parent MUST NOT write a durable brief file under the spec folder. The implementer MUST NOT be required to read every phase packet — only the brief, its path cites (prefer cited line ranges; heading fallback on drift), and the linked **Read first** sections.
 
 #### Env checklist (cloud companion)
 
-When the user opted into a cloud agent for the unit, or the run already is a Cursor Cloud Agent, the parent MUST also supply this companion with the same phase brief. For a local subagent, omit unless useful.
+When the user opted into a cloud agent for the unit, or the run already is a remote (cloud) agent, the parent MUST also supply this companion with the same phase brief. For a local subagent or a new local session, omit unless useful.
 
 | Field | Required |
 | ----- | -------- |
 | Verify runnable (yes / no + notes) | yes |
 | Secret names (never values) | yes (may be "none") |
-| Repo hooks only (cloud cannot assume `~/.cursor`) | yes |
+| Spec skill reachable on that machine (yes / no + path) | yes |
+| Repo rules and hooks only (cloud cannot assume user-level skill, rule, or hook folders) | yes |
 | Status write-back (worker patches root `## Phases` Status on its checkout) | yes |
 | Stop after this unit | yes |
 | Integrate before next | yes |
+
+When the skill is not reachable there, the brief MUST stand alone: say that the worker follows the brief and the root packet, patches Status to `Reviewing`, and fills **Close-out**. Installing the skill on that machine or in the repo is the person's choice.
 
 **Integrate before next** is required whenever the worker runs on its own checkout or branch (cloud agent, or a local worktree/branch): the worker's branch (code + plan edits) MUST land in the shared checkout before a dependent unit may start. The runner MUST NOT grant branch or merge permission on its own (`SKILL.md` › Bounds forbids that); instead stop and ask the person to integrate the branch, then continue. A unit with no separate checkout (parent implements in the current session) has no integration step and may auto-continue per Stop and resume.
 
@@ -131,7 +153,7 @@ Prefer create/refresh when Phases are written ([plan.md](plan.md) › Tracker Ph
 - **No Phases table.** Impossible here (preconditions require `## Phases`); elsewhere Tracker Phases stay a no-op (R5 (thin noop)).
 - **MCP / conventions missing.** Warn once; skip write-back; continue implement (R1 (conventions gate), R21 (mcp session)).
 
-Do not auto-assign Cursor. MUST NOT require or create `<slug>.plan.md` for new work.
+Do not auto-assign a coding agent. MUST NOT require or create `<slug>.plan.md` for new work.
 
 ## Session checklist
 
@@ -139,7 +161,7 @@ Do not auto-assign Cursor. MUST NOT require or create `<slug>.plan.md` for new w
 - Before writing code: name the existing file to extend. A new file, module, or abstraction needs a one-line reason (reused by two or more callers, the existing file would become unwieldy, or a real lifecycle boundary). No new packages without asking.
 - Smallest correct change. Do not start later phases.
 - Do not add a second implementation of something that already exists nearby.
-- Run the **Gates** rows owned `automated` or `agent`: the default commands in **Verify tiers** for this phase's tier (via Convention lookup; when **Lands in** paths span packages, each package’s verify row applies to work under that package — no global winner), plus any stronger command named in **Done when**, plus in-session observation for `agent` rows. If **Verify tiers** is still the placeholder after lookup, ask. If the tier row is the explicit value `none` (no command by design), that is not a placeholder: for executable behaviour under a **Lands in** line, `none` does not open owner `agent` — those gates stay `automated` with named committed tests (or the plan is defective). For non-executable review-observable evidence, `none` may still use `agent` with Close-out evidence, or set **Close** `human` when a person must judge. A `none` row with **Close** `automated` and no named evidence is a defect; stop and ask. Ask before running any command that is not already listed in **Verify tiers** or **Other commands** resolved by Convention lookup, or that pipes to a shell, fetches over the network, or touches paths outside the repo — name the command first and get a go-ahead. For automated and agent **Gates** evidence under **Close-out**, prefer a path or artifact ref plus a one-line result (pass or fail). Keep a redacted excerpt when the command fails, when filling **Blocked**, or when no artifact path exists. For each passed `agent` row, Close-out MUST name the check and point at evidence (path or artifact ref plus a short note); MUST NOT inline screenshot binaries or large blobs in the root. Leave **Gates** rows owned `human` unchecked. When an automated or agent Gates row for a scenario passes, set that scenario's title checkbox to checked. Leave human scenario title ticks unchecked until the person accepts that check (batched or named). Do not treat a human scenario as passed because the review subagent was satisfied. Record any deviation from advisory text under **Close-out** too.
+- Run the **Gates** rows owned `automated` or `agent`: the default commands in **Verify tiers** for this phase's tier (via Convention lookup; when **Lands in** paths span packages, each package’s verify row applies to work under that package — no global winner), plus any stronger command named in **Done when**, plus in-session observation for `agent` rows. If **Verify tiers** is still the placeholder after lookup, ask. If the tier row is the explicit value `none` (no command by design), that is not a placeholder: for executable behaviour under a **Lands in** line, `none` does not open owner `agent` — those gates stay `automated` with named committed tests (or the plan is defective). For non-executable review-observable evidence, `none` may still use `agent` with Close-out evidence, or set **Close** `human` when a person must judge. A `none` row with **Close** `automated` and no named evidence is a defect; stop and ask. Ask before running any command that is not already listed in **Verify tiers** or **Other commands** resolved by Convention lookup, or that pipes to a shell, fetches over the network, or touches paths outside the repo — name the command first and get a go-ahead. For automated and agent **Gates** evidence under **Close-out**, prefer a path or artifact ref plus a one-line result (pass or fail). Keep a redacted excerpt when the command fails, when filling **Blocked**, or when no artifact path exists. For each passed `agent` row, Close-out MUST name the check and point at evidence (path or artifact ref plus a short note); MUST NOT inline screenshot binaries or large blobs in the root. Leave **Gates** rows owned `human` unchecked. When an automated or agent Gates row for a scenario passes, set that scenario's title checkbox to checked. Leave human scenario title ticks unchecked until the person accepts that check (batched or named). Do not treat a human scenario as passed because the review pass was satisfied. Record any deviation from advisory text under **Close-out** too.
 - **Verify failure budget.** On a failing verify command, fix and re-run up to 2 more times (3 attempts total) in the same session. If it still fails, stop work on that unit: set status `Blocked`, and fill the Close-out **Blocked** line with the reason, the date, and the last failing command, plus a short output summary (the error, not the full log) and which files were touched so far. Record that result as pass or fail plus a redacted excerpt. The parent returns to Phase selection so an independent ready unit may run; if none is ready, stop and name the parked unit. Do not mark `Reviewing` over a failing required command, and do not leave `Started` with no record of the failure.
 - **No secret values.** Close-out records path-first evidence (or pass/fail plus a redacted excerpt when required above). Never paste tokens, passwords, keys, or secret-file contents.
 - An out-of-scope finding goes under **Follow-ups** (added, phase, task, destination). Do not fix it in this phase.
@@ -165,7 +187,7 @@ Use these values:
 
 Only one phase (or combinable group) may be `Started` or `Reviewing` at a time. `Blocked` and `Awaiting sign-off` MUST NOT count against that set (R4 (active slot)). Under serial SDD, after the parent marks a unit `Done`, parks it as `Blocked`, or moves it to `Awaiting sign-off`, the runner may start the next ready unit (Phase selection) whose **Close** is `automated` without asking (see Stop and resume). After review pass, **Close** `human` MUST move to `Awaiting sign-off` — MUST NOT leave `Reviewing` as the sole active halt (R3 (awaiting after review)). Otherwise leave later units `Not started` until continue or batch sign-off.
 
-Ask before: a new dependency, a fork that changes the approach, a security or data-migration choice, cloud agent, implementation branch, worktree, commit / push / PR, archiving, or setting a phase to `Deferred`. Cloud, branch, and worktree are distinct asks — one does not imply another. Chat consent is enough; there is no project-level SCM opt-in. When the run already is a Cursor Cloud Agent, cloud consent is implied; extra branch / worktree / commit still need an ask unless that runner's normal branch story applies.
+Ask before: a new dependency, a fork that changes the approach, a security or data-migration choice, cloud agent, implementation branch, worktree, commit / push / PR, archiving, or setting a phase to `Deferred`. Cloud, branch, and worktree are distinct asks — one does not imply another. Chat consent is enough; there is no project-level SCM opt-in. When the run already is a remote (cloud) agent, cloud consent is implied; extra branch / worktree / commit still need an ask unless that runner's normal branch story applies.
 
 **Skip recorded pre-flight.** When an Ask-before item already has an Answer in the root's top-level Pre-flight section, MUST NOT re-ask it (R2 (no re-ask)). Stop only for an unpredicted person input. When recording any Ask-before or Pre-flight answer that names a secret, record the secret **name** only — never the value — in the root, Close-out, or Linear (R11 (secret names only)).
 
@@ -183,9 +205,9 @@ When a phase (or combinable unit) status changes on the root Phases Status cell,
 
 ## Review gate
 
-**In short:** After the worker marks `Reviewing`, the parent runs exactly one review subagent and scores five fixed points before pass or fail. **Close** `automated` may then become `Done`. **Close** `human` moves to `Awaiting sign-off` and frees the active slot. Fail gets one autofix, then the same reviewer re-checks only its findings. Still failing → `Blocked`. Dual reviewers are forbidden.
+**In short:** After the worker marks `Reviewing`, the parent runs exactly one review pass (a subagent when the host has one) and scores five fixed points before pass or fail. **Close** `automated` may then become `Done`. **Close** `human` moves to `Awaiting sign-off` and frees the active slot. Fail gets one autofix, then the same reviewer re-checks only its findings. Still failing → `Blocked`. Dual reviewers are forbidden.
 
-After the worker marks `Reviewing`, the parent MUST run exactly one review subagent before marking `Done`, moving to `Awaiting sign-off`, or escalating (R7 (required review), D9 (done timing)). The review checks spec compliance and code quality for that unit only. It does not pass a **Gates** row owned `human`. It treats evidenced `agent` rows like automated rows for pass or fail, and MUST NOT pass an `agent` row whose Close-out lacks the check name and evidence ref.
+After the worker marks `Reviewing`, the parent MUST run exactly one review pass before marking `Done`, moving to `Awaiting sign-off`, or escalating (R7 (required review), D9 (done timing)). Use one review subagent when the host has subagents. Otherwise run it in-session under [No subagents](#no-subagents) with the same five points. The review checks spec compliance and code quality for that unit only. It does not pass a **Gates** row owned `human`. It treats evidenced `agent` rows like automated rows for pass or fail, and MUST NOT pass an `agent` row whose Close-out lacks the check name and evidence ref.
 
 Pass the reviewer a Review packet with at least:
 
@@ -199,11 +221,11 @@ Pass the reviewer a Review packet with at least:
 | Close (`automated` or `human`, from the Phases row) | yes |
 | Close-out (commands, results, deviations) | yes |
 
-Before `pass` or `fail`, that single review subagent MUST score the unit against all five points below. A phase MUST NOT move to `Done` or `Awaiting sign-off` until that review passes (or fails into the existing autofix / Blocked path). The five points are the scoring bar, not a second reviewer. Do not add a second scored table or new Review packet columns for them. On `fail`, findings MUST name which of the five points failed.
+Before `pass` or `fail`, that single reviewer MUST score the unit against all five points below. A phase MUST NOT move to `Done` or `Awaiting sign-off` until that review passes (or fails into the existing autofix / Blocked path). The five points are the scoring bar, not a second reviewer. Do not add a second scored table or new Review packet columns for them. On `fail`, findings MUST name which of the five points failed.
 
 - **Diff vs Lands in.** Changed paths match Lands in lines inside Read first, or Close-out records an explicit departure.
 - **Rule-by-rule.** Each in-scope rule (full ID) is satisfied or an explicit deviation is recorded.
-- **Out of scope.** Diff does not deliver Design Out of scope items. The review subagent reads `<slug>.design.md` › Out of scope directly; do not add an Out of scope field to the Review packet.
+- **Out of scope.** Diff does not deliver Design Out of scope items. The reviewer reads `<slug>.design.md` › Out of scope directly; do not add an Out of scope field to the Review packet.
 - **Test assertion quality.** Required automated tests assert behaviour, not empty or tautological checks. Tests that assert only `true`, have empty bodies, or cannot fail for the behaviour under test MUST NOT satisfy this point (see analysis-checklist › Missing — implementation).
 - **Close-out integrity.** Close-out names verify results, agent evidence refs where needed, and deviations; scenario title ticks match passed Gates rows.
 
@@ -223,6 +245,7 @@ The runner MUST continue automatically across units whose **Close** is `automate
 
 It MUST stop when:
 
+- The host has no subagents and the person chose a new session for the next unit: print the brief and stop (see [No subagents](#no-subagents))
 - No ready phase remains and one or more phases are `Awaiting sign-off` — batched sign-off (below)
 - The explicitly resumed unit is still `Blocked` after its retry, or only blocked units remain (independents continue first; see Phase selection)
 - An Ask-before item only a person can answer **and** that item has no recorded Pre-flight Answer on the root (R2 (no re-ask)). Skip re-asking recorded pre-flight items; secret answers record the name only (R11 (secret names only))
