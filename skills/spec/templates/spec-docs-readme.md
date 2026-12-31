@@ -46,7 +46,9 @@ For new work, `tech: pending` means no tech file yet, and `tech: emitted` means 
 
 `kind` on the root is `feature` (default) or `bugfix`. Say `create … as bugfix` to set Kind without a recommend ask. Bugfix design uses behaviour lists and a plain-language Cause instead of User journeys. Feature and bugfix Design both omit Work split — implementation phases invent packets.
 
-Invoke the **spec** skill with `/spec`, or a thin peer slash skill beside it (`/spec-promote`, `/spec-implement`, and the other Shared/R1 (inventory complete) tokens). Peers share one workflow body under `skills/spec/`. Do not edit the skill to record progress.
+Invoke the **spec** skill with `/spec`, or a thin peer slash skill beside it (`/spec-promote`, `/spec-implement`, and the other Shared/R1 (inventory complete) tokens). Peers share one workflow body under `skills/spec/`. Do not edit the skill to record progress. If your coding agent does not use slash commands, name the skill and the action in its own form, for example "use the spec skill: next".
+
+Implement gives each phase fresh context when several are left. An agent with subagents uses one per phase. Without subagents, the skill offers a phase brief to paste into a new session, or stays in the current one. A pasted-brief session stops at `Reviewing`; say continue in another session to review it. The review always runs.
 
 ## Reading these docs
 

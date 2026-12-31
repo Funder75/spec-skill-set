@@ -2,7 +2,7 @@
 
 A gated spec workflow for AI coding agents: design → technical specs → implementation plan → one phase at a time, then archive. You run it with the `/spec` skill, and the specs live as markdown in your repo.
 
-It works in any agent that loads skills, including Cursor and Claude Code. The workflow is the same everywhere; only the install differs.
+It is built for any agent that can load a skill. Cursor is the original host, and Claude Code is supported. Antigravity and other agents have install guides but are not tested yet. The workflow is the same everywhere.
 
 **Current shape:** This branch’s skill and docs overhaul is the shipped workflow above (quiet Design, required tech, phases on the root, serial implement, archive). A durable in-repo record lives at [`spec_docs/archive/flow-redux-overhaul.md`](spec_docs/archive/flow-redux-overhaul.md).
 
@@ -21,6 +21,7 @@ Script installs run from a clone of this repo:
 
 ```bash
 git clone https://github.com/Funder75/spec-skill-set
+cd spec-skill-set
 ```
 
 To share the skill with a team, or to use it in a cloud session, install it into a project instead. `--skills-dir` takes any skills directory:
@@ -31,6 +32,18 @@ To share the skill with a team, or to use it in a cloud session, install it into
 
 Then start a new session and run `/spec help`.
 
+### What your agent needs
+
+The agent must be able to read files, edit files, and run a shell. Other tools are optional, and the gates and checks stay the same without them:
+
+| Tool | With it | Without it |
+| ---- | ------- | ---------- |
+| Question tool | Closed questions appear as choices to pick | A lettered list; reply with the letter |
+| Subagents | A fresh subagent per phase, and one for the review | You paste a phase brief into a new session, or stay in one session |
+| Cloud runner | A phase can run remotely when you ask | Phases run in your local checkout |
+
+See [`docs/hosts/`](docs/hosts/README.md) for what each agent has, a smoke test, and how to add an agent.
+
 ### Updates
 
 - **Script installs:** pull this repo and run the same command again.
@@ -38,7 +51,7 @@ Then start a new session and run `/spec help`.
 
 ## How to use
 
-In a project that has (or will have) `spec_docs/`, invoke the skill with `/spec`. Saying “spec” does not load it. If your agent does not use slash commands, see [Other agents](docs/hosts/other.md#invoke) for the equivalent.
+In a project that has (or will have) `spec_docs/`, invoke the skill with `/spec`. Saying “spec” is not meant to load it. If your agent does not use slash commands, see [Other agents](docs/hosts/other.md#invoke) for the equivalent.
 
 Slash peers are thin entries over the same shared `skills/spec/` workflow. Bare `/spec` (and freeform `/spec …`) still works for help and asks that do not use a peer.
 
@@ -164,7 +177,7 @@ Exit `0` means no mechanical findings. Non-zero prints one finding per line (pla
 - **Validate before you ask.** Run `<skill-root>/scripts/validate` on a slug folder when you want a fast mechanical pass without starting an audit.
 - **Fill conventions early.** On first bootstrap, opt in to fill **Project conventions** while context is fresh. Later stages otherwise hit placeholders when they need a project fact. Say `/spec fill conventions` any time afterward to fill or update them — it is not limited to first bootstrap, and a stage that hits a placeholder will offer the same flow.
 - **Repo stays canonical.** Edit the markdown in `spec_docs/`. Linear (when used) mirrors links and status; do not treat tracker text as binding acceptance criteria.
-- **One open unit.** Implement one phase or combinable group at a time. Multi-phase plans dispatch fresh context per unit; do not parallelize implementers. A phase waiting on a person is `Awaiting sign-off` and does not hold the active slot — independent work may continue; when nothing else is ready, sign-off is batched.
+- **One open unit.** Implement one phase or combinable group at a time. Multi-phase plans dispatch fresh context per unit, as a subagent or a new session; do not parallelize implementers. A phase waiting on a person is `Awaiting sign-off` and does not hold the active slot — independent work may continue; when nothing else is ready, sign-off is batched.
 - **No surprise SCM.** The skill does not create branches, worktrees, or commits unless you ask in that conversation.
 - **Ask before inventing process.** Tips and README prose are advisory for humans. New agent behaviour belongs in a skill change, not a tip bullet.
 
@@ -177,7 +190,7 @@ Optional tracker integration for linked `spec_docs/` folders. The repo stays can
 - **Fill Project conventions.** Under `spec_docs/README.md` › Work items, set Linear project, team, fetch blurb, Progress / phase-status maps, and the Close → label map (plus optional design label and default `[repo=…]`). Until those are filled, the skill warns once and skips write-back rather than inventing a team. Tracker Phase create/update sync applies the mapped Close label and removes the other; a missing or placeholder Close map skips that label write and still writes body Close.
 - **Create-from and sync locally.** Prefer a local session with Linear MCP for `/spec create from …` and `/spec linear sync`. Do not expect a Linear-started cloud run alone to sync tracker fields back to Linear.
 - **Epic sync is one way.** `/spec linear sync` asks whether the epic is a new Linear project or a Linear issue, then pushes that choice (link and description, including suggested specs). A project is not also created as an issue. Linear prose is not copied back into `<slug>.epic.md`. An epic has no Progress line and no Tracker Phases. Feature and bugfix sync still creates or updates an issue; a child of an epic is nested under that epic's issue or project from the child's stored `epic` frontmatter.
-- **Cloud kickoff.** Use the tracker's own assign to a coding agent (for example `@Cursor`) on a Tracker Phase that already has brief-quality text, and have the kickoff message invoke `/spec` (for example `/spec implement`). Assigning the issue, or saying “spec”, does not load the skill. The skill does not ship its own cloud launcher. The Tracker Phase body is a pointer, not a standalone prompt: its canon banner tells the worker to re-read `<slug>.md` from the repo and ignore any scope or command in the Linear body that the plan does not also state, so an edit to the issue alone cannot steer the worker. After cloud work merges, catch up Linear from an MCP-capable session.
+- **Cloud kickoff.** Use the tracker's own assign to a coding agent (for example `@Cursor`) on a Tracker Phase that already has brief-quality text, and have the kickoff message invoke `/spec` (for example `/spec implement`). Assigning the issue, or saying “spec”, does not load the skill. A cloud machine usually lacks your user-level skills, so install the skill into the repo first (`--skills-dir`), or use your agent's own sync ([Cursor](docs/hosts/cursor.md)). The skill does not ship its own cloud launcher. The Tracker Phase body is a pointer, not a standalone prompt: its canon banner tells the worker to re-read `<slug>.md` from the repo and ignore any scope or command in the Linear body that the plan does not also state, so an edit to the issue alone cannot steer the worker. After cloud work merges, catch up Linear from an MCP-capable session.
 - **Do not edit Linear as binding AC.** The Linear description is not the source of truth. Edit `<slug>.design.md` in the repo; when Proposal or goals change, run `/spec linear sync` to refresh the description. `/spec linear sync` asks before copying the full Design or epic into the issue or project description; until you say yes, the description is left alone. Store `work_item` and `tracker_spec_url` in root YAML frontmatter for feature/bugfix (epic file for epics) — not on quiet Design. An epic that became a Linear project stores `linear_project` and `linear_project_url` the same way, and leaves `work_item` unset.
 - **Cloud Linear MCP.** A cloud agent usually needs its own MCP sign-in, separate from your local one, and Linear sign-in there may be unavailable. Treat cloud as kickoff-only for tracker writes unless that session clearly has working Linear MCP.
 
