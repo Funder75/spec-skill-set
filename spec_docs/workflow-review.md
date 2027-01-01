@@ -4,7 +4,7 @@ A review of the templates, guides and stage files on `main` at `206a0e8`. It cov
 
 ## Summary
 
-1. **The specs are hard to read because of their words, not their length.** Sentences are already short. But in the last three design documents, about half to two thirds of sentences contain a rule number, a code name or a word only this workflow uses. No rule forbids that, and nothing checks for it.
+1. **The specs are hard to read because of their words, not their length.** Sentences are already short. But in the last three design documents, about half to two thirds of sentences contain a rule number, a code name or a word only this workflow uses. No rule forbids that, and nothing checks for it. Many sentences also point to a goal or rule by its label, so you must remember what the label means.
 2. **The simplest possible feature stops for you nine times.** Several stops ask you to approve the same thing twice. One approval is enough for ordinary work.
 3. **There is no small-feature route.** Every folder gets a design, a technical spec and a phase plan. One recent pull request was 55% spec text, another 78%.
 4. **One of the automatic checks silently does nothing on some machines.** This is a real bug with a one-line fix. See [Bugs and contradictions](#4-bugs-and-contradictions).
@@ -25,11 +25,20 @@ A review of the templates, guides and stage files on `main` at `206a0e8`. It cov
 
 The matching technical specs score 69% to 88%. The style guide says the design is for "a non-technical stakeholder", so these numbers miss its own goal.
 
+### References you have to remember
+
+The specs often use a label in place of an explanation. "Chaining follows G2 (resume anywhere)" only makes sense if you remember what G2 says. The short name is a hint, not an explanation.
+
+- **There are many to remember.** The `auto-spec-continue` folder defines 30 labels across its design and technical spec. The three recent specs refer to such labels more than 200 times, not counting headings.
+- **Some lists are only labels.** The first phase of `auto-spec-continue` describes what it delivers as 17 labels with short names. To learn what the phase does, you have to look them up in two other files.
+- **The checker rejects the better style.** The `generic-tracker-support` design has six references where a plain sentence comes first and the label follows in parentheses, such as "(D3)". The checker reports all six as errors, because the short name is missing.
+
 ### Why it happens
 
 - **The guide limits length, not vocabulary.** `writing-style.md` covers sentence length, tables and rule numbers. Its only word-choice rules are to spell out abbreviations, put meaning before code names, and name problems plainly.
 - **The writer copies what it has just read.** Before writing a design, the agent is pointed at up to 19,000 words of dense instructions. The guide says "do not copy its density", but that is one line against 19,000 words.
 - **The instructions are full of rule numbers nobody can look up.** The skill cites labels such as `R3 (path identity)` 666 times. They come from this repo's old specs, most of which are deleted. Of the 68 labels, 41 have more than one meaning. `R3` alone means 14 different things.
+- **The rules ask for a label, not an explanation.** The style guide accepts a reference as soon as it has its short name (`writing-style.md:40`). It also says to state each fact in one place and refer to it elsewhere (`writing-style.md:49-50`). It never says the sentence must make sense without the reference.
 - **The checker enforces the noise.** It reports an error when a rule number lacks its short name. It never reports jargon, long sentences or missing explanations.
 - **Nobody reads as an outsider.** The final re-read asks whether a developer could build it (`design-quality.md:19`). It does not ask whether a product owner would understand it.
 - **Chat is not covered.** The guide applies to documents and audit reports only (`writing-style.md:3`). Questions and status messages to you have no plain-language rule.
@@ -48,11 +57,25 @@ The matching technical specs score 69% to 88%. The style guide says the design i
 
 **1.1 Add a vocabulary rule to the style guide.** Suggested text:
 
-> Write for someone who has never seen this workflow. Use everyday words. If a term is not known outside this project, replace it or explain it in the same sentence. Never use the workflow's own terms in a design or in chat. Do not put rule numbers inside sentences. This also applies to questions and status messages.
+> Write for someone who has never seen this workflow. Use everyday words. If a term is not known outside this project, replace it or explain it in the same sentence. Never use the workflow's own terms in a design or in chat. Say what you mean in a plain sentence, then put any reference in parentheses at the end. This also applies to questions and status messages.
 
 Add the five rewrites above as examples. The guide's current "good" example still contains a code name and two rule numbers.
 
-**1.2 Keep rule numbers out of sentences.** The agent needs them to link goals to work. They can stay in headings and in "Covers" lines, where a reader can skip them.
+**1.2 Write the sentence first, then the reference in parentheses.** A reference shows where to read more. It never carries the meaning. The test is simple: delete everything in parentheses, and the sentence must still tell you what happens.
+
+| Today | Plain sentence, then the reference |
+| --- | --- |
+| "On accept, chaining follows G2 (resume anywhere) from the folder's current stage." | If you accept, the run carries on from the stage the folder has reached (G2). |
+| "Value rule: `Shared/R1 (tracker values)`." | The answer must be Linear, Azure DevOps or None (Shared/R1). |
+| "A peer is missing from the list — G1 (peer discovery) fails.", as something that can go wrong | A step's command is missing from the list (G1). |
+| "SL1/R2 (careful asks)", as a line in a phase's "Covers" list | Ask only the questions the design still needs answered (SL1/R2). |
+
+- **Use it everywhere:** designs, technical specs, phase plans, audit reports and chat. "Covers" lists follow it too, with one plain line per item.
+- **Name the file when the reference points to another one,** and make it a link: ([G2 in the design](./example.design.md)).
+- **Drop the short name inside the parentheses.** The sentence already says it. The short name stays in the heading where the label is defined.
+- **Leave out references that don't help.** If nobody would need to look it up, the sentence is enough.
+- **Keep the full rule in one place.** A plain half-sentence about a rule is not a copy of it. The style guide should say so, or agents will go back to bare labels.
+- **Update the checker.** It should accept "(G2)" and warn when a label stands outside parentheses. Headings are the exception. The check that every goal is covered also looks for short names, so it must change before the "Covers" lists do.
 
 **1.3 Rename the headings people see.**
 
@@ -75,9 +98,9 @@ Add the five rewrites above as examples. The guide's current "good" example stil
 
 **1.4 Add an outsider read before you see anything.** A fresh agent gets only the design. It lists every word or sentence it would have to ask about, and the writer fixes them. This costs you no extra step.
 
-**1.5 Let the checker warn about readability.** It can flag sentences over 25 words, rule numbers inside design sentences, words from a banned list, and unexplained abbreviations. Start with warnings, so existing folders do not fail.
+**1.5 Let the checker warn about readability.** It can flag sentences over 25 words, labels outside parentheses, words from a banned list, and unexplained abbreviations. Start with warnings, so existing folders do not fail.
 
-**1.6 Remove the dead rule numbers from the skill.** Keep the sentence and drop the label. This makes the instructions shorter and removes the style the agent is copying.
+**1.6 Remove the dead rule numbers from the skill.** Most point to specs that are gone, so keep the sentence and drop the label. Where a label still leads somewhere, use the form in 1.2. This makes the instructions shorter and removes the style the agent is copying.
 
 ## 2. Less human in the loop
 
@@ -89,7 +112,7 @@ This is the best case: a clear request, no open questions, no screens, no tracke
 | --- | --- | --- | --- |
 | 1 | Choose step-by-step or auto-continue | `create-spec.md:192` | Make it a project setting |
 | 2 | Approve the design in chat | `create-spec.md:207` | **Keep: the one approval** |
-| 3 | Review the design file, then ask to go on | `create-spec.md:377` | Drop, same content as 2 |
+| 3 | Review the design file, then ask to go on | `create-spec.md:377` | Drop, you have just approved the same content in chat |
 | 4 | Approve the shape of the technical spec | `tech-specs.md:65` | Drop |
 | 5 | Review the technical spec, then ask to go on | `tech-specs.md:214` | Drop, an agent reviews it |
 | 6 | Approve the list of phases | `plan.md:41` | Drop |
@@ -99,7 +122,7 @@ This is the best case: a clear request, no open questions, no screens, no tracke
 
 Real requests add more. Create must ask about scope, exclusions, folder name and storage unless you already covered them, one question per message (`create-spec.md:139`, `:150`). A choice of approach and a wireframe offer can add two more.
 
-Auto-continue already removes stops 2 to 6, but it has five limits:
+Auto-continue already removes the approvals for the design, technical spec and phases (stops 2 to 6), but it has five limits:
 
 - It is off by default and forgotten after each session.
 - Any open question ends it, however minor (`stage-detection.md:16`).
@@ -138,7 +161,7 @@ Auto-continue already removes stops 2 to 6, but it has five limits:
 
 - **The shortcut commands (pull request 12).** The three spec files hold about 5,000 words. The 13 short command files they describe hold about 1,600. Spec text was 592 of 1,084 added lines.
 - **Auto-continue (pull request 11).** Spec text was 671 of 863 added lines.
-- **Repetition.** In pull request 12, each acceptance check is written three times: as a scenario, in Gates, and in Close-out.
+- **Repetition.** In the shortcut commands spec, each acceptance check is written three times: as a scenario, in Gates, and in Close-out.
 
 Create cannot suggest skipping the folder (`create-spec.md:121`), and the technical spec is always written (`tech-specs.md:33`).
 
@@ -213,13 +236,13 @@ A feature is small when it has one visible result, follows an existing pattern, 
 | Step | What | Size | Result for you |
 | --- | --- | --- | --- |
 | 1 | Bugs and contradictions (section 4) | Small | Checks you can trust |
-| 2 | Vocabulary rule, outsider read, readability warnings (1.1, 1.2, 1.4, 1.5) | Small | Readable specs, without changing the file format |
+| 2 | Vocabulary rule, plain sentences before references, outsider read, readability warnings (1.1, 1.2, 1.4, 1.5) | Small | Readable specs, without changing the file format |
 | 3 | One approval, grouped questions, final message (section 2) | Medium | One planned stop instead of nine, plus any real risks |
 | 4 | One-page small spec (section 3) | Medium | Small work stays small |
-| 5 | New headings and "Needs you" (1.3, 2.7) | Medium | Plain documents throughout |
+| 5 | New headings, "Covers" lists in plain sentences, and "Needs you" (1.2, 1.3, 2.7) | Medium | Plain documents throughout |
 | 6 | Remove rule numbers, history and repetition (1.6, section 5) | Large | Shorter, more reliable instructions |
 
-Steps 4 and 5 change the file format, so existing folders need an update step. The `generic-tracker-support` spec already claims the next format version (3 to 4). Combine them, or agree who goes first.
+The one-page spec and the new headings change the file format (steps 4 and 5), so existing folders need an update step. The `generic-tracker-support` spec already claims the next format version (3 to 4). Combine them, or agree who goes first.
 
 **How to tell it worked:** rewrite one existing design with the new rules and give both versions to someone outside the project. Then run one small and one full feature, and count how often you were asked something.
 
