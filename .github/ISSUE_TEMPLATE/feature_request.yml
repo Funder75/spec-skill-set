@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement to the Spec skill or plugin
+description: Suggest an improvement to the Spec skill or its install
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
@@ -25,7 +25,7 @@ body:
       options:
         - Gates / Kind / progress
         - Stages or templates
-        - Install / plugin packaging
+        - Install / agent support
         - Linear integration
         - Docs
         - Other

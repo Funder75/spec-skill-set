@@ -34,6 +34,20 @@ Minimal epic for child-link fixture coverage.
 
 - Child validates against this epic
 
+### S2 (small child) — A child that fits on one page
+
+**Slug:** epic-child-small-ok
+**Depends on:** S1 (active child)
+
+- **What:** A child without a design file
+- **Why:** Cover a small page that belongs to an epic
+- **Includes:** One page
+- **Excludes:** A design and a plan
+
+**Outcomes:**
+
+- The page is accepted
+
 ## Tasks
 
 ### Seed prep

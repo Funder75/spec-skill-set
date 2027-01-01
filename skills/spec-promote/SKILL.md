@@ -1,28 +1,21 @@
 ---
 name: spec-promote
 description: >-
-  Promote to tech specs or implementation phases (by Progress).
+  Write the next document: the technical spec or the plan.
 disable-model-invocation: true
 ---
 
 # Spec promote
 
-Thin entry for promote. Routes by Progress the same way `/spec` Stage detection does. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **write the next document, then stop**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
-3. Use shared **Stage detection** (Progress / `tech` from the progressive root; epic check first). Do not invent a third promote path. Do not bootstrap from this peer.
+Use [`../spec/stage-detection.md`](../spec/stage-detection.md):
 
-Happy path (same as `/spec next` promote offers):
+- No technical spec yet: write it with [`../spec/stages/tech-specs.md`](../spec/stages/tech-specs.md).
+- Technical spec but no plan: write it with [`../spec/stages/plan.md`](../spec/stages/plan.md).
+- Both exist: say so, name the next step, and stop.
+- A small page, an epic, or no folder: say that this does not apply, and why.
 
-- No `spec_docs` tree / tree README yet → stop with Stage detection’s “no spec yet” wording. Do not bootstrap.
-- When `<slug>.epic.md` is present → refuse with Stage detection epic Refusal (do not open tech-specs or plan).
-- When `<slug>.tech.md` is missing and root `tech` is `pending` or `skipped` (or the `tech` key is absent on an older root) → run promote to tech specs ([`../spec/stages/tech-specs.md`](../spec/stages/tech-specs.md)), including when `progress` is already `plan` or later (shared skill leaves Progress unchanged after that write).
-- Else when `progress: design` → run promote to tech specs ([`../spec/stages/tech-specs.md`](../spec/stages/tech-specs.md)).
-- Else when `progress: tech` → run promote to implementation phases ([`../spec/stages/plan.md`](../spec/stages/plan.md)).
-- Else when `progress: plan` or later and tech is already emitted → refuse with Stage detection next-step wording (implement / archive as appropriate).
-- Any other Progress / `tech` / file combo → follow shared Stage detection / Infer for that folder; do not invent peer-only branches.
+Write one document, not both. To get both, the user can use `/spec-auto-continue`.
 
-“Tech file missing” means no `<slug>.tech.md` on disk. If the progressive root is missing, follow shared create/resume rules before promote. Do not run both promote stages in one invoke unless session auto-continue is already armed and open-questions rules allow chaining (shared skill owns that mode).
-
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

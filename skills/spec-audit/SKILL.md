@@ -1,16 +1,14 @@
 ---
 name: spec-audit
 description: >-
-  Read-only audit or review of a spec folder.
+  Review a spec folder without changing it.
 disable-model-invocation: true
 ---
 
 # Spec audit
 
-Thin entry for audit / review spec. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **audit**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run Infer / Stage detection for **audit / review spec** → [`../spec/stages/audit.md`](../spec/stages/audit.md).
-3. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
+Use [`../spec/stages/audit.md`](../spec/stages/audit.md).
 
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

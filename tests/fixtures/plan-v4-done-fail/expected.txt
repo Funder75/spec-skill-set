@@ -1,0 +1,5 @@
+phase 1 is Done but 1 check(s) are not ticked
+phase 1: this check does not say how: Someone else sees
+phase 2: this check is ticked but has no "Checked by": Two bookings
+archived, but there are follow-ups
+archived, but "Result" is empty

@@ -1,0 +1,7 @@
+warning:
+"runway" is a word only this workflow uses
+"gate" is a word only this workflow uses
+"BFF" is not explained
+a label outside parentheses
+a sentence of 29 words
+a paragraph of more than 80 words

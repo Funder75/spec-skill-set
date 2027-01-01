@@ -1,64 +1,41 @@
-# Linear sync › Status (selective)
+# Linear: status
 
-Part of the shared Linear write-back doctrine — see [../linear-sync.md](../linear-sync.md) for Preconditions, Store, and the hook index. Plan, implement, and archive hooks call this file (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes), R13 (progress log), R18 (archive gate)). Repo Progress and root phase Status own the truth; Linear never writes them (G7 (repo canonical)).
+Read [Before writing to Linear](../linear-sync.md#before-writing-to-linear) first. Status goes one way, from the repo to Linear. Change only the one issue whose status changed.
 
-**In short:** Root Progress → Tracker Spec only; root Phases Status → that Tracker Phase state plus status-aware blocker reconciliation on dependents; new progress comment on a real delta; archive asks before Tracker Spec Done if any referenced Tracker Phase is still open. Routine hooks MUST NOT run Explicit sync.
+## The spec
 
-### Guards (every call)
+When `progress` in the main file changes:
 
-1. **Unlinked / `n/a`.** Routine status write needs a stored id (R22 (reference gate)): Tracker Spec updates need Store frontmatter `work_item: <id>` (root for feature/bugfix; epic file for epics); Tracker Phase updates need a real Tracker phase id on the root Phases table. Skip that field when the value is `n/a` (or missing); do not create tracker work as a side effect.
-2. **MCP / conventions.** Linear MCP unusable → warn once and skip write-back. A required state map (Progress → Tracker Spec, or phase status → Tracker Phase) missing → warn once and skip the state/label write that needs it; do not invent maps (R1 (conventions gate), R21 (mcp session)). A phase-status transition may still run the relation-only Blockers pass because it uses only the root Phases table and stored Tracker Phase ids.
-3. **Selective only.** Update only the affected object by stored id. MUST NOT run full Explicit sync from a Progress, phase-status, or archive hook (R8 (direct and selective update), R12 (selective tracker writes)).
+1. Look up the new value in **Tracker Spec Progress → state/label map** in the project settings.
+2. Set that state on the issue in `work_item`. Add and remove only the labels the map names.
+3. Post a [progress comment](#progress-comment).
 
-### Progress → Tracker Spec
+## A phase
 
-When folder Progress changes on the Progress home — `<slug>.md` frontmatter `progress` — (promote, implement start, archive) and write-back is allowed:
+When the status of a phase changes:
 
-1. Map the new Progress value to Tracker Spec state and labels via conventions **Tracker Spec Progress → state/label map**.
-2. `save_issue` update that Tracker Spec id only (`state` / `addLabels` / `removeLabels` as the map requires). Prefer label add/remove over a full label replace. Read the Tracker Spec id from Store frontmatter on the root (not quiet Design).
-3. If Progress actually changed (not a no-op re-apply), post a progress-log comment (below).
-4. Do not touch Tracker Phases on a Progress-only event.
+1. Look up the new value in **Tracker Phase status → state map**.
+2. Set that state on the sub-issue in the phase's **Tracker phase** cell.
+3. Post a progress comment.
+4. Update the links between sub-issues: [tracker-phases.md](tracker-phases.md) › What waits for what. Do this even when the map is missing.
 
-### Phase status → Tracker Phase
+**Phases that share one sub-issue** show the status that is least far along: `Not started`, `Started`, `Reviewing`, `Waiting for you`, `Done`. If one is `Blocked`, show `Blocked`. Ignore `Deferred`, unless all of them are.
 
-When a root phase (or combinable dispatch unit) Status changes and write-back is allowed:
+Do not ask the user to confirm these changes.
 
-1. Read that unit’s stored Tracker phase id from the root Phases **Tracker phase** column. If `n/a`, skip (R22 (reference gate)).
-2. Map the new Status (`Not started` … `Blocked`, including `Awaiting sign-off`) to Tracker Phase state via conventions **Tracker Phase status → state map**. Cancel of a removed unit uses the `Removed` key in that same map ([tracker-phases.md](tracker-phases.md) › Cancel removed unit). If the map or this key is missing, warn once and skip only the state write in step 3; still run the relation-only Blockers pass in step 4 when MCP and stored ids are available.
-3. When the state map resolved, `save_issue` update that Tracker Phase id only. Combined phases that share one id → one update. Write the least-advanced member’s status (`Not started`, then `Started`, then `Reviewing`, then `Awaiting sign-off`, then `Done`). If any member is `Blocked`, write `Blocked`. Ignore `Deferred` unless every member is `Deferred` (R11 (status mirror)).
-4. After any real phase-status transition, run [tracker-phases.md](tracker-phases.md) › Blockers once for every referenced unit. This may update only `blockedBy` / `removeBlockedBy` on dependent Tracker Phases so Linear follows unmarked versus needs-sign-off readiness. It MUST NOT rewrite those units' descriptions, labels, or states.
-5. If the changed unit's Tracker Phase status actually changed, post a progress-log comment on the Tracker Spec (below). Blocker-only relation changes do not add a progress comment.
-6. Other than the Blockers pass, do not update other Tracker Phases. Do not require a confirm prompt on every phase Done (R12 (selective tracker writes)).
+## Progress comment
 
-### Progress-log comment
-
-On a **real** Progress or referenced Tracker Phase status delta (R13 (progress log), D18 (append progress)):
-
-1. `save_comment` on the Tracker Spec with **no** `id` (create a new comment only).
-2. Body MUST open with the human-readable lead-in, then a short summary of what changed. The lead-in marks skill-authored timeline entries (not tracker-object identity):
+Only when a status really changed. Always post a new comment, and never edit an old one:
 
 ```text
 **Spec progress**
 
-…
+Phase 2, "Reminder emails", is done. Phase 3 has started.
 ```
 
-3. MUST NOT use an HTML comment marker (for example `<!-- spec-sync-progress: … -->`) as the visible heading.
-4. MUST NOT edit prior progress comments in place (never pass `id` to `save_comment` for a progress entry). Existing comments that still open with the old HTML marker MAY be rewritten once to this lead-in when the person asks to fix them; that one-time rewrite does not change the append-only rule for routine sync.
-5. MUST NOT post a progress comment on a no-op (same Progress / same Tracker Phase state re-applied, including a no-op explicit sync with no status delta).
+## Before closing the ticket
 
-### Archive gate
+When a spec is archived, look at every sub-issue it has:
 
-When archive is confirmed and the skill would mark the Tracker Spec Done (R18 (archive gate)):
-
-1. For every root phase with a stored Tracker phase id (not `n/a`), check that Tracker Phase is Done or Deferred per the conventions map (Deferred follows the map). Treat Status `Awaiting sign-off` (and its mapped Tracker Phase state) as open — archive must not complete the Tracker Spec until that phase is Done or Deferred (R10 (archive wait)).
-2. If every referenced Tracker Phase is Done or Deferred → map archive Progress to Tracker Spec Done (and labels) and post a progress-log comment when Progress actually changed.
-3. If any referenced Tracker Phase is still open (including one mapped from `Awaiting sign-off`) → ask before marking the Tracker Spec Done. Do not silently complete it.
-4. Status-only archive updates that leave the issue body alone are not blocked by conflict rules (R14 (conflict stop)).
-
-### MUST NOT (Status)
-
-- Overwrite root phase Status or `progress` from Linear (G7 (repo canonical), A3.3).
-- Prompt to confirm Linear on every phase Done.
-- Run Explicit sync as a prerequisite for routine selective writes.
-- Edit prior progress comments or invent an edit-in-place fallback when create fails.
+- **All are done or deferred:** set the state for `archived` and post a progress comment.
+- **One is still open:** ask before closing the spec's issue, and name the open one.

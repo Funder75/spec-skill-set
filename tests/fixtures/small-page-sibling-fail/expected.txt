@@ -1,0 +1,3 @@
+a small page is the only document in its folder
+a small page has no phases
+"Needs you" must be no, or yes with a reason (got yes)

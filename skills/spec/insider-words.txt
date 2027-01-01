@@ -1,0 +1,40 @@
+# Words that only this workflow uses, and what to write instead.
+# One per line: word, a tab, the plain version. The checker warns about these in
+# a design, an epic or a small page. Matching ignores case and needs a whole word.
+promote	write the next document
+promotes	writes the next document
+promotion	writing the next document
+emit	write
+emits	writes
+emitted	written
+gate	check, or approval
+gates	checks, or approvals
+gated	needs approval
+hop	update step
+hops	update steps
+runway	the remaining steps
+halt	stop
+halts	stops
+close-out	result
+packet	phase
+packets	phases
+slice	part
+slices	parts
+sibling	the other document
+siblings	the other documents
+pre-flight	questions before we start
+preflight	questions before we start
+sign-off	your OK
+ask-before	ask me before
+cold-reader	a fresh reader
+cold reader	a fresh reader
+dual-read	reads both forms
+write-back	update the ticket
+doctrine	rules
+progressive root	main file
+lands in	file
+verify tier	checks
+verify tiers	checks
+auto-continue	carries on by itself
+soft-promote	carry on
+footgun	easy mistake

@@ -1,0 +1,6 @@
+"Needs you" has no after:
+phase 2 has an unknown status (Finished)
+phase 2 depends on phase 3, which does not exist
+phase 2 waits for your OK on phase 1, but that phase has no after:
+the "Status" line at the top is missing or empty
+size must be small, medium or large (got full)

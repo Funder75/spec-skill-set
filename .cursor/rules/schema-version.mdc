@@ -1,27 +1,20 @@
 ---
-description: Schema version and hop-or-ack when editing contract paths
+description: Folder format version, when editing templates or file names
 globs: skills/spec/templates/**,skills/spec/spec-docs.md,skills/spec/SCHEMA_VERSION,skills/spec/UPDATE_CHANGES.md
 alwaysApply: false
 ---
 
-# Schema version (maintainer)
+# Folder format version (this repo only)
 
-When you edit **contract paths** in this repo:
+Two places define the format of a spec folder: `skills/spec/templates/`, and the table under **File names** in `skills/spec/spec-docs.md`. When you change one of them, do one of these:
 
-- `skills/spec/templates/` (seed files)
-- the **D1 (role map)** table in `skills/spec/spec-docs.md`
+1. Existing folders must change too: add a step to `skills/spec/UPDATE_CHANGES.md` and raise `skills/spec/SCHEMA_VERSION` by exactly one.
+2. They need not: tick **No schema bump** in the pull request.
 
-do one of:
-
-1. Append a new hop block in `skills/spec/UPDATE_CHANGES.md` and bump `skills/spec/SCHEMA_VERSION` by exactly one when the hop advances the integer, or
-2. Check the **No schema bump** box in the PR template (non-breaking contract-path change).
-
-Before opening or updating the PR, run:
+Then run:
 
 ```bash
 ./scripts/check-schema-version.sh
 ```
 
-Version rule (D1 (equal ok)): branch `SCHEMA_VERSION` may equal `main`; if it differs, it MUST be exactly `main + 1`. Jumps and downgrades fail.
-
-This reminder is this-repo maintainer process only. Do not copy it into the shipped consumer skill Help or `stages/update.md` body (D4 (product vs maintainer)).
+Keep this rule out of the skill itself.

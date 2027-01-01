@@ -89,6 +89,7 @@ setup_fixture() {
   FIXTURE="$(cd "$FIXTURE" && pwd)"
   HOME_FAKE="$(cd "$HOME_FAKE" && pwd)"
   export HOME="$HOME_FAKE"
+  unset CLAUDE_CONFIG_DIR
   make_umbrella "$FIXTURE/skills/spec"
   make_peer "$FIXTURE/skills/spec-promote" "spec-promote"
   make_peer "$FIXTURE/skills/spec-implement" "spec-implement"
@@ -214,6 +215,53 @@ assert_not_contains "$QUIET_OUT" "Destination:" \
 assert_contains "$QUIET_OUT" "Would update 0 destination(s), skipped 12 already up to date." \
   "dry-run after sync reports all destinations skipped"
 # 12 = primary + store-with + cloud-with umbrellas + 3 peers × 3 locations (promote, implement, warnme)
+
+# --- Case 7: --host targets only the named hosts, umbrella plus peers ---
+HOST_OUT="$(bash "$SCRIPT" --dry-run --host claude "$FIXTURE/skills/spec" 2>&1)" || true
+assert_contains "$HOST_OUT" "Destination: $HOME/.claude/skills/spec-promote" \
+  "--host claude lists ~/.claude/skills peers"
+assert_not_contains "$HOST_OUT" "$HOME/.cursor" \
+  "--host claude does not touch ~/.cursor"
+assert_contains "$HOST_OUT" "Would update 4 destination(s), skipped 0 already up to date." \
+  "--host claude skips Cursor Agent Store and Cloud Agent copies"
+assert_eq "$(test -e "$HOME/.claude" && echo yes || echo no)" "no" \
+  "--host dry-run writes nothing"
+
+MULTI_OUT="$(bash "$SCRIPT" --yes --host claude,antigravity --host=agents --host claude "$FIXTURE/skills/spec" 2>&1)" || true
+assert_contains "$MULTI_OUT" "Updated 12 destination(s), skipped 0 already up to date." \
+  "comma and repeated --host combine; a repeated host counts once"
+for d in .claude/skills .gemini/config/skills .agents/skills; do
+  assert_eq "$(test -f "$HOME/$d/spec/SKILL.md" && test -f "$HOME/$d/spec-promote/SKILL.md" && echo yes || echo no)" "yes" \
+    "live sync creates umbrella and peer under ~/$d"
+done
+
+CONFIG_OUT="$(CLAUDE_CONFIG_DIR="$HOME/alt" bash "$SCRIPT" --dry-run --host claude "$FIXTURE/skills/spec" 2>&1)" || true
+assert_contains "$CONFIG_OUT" "Destination: $HOME/alt/skills/spec" \
+  "--host claude honours CLAUDE_CONFIG_DIR"
+
+# --- Case 8: --skills-dir installs umbrella plus peers into any directory ---
+PROJ="$HOME/my project/.claude/skills"
+DIR_OUT="$(bash "$SCRIPT" --yes --skills-dir "$PROJ/" "$FIXTURE/skills/spec" 2>&1)" || true
+assert_eq "$(test -f "$PROJ/spec/SKILL.md" && test -f "$PROJ/spec-implement/SKILL.md" && echo yes || echo no)" "yes" \
+  "--skills-dir creates umbrella and peers in a path with a space"
+assert_contains "$DIR_OUT" "Updated 4 destination(s), skipped 0 already up to date." \
+  "--skills-dir alone does not add the default host"
+
+# --- Case 9: bad option combinations stop before copying ---
+expect_usage_error() {
+  local label="$1"
+  shift
+  local rc=0
+  bash "$SCRIPT" --yes "$@" >/dev/null 2>&1 || rc=$?
+  assert_eq "$rc" "2" "$label"
+}
+expect_usage_error "unknown host exits 2" --host claude,nope "$FIXTURE/skills/spec"
+expect_usage_error "empty host name exits 2" --host claude,, "$FIXTURE/skills/spec"
+expect_usage_error "--host without a value exits 2" --host
+expect_usage_error "--skills-dir without a value exits 2" --skills-dir
+expect_usage_error "--host with an explicit destination exits 2" --host claude "$FIXTURE/skills/spec" "$HOME/nope"
+assert_eq "$(test -e "$HOME/nope" && echo yes || echo no)" "no" \
+  "rejected combination copies nothing"
 
 echo
 echo "Passed: $PASS  Failed: $FAIL"

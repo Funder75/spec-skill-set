@@ -1,34 +1,46 @@
-# Spec: Stage detection
+# What comes next
 
-Loaded on demand from [SKILL.md](SKILL.md). Section names are cited by the stage files.
+Use this for "next", "continue" and "implement", and between the steps of a run.
 
-## Stage detection
+**Find the folder.** Use the full path when you have it. Ask only when a slug matches several folders. Do not open `archive/` unless the user asks about a finished spec.
 
-**Resolve folder path first (R3 (path identity)).** Prefer the full repo-relative `…/spec_docs/<slug>/` when known. When only one tree exists, root `spec_docs/<slug>/` is enough. When more than one tree exists and the author gives only a bare slug that matches more than one folder, ask which full path before matching below. Do not invent a separate home field.
+**Then take the first row that matches:**
 
-First match. When `<slug>.epic.md` exists under the resolved folder path, use the epic match below before any Progress check. Do not require `<slug>.design.md` and do not read a Progress line.
+| What you find | Next step |
+| ------------- | --------- |
+| No folder, and the user describes something to build | Pick the size ([running.md](running.md)), then create |
+| No folder, and nothing to build from | Say there is no spec yet, name what is in `backlog.md`, and stop |
+| `<slug>.epic.md` | See [Epics](#epics) |
+| The folder is in `archive/` | Say it is finished. Change it only to correct the text |
+| It was [built already](#built-already) | Offer to write the result and archive |
+| `size: small` | [stages/small.md](stages/small.md), at the first step that is not done |
+| Something under **Needs your decision** | Ask it |
+| `progress: design`, and the design is not approved | Show the design summary and ask for approval |
+| `progress: design`, and it is | [stages/tech-specs.md](stages/tech-specs.md) |
+| `<slug>.tech.md` missing at any later status | [stages/tech-specs.md](stages/tech-specs.md) |
+| `progress: tech` | [stages/plan.md](stages/plan.md) |
+| `progress: plan` | [stages/plan.md](stages/plan.md) › Finish: show the plan, or start the build |
+| `progress: implementing`, with work left | [stages/implement.md](stages/implement.md) |
+| Everything done | [stages/archive.md](stages/archive.md) |
 
-**Resolve Progress and sibling contract (Shared/R3 (tech state), SL1/R3 (drop active dual read), SL5/R1 (stage detection home)) — after epic checks, before the Progress-value bullets:**
+**Is the design approved?** Yes when `approved` at the top of the main file holds a date, or when `run` is `all the way`. A missing `run` means `step by step`.
 
-1. If `<slug>.md` (progressive root) exists → read frontmatter `progress` and `tech` from that file alone. Do not read Progress from Design. Do **not** parse a Flow checklist for skip-tech — use `tech` only. Active path MUST NOT dual-read gate files, Depth, Present?, progress-on-design, plan-overview Status, or `phase_status`. Phase Status (when Phases exist) lives only on the root `## Phases` Status column.
-2. Else if the folder has no progressive root → treat Progress as `design` for interrupted or pre-migration folders so create/tech can resume. Do not invent new gate/plan/spec names. Finding retired basenames (`.gate.md`, `.spec.md`, `.plan.md`) is a validator defect on active folders — not a silent dual-read fallback.
+**"Next" means do it.** Say in one line what the next step is, then start it. Stop only where [running.md](running.md) › How far to go says so. "Implement" or "build" is a yes to start building.
 
-**Session auto-continue (open-questions scan).** Before any auto-continue write or stage chain step, the parent MUST scan open questions in order: Design for concrete `QDn (short name)` items, then Tech when present for `QTn (short name)`, then root `## Open questions` when present for `Qn (short name)`. Always scan Design even when locked. Only those concrete items count — an absent section, or a heading with no matching items, means none remain for that home. When any remain, stop, list each item with its one-line ask, and MUST NOT promote, soft-promote-confirm past questions, or chain further. Soft `/spec next` “continue?” confirms MUST be skipped under opt-in when no open questions remain. The runway ends when `progress: plan` (or `implementing` only if phases already exist and the next offer would be implement) with `## Phases` present — stop before the first implement offer; MUST NOT implement or archive under this feature. Report implement as the next step only when Pre-flight **Answer** cells are filled or Pre-flight is omitted; when any Pre-flight **Answer** is blank, say Pre-flight must be filled before phase 1 and still MUST NOT implement. When mode arms and the folder is already at that runway end, report that next step and MUST NOT chain, implement, or archive. If every phase is already `Done` or only `Done` plus `Deferred`, report archive-eligible and still MUST NOT archive under this feature. While mode is on and the scan does not fire, chain the next legal pre-implement stages from current Progress until the runway ends.
+**A named step is done alone.** "Write the technical spec" runs that step and stops, unless the user also asked to carry on. When an earlier step is missing, do that first and say so.
 
-Then match from that Progress value and root `tech`. `/spec next` uses this Progress resolution only:
+## Built already
 
-- No `spec_docs` tree yet (or the create intent’s home tree has no README), and the user asked to create a spec → bootstrap the chosen home tree in [stages/create-spec.md](stages/create-spec.md), then continue from the user's intent.
-- Home tree’s README missing (or no tree yet), and the user asked to fill conventions → [stages/fill-conventions.md](stages/fill-conventions.md) direct entry (it copies the template into the chosen tree). Do not ask the bootstrap opt-in again.
-- No tree / README yet, and the user asked to explore → [stages/explore.md](stages/explore.md). Explore is read-only and does not bootstrap.
-- No tree / README yet, and the user asked for any other action (audit, implement, next, promote, archive, linear sync, `/spec update`) → report that there is no spec yet and stop. Do not bootstrap.
-- No folder at the resolved full path and the user asked to explore → [stages/explore.md](stages/explore.md), not create.
-- No folder at the resolved full path and the user supplied input (create intent, not explore) → create spec (design-stage root at first write: `progress: design`, `tech: pending`; that create emit writes no phases and no technical spec). `create epic` does not use this bullet. It follows Infer › `create epic` and writes `<slug>.epic.md` only, with no Progress line and no `tech` key. `/spec create spec for` an epic file does not use this bullet either. It follows [stages/create-spec.md](stages/create-spec.md) › Create spec for an epic (design-stage root emit; interactive path stops there; under session auto-continue the parent may chain pre-implement stages for that child).
-- The author names a task under `## Tasks`, with any verb, including `/spec create spec for` that task → reply with Task row: That item is a task. It does not become a spec. Do not open a stage and do not create a folder (R8 (task row)). A task name is never a slug.
-- `<slug>.epic.md` is in the folder, and the user said implement, continue, promote to tech specs, or promote to implementation phases → refuse before reading the stage file (R4 (refuse gates)). Reply with **Refusal**: This folder is an epic, so it is not implemented. Spec work belongs on a child. A task is done by hand or in a chat. Then list each suggested spec as `S1 (short name)` plus its slug, that section's `**Status:**` from the epic (`created` or `done`, or say Status is absent), and what it covers, and list the task names under `## Tasks`. Write none for an empty list. Read Status only from the epic file. Do not open a child folder under this epic’s tree (`…/spec_docs/<child>/` or that tree’s `…/spec_docs/archive/<child>/`) to invent Progress for that list (R6 (same tree epic)). Do not invent Status. Do not open [stages/implement.md](stages/implement.md), [stages/tech-specs.md](stages/tech-specs.md), or [stages/plan.md](stages/plan.md). Leave the epic folder unchanged on refuse. A child slug is its own folder under the same tree, so those verbs on a child follow today's stages. Archive of a child updates the parent S Status per [stages/implement.md](stages/implement.md) › Archive inside that child’s home tree only (D5 (no archive gate) still means the epic itself has no archive Progress rule).
-- `<slug>.epic.md` is in the folder → this folder is an epic, including when `<slug>.design.md` is also present. Do not require `<slug>.design.md`. Do not use a Progress line on the epic folder to choose a stage (an epic has none). This match is the `/spec next` reply. Read `<slug>.epic.md` and describe the suggested specs. Name each as `S1 (short name)`, then its slug, that section's Status from the epic (`created` or `done`, or Status absent), and what it covers — same Status rules as the refuse-gates bullet above (read the epic only; do not invent Status or child Progress). A task is a `###` heading under `## Tasks`. When Suggested specs or Tasks is the single word `none`, say none for that list. For each suggested spec whose Depends on names a task, name each such task, then that spec. Then name the remaining specs and tasks. Tell the author to create or open a child spec with `/spec create spec for`, or to do a task by hand or in a chat. Do not start a task. Do not offer tech, implementation phases, implement, or archive.
-- `tech: skipped` and `<slug>.tech.md` is missing → next offer: write the technical spec. Do not start a phase. After that write, set `tech: emitted` and leave `progress` unchanged when it is already `plan` or later (SL1/R3 (skipped is resume)).
-- `design` (`tech: pending`) → next offer: promote to tech specs. Do not offer a skip.
-- `tech` → next offer: promote to implementation phases.
-- `plan` or `implementing`, with a phase open → next offer: implement the active or next phase.
-- Every phase `Done`, or only `Done` plus `Deferred` → offer archive.
-- `archived`, or the path is under `spec_docs/archive/` → report archived; stop unless they ask for a doc correction.
+People sometimes build without updating the spec. When there is a technical spec and the work is not marked as started, look at its **Files** lists. Do the new files and functions exist, and do they do what the design says? Then say so, and offer to run the checks, write the result and archive. Do not build it again.
+
+## Epics
+
+An epic is a list of specs to create. It cannot be built, planned or archived itself.
+
+When someone asks for the next step, or asks to build it, reply with a short overview and do not change the folder:
+
+- each suggested spec: its name, slug, **Status** line, and what it covers
+- each task, and which specs wait for it
+- the suggested next one, as `/spec create spec for …`
+
+Take the status only from the epic file. Say "not created yet" when a spec has no **Status** line. A task is done by hand or in a chat, and never gets a folder.

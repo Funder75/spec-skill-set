@@ -1,16 +1,14 @@
 ---
 name: spec-fill-conventions
 description: >-
-  Fill or update Project conventions in a spec_docs README.
+  Fill in or update the project settings in spec_docs/README.md.
 disable-model-invocation: true
 ---
 
 # Spec fill conventions
 
-Thin entry for fill conventions. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **fill conventions**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run Infer / Stage detection for **fill conventions** → [`../spec/stages/fill-conventions.md`](../spec/stages/fill-conventions.md).
-3. Resolve tree / folder context from chat or an `@` path the same way `/spec` does.
+Use [`../spec/stages/fill-conventions.md`](../spec/stages/fill-conventions.md).
 
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

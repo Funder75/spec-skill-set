@@ -4,7 +4,7 @@
 
 **Use:** Capture criteria, rejected lanes, collision findings, and active candidates. Update in place as we learn. When a name is chosen, promote a real rebrand spec/todo and retire or archive this note.
 
-**Related:** `todos.md` › Rebrand (pointer only). Provisional Specmill promotion-scope notes live below under candidates, not as accepted scope.
+**Related:** `backlog.md` › Host support follow-ups (pointer only). Provisional Specmill promotion-scope notes live below under candidates, not as accepted scope.
 
 ---
 
@@ -47,7 +47,7 @@ Prefer **clear and ours** over **clever and contested**.
 | - | ------- |
 | 1 | **Spec signal optional, not banned.** A Spec* / *spec name is still fully in play if it clears collisions and wins on sayability + ownability + prefix. Spec is not *required*; Specmill is not privileged just for containing “Spec.” Non-Spec and Spec* compete on equal footing. |
 | 3 | **Short prefix matters a lot.** Invented or shortened forms are OK when memorable and clear; every command should read as belonging to the same skill (`/<prefix>-create`, `/<prefix>-implement`, …). Opaque-short beats long-readable when those conflict. |
-| 4 | **Agent-agnostic.** Name and positioning must not lock to Cursor (see `todos.md` › Agent-agnostic). |
+| 4 | **Agent-agnostic.** Name and positioning must not lock to Cursor (see `docs/hosts/README.md`). |
 
 ---
 
@@ -191,7 +191,7 @@ Do not deep-check bare Arch or bare Praxis until a coined/shortened form beats t
 3. React to the active shortlist + Arch / Praxis / Spec stems (keep / kill / coin); invent prefixes early (`/<x>-implement` test).
 4. Deep-check at most 5–8 survivors; append to Collision log.
 5. Draft logline + slash map only for names still standing (host-agnostic copy).
-6. Choose → write rebrand promotion scope → promote implementation work from `todos.md`.
+6. Choose → write rebrand promotion scope → promote implementation work from `backlog.md`.
 
 ---
 

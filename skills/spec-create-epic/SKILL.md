@@ -1,16 +1,14 @@
 ---
 name: spec-create-epic
 description: >-
-  Create an epic overview (suggested specs and tasks).
+  Create an epic that lists several specs and tasks.
 disable-model-invocation: true
 ---
 
 # Spec create epic
 
-Thin entry for `create epic`. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **create epic**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run Infer / Stage detection for **`create epic`** → [`../spec/stages/create-spec.md`](../spec/stages/create-spec.md) › Write branch by Kind.
-3. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
+Use [`../spec/stages/epic.md`](../spec/stages/epic.md) › Create an epic.
 
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

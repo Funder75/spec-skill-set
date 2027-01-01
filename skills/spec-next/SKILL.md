@@ -1,16 +1,14 @@
 ---
 name: spec-next
 description: >-
-  Name the next spec gate and ask before continuing.
+  Do the next step of a spec and carry on.
 disable-model-invocation: true
 ---
 
 # Spec next
 
-Thin entry for **next**. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **next**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run **Stage detection** (Infer › next). Do not open a stage file until the author confirms (unless session auto-continue is already armed under shared rules).
-3. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
+Use [`../spec/stage-detection.md`](../spec/stage-detection.md). Say what the next step is, then start it.
 
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

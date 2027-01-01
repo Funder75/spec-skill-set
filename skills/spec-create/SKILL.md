@@ -1,16 +1,14 @@
 ---
 name: spec-create
 description: >-
-  Create or resume a feature or bugfix design folder.
+  Create a spec of any size, or continue one.
 disable-model-invocation: true
 ---
 
 # Spec create
 
-Thin entry for create (feature / bugfix). Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **create**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run Infer / Stage detection for **create** (feature or bugfix) → [`../spec/stages/create-spec.md`](../spec/stages/create-spec.md). Match `create epic` and create-spec-for rows in the shared Infer table first when those verbs apply; this peer is ordinary create / resume.
-3. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
+Pick the size with [`../spec/running.md`](../spec/running.md). Then use [`../spec/stages/small.md`](../spec/stages/small.md) or [`../spec/stages/create-spec.md`](../spec/stages/create-spec.md). A request for an epic, or for a spec listed in one, goes to [`../spec/stages/epic.md`](../spec/stages/epic.md).
 
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Maintainer gate: equal-ok / main+1 on SCHEMA_VERSION, and hop-or-ack when
-# contract paths change (skills/spec/templates/ + spec-docs.md role map).
+# contract paths change (skills/spec/templates/ + spec-docs.md file names).
 # This-repo only — not part of the shipped consumer /spec update stage.
 set -euo pipefail
 
@@ -9,7 +9,7 @@ CATALOG_PATH="skills/spec/UPDATE_CHANGES.md"
 SKILL_PATH="skills/spec/spec-docs.md"
 TEMPLATES_PATH="skills/spec/templates"
 
-# Checked form of the PR-template no-bump box (D8 (no-bump form)).
+# Checked form of the PR-template no-bump box.
 NO_BUMP_CHECKED_RE='^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*\*\*No schema bump\*\*'
 
 usage() {
@@ -20,8 +20,8 @@ Usage: check-schema-version.sh
   Equal versions pass the version rule; a differing branch version MUST be exactly
   main+1. Jump, downgrade, or a missing SCHEMA_VERSION on either side fails.
 
-  When contract paths change vs BASE_REF (templates/ seeds, or the D1 role map in
-  spec-docs.md), require a new UPDATE_CHANGES hop (with matching bump when the hop
+  When contract paths change vs BASE_REF (templates/ seeds, or the table of file
+  names in spec-docs.md), require a new UPDATE_CHANGES hop (with matching bump when the hop
   advances the integer) or a checked "**No schema bump**" box in the PR body.
 
 Env:
@@ -107,7 +107,7 @@ MAIN_VER="$(version_at_ref "$BASE")" || {
   exit 1
 }
 
-# --- SL4/R1 (version rule) ---
+# --- Version rule ---
 if [ "$BRANCH_VER" -eq "$MAIN_VER" ]; then
   echo "version rule: branch SCHEMA_VERSION=$BRANCH_VER equals $BASE (ok)"
 elif [ "$BRANCH_VER" -eq "$((MAIN_VER + 1))" ]; then
@@ -118,9 +118,9 @@ else
 fi
 
 extract_role_map() {
-  # D7 (contract paths): emitted role map table under D1 (role map) in spec-docs.md
+  # The table of file names in spec-docs.md. Versions before 4 call it "D1 (role map)".
   awk '
-    /^\*\*D1 \(role map\)/ { keep=1 }
+    /^\*\*(D1 \(role map\)|File names\.\*\*)/ { keep=1 }
     keep {
       print
       if (in_table && $0 !~ /^\|/) { exit }
@@ -164,7 +164,7 @@ if templates_changed; then
   CONTRACT_CHANGED=1
 fi
 if role_map_changed; then
-  echo "contract paths: spec-docs.md D1 (role map) changed vs $BASE"
+  echo "contract paths: spec-docs.md file names changed vs $BASE"
   CONTRACT_CHANGED=1
 fi
 
@@ -173,7 +173,7 @@ if [ "$CONTRACT_CHANGED" -eq 0 ]; then
   exit 0
 fi
 
-# --- SL4/R2 (hop or acknowledge) ---
+# --- Hop or acknowledge ---
 pr_body=""
 if [ -n "${PR_BODY_FILE:-}" ]; then
   if [ ! -f "$PR_BODY_FILE" ]; then
