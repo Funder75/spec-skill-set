@@ -10,10 +10,10 @@
 #
 # Folder shapes:
 #   small   <slug>.md with "size: small", and no other document
-#   full    <slug>.md and <slug>.design.md, later <slug>.tech.md
+#   others  <slug>.md and <slug>.design.md, later <slug>.tech.md
 #   epic    <slug>.epic.md
-# Plans written before version 4 have a "Close" column in the phases table.
-# They are checked by the block "Plans before version 4".
+# Folders with schema_version 4 or higher are checked by check_current_*.
+# Older ones keep their own checks, in the block "Plans before version 4".
 #
 # A slug only has to be unique within its own spec_docs, so never compare
 # slugs with another spec_docs in the same repo.
@@ -128,6 +128,13 @@ if [ -f "$RETIRED_PLAN" ]; then
   emit "${RETIRED_PLAN}: retired file name (the plan lives in ${SLUG}.md)"
 fi
 
+# 0 when the main file says schema_version 4 or higher.
+folder_is_current() {
+  [ -f "$ROOT" ] || return 1
+  version=$(sed -n '1,30s/^schema_version:[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$ROOT" | head -n 1)
+  [ -n "$version" ] && [ "$version" -ge 4 ]
+}
+
 # List markdown files into a stable list (avoid find|while FINDINGS issues).
 MD_LIST=$(mktemp)
 trap 'rm -f "$OUT" "$NAMES" "$OVERVIEW" "$PHASE_CLOSE" "$CHECKS" "$CHECK_VALUES" "$GATE_MAP" "$GATES_OWNERS" "$EPIC_ROWS" "$DEP_NAMES" "$PREFLIGHT" "$WARNINGS" "$MD_LIST"' EXIT
@@ -146,11 +153,27 @@ while IFS= read -r f || [ -n "$f" ]; do
   [ -n "$f" ] || continue
   # Plain Q<n> is an open question only in the main file. Elsewhere it may be
   # anything, such as an interview question, so it is not read as a citation.
+  current=0
+  if folder_is_current && [ "$f" != "$EPIC" ]; then
+    current=1
+  fi
   main_file=0
   if [ "$f" = "$ROOT" ] || [ "$f" = "$EPIC" ]; then
     main_file=1
   fi
-  awk -v file="$f" -v names_out="$NAMES" -v main_file="$main_file" '
+  awk -v file="$f" -v names_out="$NAMES" -v main_file="$main_file" -v current="$current" '
+    # A label in parentheses, such as "(G2)" or "(G2, Part 1)", explains itself:
+    # the sentence before it carries the meaning.
+    function in_parentheses(s, id,    part) {
+      gsub(/\]\([^)]*\)/, "", s)
+      gsub(/\[/, "", s)
+      while (match(s, /\([^()]*\)/)) {
+        part = substr(s, RSTART, RLENGTH)
+        if (part ~ ("[( ]" id "([^A-Za-z0-9].*)?\\)$")) return 1
+        s = substr(s, RSTART + RLENGTH)
+      }
+      return 0
+    }
     function strip_inline_code(s) {
       gsub(/`[^`]*`/, "", s)
       return s
@@ -201,6 +224,9 @@ while IFS= read -r f || [ -n "$f" ]; do
       if (index(plain, "[SUGGESTION:") > 0)
         emit_finding(file ":" NR ": unaccepted [SUGGESTION: marker")
 
+      # From version 4 on, a label outside parentheses is only a warning.
+      if (current) next
+
       # Longest-first mask: Shared/R…, SL…/R…, then SL…, then extract flats.
       # Open-question homes: QD… / QT… before bare Q… / D… (else QD1 reads as D1).
       # Pass regexes as strings — a /re/ arg is "$0 ~ /re/" (0/1) in awk.
@@ -223,6 +249,7 @@ while IFS= read -r f || [ -n "$f" ]; do
         gsub(/\//, "\\/", id_re)
         if (plain ~ "(^|[^A-Za-z0-9/])" id_re "[[:space:]]*\\([^)]+\\)")
           continue
+        if (in_parentheses(plain, id_re)) continue
         emit_finding(file ":" NR ": " id " has no short name (write '\''" id " (short name)'\'')")
       }
 
@@ -1443,19 +1470,20 @@ check_done_completion() {
         print "donewhen\t1"
         next
       }
-      in_close && /^-[[:space:]]+\*\*Verified:\*\*/ {
+      # A date may follow the word, and the text may be a list below it.
+      in_close && /^-[[:space:]]+(\*\*)?Verified[^:]*:/ {
         val = $0
-        sub(/^-[[:space:]]+\*\*Verified:\*\*[[:space:]]*/, "", val)
+        sub(/^-[[:space:]]+(\*\*)?Verified[^:]*:(\*\*)?[[:space:]]*/, "", val)
         gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
         verified = val
+        below = 1
         next
       }
-      in_close && /^-[[:space:]]+Verified:/ {
+      in_close && /^- / { below = 0 }
+      in_close && below && verified == "" && /^[[:space:]]+[^[:space:]]/ {
         val = $0
-        sub(/^-[[:space:]]+Verified:[[:space:]]*/, "", val)
         gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
         verified = val
-        next
       }
       END {
         print "verified\t" verified
@@ -1490,9 +1518,7 @@ check_semantic_trace() {
   fi
   check_goal_coverage
   check_slice_coverage
-  if ! plan_is_current "$ROOT"; then
-    check_done_completion
-  fi
+  check_done_completion
 }
 
 check_extend_paths() {
@@ -1507,7 +1533,9 @@ check_extend_paths() {
     {
       line = $0
       # From version 4 on. The path is the first code span on the line.
-      if (line ~ /^(> )?\*\*(File|Copy this pattern|Also update these callers):\*\*/) {
+      if (line ~ /^\*\*Files:\*\*/) { in_files = 1; next }
+      if (in_files && line !~ /^- / && line !~ /^[[:space:]]*$/) in_files = 0
+      if ((in_files && line ~ /^- `/) || line ~ /^\*\*(Copy this pattern|Also update these callers):\*\*/) {
         # Several files on one line are separated by ";".
         ns = split(line, seg, ";")
         for (i = 1; i <= ns; i++) {
@@ -1586,25 +1614,99 @@ check_extend_paths() {
   done < "$DEP_NAMES"
 }
 
-# --- Plan, from version 4 on ---
+# --- Folders from version 4 on ---
 
-# 0 when the phases table has a "Needs you" column, or no "Close" column.
-plan_is_current() {
+# Adds each line of CHECK_VALUES to the errors.
+take_findings() {
+  while IFS= read -r finding || [ -n "$finding" ]; do
+    [ -n "$finding" ] || continue
+    emit "$finding"
+  done < "$CHECK_VALUES"
+}
+
+# Goal numbers of a design: items with a box under "Done when", or under
+# "What should happen" in a bug fix. Prints "G1", or "-<line>" without a number.
+current_goal_ids() {
+  [ -f "$1" ] || return 0
   awk '
-    /^## Phases[[:space:]]*$/ { in_phases = 1; next }
-    /^## / { if (in_phases) exit }
-    in_phases && /^\|/ {
-      if ($0 ~ /\|[[:space:]]*Needs you[[:space:]]*\|/) needs = 1
-      if ($0 ~ /\|[[:space:]]*Close[[:space:]]*\|/) old = 1
-      exit
+    function flush() {
+      if (item == "") return
+      if (match(item, /\(G[0-9]+/)) print substr(item, RSTART + 1, RLENGTH - 1)
+      else print "-" at
+      item = ""
     }
-    END { exit (needs || !old) ? 0 : 1 }
+    { sub(/\r$/, "") }
+    /^## / { flush(); in_goals = ($0 ~ /^## (Done when|What should happen)[[:space:]]*$/); next }
+    !in_goals { next }
+    /^- \[[ xX]\]/ { flush(); item = $0; at = NR; next }
+    /^[[:space:]]*-/ || /^[[:space:]]*$/ { flush(); next }
+    item != "" { item = item " " $0 }
+    END { flush() }
   ' "$1"
 }
 
-check_current_plan() {
+check_current_design() {
+  [ -f "$DESIGN" ] || return 0
+  awk -v file="$DESIGN" -v kind="$(frontmatter_value "$ROOT" kind)" -v progress="$(root_progress_value "$ROOT")" '
+    function bad(msg) {
+      print file ": " msg
+    }
+    { sub(/\r$/, "") }
+    /^[[:space:]]*```/ { fence = !fence; next }
+    fence { next }
+    /^\*\*What changes:\*\* *[^ ]/ { what = 1 }
+    /^\*\*Why:\*\* *[^ ]/ { why = 1 }
+    /^## / {
+      name = $0
+      sub(/^## /, "", name)
+      gsub(/[[:space:]]+$/, "", name)
+      have[name] = 1
+      if (name ~ /^(Proposal|TL;DR|Goals and acceptance criteria|Out of scope|Users and context|User journeys|Problem and .*|Constraints|Concerns|Notes|Open questions|Decisions|Glossary)$/)
+        bad("old section \"" name "\" (run /spec update)")
+      next
+    }
+    name == "Needs your decision" && /[^[:space:]]/ { open = 1 }
+    END {
+      if (!what) bad("\"What changes\" is missing or empty")
+      if (!why) bad("\"Why\" is missing or empty")
+      if (open && progress ~ /^(implementing|archived)$/)
+        bad("building has started, but something still needs your decision")
+      if (kind == "bugfix") {
+        n = split("What happens now,What should happen,What must stay the same,Cause,How we check it", need, ",")
+        for (i = 1; i <= n; i++)
+          if (!(need[i] in have)) bad("a bug fix needs the section \"" need[i] "\"")
+      } else if (!("Done when" in have)) bad("the section \"Done when\" is missing")
+    }
+  ' "$DESIGN" > "$CHECK_VALUES"
+  take_findings
+  ids=$(current_goal_ids "$DESIGN")
+  if [ -z "$ids" ]; then
+    emit "${DESIGN}: no result to reach (write each one as \"- [ ] … (G1).\")"
+  fi
+  printf '%s\n' "$ids" | sort | uniq -d > "$CHECK_VALUES"
+  while IFS= read -r id || [ -n "$id" ]; do
+    [ -n "$id" ] || continue
+    emit "${DESIGN}: ${id} is used twice"
+  done < "$CHECK_VALUES"
+  for id in $ids; do
+    case "$id" in
+      -*) emit "${DESIGN}:${id#-}: this result has no number, such as (G1)" ;;
+    esac
+  done
+}
+
+check_current_tech() {
+  [ -f "$TECH" ] || return 0
+  grep -qE '^## Approach[[:space:]]*$' "$TECH" || emit "${TECH}: the section \"Approach\" is missing"
+  grep -qE '^\*\*Files:\*\*' "$TECH" || emit "${TECH}: no \"Files\" list"
+  if grep -qE '^(> )?\*\*(Lands in|File):\*\*' "$TECH"; then
+    emit "${TECH}: old \"Lands in\" or \"File\" line (run /spec update)"
+  fi
+}
+
+check_current_main() {
   plan_kind=$(frontmatter_value "$ROOT" "kind")
-  awk -v root="$ROOT" -v emdash="$EMDASH" -v kind="$plan_kind" '
+  awk -v root="$ROOT" -v emdash="$EMDASH" -v kind="$plan_kind" -v size="$(frontmatter_value "$ROOT" size)" -v progress="$(root_progress_value "$ROOT")" '
     function trim(s) {
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
       return s
@@ -1615,7 +1717,7 @@ check_current_plan() {
     function blank(s) {
       return s == "" || s == emdash || s == "-" || s == "n/a"
     }
-    # Sets has_after, has_open_before. Reports a wrong form.
+    # Sets has_after and open_before. Reports a wrong form.
     function read_needs(p, value,    n, parts, i, item) {
       has_after[p] = 0
       open_before[p] = 0
@@ -1638,34 +1740,57 @@ check_current_plan() {
         }
       }
     }
-    function flush_check() {
+    function flush_check(    where, done) {
       if (check == "") return
-      if (!check_how) bad("check " check " has no How")
-      if (check_ticked && !check_result) bad("check " check " is ticked but has no Result")
-      if (!check_ticked) unticked[phase] = unticked[phase] " " check
+      where = (phase == "") ? "" : "phase " phase ": "
+      short = substr(check, 1, 60)
+      if (length(check) > 60) short = short "..."
+      done = (check ~ /\*\*Checked by:\*\* *[^ ]/)
+      if (!done && check !~ /\*\*Check by:\*\* *[^ ]/) bad(where "this check does not say how: " short)
+      else if (ticked && !done) bad(where "this check is ticked but has no \"Checked by\": " short)
+      if (!ticked) unticked[phase]++
+      nchecks[phase]++
+      if (index(check, "proves the fix") > 0) proves = 1
       check = ""
     }
-    BEGIN { nrows = 0; in_phases = 0; phase = ""; in_checks = 0; check = ""; header = 0; proves = 0 }
     { sub(/\r$/, "") }
+    NR == 1 && $0 == "---" { head = 1; next }
+    head && $0 == "---" { head = 0; next }
+    head { next }
     /^[[:space:]]*```/ { fence = !fence; next }
     fence { next }
+    /^# / { title = 1 }
+    /^\*\*Status:\*\* *[^ ]/ && section == "" { top_status = 1 }
+    /^\*\*Read more:\*\* *[^ ]/ && section == "" { top_more = 1 }
+    /^\*\*Needs you:\*\*/ && section == "" {
+      value = tolower(trim(substr($0, length("**Needs you:**") + 1)))
+      top_needs = 1
+      if (value !~ /^no\.?$/ && value !~ /^yes[^a-z]+[a-z]/) bad("\"Needs you\" at the top must be no, or yes with a reason (got " value ")")
+    }
     /^## / {
       flush_check()
-      in_phases = ($0 ~ /^## Phases[[:space:]]*$/)
-      in_checks = 0
+      section = trim(substr($0, 4))
+      in_checks = (section == "Checks")
+      in_delivers = 0
       phase = ""
-      if ($0 ~ /^## Phase [0-9]+(\.[0-9]+)?([^0-9.]|$)/) {
-        phase = $0
-        sub(/^## Phase /, "", phase)
+      if (section ~ /^Phase [0-9]+(\.[0-9]+)?([^0-9.]|$)/) {
+        phase = section
+        sub(/^Phase /, "", phase)
         sub(/[^0-9.].*/, "", phase)
-        if (phase in section) bad("phase " phase " has two sections")
-        section[phase] = 1
+        if (phase in found) bad("phase " phase " has two sections")
+        found[phase] = 1
         order[++nsections] = phase
       }
-      if ($0 ~ /^## Pre-flight/) bad("old section \"Pre-flight\" (use \"Needs you\" in the phases table)")
+      if (section ~ /^(Pre-flight|Design deviations|As built|Assumptions|Open questions)$/)
+        bad("old section \"" section "\" (run /spec update)")
+      if (section == "Phases") has_phases = 1
+      if (section == "Checks") has_checks = 1
       next
     }
-    in_phases && /^\|/ {
+    section == "Needs your decision" && /[^[:space:]]/ { open_question = 1 }
+    section == "Result" && /[^[:space:]]/ { has_result = 1 }
+    section == "Follow-ups" && /^- / { follow_ups++ }
+    section == "Phases" && /^\|/ {
       line = $0
       sub(/^\|/, "", line)
       sub(/\|[[:space:]]*$/, "", line)
@@ -1675,10 +1800,10 @@ check_current_plan() {
       if (!header) {
         header = 1
         for (i = 1; i <= n; i++) col[cell[i]] = i
-        if (!("Phase" in col)) bad("the phases table has no Phase column")
-        if (!("Status" in col)) bad("the phases table has no Status column")
-        if (!("Difficulty" in col)) bad("the phases table has no Difficulty column")
-        if (!("Needs you" in col)) bad("the phases table has no \"Needs you\" column")
+        m = split("Phase,Name,Status,Needs you", need, ",")
+        for (i = 1; i <= m; i++)
+          if (!(need[i] in col)) bad("the phases table has no \"" need[i] "\" column")
+        if ("Close" in col || "Tier" in col) bad("the plan has the layout from before version 4 (run /spec update)")
         next
       }
       p = cell[1]
@@ -1691,90 +1816,77 @@ check_current_plan() {
       row[p] = 1
       rows[++nrows] = p
       if ("Status" in col) status[p] = cell[col["Status"]]
-      if ("Difficulty" in col) {
-        d = cell[col["Difficulty"]]
-        if (d !~ /^(Low|Medium|High)$/) bad("phase " p " Difficulty must be Low, Medium or High (got " d ")")
-      }
       if ("Needs you" in col) read_needs(p, cell[col["Needs you"]])
       if ("Depends on" in col) depends[p] = cell[col["Depends on"]]
       if ("Can be done together with" in col) together[p] = cell[col["Can be done together with"]]
       next
     }
-    phase == "" { next }
+    phase == "" && !in_checks { next }
     /^### / {
       flush_check()
+      in_delivers = 0
       in_checks = ($0 ~ /^### Checks[[:space:]]*$/)
-      if ($0 ~ /^### (Gates|Done when|Acceptance scenarios|Close-out)/) {
+      if ($0 ~ /^### (Gates|Done when|Acceptance scenarios|Test plan|Close-out)/) {
         old = $0
         sub(/^### /, "", old)
         bad("phase " phase " has the old section \"" old "\" (run /spec update)")
       }
       next
     }
-    /^\*\*(Covers|Ask-before|Close|Tier):\*\*/ {
-      old = $0
-      sub(/^\*\*/, "", old)
-      sub(/:.*/, "", old)
-      bad("phase " phase " has the old field \"" old "\" (run /spec update)")
-      next
-    }
-    /^\*\*Goal:\*\* *[^ ]/ { has_goal[phase] = 1 }
-    /^\*\*Delivers:\*\*/ { has_delivers[phase] = 1 }
+    /^\*\*Delivers:\*\*/ { in_delivers = 1; next }
+    /^\*\*Stopped because:\*\* *[^ ]/ { reason[phase] = 1 }
+    in_delivers && /^- *[^ ]/ { delivers[phase]++ }
     !in_checks { next }
-    /^- \[[ xX]\]/ {
+    /^- \[[ xX]\] *[^ ]/ {
       flush_check()
-      if (!match($0, /\*\*A[0-9]+(\.[0-9]+)+/)) {
-        bad("phase " phase " has a check without a number, such as A" phase ".1")
-        next
-      }
-      check = substr($0, RSTART + 2, RLENGTH - 2)
-      check_ticked = ($0 ~ /^- \[[xX]\]/)
-      check_how = 0
-      check_result = 0
-      nchecks[phase]++
-      if (check in seen) bad("check " check " is there twice")
-      seen[check] = 1
-      rest = check
-      sub(/\.[0-9]+$/, "", rest)
-      if (rest != "A" phase) bad("check " check " is in phase " phase " (its number must start with A" phase ".)")
-      if (index($0, "(proves the fix)") > 0) proves = 1
+      ticked = ($0 ~ /^- \[[xX]\]/)
+      check = $0
+      sub(/^- \[[ xX]\] */, "", check)
       next
     }
     /^- / {
       flush_check()
-      bad("phase " phase " has a check without a box to tick")
+      bad((phase == "" ? "" : "phase " phase ": ") "a check without a box to tick")
       next
     }
-    check != "" && /^[[:space:]]+- How:/ {
-      value = $0
-      sub(/^[[:space:]]+- How:/, "", value)
-      if (!blank(trim(value))) check_how = 1
-    }
-    check != "" && /^[[:space:]]+- Result:/ {
-      value = $0
-      sub(/^[[:space:]]+- Result:/, "", value)
-      if (!blank(trim(value))) check_result = 1
-    }
+    check != "" && /[^[:space:]]/ { check = check " " trim($0) }
     END {
       flush_check()
-      if (nrows == 0) exit
-      if (nrows > 1 && !("Depends on" in col)) bad("the phases table has several phases but no \"Depends on\" column")
+      if (!title) bad("the file has no title")
+      if (!top_status) bad("the \"Status\" line at the top is missing or empty")
+      if (!top_needs) bad("the \"Needs you\" line at the top is missing")
+      if (!top_more) bad("the \"Read more\" line at the top is missing or empty")
+      if (size == "") bad("size is missing (small, medium or large)")
+      planned = (progress ~ /^(plan|implementing|archived)$/)
+      if (!planned) {
+        if (has_phases) bad("there are phases, but progress is " progress)
+      } else if (size == "medium") {
+        if (has_phases) bad("a medium spec has no phases (make it large)")
+        if (nchecks[""] + 0 == 0) bad("the section \"Checks\" is missing or empty")
+      } else if (nrows == 0) bad("the section \"Phases\" is missing or empty")
+      if (progress == "archived") {
+        if (!has_result) bad("archived, but \"Result\" is empty")
+        if (open_question) bad("archived, but something still needs your decision")
+        if (follow_ups > 0) bad("archived, but there are follow-ups (move them to backlog.md, or drop them)")
+        if (size == "medium" && unticked[""] > 0) bad("archived, but " unticked[""] " check(s) are not ticked")
+      }
       busy = ""
       for (i = 1; i <= nrows; i++) {
         p = rows[i]
         st = status[p]
-        if (!(p in section)) bad("phase " p " is in the table but has no section")
+        if (!(p in found)) bad("phase " p " is in the table but has no section")
         else {
-          if (!(p in has_goal)) bad("phase " p " has no Goal")
-          if (!(p in has_delivers)) bad("phase " p " has no Delivers line")
+          if (delivers[p] + 0 == 0) bad("phase " p " has no list under \"Delivers\"")
           if (nchecks[p] + 0 == 0) bad("phase " p " has no checks")
         }
         if (st !~ /^(Not started|Started|Reviewing|Waiting for you|Done|Deferred|Blocked)$/)
           bad("phase " p " has an unknown status (" st ")")
+        if (progress == "archived" && st !~ /^(Done|Deferred)$/) bad("archived, but phase " p " is " st)
+        if (st == "Blocked" && !(p in reason)) bad("phase " p " is Blocked, but has no \"Stopped because\" line")
         if (st == "Waiting for you" && !has_after[p])
           bad("phase " p " is waiting for you, but \"Needs you\" has no after:")
-        if (st == "Done" && unticked[p] != "")
-          bad("phase " p " is Done but these checks are not ticked:" unticked[p])
+        if (st == "Done" && unticked[p] > 0)
+          bad("phase " p " is Done but " unticked[p] " check(s) are not ticked")
         if (st ~ /^(Started|Reviewing|Waiting for you|Done)$/ && open_before[p])
           bad("phase " p " has started, but a before: item has no answer")
         if (st == "Started" || st == "Reviewing") {
@@ -1810,16 +1922,106 @@ check_current_plan() {
       }
       for (i = 1; i <= nsections; i++)
         if (!(order[i] in row)) bad("phase " order[i] " has a section but is not in the table")
-      if (kind == "bugfix" && !proves) bad("a bug fix needs one check marked \"(proves the fix)\"")
+      if (planned && kind == "bugfix" && !proves) bad("a bug fix needs one check marked \"(proves the fix)\"")
     }
   ' "$ROOT" > "$CHECK_VALUES"
-  while IFS= read -r finding || [ -n "$finding" ]; do
-    [ -n "$finding" ] || continue
-    emit "$finding"
-  done < "$CHECK_VALUES"
+  take_findings
+}
+
+# Every goal, and every part of the technical spec, is named by a phase. In a
+# medium spec every goal is named by a check, and one session builds all parts.
+check_current_coverage() {
+  [ -f "$ROOT" ] || return 0
+  case "$(root_progress_value "$ROOT")" in
+    plan|implementing|archived) ;;
+    *) return 0 ;;
+  esac
+  size_val=$(frontmatter_value "$ROOT" size)
+  awk -v size="$size_val" '
+    /^## / {
+      use = (size == "medium") ? ($0 ~ /^## Checks/) : ($0 ~ /^## Phase [0-9]/)
+      if ($0 ~ /^## Follow-ups/) use = 1
+      delivers = 0
+      next
+    }
+    /^\*\*Delivers:\*\*/ { delivers = 1 }
+    /^### / { delivers = 0 }
+    !use { next }
+    {
+      line = $0
+      if (size == "medium" || delivers || $0 ~ /^- /) {
+        t = line
+        if (size != "medium" && !delivers) gsub(/G[0-9]+/, "", t)
+        while (match(t, /G[0-9]+/)) {
+          print substr(t, RSTART, RLENGTH)
+          t = substr(t, RSTART + RLENGTH)
+        }
+      }
+      while (match(line, /Part [0-9]+/)) {
+        print substr(line, RSTART, RLENGTH)
+        line = substr(line, RSTART + RLENGTH)
+      }
+    }
+  ' "$ROOT" | sort -u > "$NAMES"
+  for goal in $(current_goal_ids "$DESIGN"); do
+    case "$goal" in
+      -*) continue ;;
+    esac
+    if ! grep -Fxq -- "$goal" "$NAMES"; then
+      if [ "$size_val" = medium ]; then
+        emit "${DESIGN}: no check covers ${goal}"
+      else
+        emit "${DESIGN}: no phase delivers ${goal}"
+      fi
+    fi
+  done
+  if [ "$size_val" != medium ] && [ -f "$TECH" ]; then
+    sed -n 's/^## \(Part [0-9][0-9]*\).*/\1/p' "$TECH" > "$CHECK_VALUES"
+    while IFS= read -r part || [ -n "$part" ]; do
+      [ -n "$part" ] || continue
+      if ! grep -Fxq -- "$part" "$NAMES"; then
+        emit "${TECH}: no phase names ${part}"
+      fi
+    done < "$CHECK_VALUES"
+  fi
+}
+
+# Relative links must lead to a file. An error from version 4 on, and for older
+# folders only a warning.
+check_links() {
+  while IFS= read -r f || [ -n "$f" ]; do
+    [ -n "$f" ] || continue
+    awk '
+      /^[[:space:]]*```/ { fence = !fence; next }
+      fence { next }
+      {
+        line = $0
+        gsub(/`[^`]*`/, "", line)
+        while (match(line, /\]\([^) ]+\)/)) {
+          t = substr(line, RSTART + 2, RLENGTH - 3)
+          line = substr(line, RSTART + RLENGTH)
+          sub(/#.*/, "", t)
+          if (t == "" || t ~ /^[a-zA-Z][a-zA-Z0-9+.-]*:/ || t ~ /^[\/<]/ || t ~ /[{}]/) continue
+          gsub(/%20/, " ", t)
+          print NR "\t" t
+        }
+      }
+    ' "$f" > "$CHECK_VALUES"
+    while IFS="$(printf '\t')" read -r at target || [ -n "$at" ]; do
+      [ -n "$at" ] || continue
+      [ -e "$(dirname "$f")/${target}" ] && continue
+      if folder_is_current; then
+        emit "${f}:${at}: broken link: ${target}"
+      else
+        printf 'warning: %s:%s: broken link: %s\n' "$f" "$at" "$target" >> "$WARNINGS"
+      fi
+    done < "$CHECK_VALUES"
+  done < "$MD_LIST"
 }
 
 # --- Small page ---
+
+# At most this many words below the header.
 SMALL_WORD_LIMIT=400
 
 is_small() {
@@ -1910,11 +2112,12 @@ check_small_page() {
 # For the documents that people outside the project read. Never an error.
 INSIDER_WORDS="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)/insider-words.txt"
 MAX_SENTENCE_WORDS=25
+MAX_PARAGRAPH_WORDS=80
 
 warn_about_wording() {
-  # $1 = file
+  # $1 = file, $2 = all | technical (only length and labels)
   [ -f "$1" ] || return 0
-  awk -v file="$1" -v wordlist="$INSIDER_WORDS" -v max="$MAX_SENTENCE_WORDS" '
+  awk -v file="$1" -v wordlist="$INSIDER_WORDS" -v max="$MAX_SENTENCE_WORDS" -v maxpar="$MAX_PARAGRAPH_WORDS" -v mode="$2" '
     function trim(s) {
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
       return s
@@ -1931,6 +2134,7 @@ warn_about_wording() {
       return s
     }
     function check_insider(at, text,    low, i) {
+      if (mode != "all") return
       low = tolower(text)
       gsub(/[^a-z0-9-]+/, " ", low)
       low = " " low " "
@@ -1939,6 +2143,7 @@ warn_about_wording() {
           warn(at, "\"" word[i] "\" is a word only this workflow uses. Write: " instead[i])
     }
     function check_short_forms(at, text,    rest, before, t, after) {
+      if (mode != "all") return
       rest = text
       before = " "
       while (match(rest, /[A-Z][A-Z0-9]+/)) {
@@ -1961,8 +2166,12 @@ warn_about_wording() {
     function flush(    text, n, parts, i, count, w) {
       if (buffer == "") return
       text = buffer
-      if (!link_line && text ~ /(^|[^A-Za-z0-9])(G|D|S|R|Q|QD|QT)[0-9]+ ?\(/)
-        warn(at, "a rule number inside a sentence. Say what it means, or move it to a Delivers line")
+      # "See (G2)" is fine. "G2 (rename) says so" makes the reader look it up.
+      bare = text
+      while (gsub(/\([^()]*[0-9][^()]*\)/, "", bare)) continue
+      if (!link_line && (bare ~ /(^|[^A-Za-z0-9])(G|SL|QD|QT)[0-9]+([^A-Za-z0-9]|$)/ || text ~ /(^|[^A-Za-z0-9])(D|S|R|Q)[0-9]+ \([a-z]/))
+        warn(at, "a label outside parentheses. Say it in plain words first, and put the label at the end, such as (G2)")
+      if (split(text, w, /[[:space:]]+/) > maxpar) warn(at, "a paragraph of more than " maxpar " words")
       check_insider(at, text)
       check_short_forms(at, text)
       gsub(/[.!?]["”)]* /, "&\n", text)
@@ -1992,6 +2201,8 @@ warn_about_wording() {
     /^[[:space:]]*```/ { flush(); fence = !fence; next }
     fence { next }
     /^[[:space:]]*$/ { flush(); next }
+    /^##/ { for_agent = ($0 ~ /^##+ Details for the agent/) }
+    for_agent { next }
     /^#/ {
       flush()
       check_insider(NR, plain_text($0))
@@ -2011,7 +2222,7 @@ warn_about_wording() {
       sub(/^[[:space:]]*([-*]|[0-9]+\.) (\[[ xX]\] )?/, "", line)
       if (buffer == "") {
         at = NR
-        link_line = (line ~ /^(\*\*)?(Delivers|Covers|Source|Slug|Depends on|Status):/)
+        link_line = (line ~ /^(\*\*)?(Covers|Source|Slug|Depends on|Status):/)
         buffer = trim(plain_text(line))
       } else {
         buffer = buffer " " trim(plain_text(line))
@@ -2021,8 +2232,7 @@ warn_about_wording() {
   ' "$1" >> "$WARNINGS"
 }
 
-# R3 (feature ban): non-epic folders must not end with -epic.
-# R4 (legacy silent): epic folders missing -epic are not flagged.
+# Only epic folders may end with -epic. An older epic without it is not reported.
 case "$SLUG" in
   *-epic)
     if [ ! -f "$EPIC" ]; then
@@ -2039,8 +2249,8 @@ else
   if [ -f "$ROOT" ]; then
     size_val=$(frontmatter_value "$ROOT" "size")
     case "$size_val" in
-      ""|full) ;;
-      *) emit "${ROOT}: size must be small or full (got ${size_val})" ;;
+      ""|medium|large) ;;
+      *) emit "${ROOT}: size must be small, medium or large (got ${size_val})" ;;
     esac
   fi
   if [ ! -f "$ROOT" ]; then
@@ -2073,10 +2283,18 @@ else
       emit "${ROOT}: Depth line is forbidden (retired)"
     fi
     check_root_tech "$ROOT"
-    check_root_phases "$ROOT"
+    if folder_is_current; then
+      check_current_main
+      check_current_design
+      check_current_tech
+    else
+      check_root_phases "$ROOT"
+      if [ -f "$DESIGN" ]; then
+        check_proposal_led_design "$DESIGN" "$ROOT"
+      fi
+    fi
     if [ -f "$DESIGN" ]; then
       check_quiet_design "$DESIGN"
-      check_proposal_led_design "$DESIGN" "$ROOT"
     fi
   elif [ -f "$DESIGN" ]; then
     check_proposal_led_design "$DESIGN" ""
@@ -2084,7 +2302,7 @@ else
 fi
 
 # --- Plans before version 4: Close, Check, Gates, Pre-flight ---
-if [ -f "$ROOT" ] && root_has_phases_section "$ROOT" && ! plan_is_current "$ROOT"; then
+if [ -f "$ROOT" ] && root_has_phases_section "$ROOT" && ! folder_is_current; then
   # Overview rows from root ## Phases: phase\tstatus\tclose\tdepends
   awk '
     BEGIN { in_phases = 0; status_col = 0; close_col = 0; depends_col = 0 }
@@ -2514,33 +2732,28 @@ check_child_folder_links
 # Semantic goal/slice/done checks when Phases exist; optional path probes.
 # Epic folders skip (same early kind path as other feature-only checks).
 if [ ! -f "$EPIC" ] && ! is_small; then
-  if [ -f "$ROOT" ] && root_has_phases_section "$ROOT"; then
-    if plan_is_current "$ROOT"; then
-      check_current_plan
-    else
-      folder_version=$(frontmatter_value "$ROOT" "schema_version")
-      case "$folder_version" in
-        ""|*[!0-9]*) ;;
-        *)
-          if [ "$folder_version" -ge 4 ]; then
-            emit "${ROOT}: schema_version is ${folder_version}, but the plan has the layout from before version 4 (run /spec update)"
-          fi
-          ;;
-      esac
-    fi
+  if folder_is_current; then
+    check_current_coverage
+  else
+    check_semantic_trace
   fi
-  check_semantic_trace
   if [ "$CHECK_PATHS" -eq 1 ]; then
     check_extend_paths
   fi
 fi
 
+check_links
+
 if [ -f "$EPIC" ]; then
-  warn_about_wording "$EPIC"
+  warn_about_wording "$EPIC" all
 elif is_small; then
-  warn_about_wording "$ROOT"
+  warn_about_wording "$ROOT" all
 else
-  warn_about_wording "$DESIGN"
+  warn_about_wording "$DESIGN" all
+  if folder_is_current; then
+    warn_about_wording "$ROOT" all
+    warn_about_wording "$TECH" technical
+  fi
 fi
 if [ -s "$WARNINGS" ]; then
   awk '!seen[$0]++' "$WARNINGS"

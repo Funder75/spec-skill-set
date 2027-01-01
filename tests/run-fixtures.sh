@@ -4,6 +4,7 @@
 #   *-fail   must exit 1
 #   others   are support folders and are skipped
 # When a folder has expected.txt, the output must contain each of its lines.
+# The finished examples in skills/spec/examples must pass too, without warnings.
 #
 # The suite runs once per awk found on this machine, side by side. Different
 # awks support different patterns, and a pattern an awk does not know silently
@@ -48,6 +49,16 @@ run_suite() {
           fail=1
         fi
       done < "${dir}expected.txt"
+    fi
+  done
+  # The finished examples in the skill must pass without even a warning.
+  for dir in skills/spec/examples/*/; do
+    count=$((count + 1))
+    code=0
+    out=$(/bin/sh "$VALIDATE" "$dir" 2>&1) || code=$?
+    if [ "$code" -ne 0 ] || [ -n "$out" ]; then
+      printf 'FAIL [%s] %s: expected no errors and no warnings\n%s\n' "$label" "$dir" "$out"
+      fail=1
     fi
   done
   echo "[$label] $count fixtures checked"

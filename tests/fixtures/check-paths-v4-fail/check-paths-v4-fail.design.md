@@ -1,37 +1,38 @@
 # Booking reminders
 
-## Proposal
+**What changes:** People get an email the day before a desk booking, with a link to cancel it.
+**Why:** One in five booked desks stays empty, because people forget that they booked.
 
-- **What:** People get a reminder the day before a booking.
-- **Why:** Many forget, and the desk stays empty.
+## Done when
 
-## Out of scope
+- [x] You get an email at 9:00 on the working day before your booking (G1).
+  - It names the desk, the floor and the date.
+  - Two bookings on the same day give one email.
+  - A booking made after 9:00 that day gives no email.
+- [x] You can cancel the booking from the email (G2).
+  - The link opens the booking with a Cancel button. Nothing is cancelled by opening it.
+  - When the booking is already cancelled, the page says so.
+- [x] You can turn reminders off in your profile (G3).
+  - They are on for everyone at the start.
 
-- Reminders by text message.
+## How it works
 
-## Goals and acceptance criteria
+1. You book a desk for Tuesday.
+2. On Monday at 9:00 you get an email.
+3. You will work from home, so you choose Cancel booking and confirm.
+4. The desk is free again for others.
 
-### G1 (day before) — A reminder goes out the day before
+## Not included
 
-- A person with a booking tomorrow gets one email today.
+- Text messages and calendar invites (later).
+- Choosing another time for the reminder.
 
-### G2 (opt out) — People can switch reminders off
+## Choices made
 
-- After switching it off, no more reminders arrive.
+- **One fixed time.** Nobody has asked for another one, and it keeps the profile page simple. Rejected: a time setting per person.
+- **The link asks you to confirm.** Some mail programs open links by themselves, which would cancel bookings by accident. Rejected: cancelling with one click.
 
-## User journeys
+## Worth knowing
 
-### Get a reminder
-
-Starting point: a person has a booking tomorrow.
-
-1. They get an email with the time and the desk.
-2. They open the link to change or cancel.
-
-End state: they have read the reminder.
-
-Goes wrong when:
-
-- The booking is cancelled before the email goes out. Then no email is sent.
-
-Delivers: G1 (day before), G2 (opt out)
+- People who share a mailbox also see each other's reminders.
+- The confirmation email that people get today stays the same.

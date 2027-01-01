@@ -1,37 +1,58 @@
-# Booking reminders — technical spec
+# Booking reminders: technical spec
 
-What users get is in the [design](./plan-v4-done-fail.design.md).
+What people get is in the [design](./plan-v4-done-fail.design.md).
 
-## Used by several parts
+## Approach
 
-### Rules
+A daily job collects tomorrow's bookings, groups them by person, and sends one email each. It uses the mail queue that already sends the booking confirmations. The setting is a new column on the profile, and the job reads it. The cancel link opens the existing booking page, which gets a Cancel button for the owner.
 
-#### R1 (one per booking)
+## Part 1 (daily email)
 
-**File:** `package.json` › `reminders` (new, because nothing sends mail on a schedule yet)
+Finds the bookings and sends the emails. It does not change a booking.
 
-- A booking gets at most one reminder.
+**Files:**
 
-## Part 1 (sending)
+- `src/jobs/index.ts` › `registerJobs`: start the new job at 9:00 on working days
+- `src/jobs/sendReminders.ts` (new, because each job has its own file): the job
+- `src/mail/templates/reminder.ts` (new, because each email has its own template): the text
+- `src/profile/schema.ts` › `profiles`: new column for the setting
+- `src/profile/ProfilePage.tsx` › `NotificationSettings`: new switch
 
-Finds the bookings for tomorrow and sends the mail. It ends when the mail is handed over.
+**Copy this pattern:** `src/jobs/sendInvoices.ts` › `sendInvoices`. Use the same way to avoid sending twice after a restart.
 
-### Rules
+- On Friday the job sends the reminders for Monday.
+- It skips people who turned reminders off, and bookings made after 9:00.
+- It sends at most one email per person per day, also when the job runs twice.
 
-#### R2 (daily run)
+### Profile setting
 
-**File:** `skills/spec/scripts/validate` › `validate`
+| Field | Type | Rule |
+| ----- | ---- | ---- |
+| `remindersEnabled` | boolean | Required, `true` for existing and new people |
 
-- The run starts once a day.
+## Part 2 (cancel from the email)
 
-## Part 2 (preference)
+Lets the owner cancel on the booking page. It sends no email.
 
-Stores the choice to switch reminders off.
+**Files:**
 
-### Rules
+- `src/bookings/BookingPage.tsx` › `BookingPage`: Cancel button and the "already cancelled" text
+- `src/bookings/api.ts` › `cancelBooking`: refuse anyone but the owner
 
-#### R3 (off means off)
+**Also update these callers:** `src/admin/BookingList.tsx` › `cancelSelected`
 
-**File:** `README.md` › `Spec`
+- Opening the link never changes the booking. Only the button does.
+- An administrator can still cancel any booking from the list.
 
-- A person who switched it off gets nothing.
+### Errors
+
+| When | What happens |
+| ---- | ------------ |
+| Already cancelled | The page says "This booking is already cancelled" |
+| Not signed in | Sign in first, then back to the booking |
+| Not your booking | "You can only cancel your own bookings" |
+
+## Risks
+
+- **Emails sent twice.** The job marks a booking as reminded in the same step as it queues the email.
+- **New column on a live table.** It has a default value, so the change does not block bookings.

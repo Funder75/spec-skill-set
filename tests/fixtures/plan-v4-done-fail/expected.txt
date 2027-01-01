@@ -1,5 +1,5 @@
-phase 2 is Done but these checks are not ticked: A2.2
-no phase delivers goal G2 (opt out)
-phase 2 has the old section "Gates"
-phase 3 has a section but is not in the table
-a bug fix needs one check marked "(proves the fix)"
+phase 1 is Done but 1 check(s) are not ticked
+phase 1: this check does not say how: Someone else sees
+phase 2: this check is ticked but has no "Checked by": Two bookings
+archived, but there are follow-ups
+archived, but "Result" is empty

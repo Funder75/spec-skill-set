@@ -1,7 +1,6 @@
-phase 1 Difficulty must be Low, Medium or High (got Hard)
-phase 1 "Needs you" must be no, or yes with a reason
-phase 1 is waiting for you, but "Needs you" has no after:
-check A1.1 is ticked but has no Result
-phase 2 has started, but a before: item has no answer
+"Needs you" has no after:
+phase 2 has an unknown status (Finished)
+phase 2 depends on phase 3, which does not exist
 phase 2 waits for your OK on phase 1, but that phase has no after:
-phase 2 depends on phase 7, which does not exist
+the "Status" line at the top is missing or empty
+size must be small, medium or large (got full)

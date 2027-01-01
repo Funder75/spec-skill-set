@@ -1,0 +1,6 @@
+no check covers G1
+a bug fix needs one check marked "(proves the fix)"
+a bug fix needs the section "Cause"
+building has started, but something still needs your decision
+the section "Approach" is missing
+broken link: ./map.md

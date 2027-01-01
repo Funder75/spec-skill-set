@@ -9,6 +9,8 @@ on:
       - main
     paths:
       - skills/spec/scripts/validate
+      - skills/spec/insider-words.txt
+      - skills/spec/examples/**
       - tests/fixtures/**
       - tests/run-fixtures.sh
       - .github/workflows/validate-fixtures.yml

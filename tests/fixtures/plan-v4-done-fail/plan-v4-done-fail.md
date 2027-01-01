@@ -1,91 +1,85 @@
 ---
-kind: bugfix
+kind: feature
+size: large
 epic: n/a
 depends_on: n/a
 work_item: n/a
 tracker_spec_url: n/a
-progress: implementing
+run: until ready to build
+approved: 2026-03-02
+progress: archived
 tech: emitted
 schema_version: 4
 ---
 
 # Booking reminders
 
-- **Design:** [plan-v4-done-fail.design.md](./plan-v4-done-fail.design.md)
-- **Technical spec:** [plan-v4-done-fail.tech.md](./plan-v4-done-fail.tech.md)
-- **Approved:** 2026-12-01
+**Status:** finished
+**Needs you:** no
+**Read more:** [design](./plan-v4-done-fail.design.md), [technical spec](./plan-v4-done-fail.tech.md)
 
-## Source
+## Result
 
-> A request in chat.
 
-## Assumptions
+## Decided for you
 
-- Reminders go out at nine in the morning.
+- On Friday you get the reminder for Monday. Reason: few people read work email on Sunday.
+- The email shows the floor as well as the desk. Reason: desk numbers repeat on each floor.
 
 ## Phases
 
-| Phase | Name | Status | Difficulty | Needs you | Depends on | Can be done together with |
-| ----- | ---- | ------ | ---------- | --------- | ---------- | ------------------------- |
-| 1 | Send the reminder | Done | Medium | no | — | — |
-| 2 | Switch it off | Done | Low | yes, before: the address the mail is sent from (answered: desk@example.com); after: read the mail once, because tone matters | 1 | — |
+| Phase | Name | Status | Needs you |
+| ----- | ---- | ------ | --------- |
+| 1 | Cancel from a link | Done | no |
+| 2 | Send the emails | Done | yes, before: a yes to the new profile column (answered: yes, 2 March); after: check that the email looks right in your own mailbox |
 
-## Phase 1 — Send the reminder
+## Phase 1: Cancel from a link
 
-**Goal:** People get the mail the day before.
+You can cancel your own booking on its page. No email is sent yet.
 
-**Delivers:** G1 (day before), Part 1 (sending)
+**Delivers:**
 
-**Read first:**
-
-- [plan-v4-done-fail.tech.md › Part 1 (sending)](./plan-v4-done-fail.tech.md#part-1-sending)
-
-**Not in this phase:** Switching it off.
+- You can cancel a booking from a link, after you confirm (G2, Part 2).
 
 ### Checks
 
-- [x] **A1.1 Mail the day before**
-  - When a booking is tomorrow, one mail goes out today.
-  - How: `npm test -- reminders`
-  - Result: Passed. `tests/reminders`
+- [ ] The owner can cancel, and the desk is free again. **Checked by:** test "owner cancels a booking" in `bookings.test.ts`.
+- [x] Opening the link alone changes nothing. **Checked by:** test "opening does not cancel" in `bookings.test.ts`.
+- [x] Someone else sees that they can only cancel their own bookings. 
+- [x] The project's own checks pass. **Checked by:** `npm test` and `npm run lint`.
 
-### Result
+### Details for the agent
 
-- Changed from the plan: None of the files moved.
+- Read first: [Part 2](./plan-v4-done-fail.tech.md#part-2-cancel-from-the-email)
+- Keep the cancel button in the administrator's list working.
 
-## Phase 2 — Switch it off
+## Phase 2: Send the emails
 
-**Goal:** People can switch the mail off.
+You get the reminder, and can turn it off. The confirmation email stays as it is.
 
-**Delivers:** Part 2 (preference)
+**Delivers:**
 
-**Read first:**
-
-- [plan-v4-done-fail.tech.md › Part 2 (preference)](./plan-v4-done-fail.tech.md#part-2-preference)
-
-**Not in this phase:** Other kinds of mail.
-
-### Checks
-
-- [x] **A2.1 No mail after switching off**
-  - Given the choice is off, when the daily run starts, no mail goes out.
-  - How: `npm test -- preference`
-  - Result: Passed.
-- [ ] **A2.2 The text reads well**
-  - The user reads the mail once.
-  - How: open the sample in `tests/sample.html`
-  - Result:
-
-### Result
-
-- Work done while waiting for you:
-
-### Gates
-
-- Old section.
-
-## Phase 3 — Not in the table
-
-**Goal:** Nothing.
+- An email at 9:00 on the working day before your booking (G1).
+- A switch in your profile that turns it off (G3).
+- The daily job behind both (Part 1).
 
 ### Checks
+
+- [x] Two bookings on one day give one email. **Check by:** test "one email per person" in `sendReminders.test.ts`.
+- [x] Running the job twice sends nothing extra. **Checked by:** test "does not send twice" in `sendReminders.test.ts`.
+- [x] Nobody gets an email after turning it off. **Checked by:** test "skips people who opted out" in `sendReminders.test.ts`.
+- [x] The email looks right in a real mailbox. **Checked by:** you, on 4 March.
+- [x] The project's own checks pass. **Checked by:** `npm test` and `npm run lint`.
+
+### Details for the agent
+
+- Read first: [Part 1](./plan-v4-done-fail.tech.md#part-1-daily-email)
+- Extra care: a mistake sends email to everyone, and the tests cannot take it back. Use the test mail server.
+
+## Follow-ups
+
+- Try text messages.
+
+## Source
+
+> "People keep forgetting their desk bookings. Can we remind them the day before?" In the interview you chose email only, and a fixed time.
