@@ -30,7 +30,7 @@ On the first phase that leaves **Not started**, set `progress: implementing` on 
 
 When starting an allowed phase, first inspect every phase currently `Awaiting sign-off`. In each such phase's **Close-out**, append the starting dispatch unit's phase id(s) to `Ran while awaiting`, comma-separated and without duplicates; if an older packet lacks that line, add it. This root-packet record is required even when the new unit is independent and even when Linear write-back is unavailable. Then set the selected unit to `Started` on the Phases Status cell.
 
-Before writing code, tell the user the phase, its tier, the reason, its **Close**, and the exact verify / Done-when command(s) that will run, so they can switch model or effort, see whether a person must continue, and see what will execute before it runs. A combinable group uses the highest tier among its members. Its **Close** is `human` if any member is `human`; otherwise `automated`. A sub-task uses its phase's tier and **Close**. When `tech: skipped` (no `.tech.md`) and the phase has no explicit tier reason that raises it, prefer **Low**.
+Before writing code, tell the user the phase, its tier, the reason, its **Close**, and the exact verify / Done-when command(s) that will run, so they can switch model or effort, see whether a person must continue, and see what will execute before it runs. A combinable group uses the highest tier among its members. Its **Close** is `human` if any member is `human`; otherwise `automated`. A sub-task uses its phase's tier and **Close**.
 
 Read **Close** from the Phases table. Packets MUST NOT carry a competing Close header. If **Close** is missing, stop and ask. Do not treat a missing **Close** as `automated`.
 

@@ -10,6 +10,7 @@ on:
     paths:
       - skills/spec/scripts/validate
       - tests/fixtures/**
+      - tests/run-fixtures.sh
       - .github/workflows/validate-fixtures.yml
 
 jobs:
@@ -20,38 +21,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
+      - name: Install more than one awk
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq mawk gawk original-awk busybox
+
       - name: Run fixture suite
-        run: |
-          set -eu
-          fail=0
-          for dir in tests/fixtures/*/; do
-            [ -d "$dir" ] || continue
-            slug=$(basename "$dir")
-            case "$slug" in
-              *-ok)
-                if ! /bin/sh skills/spec/scripts/validate "$dir"; then
-                  echo "FAIL: expected exit 0 for $slug" >&2
-                  fail=1
-                else
-                  echo "OK: $slug"
-                fi
-                ;;
-              *-fail)
-                args=""
-                case "$slug" in
-                  check-paths-fail) args="--check-paths" ;;
-                esac
-                # shellcheck disable=SC2086
-                if /bin/sh skills/spec/scripts/validate $args "$dir"; then
-                  echo "FAIL: expected non-zero for $slug" >&2
-                  fail=1
-                else
-                  echo "OK: $slug (non-zero as expected)"
-                fi
-                ;;
-              *)
-                echo "SKIP: $slug (support folder, not *-ok/*-fail)"
-                ;;
-            esac
-          done
-          exit "$fail"
+        run: sh tests/run-fixtures.sh

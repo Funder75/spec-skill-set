@@ -63,14 +63,14 @@ Before handing the folder to an implement session:
 | **Cross-cutting readiness** | When tech has **Cross-cutting boundaries and rollout**: every migration, secret, authentication, stored-data, accessibility, responsive breakpoint, or iframe / host UI boundary maps to at least one Pre-flight row, Ask-before stop, or Gates / Close owner. Prefer `agent` for observable visual, layout, or copy checks; keep `human` for auth, host, device, non-observable behaviour, secrets, stored-data, and migrations — a Pre-flight note MUST NOT replace required human Close (R11 (crosscut to gates)). Skip when no Cross-cutting section exists |
 | **Failure modes** | Empty, error, and permission (or an explicit "n/a") where the work touches users or stored data |
 | **Phase sizing** | As few phases as safely possible; verify for the phase tier passes at the end; split only for a real reason — see [Phase sizing](#phase-sizing) |
-| **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone, and the root Phases Tier label matches the phase block — see [Phase tier](#phase-tier) |
-| **Close** | Root Phases **Close** is `automated` or `human` and matches the packet. Every scenario **Check** appears in **Gates**. `automated` only when every owner is `automated` or `agent` — see [Phase close](#phase-close) |
+| **Tier** | Each phase has a tier and a reason naming its deciding factor. The tier is rated for that phase alone — see [Phase tier](#phase-tier) |
+| **Close** | Root Phases **Close** is `automated` or `human`. Every scenario **Check** appears in **Gates**. `automated` only when every owner is `automated` or `agent` — see [Phase close](#phase-close) |
 | **Executable owner** | Scenario **Check** / Gates owner is not `agent` when the subject is executable behaviour under a **Lands in** line; the **Test plan** names the committed automated tests |
-| **Non-goals are real** | Out-of-scope names concrete deferrals |
+| **Out of scope is real** | Out-of-scope names concrete deferrals |
 | **Concrete paths** | **Lands in** lines name real modules discovered while exploring (SL2/R1 (lines bind)) |
 | **New files justified** | Every **Lands in** line that says new has a one-line reason. Default is extend |
 | **Risks are selective** | Risks only list items that change approach, sequencing, or testing |
-| **Spec and siblings agree** | No scope, glossary, or non-goal drift between `<slug>.design.md` and the other docs |
+| **Spec and siblings agree** | No scope or glossary drift between `<slug>.design.md` and the other docs |
 | **Open questions Blocks** | A Tech `QTn` (or root `Qn`) item MAY remain only when its **Blocks** line does not include phase 1 (SL2/R4 (phase one blocks)). Ready checks look at Tech Open questions (and root when present) — not Design product `QDn` items |
 | **Loose wire contract** | Each wire line is an exact token or `n/a` |
 | **Missing branch evidence** | Each multi-condition rule has a table or two examples |
@@ -103,7 +103,7 @@ Name true siblings in **Combinable with** so a later implement session can combi
 
 Place human-checked work as late as **Depends on** allows. A migration, auth, or secrets phase that a later automated phase does not need can sit after that automated work, so person sign-off does not stall independent units.
 
-Deferrals belong in **Non-goals**. There is no stretch list.
+Deferrals belong in **Out of scope**. There is no stretch list.
 
 ---
 
@@ -117,7 +117,7 @@ The tier selects the default row in **Verify tiers**. A phase that needs a stron
 
 ### Levels
 
-- **Low.** The implementer applies a change that is already decided. The deliverables and tech docs say what to write. Mistakes show up in lint or typecheck. Size does not matter: a rename across 40 files can be Low.
+- **Low.** The implementer applies a change that is already decided. The **Lands in** lines and tech docs say what to write. Mistakes show up in lint or typecheck. Size does not matter: a rename across 40 files can be Low.
 - **Medium.** The implementer makes local design choices within a known pattern. That includes composing existing pieces, wiring a new view, route, or composable, and handling the listed empty, error, and permission states. Mistakes show up in typecheck or when running the feature locally.
 - **High.** The implementer has to reason about behaviour that cannot be seen in one place: ordering, lifecycle, contracts other code relies on, security, or stored data. Mistakes can pass lint and typecheck, then surface only at runtime, on another surface, or for another user.
 
@@ -197,7 +197,7 @@ When a later phase must wait for person accept of an earlier **Close** `human` p
 | `- [ ] A2.1–A2.4 pass` (or lone `A2.3 pass`) in Done when | Tier verify / stronger command / regression lines only; scenario ticks on the title lines |
 | Plain scenario titles with range pass lines in Done when | `- [ ] **A2.1 — …**` on each scenario; Done when stays slim |
 
-### Non-goals
+### Out of scope
 
 | Bad | Good |
 | --- | ---- |

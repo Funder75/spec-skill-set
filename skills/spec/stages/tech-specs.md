@@ -196,6 +196,10 @@ When `progress` is already `plan` or later, keep that value and still set `tech:
 
 When this update **actually changes** `Progress` (for example `design` → `tech`), run [linear-sync/status.md](linear-sync/status.md) › Progress → Tracker Spec when write-back is allowed (G3 (status mirror), R11 (status mirror), R12 (selective tracker writes)). A write that leaves Progress unchanged MUST NOT run a Progress→Tracker write. Update **only** the Tracker Spec by its stored frontmatter `work_item` id. On a real Progress delta, append a progress-log comment; no-op → none (R13 (progress log)). MUST NOT run full explicit sync for a routine root change. `work_item: n/a` (or missing) → skip (R22 (reference gate)). MCP / map missing → warn once; skip write-back (R1 (conventions gate), R21 (mcp session)). Linear MUST NOT drive Progress (G7 (repo canonical)). If this stage rewrites `## Proposal`, `## Out of scope`, or goals on a linked folder, the Linear description is stale: tell the user to run `/spec linear sync` ([linear-sync/link-document.md](linear-sync/link-document.md) › Description › Refresh).
 
+## Mechanical validate
+
+After the technical sibling write and root update, run `<skill-root>/scripts/validate` (skill-root is the directory that contains `SKILL.md` and `stages/`) on the folder's full path and fix every finding before the cold-reader pass. If the script fails to launch, say so and check short names, **Lands in** lines, and root `tech` by hand.
+
 ## Cold-reader pass
 
 After the technical sibling write and root update, and immediately before Stop, run the cold-reader pass in [design-quality.md](../design-quality.md) › Cold-reader pass.
