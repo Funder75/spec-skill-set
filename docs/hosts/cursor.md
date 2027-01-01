@@ -39,19 +39,19 @@ This does not change a plugin install under `~/.cursor/plugins/`. Reload the win
 
 ## Invoke
 
-Use `/spec` or a peer such as `/spec-create`. Saying "spec" does not load it.
+Use `/spec` or a shortcut such as `/spec-create`. Saying "spec" does not load it.
 
 ## Capabilities
 
 | Capability | In Cursor |
 | ---------- | --------- |
-| Structured ask | AskQuestion |
-| Fresh implementer, review, cold-reader | Task subagents |
-| Remote agent | Cloud Agent |
-| Kickoff from a tracker | Assign or mention `@Cursor` on the issue |
+| Asking questions | AskQuestion |
+| Fresh agents to read, build and review | Task subagents |
+| Cloud agent | Cloud Agent |
+| Starting from a ticket | Assign or mention `@Cursor` on the issue |
 
 ## Linear and Cloud Agents
 
 - **MCP sign-in.** Assigning `@Cursor` in Linear starts a run. It is not Linear MCP sign-in.
-- **Kickoff.** Assign a Tracker Phase that already has brief-quality text. Have the kickoff message invoke `/spec implement`. Assigning the issue, or saying "spec", does not load the skill.
+- **Kickoff.** Assign the sub-issue of a phase, and have the message invoke `/spec implement`. Assigning the issue, or saying "spec", does not load the skill.
 - **Cloud Linear MCP.** Cloud Agents use a separate MCP sign-in from the desktop app, and Linear OAuth there is often unavailable. Treat a Cloud Agent as kickoff-only for tracker writes unless that session clearly has working Linear MCP.

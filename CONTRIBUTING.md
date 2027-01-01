@@ -6,12 +6,12 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
 
-- **Bugs** — skill stages that skip a gate, wrong Kind / progress behaviour, or install/discovery issues. Use the Bug report issue template.
+- **Bugs** — a check or approval that is skipped, a wrong size or status, or install problems. Use the Bug report issue template.
 - **Ideas** — clearer stage copy, better templates, or workflow gaps. Use the Feature request template.
 - **Docs** — README, `spec_docs/README.md`, or stage markdown that confuses humans or agents.
 - **Code / skill changes** — edits under `skills/spec/` (stages, templates, checklists) and small supporting scripts.
 
-Prefer a focused PR over a large rewrite. Open an issue first if the change would alter gates, Kind, or progress semantics.
+Prefer a focused PR over a large rewrite. Open an issue first if the change would alter when the skill stops, the sizes, or the statuses.
 
 ## Development setup
 
@@ -19,12 +19,13 @@ Use any supported agent. See [`docs/hosts/`](docs/hosts/README.md) for install g
 
 ### Mechanical checks
 
-Run the validate fixture suite locally the same way CI does (see `.github/workflows/validate-fixtures.yml`):
+Run the tests of the checker the same way CI does:
 
 ```bash
-# expected exit 0 for tests/fixtures/*-ok/, non-zero for *-fail/
-/bin/sh skills/spec/scripts/validate tests/fixtures/<slug>/
+sh tests/run-fixtures.sh
 ```
+
+It runs every folder in `tests/fixtures/`, once for each `awk` it finds (`gawk`, `mawk`, `original-awk`, `busybox`). Install more than one: a pattern that one `awk` does not know silently matches nothing. Folders ending in `-ok` must pass and folders ending in `-fail` must fail. Each line of an `expected.txt` must appear in the output.
 
 When `scripts/update-user-spec-skill.sh` changes, run its tests:
 
@@ -32,11 +33,11 @@ When `scripts/update-user-spec-skill.sh` changes, run its tests:
 bash tests/update-user-spec-skill/run.sh
 ```
 
-When contract paths, `SCHEMA_VERSION`, or `UPDATE_CHANGES.md` change, also run `./scripts/check-schema-version.sh`.
+When templates, file names, `SCHEMA_VERSION` or `UPDATE_CHANGES.md` change, also run `./scripts/check-schema-version.sh`.
 
 ### Try skill changes live (`/spec`)
 
-Install your checkout into the agent you use. This loads `/spec` and the thin `skills/spec-*/` peer skills beside it:
+Install your checkout into the agent you use. This loads `/spec` and the `skills/spec-*/` shortcuts beside it:
 
 ```bash
 ./scripts/update-user-spec-skill.sh --host claude
@@ -51,29 +52,38 @@ In Cursor you can also load a local plugin copy. See [Cursor](docs/hosts/cursor.
 Files under `skills/` run on every agent.
 
 - **Name a capability, not a tool.** Use the names in [`skills/spec/SKILL.md`](skills/spec/SKILL.md) › Host capabilities. A host tool or product may appear only as an example.
-- **Give a fallback.** A step that needs an optional tool says what to do without it. The fallback keeps the same gates and checks.
-- **Put host details in the adapter.** Install paths, versions, and product quirks belong in `docs/hosts/` or the install script.
+- **Give a fallback.** A step that needs an optional tool says what to do without it. The fallback keeps the same checks.
+- **Put host details in the host guide.** Install paths, versions, and product quirks belong in `docs/hosts/` or the install script.
+
+### Keep the skill short and plain
+
+Every run reads these files, so each word costs time.
+
+- **Say each rule once,** in the file that owns it, and link to it from elsewhere.
+- **Write in everyday words.** What the skill says to users follows [`writing-style.md`](skills/spec/writing-style.md). Add a word that only insiders know to [`insider-words.txt`](skills/spec/insider-words.txt), and the checker warns about it.
+- **No history and no rule numbers** in the instructions. Old names belong in [`old-folders.md`](skills/spec/old-folders.md).
+- **Think twice before adding a stop.** [`running.md`](skills/spec/running.md) lists when the skill may ask the user.
 
 ## Pull requests
 
 1. Branch from `main`.
 2. Keep the diff scoped — one concern per PR when practical.
-3. Match existing stage and template style (gates stay explicit; do not invent process in tip bullets alone).
+3. Match the style of the existing stages and templates.
 4. If you change agent behaviour, update the relevant file under `skills/spec/stages/` (or related skill docs), not only the top-level README.
 5. Fill out the PR template and link any related issue.
 
-### Schema version and contract paths
+### Version of the folder format
 
-`skills/spec/SCHEMA_VERSION` may match `main` on ordinary PRs (equal-ok). If the integer changes, it MUST be exactly `main + 1` — jumps and downgrades fail CI.
+`skills/spec/SCHEMA_VERSION` matches `main` in most pull requests. When it changes, it must be exactly one higher.
 
-**Contract paths** for hop-or-acknowledge are only:
+Two places define the format:
 
-- `skills/spec/templates/` (seed files)
-- the emitted role map (**D1 (role map)**) in `skills/spec/spec-docs.md`
+- `skills/spec/templates/`
+- the table under **File names** in `skills/spec/spec-docs.md`
 
-When a PR changes those paths, either append a new hop block in `skills/spec/UPDATE_CHANGES.md` (and bump `SCHEMA_VERSION` when the hop advances the integer) **or** check the **No schema bump** box in the PR template. Run `./scripts/check-schema-version.sh` locally before merge; `.github/workflows/schema-version.yml` runs the same check on PRs to `main`.
+When existing folders must change too, add a step to `skills/spec/UPDATE_CHANGES.md` and raise `SCHEMA_VERSION` by one. Otherwise, tick the **No schema bump** box in the pull request. Run `./scripts/check-schema-version.sh` locally before merge; `.github/workflows/schema-version.yml` runs the same check on PRs to `main`.
 
-This merge discipline stays in this repository. Do not put it in the shipped consumer skill Help body.
+This rule is for this repository only. Keep it out of the skill itself.
 
 ## Security
 

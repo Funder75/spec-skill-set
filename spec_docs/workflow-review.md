@@ -1,6 +1,6 @@
 # Spec workflow review
 
-A review of the templates, guides and stage files on `main` at `206a0e8`. It covers three questions: how to involve you less, how to handle small features, and why the specs are hard to read. This is a report only. Nothing in the skill has changed. File references are relative to `skills/spec/` or its `stages/` folder unless a longer path is given.
+A review of the templates, guides and stage files on `main` at `206a0e8`. It covers three questions: how to involve you less, how to handle small features, and why the specs are hard to read. Everything it recommends has since been implemented, apart from the two live tests under [How to tell it worked](#6-suggested-order). The text below describes the skill before that. File references are relative to `skills/spec/` or its `stages/` folder unless a longer path is given.
 
 ## Summary
 

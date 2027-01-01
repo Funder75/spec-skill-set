@@ -24,18 +24,18 @@ Commit the result in that project. When the same skill exists in both places, Cl
 
 ## Invoke
 
-Put the command at the start of the message: `/spec`, `/spec create …`, or a peer such as `/spec-create`. The skills set `disable-model-invocation: true`, so Claude does not start them on its own.
+Put the command at the start of the message: `/spec`, `/spec create …`, or a shortcut such as `/spec-create`. The skills set `disable-model-invocation: true`, so Claude does not start them on its own.
 
 ## Capabilities
 
 | Capability | In Claude Code |
 | ---------- | -------------- |
-| Structured ask | AskUserQuestion. A longer option list falls back to lettered chat |
-| Fresh implementer, review, cold-reader | Subagents |
-| Remote agent | Claude Code cloud session. Commit the skill to the project first |
+| Asking questions | AskUserQuestion, for up to four questions. More come as a numbered list |
+| Fresh agents to read, build and review | Subagents |
+| Cloud agent | Claude Code cloud session. Commit the skill to the project first |
 
 There is no plugin marketplace entry for Claude Code yet.
 
 ## Linear
 
-Connect the Linear MCP server in Claude Code before using tracker write-back. A cloud session needs its own Linear connection.
+Connect the Linear MCP server in Claude Code before using the Linear sync. A cloud session needs its own Linear connection.

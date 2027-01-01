@@ -14,7 +14,7 @@ Once promoted to a spec - we should remove it entirely from here.
 
 The core and adapter split has shipped: see `docs/hosts/README.md` and `skills/spec/SKILL.md` › Host capabilities. Still open:
 
-- **Smoke tests.** Run the checklist in `docs/hosts/README.md` on Antigravity and Codex. On Claude Code, the create, validate, and subagent steps are still to run.
+- **Smoke tests.** Run the checklist in `docs/hosts/README.md` on Antigravity and Codex. On Claude Code, steps 3 to 6 are still to run.
 - **Marketplaces.** Publish beyond the Cursor GitHub install, for example a Claude Code plugin.
 - **Implicit runs.** Agents that ignore `disable-model-invocation` need their own setting. Codex uses `agents/openai.yaml`.
 - **Slash prefix.** Follows the rebrand ([`rebrand-naming.md`](./rebrand-naming.md)).

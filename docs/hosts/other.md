@@ -33,6 +33,6 @@ When the docs or the agent say `/spec <action>`, use your agent's form with the 
 ## Things to know
 
 - **Implicit runs.** The skills set `disable-model-invocation: true`. An agent that ignores that field may start the skill on its own. Codex uses its own setting for this, `allow_implicit_invocation`, and this repo does not ship that file.
-- **No question tool.** Closed questions come as a lettered list. Reply with the letter.
-- **No subagents.** For a plan with several phases, the skill offers a phase brief to paste into a new session. That session stops at `Reviewing`. Go back to the first session and say continue, and it reviews the work. You can also choose to stay in one session.
+- **No question tool.** Questions come as one numbered list. Reply "go" to accept the suggestions.
+- **No subagents.** The same session builds and reviews each phase, and reads the files again before each step. When the session gets too long, it offers a brief to paste into a new one. That session stops when its phase is ready for review. Go back to the first one and say "continue".
 - **Remote runs.** A cloud machine usually lacks your user-level skills. Commit the skill into the project, or use a brief that stands alone.

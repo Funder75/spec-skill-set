@@ -6,13 +6,14 @@ work_item: n/a
 tracker_spec_url: n/a
 progress: tech
 tech: emitted
-schema_version: 3
+schema_version: 4
 ---
 
 # Generic tracker support
 
 - **Design:** [generic-tracker-support.design.md](./generic-tracker-support.design.md)
-- **Tech:** [generic-tracker-support.tech.md](./generic-tracker-support.tech.md)
+- **Technical spec:** [generic-tracker-support.tech.md](./generic-tracker-support.tech.md)
+- **Approved:** before version 4
 
 ## Source
 

@@ -49,15 +49,15 @@ Tracker work still follows today's rules. The repo stays canonical, writes are o
 
 ### G5 (tracker field names) — Frontmatter keys are clearly tracker fields
 
-- Tracker keys on the root and the epic file have names that read as tracker fields, using `tracker_spec_id` and `tracker_spec_url` (plus matching epic project keys) (D3).
+- Tracker keys on the root and the epic file have names that read as tracker fields, using `tracker_spec_id` and `tracker_spec_url` (plus matching epic project keys). See D3 (key names).
 - The schema version goes up. A schema hop in the update stage renames the keys in active folders.
 - After the hop, validate passes on a renamed folder and reports the old keys as outdated.
 - Archived folders are not touched.
 
 ### G6 (proven on Azure DevOps) — One real run on a second tracker
 
-- A manual, person-approved run on the `EnityDev` Azure DevOps project (D5) covers create from a work item id, link-back, phase create, and status mirror. Blockers are skipped on Azure DevOps and recorded as a known gap (D6).
-- Each step records pass or fail in the owning phase close-out.
+- A manual, person-approved run on the `EnityDev` Azure DevOps project covers create from a work item id, link-back, phase create, and status mirror. Blockers are skipped on Azure DevOps and recorded as a known gap. See D5 (test project) and D6 (blocker removal).
+- Each step records pass or fail in the result of that phase.
 - Nothing is written to Azure DevOps without the person approving that run.
 
 ## User journeys
@@ -78,7 +78,7 @@ Goes wrong when:
 - A convention field is empty. The skill warns once and skips write-back (G4 (tracker choice in conventions)).
 - Azure DevOps cannot do an operation, such as a blocker link. The skill warns once and skips that step (G3 (tracker adapters)).
 
-Covers: G2 (neutral operations), G3 (tracker adapters), G4 (tracker choice in conventions)
+Delivers: G2 (neutral operations), G3 (tracker adapters), G4 (tracker choice in conventions)
 
 ### Existing Linear team updates
 
@@ -95,19 +95,19 @@ Goes wrong when:
 
 - A folder is partly renamed. Validate names the old key and the fix (G5 (tracker field names)).
 
-Covers: G1 (tracker wording), G3 (tracker adapters), G5 (tracker field names)
+Delivers: G1 (tracker wording), G3 (tracker adapters), G5 (tracker field names)
 
 ### Manual run on Azure DevOps
 
 Starting point: A maintainer wants evidence that the layer works on a second tracker.
 
-1. They approve the run against `EnityDev` (D5).
-2. The run exercises create-from, link-back, a phase, and a status change; blockers are skipped as a known gap (D6).
+1. They approve the run against `EnityDev`.
+2. The run exercises create-from, link-back, a phase, and a status change; blockers are skipped as a known gap.
 3. Each result is recorded.
 
-End state: Close-outs show which operations passed on Azure DevOps and which are known gaps.
+End state: The results show which operations passed on Azure DevOps and which are known gaps.
 
-Covers: G6 (proven on Azure DevOps)
+Delivers: G6 (proven on Azure DevOps)
 
 ## Constraints
 
@@ -117,11 +117,7 @@ Covers: G6 (proven on Azure DevOps)
 ## Concerns
 
 - **Schema hop reaches every active folder.** The key rename changes the folder contract. If the hop or validate lags, active folders fail validate. If left: teams see validate errors on upgrade.
-- **Azure DevOps lacks blocker link removal.** The visible tool list has no way to remove a link, so blockers are skipped on Azure DevOps and recorded as a known gap (D6).
-
-## Open questions
-
-_None._
+- **Azure DevOps lacks blocker link removal.** The visible tool list has no way to remove a link, so blockers are skipped on Azure DevOps and recorded as a known gap. See D6 (blocker removal).
 
 ## Decisions
 
