@@ -1,6 +1,6 @@
 # Spec workflow review
 
-A review of the spec skill, based on how it was used in a real coding project: [BoardCraft](https://github.com/Funder75/boardcraft). I read its 12 feature specs (10 finished, 2 active) and compared them with the code that was built. The review covers four questions: why specs are hard to read, how to involve you less, how to handle small features, and what gets lost along the way.
+A review of the spec skill, based on how it was used in a real coding project: [BoardCraft](https://github.com/Funder75/boardcraft). I read its 12 feature specs (10 finished, 2 active) and compared them with the code that was built. The review covers five questions: why specs are hard to read, how to involve you less, how to handle small features, how to simplify the templates, and what gets lost along the way.
 
 This is a report only. Nothing in the skill or in BoardCraft has changed. Rule references such as `plan.md:41` are in `skills/spec/` or its `stages/` folder. Spec names such as `sheet-files` are folders in BoardCraft's [`spec_docs/`](https://github.com/Funder75/boardcraft/tree/main/spec_docs).
 
@@ -10,9 +10,10 @@ This is a report only. Nothing in the skill or in BoardCraft has changed. Rule r
 2. **You are asked the same things again.** The command that starts the desktop app was approved in three separate specs. A build command known to be faulty on 22 December was still the default on 31 December, and blocked a feature that day.
 3. **Findings are written down and then lost.** The finished specs hold about 50 follow-up notes. They sit in archived folders that the skill tells agents not to read.
 4. **There is no light route.** The smallest spec is about 5,500 words. One feature was built without the planning step, and the workflow never noticed.
-5. **The checker has three faults.** One check does nothing on some machines. Two others report errors that are not there.
+5. **The plan file is mostly about checking.** 71% of its words are checks and evidence, spread over five sections per phase. One list can replace them.
+6. **The checker has three faults.** One check does nothing on some machines. Two others report errors that are not there.
 
-**My recommendation:** fix the checker, then stop losing findings and approvals, then make plans and results readable. After that, reduce the stops and add a light route.
+**My recommendation:** fix the checker, then stop losing findings and approvals, then make plans and results readable. After that, reduce the stops, add a light route, and simplify the templates.
 
 ## What changed since the first version
 
@@ -24,9 +25,11 @@ The first version used the specs for this skill itself. Those are unusual: they 
 | Specs are too large compared with the code | **Only for small features.** BoardCraft has about 15,000 lines of feature specs and 46,500 lines of code and tests |
 | The simplest feature stops for you nine times | **Still true in the rules.** BoardCraft shows which stops earn their place |
 | There is no small-feature route | **Still true.** The evidence is now about skipped steps, not only word counts |
-| Write each check once | **Still useful, but minor.** The copied check lists are only 5% of the text. The checks and the results are 56% |
+| You must remember what labels such as G2 mean | **Confirmed.** 80% of the "Covers" items in BoardCraft are labels with no explanation |
+| Cut the design from 13 sections to seven | **Softened.** BoardCraft's designs use 8 or 9 sections and read well. A light trim is enough |
+| Turn the five check sections into one list | **Confirmed, and more important than the design.** See [section 4](#4-simpler-templates) |
 | Rename "Combinable with" and "Ran while awaiting" | **Remove them instead.** None of the 30 phases used them |
-| Lost follow-ups, repeated approvals, missing evidence | **New.** See [section 4](#4-stop-losing-what-you-learn) |
+| Lost follow-ups, repeated approvals, missing evidence | **New.** See [section 5](#5-stop-losing-what-you-learn) |
 
 ## 1. Readable plans and results
 
@@ -43,6 +46,14 @@ Sentence length is fine everywhere. Code names are expected in a technical spec,
 The designs show that the skill can write plainly. This is from `rotate-and-appearance`:
 
 > While resizing, the dragged edge follows the pointer. The opposite edge or corner stays in place.
+
+### Labels you have to remember
+
+The specs often use a label where you need an explanation. "G7 (size limits) stops the handle at the limit" still makes sense. "SL2/R9 (refresh)" does not, unless you remember that rule.
+
+- **There are many.** The 12 specs define about 530 labels and refer to them about 1,300 times.
+- **The "Covers" lists are mostly labels.** They should tell you what a phase delivers. But 182 of 227 items are only labels with a short name. Phase 1 of `box-model-editor` lists 18 and explains none.
+- **The rules ask for this.** A reference is correct as soon as it has its short name (`writing-style.md:40`). No rule says that the sentence must make sense without it.
 
 ### Why plans and results are harder
 
@@ -74,19 +85,32 @@ The details can follow below, for the agent.
 
 ### What to change
 
-**1.1 Start every plan and every result with a short plain summary.** A plan says what you get, what it needs from you, and what is left out. A result says whether it works, how it was checked, what is worth knowing, and what needs you. Limit each to five lines without rule numbers or code names.
+**1.1 Start every plan and every result with a short plain summary.** A plan says what you get, what it needs from you, and what is left out. A result says whether it works, how it was checked, what is worth knowing, and what needs you. Limit each to five lines without labels or code names.
 
 **1.2 Put the agent's details below the summary.** Use one heading, such as "Details for the agent". You can stop reading there.
 
 **1.3 Extend the style guide.** Suggested text:
 
-> Everything the user reads must make sense to someone who has never seen this workflow. This covers designs, summaries, questions and status messages. Use everyday words. Do not use the workflow's own terms. Do not put rule numbers inside sentences.
+> Everything the user reads must make sense to someone who has never seen this workflow. This covers designs, summaries, questions and status messages. Use everyday words. Do not use the workflow's own terms. Say what you mean in a plain sentence, then put any reference in parentheses at the end.
 
 Use the rewrites above as its examples. The guide's current "good" example contains a code name and two rule numbers (`writing-style.md:80`).
 
-**1.4 Say each result once.** Keep it in the phase. Follow-ups and As built should link to it, not repeat it.
+**1.4 Write the sentence first, then the reference in parentheses.** The test is simple: delete everything in parentheses, and the sentence must still tell you what happens.
 
-**1.5 Rename what you see, and remove what nobody uses.**
+| In BoardCraft today | Sentence first |
+| --- | --- |
+| "G3 (per-axis size)", as a line in "Covers" | Width and height can each have their own size mode (G3). |
+| "The name is already in use. G3 (rename) explains it in the dialog." | If the name is already in use, the rename dialog says so (G3). |
+
+- **Use it in every file,** and in chat. "Covers" gets one plain line per item.
+- **Drop the short name inside the parentheses.** The sentence already says it. The short name stays in the heading where the label is defined.
+- **Link the reference** when it points to another file.
+- **Leave out references nobody needs to look up.**
+- **Change the checker first.** Today it reports "(G3)" as an error, and it uses the short names to check that every goal is covered.
+
+**1.5 Say each result once.** Keep it in the phase. Follow-ups and As built should link to it, not repeat it.
+
+**1.6 Rename what you see, and remove what nobody uses.** Some of these sections disappear if you also simplify the templates ([section 4](#4-simpler-templates)).
 
 | Today | Suggested |
 | --- | --- |
@@ -104,9 +128,9 @@ Use the rewrites above as its examples. The guide's current "good" example conta
 | Combinable with, Ran while awaiting | Remove, or show only when used |
 | Tracker phase, work item, tracker link, epic | Show only when a tracker or an epic is used |
 
-**1.6 Let the checker warn about reading problems.** It can flag a missing summary, paragraphs over about 80 words, and rule numbers in a summary. Start with warnings, so existing folders do not fail.
+**1.7 Let the checker warn about reading problems.** It can flag a missing summary, paragraphs over about 80 words, and labels outside parentheses. Start with warnings, so existing folders do not fail.
 
-**1.7 Add an outsider read.** The final re-read asks whether a developer could build it (`design-quality.md:19`). Add one question: would someone outside the project understand the design and the summaries? This costs you no extra step.
+**1.8 Add an outsider read.** The final re-read asks whether a developer could build it (`design-quality.md:19`). Add one question: would someone outside the project understand the design and the summaries? This costs you no extra step.
 
 ## 2. Less human in the loop
 
@@ -131,7 +155,7 @@ Auto-continue removes stops 2 to 6. But it is forgotten after each session, any 
 ### What BoardCraft shows
 
 - **Questions before the work starts are worth it.** BoardCraft's plans hold 32 such questions, most of them about new dependencies, commands and accounts. They were asked up front, so most work could run without waiting. Keep this part.
-- **Many questions were repeats.** See [section 4](#4-stop-losing-what-you-learn).
+- **Many questions were repeats.** See [section 5](#5-stop-losing-what-you-learn).
 - **No rejected human check is recorded.** The finished features had 32 checks for a person. One was not run, because there was no second Google account, and tests covered it instead. The rest were accepted, often in one go ("all good"). You may have found problems that were never written down, so treat this as a hint, not proof.
 - **Agents can do some of those checks.** In `user-workspace-settings`, a person accepted two checks. An agent then ran both in the real desktop app the same day.
 - **The agent review finds real faults.** In `file-editors` it found that switching project during a save could go wrong. In `user-workspace-settings` it found that the file list could appear before the settings were read. Keep this review.
@@ -224,7 +248,60 @@ itself is correct.
 
 **3.6 Notice work that is already built.** When asked what is next, the agent should check whether the files and functions named in the technical spec exist. If they do, it offers to write the result and archive.
 
-## 4. Stop losing what you learn
+## 4. Simpler templates
+
+### What BoardCraft shows
+
+- **The plan file is mostly about checking.** Each phase has five sections for it: Test plan, Acceptance scenarios, Done when, Gates and Close-out. Together they hold 71% of the words.
+- **The best summary comes last.** "As built" says in about 60 to 470 words what was delivered. It comes after 1,500 to 7,300 words of plan and evidence.
+- **Empty fields are filled in anyway.** The technical specs say "n/a" 244 times. "Flags: n/a" alone appears 54 times.
+- **No technical spec lists its files in one place.** They are spread over 12 to 54 "Lands in" lines per spec.
+- **The templates are mostly instructions.** 72% of the words in the four spec templates are hidden notes to the agent. None contains a finished example to copy.
+- **The designs need the least work.** They do repeat some facts. In `explorer-file-actions`, "a move never replaces a file" is a goal, a journey note and a decision, and the technical spec repeats it.
+
+### What to change
+
+**4.1 Put status and result at the top of the plan file.**
+
+```markdown
+# Title
+**Status:** building phase 2 of 3
+**Needs you:** no
+**Read more:** design, technical spec
+
+## Result            filled in when finished: what was delivered, and what differs from the design
+## Phases            name, status, needs you. Add a column only when it is used
+## Phase 1: name
+What exists when this phase is done, and what it leaves alone.
+### Checks
+### Details for the agent
+```
+
+**4.2 Turn the five check sections into one list.** Each check is one line, and its result is added to that line. This check from `studio-chrome` is written in three places today:
+
+> - **Scenario:** "Closing the last tab shows the empty prompt", with five more lines for the journey, who checks it, and Given, When and Then
+> - **Gates:** a table row with the check number, who checks it, and the evidence
+> - **Close-out:** "A1.3 empty copy No file open / Open a file from the project explorer."
+
+With one list, it becomes:
+
+> - [x] Closing the last tab shows "No file open". **Checked by:** an agent, in the browser.
+
+Write long evidence only when a check fails or a person has to judge it. Tests that the agent must write can stay as a short list under "Details for the agent".
+
+**4.3 Open the technical spec with an overview.** Give the approach in three to five sentences, then list the files for each part once. Leave out every field that would say "n/a".
+
+**4.4 Trim the design lightly.** Move questions that need your answer to the top. Merge Constraints, Concerns and Notes into "Worth knowing". Explain a word where it is used, instead of in a glossary. Keep a decision only if there was a real alternative. Keep goals and journeys, because they read well.
+
+**4.5 Give bugfixes their own short template.** What happens now, what should happen, what must stay the same, the cause, and how it is checked. Today, features and bugfixes share one template.
+
+**4.6 Replace most hidden notes with one finished example.** Keep one short hint per section. Agents copy what they see, so a good example teaches more than a page of rules. The `rotate-and-appearance` design is a good starting point.
+
+**4.7 Let the small page grow into the full design.** Use the same headings in both, so the agent adds sections and never has to rewrite.
+
+**What to be careful with:** the checker looks for today's headings by name. The templates, the checker and the update step for existing folders must change together.
+
+## 5. Stop losing what you learn
 
 ### What happens today
 
@@ -240,19 +317,19 @@ The phase results hold about 50 follow-up notes. Some are settled by now, but no
 
 ### What to change
 
-**4.1 Keep one open list per project.** When a spec is archived, move each open follow-up to that list, or drop it with a reason. In BoardCraft, `ideas.md` already plays this role.
+**5.1 Keep one open list per project.** When a spec is archived, move each open follow-up to that list, or drop it with a reason. In BoardCraft, `ideas.md` already plays this role.
 
-**4.2 Remember an approval.** When you approve a command that will be needed again, save it in the project settings. Look in the project's main instructions too before asking.
+**5.2 Remember an approval.** When you approve a command that will be needed again, save it in the project settings. Look in the project's main instructions too before asking.
 
-**4.3 Fix a default that failed.** When a build or test command is replaced in one spec, offer to change the project default at the same time.
+**5.3 Fix a default that failed.** When a build or test command is replaced in one spec, offer to change the project default at the same time.
 
-**4.4 Ask one question at the end.** "Should the project settings change because of this?" The agent suggests the answer. This idea is already in this repo's `todos.md`, and BoardCraft shows that it is worth doing.
+**5.4 Ask one question at the end.** "Should the project settings change because of this?" The agent suggests the answer. This idea is already in this repo's `todos.md`, and BoardCraft shows that it is worth doing.
 
-**4.5 Keep evidence that lasts.** Save the few important screenshots in the spec folder. Otherwise describe what was seen, without a file name.
+**5.5 Keep evidence that lasts.** Save the few important screenshots in the spec folder. Otherwise describe what was seen, without a file name.
 
-**4.6 Update links when a folder moves.** The checker could report broken links between specs.
+**5.6 Update links when a folder moves.** The checker could report broken links between specs.
 
-## 5. Bugs and contradictions
+## 6. Bugs and contradictions
 
 I checked each of these again on the current version.
 
@@ -268,7 +345,7 @@ I checked each of these again on the current version.
 | **Old names remain.** "Non-goals" and "deliverables" are still used after being replaced. | `design-quality.md:106`, `:120` | Use the current names. |
 | **Help points to a list that users cannot find.** The README template copies the same reference into every project, including BoardCraft. | `SKILL.md:60`, `templates/spec-docs-readme.md:49` | List the commands there. |
 
-## 6. Smaller inconveniences
+## 7. Smaller inconveniences
 
 - **The project README goes stale.** BoardCraft's copy names commands such as `/spec_promote`, which are now spelled `/spec-promote`. It also explains old file types the project never used. Keep only the project's own settings in the copy, and link to the rest.
 - **The instructions are very long.** A full run from idea to archive points the agent at about 43,000 words, if it reads each file in full. That makes rules easier to miss.
@@ -278,19 +355,19 @@ I checked each of these again on the current version.
 - **Phase numbers should follow the build order.** `user-workspace-settings` runs in the order 1.1, 2, 3, 1.2.
 - **Setup is a 13-question interview.** The agent could read the repo, propose all the answers, and ask you to confirm once.
 
-## 7. Suggested order
+## 8. Suggested order
 
 [Pull request 15](https://github.com/Funder75/spec-skill-set/pull/15) is still open and edits many of the same files. Merge or close it first.
 
 | Step | What | Size | Result for you |
 | --- | --- | --- | --- |
-| 1 | Checker faults and contradictions (section 5) | Small | Checks you can trust |
-| 2 | Remember approvals, one open list, fix failed defaults (4.1 to 4.4) | Small | No repeated questions, no lost findings |
-| 3 | Plain summaries and the style rule (1.1 to 1.4, 1.7) | Small | You can read a plan or a result in a minute |
+| 1 | Checker faults and contradictions (section 6) | Small | Checks you can trust |
+| 2 | Remember approvals, one open list, fix failed defaults (5.1 to 5.4) | Small | No repeated questions, no lost findings |
+| 3 | Plain summaries, sentences before labels, and the outsider read (1.1 to 1.5, 1.8) | Small | You can read a plan or a result in a minute |
 | 4 | One approval, grouped questions, final message (section 2) | Medium | One planned stop, plus real risks |
 | 5 | Small and medium routes (section 3) | Medium | Less paperwork for small work |
-| 6 | New headings, unused fields removed, reading warnings (1.5, 1.6) | Medium | Plain documents throughout |
-| 7 | Shorter instructions and README (section 6) | Large | More reliable agents |
+| 6 | Simpler templates, new headings, reading warnings (section 4, 1.6, 1.7) | Large | Shorter documents, with what you need first |
+| 7 | Shorter instructions and README (section 7) | Large | More reliable agents |
 
 Steps 5 and 6 change the file format, so existing folders need an update step. Do them together if you can.
 
@@ -298,7 +375,7 @@ Steps 5 and 6 change the file format, so existing folders need an update step. D
 
 **How to tell it worked:** build two BoardCraft items with the new version, one small and one full. Count how often you were asked something. Then ask someone outside the project to explain the plan and the result back to you.
 
-## 8. Decisions for you
+## 9. Decisions for you
 
 1. **May one approval cover the build and the archive?** The skill was deliberately designed to stop before both. I recommend yes, with the risk list as the safeguard.
 2. **May the agent settle minor questions itself?** I recommend yes, with every assumption shown in the final message.
@@ -306,6 +383,7 @@ Steps 5 and 6 change the file format, so existing folders need an update step. D
 4. **May work that fits one session skip the phases?** I recommend yes. `rotate-and-appearance` shows it can work, but a result must be written.
 5. **May small work skip the technical spec?** I recommend yes, unless it touches the risk list.
 6. **Should open follow-ups live in `ideas.md`, or in a separate list?** I recommend one list. Two lists go stale.
+7. **May checks, evidence and results become one list?** The template says to keep them separate, without giving a reason. I recommend yes.
 
 ## How I did this
 
