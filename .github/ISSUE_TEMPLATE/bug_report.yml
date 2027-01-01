@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in the Spec plugin or /spec skill is wrong
+description: Something in the /spec skill or its install is wrong
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -21,26 +21,27 @@ body:
       label: Steps to reproduce
       description: Minimal steps, including the /spec command and any Kind or progress flags.
       placeholder: |
-        1. /add-plugin …
+        1. Installed with …
         2. /spec create …
         3. …
     validations:
       required: true
   - type: input
-    id: cursor-version
+    id: agent-version
     attributes:
-      label: Cursor version
-      placeholder: e.g. 2.5.x
+      label: Coding agent and version
+      placeholder: e.g. Cursor 2.5.x, Claude Code 2.1.x
     validations:
-      required: false
+      required: true
   - type: dropdown
     id: install-method
     attributes:
       label: How is Spec installed?
       options:
-        - GitHub /add-plugin
-        - Local ~/.cursor/plugins/local/spec-skill-set
-        - User-level ~/.cursor/skills/spec
+        - Cursor plugin from GitHub (/add-plugin)
+        - Cursor plugin from a local copy
+        - User-level skill (update-user-spec-skill.sh --host …)
+        - Project-level skill (--skills-dir or copied by hand)
         - Other / unsure
     validations:
       required: true

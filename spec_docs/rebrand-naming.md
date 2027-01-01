@@ -47,7 +47,7 @@ Prefer **clear and ours** over **clever and contested**.
 | - | ------- |
 | 1 | **Spec signal optional, not banned.** A Spec* / *spec name is still fully in play if it clears collisions and wins on sayability + ownability + prefix. Spec is not *required*; Specmill is not privileged just for containing “Spec.” Non-Spec and Spec* compete on equal footing. |
 | 3 | **Short prefix matters a lot.** Invented or shortened forms are OK when memorable and clear; every command should read as belonging to the same skill (`/<prefix>-create`, `/<prefix>-implement`, …). Opaque-short beats long-readable when those conflict. |
-| 4 | **Agent-agnostic.** Name and positioning must not lock to Cursor (see `todos.md` › Agent-agnostic). |
+| 4 | **Agent-agnostic.** Name and positioning must not lock to Cursor (see `docs/hosts/README.md`). |
 
 ---
 

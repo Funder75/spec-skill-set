@@ -169,7 +169,7 @@ Shape (illustrative):
 
 ### MUST NOT (Tracker Phase)
 
-- Auto-assign Cursor or call a skill Cloud Agent launcher (R16 (human gated launch)). MAY mention “mark Tracker Phase ready to delegate” as status/label only.
+- Auto-assign a coding agent or call a skill remote-agent launcher (R16 (human gated launch)). MAY mention “mark Tracker Phase ready to delegate” as status/label only.
 - Invent scope in the body beyond Done when / the phase packet.
 - Include ephemeral JIT context or prior-phase Close-out deviations (R5 (linear pointer only)); keep pointer field parity with the durable Phase brief fields only.
 - Create Tracker Phases while the root has no `## Phases`.

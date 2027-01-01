@@ -7,7 +7,7 @@
 - [ ] Bug fix
 - [ ] Skill / stage / template behaviour
 - [ ] Docs
-- [ ] Scripts or plugin metadata
+- [ ] Scripts, agent adapter, or plugin metadata
 - [ ] Other
 
 ## Schema version
@@ -20,7 +20,7 @@ When this PR changes contract paths (`skills/spec/templates/` seeds or the D1 ro
 
 ## Test plan
 
-- [ ] Exercised the affected `/spec` stage or path (local plugin copy or user-skill update)
+- [ ] Exercised the affected `/spec` stage or path (name the agent you used)
 - [ ] Confirmed Kind / progress behaviour still matches `skills/spec` docs if those were touched
 - [ ] README / CONTRIBUTING updated if the change affects install or contrib flow
 - [ ] Ran `./scripts/check-schema-version.sh` when contract paths, `SCHEMA_VERSION`, or `UPDATE_CHANGES.md` changed

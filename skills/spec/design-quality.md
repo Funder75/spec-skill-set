@@ -157,7 +157,7 @@ The tier selects the default row in **Verify tiers**. A phase that needs a stron
 
 The root Phases **Close** cell is the binding Close value for that phase.
 
-- **automated.** The implementer runs the **Verify tiers** command and the scenario checks owned `automated` or `agent`. The parent runs one review subagent. On pass, the parent marks `Done` and may start the next ready unit.
+- **automated.** The implementer runs the **Verify tiers** command and the scenario checks owned `automated` or `agent`. The parent runs one review pass. On pass, the parent marks `Done` and may start the next ready unit.
 - **human.** The same agent verify and review run first. On pass, status moves to `Awaiting sign-off` until a person accepts. The runner may start other ready units meanwhile.
 
 ### How to apply
@@ -172,7 +172,7 @@ The root Phases **Close** cell is the binding Close value for that phase.
 - **Close** is `human` if any owner is `human`. Otherwise `automated`. Owner `agent` counts as automated for Close. Close MUST remain only `automated` or `human` (no third Close value).
 - A combinable group is `human` if any member is `human`. A sub-task takes its phase's **Close**.
 - **Ask-before** is a person stop during the phase. Write `—` when there is none. It does not replace **Close**. A security choice is **Ask-before** and **Close** `human` when a person must accept the result.
-- Do not add a **Gates** row for the implement review subagent. That review always runs, for both values.
+- Do not add a **Gates** row for the implement review pass. That review always runs, for both values.
 - Do not leave **Close** unset. A missing value is not `automated`.
 
 ### Needs-sign-off on Depends on
