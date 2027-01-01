@@ -1,103 +1,69 @@
 # Writing style
 
-Applies to text written into `spec_docs/`: `<slug>.design.md`, the tech docs (`<slug>.tech.md` with optional UI subsections, and historical `<slug>.ui.md` / `<slug>.logic.md` / `<slug>.contracts.md`), the progressive root (`<slug>.md`), and the audit report in chat (R9 (helper doc cites)). It wins where it differs from the sentences in this skill. The skill's own text is written for the agent; do not copy its density.
+This applies to everything the user reads: the documents in `spec_docs/`, audit reports, questions, status messages and the final message. It wins where it differs from how this skill is written. The skill's own files are instructions for an agent, so do not copy their wording.
 
-## Reader
+## Words
 
-**Design (`<slug>.design.md`):** Primary reader is a non-technical stakeholder — PM, designer, or product owner. Developers are a secondary audience for the same Design text. Quiet Design opens on title and `## Proposal` (plain-language **What** and **Why**, then short prose); routing chrome (Kind, Source, tracker ids) lives on the root, so a stakeholder skim does not need the control plane.
+**In short:** Write for someone who has never seen this workflow.
 
-**Root (`<slug>.md`):** Control-plane glance for authors and agents — folder Progress, tech, sibling links, Source, and (once Phases exist) the single Phases table with Status. Open the root to answer “what is this folder and where are we?” without reading Design. At plan-or-later the same file also holds implementation packets (Goal through Close-out); Status stays on the Phases table only.
+- **Use everyday words.** If a term is not known outside this project, replace it or explain it in the same sentence.
+- **Never use the workflow's own terms in a design or in chat.** [insider-words.txt](insider-words.txt) lists the common ones with a plain version. The checker warns about them.
+- **Do not put rule numbers inside sentences.** `G1 (room order)` may stand in a heading, and in a line that exists to link things, such as **Delivers** or **Source**. A reader can skip those.
+- **Say what happens, not what it is called.** "The user gets an email", not "the notification flow fires".
+- **Meaning first, code name second.** "The device's abilities (`exposeTypes`)", not "`exposeTypes`". A design needs very few code names.
+- **Spell out an abbreviation** the first time it appears. Do not invent short forms or arrow chains such as `A → B → fails`.
 
-**Tech docs and audit:** A developer who was not in the chat and does not know this code. They skim first and read closely only where they must act. On vertical tech, skim **Shared** then the one owning slice for the capability; mid-flight edits stay inside that slice.
+| Instead of | Write |
+| ---------- | ----- |
+| "Soft-promote-confirm that would proceed while open questions remain is NOT used under auto-continue — list the questions and halt." | If a question is still open, the run stops and shows it to you. |
+| "…withhold the offer — do not arm a runway that the open-questions rule would halt immediately." | The audit does not offer to carry on, because the run would stop again straight away. |
+| "The schema version goes up. A schema hop in the update stage renames the keys in active folders." | Existing folders use the old field names. Running `/spec update` renames them for you. |
+| "Selective writes, the reference gate, pending-marker repair, and the archive gate work as they do today." | Everything the Linear sync does today keeps working the same way. |
+| "Bounds no longer forbid these peers as 'one skill only.'" | The main skill now allows these shortcuts. |
 
-Retired Gate (`<slug>.gate.md`) and separate Plan (`<slug>.plan.md`) readers are not primary homes for new work. Active folders use Root + Design (+ optional Tech).
+## Sentences and layout
 
-## Sentences and paragraphs
+- At most about 25 words in a sentence, with one idea. At most four sentences in a paragraph.
+- Open a section of more than about 15 lines with an **In short:** line.
+- Start a bullet that makes its own point with a bold lead-in: `- **Lead-in.** Detail.`
+- Leave out an empty section. Do not write "None".
+- A table cell holds a name, a status, a value or a path, in about 10 words. Anything longer goes in a list.
+- Headings are plain text, without code formatting.
 
-- About 25 words or fewer per sentence. One idea per sentence.
-- At most 4 sentences per paragraph.
-- Meaning first, identifier second: "the device's capability types (`exposeTypes`)", not "`exposeTypes`".
-- Spell out each abbreviation once per doc, on first use. Do not invent shorthand, nicknames, or arrow chains (`A → B → fails`).
-- Name the problem in plain words. A checklist label or code name is not an explanation.
+## Who reads what
 
-## Skimming
+- **Design, small page, epic:** a product owner or designer who was not in the chat. No code names in **What** and **Why**.
+- **Main file and plan:** the person who wants to know where the work stands.
+- **Technical spec and audit:** a developer who does not know this code. Code names are fine. Plain sentences still apply.
 
-- Design skim opens on the title and `## Proposal`, then `## Out of scope` and Goals. Proposal **What** and **Why** are one plain-language line each with no code identifiers.
-- A technical spec opens on the slice lead (short description and one boundary sentence), then rules. Field tables sit under **Data shapes**. On vertical tech, skim **Shared** then the one owning slice for the capability.
-- A section over about 15 lines opens with an **In short:** line.
-- Bullets that carry a separate point start with a bold lead-in: `- **Lead-in.** Detail.`
-- Omit an empty section. Do not write "None".
-- Headings are plain text. Do not wrap a heading in backticks — write `### RootFrontmatter`, not a code-span heading. Use inline code in body prose and tables when naming symbols.
+## Numbers and names
 
-## Tables
+- Goals, decisions, questions and technical rules have a number and a short name: `G1 (room order)`. The name is two to four lowercase words.
+- Write both parts every time you refer to one. `G1` alone is an error the checker reports.
+- Never reuse a number. When you rename something, change every mention in the folder.
+- Questions are numbered per document: `QD1` in the design, `QT1` in the technical spec, `Q1` in the main file.
 
-- A cell holds a name, ID, status, value, or path, in about 10 words.
-- Anything longer goes in a list: one item per row, with a heading or bold lead-in.
-- A cell with more than one sentence is a defect.
+## Say it once
 
-## IDs
-
-- Define and cite goals, rules, decisions, questions, and suggested specs in the full form: `G1 (writing style)`, `QD1 (default collapse)`, or `S3 (invoice export)` in an epic. Letter, number, and a 2–4 word lowercase name.
-- Open questions use a home prefix and number per home: `QDn (short name)` in Design, `QTn (short name)` in Tech, `Qn (short name)` in root. Do not share one sequence across homes.
-- Scoped tech forms (R8 (scoped rule ids)): `SL1 (short name)` slice headings; `SL1/R1 (short name)` slice-local rules; `Shared/R1 (short name)` shared rules; flat `R1 (short name)` for collapsed single-slice tech and historical `.logic.md` (and historical Design **Technical notes** folds dual-read). Every citation uses the full form — including cites that stay inside the owning slice.
-- A bare `G1`, `S3`, `QD1`, `QT1`, `Q1`, `SL1/R1`, or `Shared/R1` in prose is a defect. Acceptance scenarios (`A2.1`) and audit findings (`C1`, `W1`, `O1`) keep their short form.
-- Never reuse a number within an identity key. Different slices MAY each start local rules at one. A rename (including promote-to-Shared, split, or merge) updates every citation in the folder in the same session (R15 (id rename on restructure)); search for the old full form (for example `G1 (` or `SL1/R1 (`).
-- Tech MUST NOT create a rule solely to reword a Design goal or to attach file paths (R7 (additive rules only)). A refinement cites `see G<n> (short name)` and states only the technical delta.
-
-## Cite-once
-
-- A settled fact lives in one owning doc. Do not re-author it across Design, Tech, and root packets by default.
-- A second doc that still needs the fact cites the owner with a full ID form or path (for example `see G1 (short name)`, a journey title, or `./feature-slug.design.md › Expected behaviour`).
-- **Packet Approach reminders (R6 (cite once reminders)).** One-line Approach rule reminders MUST cite the owning ID. They MUST NOT re-author the full rule body on disk. Pasting a full rule section into a packet is a restatement defect; a one-line ID cite is not.
-- Epic suggested-spec seed versus child Design: keep the seed seed-sized — see R4 (epic seed size) and `templates/epic.md` Suggested specs. Do not paste full child journeys, behaviour lists, or plan-ready acceptance into the epic.
-- Do not attach a new standalone spec to an existing epic, or add a suggested-spec section, unless the author explicitly asks to expand or create-spec-for an already listed `S` — see R11 (no auto epic expand).
-- Per-template keep / merge / cite / drop maps live in the logic Section maps and in each template's author notes. Do not duplicate those maps here as a second doctrine.
-
-## Tech change awareness
-
-**In short:** The diff is the only default “what changed” surface for Tech. Do not invent a second pointer.
-
-- **Diff only (D1 (diff only)).** For `<slug>.tech.md` (and historical tech siblings / Design **Technical notes** folds dual-read), authors and agents MUST use the diff as the default change awareness. MUST NOT invent another lean “what changed” pointer beyond the diff by default (R3 (no second pointer)).
-- **No second surface.** Do not add a Changelog, History, or restated “what changed” note that duplicates the diff. Point readers at the diff instead.
-
-## Agent notes
-
-**In short:** Brief agent notes use Agent-named callouts. Nested tables or fences use Agent subsections.
-
-- **Short callouts (R1 (short callout), D2 (callout family)).** Brief agent-only notes in Tech MUST use a markdown `>` callout whose bold lead names Agent (for example `> **Agent:** …` or `> **Agent — Preserve:** …`). A callout that does not name Agent is not an agent callout.
-- **Heavy out (R2 (heavy out), D1 (subsection label)).** A table or fenced block for agents MUST NOT nest inside a callout. It MUST live under `### Agent — {{topic}}` (or an equal fixed label).
-- **No details default (R3 (no details default)).** Folded HTML/`details` MUST NOT be the default agent surface.
-- **Human sections (R4 (human sections)).** Human-primary Tech sections (Rules, Types, Surfaces) MUST NOT be renamed into Agent subsections solely to satisfy the tier.
+Each fact has one home. The design owns what users get. The technical spec owns files, data and rules. The main file owns status, assumptions and results. Elsewhere, link to the home instead of repeating it. Do not add a changelog to a document: the version history shows what changed.
 
 ## Examples
 
-Bad:
+Too dense:
 
 > Uses `getGroupedRowModel` w/ D6 so grp rows → collapsible; QD2 TBD.
 
-Good:
+Plain:
 
-> Rows are grouped by room, and each group can be collapsed. The table library's grouping (`getGroupedRowModel`) does this; see D6 (row grouping). Whether groups start collapsed is open: QD2 (default collapse).
+> Rows are grouped by room. Click a room to fold or unfold its rows. We still need to decide whether rooms start folded.
 
-Bad table cell:
-
-> | G3 | The dashboard must show every device in its room, keep the order the user chose last time, and fall back to alphabetical when no order is stored. |
-
-Good:
-
-> ### G3 (room order) — Devices appear under their room
->
-> - Each device is listed under its room.
-> - The order the user chose last is kept.
-> - With no stored order, rooms are alphabetical.
-
-Bad audit finding:
+Too vague, in an audit:
 
 > **W2 — Spec drift.** Glossary mismatch.
 
-Good:
+Clear:
 
 > **W2 — "Group" means two things**
 >
-> - **What's wrong:** `<slug>.design.md` uses "group" for a room. `<slug>.tech.md` › UI subsections use it for a collapsible table row.
-> - **Why it matters:** A phase that reads only the UI subsection will build the wrong filter.
+> - **What's wrong:** The design uses "group" for a room. The technical spec uses it for a table row that folds.
+> - **Why it matters:** Someone who reads only the technical spec will build the wrong filter.

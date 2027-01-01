@@ -1,16 +1,14 @@
 ---
 name: spec-explore
 description: >-
-  Decide whether an ask needs a spec folder (read-only).
+  Find out whether an idea needs a spec. Writes nothing.
 disable-model-invocation: true
 ---
 
 # Spec explore
 
-Thin entry for the explore stage. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **explore**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run Infer / Stage detection for **explore** → [`../spec/stages/explore.md`](../spec/stages/explore.md).
-3. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
+Use [`../spec/stages/explore.md`](../spec/stages/explore.md).
 
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

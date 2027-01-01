@@ -1,18 +1,14 @@
 ---
 name: spec-bootstrap
 description: >-
-  Bootstrap a missing spec_docs tree README and archive.
+  Set up spec_docs in a repo for the first time.
 disable-model-invocation: true
 ---
 
 # Spec bootstrap
 
-Thin entry for Bootstrap. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **first-time setup**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run **Bootstrap** for the chosen (or default) home tree — copy tree README template, archive keep, conventions Fixed-choice — via [`../spec/repo-and-bootstrap.md`](../spec/repo-and-bootstrap.md) › Bootstrap. Do not invent a second bootstrap doctrine.
-3. Resolve home tree from chat context or an `@` path the same way `/spec` does.
+Use [`../spec/repo-and-bootstrap.md`](../spec/repo-and-bootstrap.md) › Bootstrap. If `spec_docs/README.md` already exists, say so and stop. Never copy over it. For the settings alone, point to `/spec-fill-conventions`.
 
-When that tree’s `README.md` already exists → stop after saying the tree is already bootstrapped. Do not re-copy the README template over an existing file. For conventions only, point the author at `spec-fill-conventions` rather than duplicating fill-conventions here.
-
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

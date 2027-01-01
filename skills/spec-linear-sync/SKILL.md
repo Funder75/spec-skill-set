@@ -1,16 +1,14 @@
 ---
 name: spec-linear-sync
 description: >-
-  Create or repair Linear tracker links for a folder.
+  Create or repair the link between a spec and Linear.
 disable-model-invocation: true
 ---
 
 # Spec linear sync
 
-Thin entry for linear sync. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **linear sync**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run Infer / Stage detection for **linear sync** → [`../spec/stages/linear-sync.md`](../spec/stages/linear-sync.md).
-3. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
+Use [`../spec/stages/linear-sync.md`](../spec/stages/linear-sync.md).
 
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.

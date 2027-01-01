@@ -1,168 +1,118 @@
-<!-- Author guidance is in HTML comments. Strip every HTML comment when writing the Design doc. {{…}} is fill-in. Follow writing-style.md in the skill folder. -->
+<!-- The design: what users get, and why. The reader is a product owner or designer who was not in the chat.
+     Plain words, no rule numbers inside sentences, no files or code types. See writing-style.md.
+     Remove every comment, and every section this feature does not need. -->
 
-<!-- Section map (Design): keep Proposal, Out of scope, Goals; keep Users (optional), User journeys with Experience and states for UI-primary (or bugfix Problem and expected behaviour), optional Problem and current behaviour (features), Constraints (only when they apply), Notes, Concerns, Decisions, Open questions, Glossary; drop TL;DR, Proposed solution, Non-goals, Capabilities, Touched paths, Work split, Path / What it does today tables, and Technical notes (folded) from this emit (quiet Design). Skim: title → Proposal → Out of scope → Goals → journeys or behaviour. Same-concern headings in this file → merge; cross-doc facts → cite owner. -->
-
-<!-- This doc is the stakeholder Design overview. Proposal, Out of scope, goals, journeys or behaviour, and UI intent lead. Do not emit Kind, Epic, Depends on, Source, Progress, tech, Doc index, or tracker FK YAML here — those live on <slug>.md (every feature/bugfix create, including create-spec-for, writes the starter root with Design sibling link and Source; no new Code scope table; tech: pending until promote sets tech: emitted). Tech docs translate accepted behaviour. Code sketches, per-field type tables, component props, and binding UI tables belong in {{feature-slug}}.tech.md when the emit bar is met — never fold tech or UI into Design. Do not write tech: skipped. A long {{feature-slug}}.design.md is fine; a hard-to-skim one is not. Emitted filename is {{feature-slug}}.design.md (SL1/R1 (emitted filenames)). -->
-
-# {{Feature title}}
+# {{Title}}
 
 ## Proposal
 
-<!-- required. Lead section. Plain-language What and Why (one short line each, no code identifiers), then short prose. -->
+- **What:** {{one plain line}}
+- **Why:** {{one plain line}}
 
-- **What:** {{…}}
-- **Why:** {{…}}
-
-{{Short prose: what changes for the reader, in plain words.}}
+{{A few sentences: what changes for the person who uses it.}}
 
 ## Out of scope
 
-<!-- required. Binding. Concrete deferrals. Replaces the old exclusion bullet and the separate Non-goals section. Nothing listed here may be built in this spec. Mark a later item with "(later)". Cite the decision behind a deferral in full form. -->
+<!-- Real things someone might expect. None of these may be built. -->
 
 - {{…}}
 
 ## Goals and acceptance criteria
 
-<!-- required. Binding. One subsection per outcome. The name in parentheses is 2–4 lowercase words and is used in every citation. Source is optional — include only when tracing to a work-item acceptance criterion or an epic section. -->
+<!-- One heading per result. The short name is two to four lowercase words. -->
 
-### G1 ({{short name}}) — {{goal in one line}}
+### G1 ({{short name}}) — {{the result in one line}}
 
-<!-- include when: tracing to a work-item criterion or epic section. -->
+<!-- Only when it comes from a ticket or an epic. -->
+Source: {{ABC-12, criterion 2}}
 
-Source: {{…}}
-
-- {{observable acceptance criterion}}
+- {{Something anyone can see or try.}}
 
 ## Users and context
 
-<!-- include when: persona, workflow moment, or permissions matter and journeys do not already cover them. Omit when obvious. -->
+<!-- Only when who or when is not clear from the journeys. -->
 
-- **Primary user:** {{persona}}
-- **When:** {{workflow moment}}
-- **Who may do this:** {{roles or permissions}}
+- **Who:** {{…}}
+- **When:** {{…}}
+- **Who is allowed:** {{…}}
 
 ## User journeys
 
-<!-- Kind: feature — required. One subsection per journey. Steps are from the user's side, with no code names. A feature with no user-facing flow replaces this section with one line: "n/a — {{why}}".
-     Kind: bugfix — omit this whole section (not an n/a stub). Use Problem and expected behaviour instead. -->
+<!-- Features only. When there is nothing to see, write one line that says why. -->
 
-<!-- UI-primary feature (any goal needs a user-visible change, including copy-only): open with Experience and states before numbered journey steps. Cover surfaces, layout regions, default / empty / error / permission states, copy notes, and companion wireframe or design link. Optional simple wires (ASCII or markdown layout) stay advisory and MUST NOT appear in Done when, Gates, or acceptance. Do not paste Chalk HTML, images, or Figma markup here — companions stay files or links Design only refers to. Component props and binding UI tables belong in {{feature-slug}}.tech.md › UI when the promote emit bar is met — never fold into Design. Scale layout detail to the change. Skip for bugfix. -->
+### What people see
 
-<!-- include when: UI-primary. Required before numbered journey steps. -->
+<!-- Only when a screen changes. -->
 
-### Experience and states
-
-- **Surfaces:** {{…}}
-- **Layout regions:** {{…}}
-- **Default / empty / error / permission:** {{…}}
-- **Copy notes:** {{…}}
-- **Companion:** {{path, design-tool link, or omit}}
+- **Where:** {{screens}}
+- **Layout:** {{what goes where}}
+- **Normal, empty, error and no access:** {{…}}
+- **Texts:** {{…}}
 
 ### {{Journey title}}
 
 Starting point: {{who, and what they want}}.
 
-1. {{step}}
-2. {{step}}
-3. {{step}}
+1. {{…}}
+2. {{…}}
 
 End state: {{…}}
 
 Goes wrong when:
 
-- {{failure, and the goal that prevents or handles it}}
+- {{what happens, and what the user sees}}
 
-Covers: {{G1 (short name), …}}
-
-<!-- include when: UI-shaped and a simple wire helps. Advisory ASCII or markdown layout only. Omit when unused. -->
-
-```text
-{{ASCII or markdown layout}}
-```
+Delivers: {{G1 (short name)}}
 
 ## Problem and expected behaviour
 
-<!-- Kind: bugfix — required. Binding lists plus a plain-language cause (no code-module path table on Design).
-     Kind: feature — omit this whole section; use optional Problem and current behaviour below when needed. -->
+<!-- Bug fixes only, instead of journeys. -->
 
 ### Current behaviour
 
-<!-- Kind: bugfix. Binding. Each item: "When … the system …" -->
-
-- When {{…}} the system {{…}}
+- When {{…}}, {{what happens today}}.
 
 ### Expected behaviour
 
-<!-- Kind: bugfix. Binding. Each item: "When … the system shall …" -->
-
-- When {{…}} the system shall {{…}}
+- When {{…}}, {{what should happen}}.
 
 ### Unchanged behaviour
 
-<!-- Kind: bugfix. Binding. Each item: "When … the system shall continue to …" -->
-
-- When {{…}} the system shall continue to {{…}}
+- When {{…}}, {{what must keep working}}.
 
 ### Cause
 
-<!-- Kind: bugfix. Plain language. Module-level paths belong off Design. -->
-
-{{…}}
-
-## Problem and current behaviour
-
-<!-- Kind: feature — optional. Plain-language context only when Proposal does not already cover it. No file-path table.
-     Kind: bugfix — omit; use Problem and expected behaviour above. -->
-
-**In short:** {{…}}
-
-- **{{Lead-in}}.** {{…}}
+{{In plain words.}}
 
 ## Constraints
 
-<!-- optional for all specs. List only constraints that apply. Do not write n/a padding rows. Omit the whole section when none apply. -->
+<!-- Only the ones that matter here: languages, accessibility, security, speed, behaviour that must survive. -->
 
-- **Preserve:** {{behaviour that must survive}}
-- **i18n:** {{…}}
-- **Accessibility:** {{…}}
-- **Security:** {{auth, iframe, data exposure}}
-- **Performance:** {{…}}
+- **{{…}}.** {{…}}
 
 ## Concerns
 
-<!-- include when: something needs a decision or a change. Each item says what would go wrong if it is left, and cites the goal, decision, or question it touches. Omit when empty. -->
+<!-- Something that may go wrong and that the reader should know about. -->
 
-- **{{Lead-in}}.** {{the problem}}. If left: {{consequence}}.
+- **{{…}}.** {{The problem.}} If left: {{what happens}}.
 
 ## Open questions
 
-<!-- include when: a decision needs a person. Product or behaviour forks only. Use QDn (short name). A long list at design is normal. Omit when empty — still record unsettled assumptions as QD or D when they exist. Priority is high when the answer would change later specs, the plan, or other goals; otherwise —. No Blocks field for phase or gate blockers. -->
+<!-- Only questions that change what users get, or are costly to undo. Everything else is an assumption in the main file. -->
 
-### QD1 ({{short name}}) — {{question in one line}}
+### QD1 ({{short name}}) — {{question}}
 
-- **Priority:** {{high / —}} · **Owner:** {{…}}
-- **Options:**
-  - **A.** {{…}}
-  - **B.** {{…}}
-
-## Notes
-
-<!-- include when: context a later reader needs. Omit when empty. -->
-
-- **{{Lead-in}}.** {{…}}
+- **Options:** {{A, or B}} · **Suggested answer:** {{…}}
 
 ## Decisions
 
-<!-- include when: a choice is settled. Binding. One subsection per decision. No index table. Omit when empty. -->
+### D1 ({{short name}}) — {{what was decided}}
 
-### D1 ({{short name}}) — {{decision in one line}}
-
-- **Date:** {{…}} · **Area:** {{…}}
 - **Why:** {{…}}
-- **Rejected:** {{alternatives, or omit the line}}
+- **Instead of:** {{…}}
 
 ## Glossary
 
-<!-- include when: a term is ambiguous, or its code name differs from the spec name. Omit when empty. -->
+<!-- Only terms the reader may not know. -->
 
-- **{{Term}}:** {{definition}}. In code: {{type or identifier, or omit}}.
+- **{{Term}}:** {{…}}

@@ -1,16 +1,14 @@
 ---
 name: spec-implement
 description: >-
-  Implement the next open phase (or continue).
+  Build the next open phase and carry on to the end.
 disable-model-invocation: true
 ---
 
 # Spec implement
 
-Thin entry for implement / continue. Does not own stage behaviour.
+A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../spec/SKILL.md). Read that first, then treat the request as **implement**.
 
-1. Read the shared skill at [`../spec/SKILL.md`](../spec/SKILL.md).
-2. Run Infer / Stage detection for **implement / continue** → [`../spec/stages/implement.md`](../spec/stages/implement.md).
-3. Resolve folder / slug from chat context or an `@` path the same way `/spec` does.
+Use [`../spec/stage-detection.md`](../spec/stage-detection.md) to find the step, then [`../spec/stages/implement.md`](../spec/stages/implement.md), or [`../spec/stages/small.md`](../spec/stages/small.md) for a small page.
 
-Do not copy `stages/`, `templates/`, or validate scripts into this peer folder. Do not redefine gates, Progress, or validate rules.
+Find the folder from the chat or an `@` path, as `/spec` does. Do not copy or redefine anything from the shared skill here.
