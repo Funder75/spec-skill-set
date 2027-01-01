@@ -1,1 +1,1 @@
-uncovered Design goal G1 (orphan goal)
+no phase delivers goal G1 (orphan goal)
