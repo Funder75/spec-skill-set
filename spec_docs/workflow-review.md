@@ -11,9 +11,9 @@ This is a report only. Nothing in the skill or in BoardCraft has changed. Rule r
 1. **The documents have too many sections, and repeat themselves.** One fact can appear in six places in a design. The design can go from 13 sections to seven. The five check sections in each phase can become one list.
 2. **Plans and results are hard to read.** More than half of their sentences contain a rule number, a code name or a workflow term. Designs are much better, at about 1 in 10. Many references only make sense if you remember what a label means.
 3. **Questions come too late.** The questions at the start are useful. The costly ones come later, when a design is settled or the code is half built. The agent should do its technical homework first, then ask everything that could change the spec.
-4. **You are asked to approve steps that need no decision from you.** In the simplest case, nine stops can become five step by step, or three with auto-continue.
+4. **You are asked to approve steps that need no decision from you.** In the simplest case, nine stops can become five step by step, or three with auto-continue. Going all the way through the build without stopping is possible too, but not recommended for most work.
 5. **There is no light route.** The smallest BoardCraft spec is about 5,500 words.
-6. **Findings are written down and then lost.** About 50 follow-up notes sit in archived folders that agents are told not to read. One backlog file per project would fix that.
+6. **Findings are written down and then lost.** About 50 follow-up notes sit in archived folders that agents are told not to read. One `backlog.md` per project would fix that.
 7. **The automatic checker has three faults.** One check does nothing on some machines. Two others report errors that are not there.
 
 **My recommendation:** fix the checker, then start the backlog, then improve the wording. After that, change the stops and the templates, and build the light route on the new templates.
@@ -264,21 +264,21 @@ Write long evidence only when a check fails or a person has to judge it.
 
 ### Which stops should stay
 
-This is the simplest case in the rules: a clear request, no open questions, no screens, one phase. The interview comes before these stops, and stays in both modes.
+This is the simplest case in the rules: a clear request, no open questions, no screens, one phase. The interview comes before these stops, and stays whatever you choose.
 
-| # | Stop today | Rule | Step by step | Auto-continue |
-| --- | --- | --- | --- | --- |
-| 1 | Choose step-by-step or auto-continue | `create-spec.md:192` | **Keep** | **Keep** |
-| 2 | Approve the design in chat | `create-spec.md:207` | **Keep** | **Keep.** Today it is skipped |
-| 3 | Review the design file | `create-spec.md:377` | Out. Same content as 2 | Out |
-| 4 | Approve the shape of the technical spec | `tech-specs.md:65` | Out. The choice is "short or split into parts", which is the agent's job | Out |
-| 5 | Review the technical spec | `tech-specs.md:214` | **Keep** | Out. An agent reviews it |
-| 6 | Approve the list of phases | `plan.md:41` | Out. Joined with 7 | Out |
-| 7 | Start building | `SKILL.md:113` | **Keep**, with the plan shown | **Keep**, unless you chose to go all the way |
-| 8 | Ask to archive | `SKILL.md:91` | **Keep**, with the result shown | Out |
-| 9 | Confirm the archive | `implement.md:288` | Out. Same question as 8 | Out, unless something is missing |
+| # | Stop today | Rule | Step by step | Auto until ready to build | Auto all the way |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Choose how far to go without stopping | `create-spec.md:192` | **Keep** | **Keep** | **Keep** |
+| 2 | Approve the design in chat | `create-spec.md:207` | **Keep** | **Keep.** Today it is skipped | Out |
+| 3 | Review the design file | `create-spec.md:377` | Out. Same content as 2 | Out | Out |
+| 4 | Approve the shape of the technical spec | `tech-specs.md:65` | Out. "Short or split into parts" is the agent's job | Out | Out |
+| 5 | Review the technical spec | `tech-specs.md:214` | **Keep** | Out. An agent reviews it | Out |
+| 6 | Approve the list of phases | `plan.md:41` | Out. Joined with 7 | Out | Out |
+| 7 | Start building | `SKILL.md:113` | **Keep**, with the plan shown | **Keep**, with the plan shown | Out |
+| 8 | Ask to archive | `SKILL.md:91` | **Keep**, with the result shown | Out | Out |
+| 9 | Confirm the archive | `implement.md:288` | Out. Same question as 8 | Out | Out |
 
-That leaves five stops step by step. Auto-continue has three, or two if you choose to go all the way.
+That leaves five stops step by step, three with auto until ready to build, and one with auto all the way. The list of risks (3.6) can still stop any of them. If something is missing, or a person still has to check something, the archive waits.
 
 ### What to change
 
@@ -294,15 +294,19 @@ That leaves five stops step by step. Auto-continue has three, or two if you choo
 
 Each question comes with a suggested answer. Asking one at a time is fine (`create-spec.md:150`). Today, packages and commands are first collected when the phases are planned (`plan.md:94`).
 
-**3.3 Keep the choice between step-by-step and auto-continue, and add a third option.** This makes "one approval for everything" optional.
+**3.3 Keep the choice between step-by-step and auto-continue, and add a third option.** This is what makes "one approval for everything" optional.
 
-| Option | What happens after you approve the design |
+| Option | What happens after the interview |
 | --- | --- |
-| Step by step | The agent stops at the technical spec, the plan and the result |
-| Auto-continue until ready to build | The agent writes the technical spec and the plan, then shows you the plan. This is today's auto-continue |
-| Auto-continue all the way | The agent also builds, checks and archives, then shows you the result |
+| Step by step | The agent stops at the design, the technical spec, the plan and the result |
+| Auto until ready to build | The agent shows you the design once. Then it writes the technical spec and the plan, and shows you the plan before it builds |
+| Auto all the way | The agent designs, plans, builds, checks and archives without stopping, then shows you the result |
 
-**3.4 Show the design once in both modes.** It is the last cheap moment to change your mind. Today auto-continue skips it.
+**Discourage the last option lightly.** List it last, never as the recommended choice, and say why in one line. Do not ask for an extra confirmation. Suggested text:
+
+> **Auto all the way:** best for small, low-risk work. You see the design only when it is already built, so changes cost more.
+
+**3.4 Show the design once, unless you chose to go all the way.** It is the last cheap moment to change your mind. Today auto-continue always skips it. With auto all the way, the final message links to the design and lists what was decided for you.
 
 **3.5 Let the agent settle small questions, and show them to you.** Today any open question ends auto-continue (`stage-detection.md:16`), and you must switch it on again afterwards. Instead:
 
@@ -326,7 +330,7 @@ For example: "The rotate handle is hidden while a layer cannot turn. Reason: a v
 
 **What to keep as it is:** the agent review after each phase. In `file-editors` it found that switching project during a save could go wrong. In `user-workspace-settings` it found that the file list could appear before the settings were read.
 
-**What this would mean for three BoardCraft features,** with auto-continue all the way:
+**What this would mean for three BoardCraft features,** with auto until ready to build. You would also see the plan once, before the build starts.
 
 | Feature | In the interview and design | At the end |
 | --- | --- | --- |
@@ -411,39 +415,53 @@ The phase results hold about 50 follow-up notes. Some are settled by now, but no
 
 ### What to change
 
-**5.1 Give every project one backlog file.** I suggest the name `spec_docs/backlog.md`. It is a word most people know, and it covers handwritten ideas, features, chores and follow-ups.
+**5.1 Give every project one `spec_docs/backlog.md`.** It holds everything that is not a spec yet: handwritten notes, ideas, features, chores and follow-ups. It has three sections, so you only have to judge how big something is.
 
 ```markdown
 # Backlog
 
-Write anything here, in any form. An item leaves the list when its spec starts,
-or when it is done or dropped.
+Work that has no spec yet. Write anything here, in any form.
+Delete an item when you create its spec, or when it is done or dropped.
 
-## Ideas
-- Inline images in text, such as `[img:name]`. Should also work for icons.
+## Small tasks and loose ideas
 
-## Features
 - Detailed tooltips in the Visual editor
-
-## Chores
 - `pnpm build` builds the studio twice. Change the default check.
+- Inline images in text, such as `[img:name]`
+
+## Bigger work
+
+### Data files in designs
+Use values from data files in Handlebars and Vue designs. The code editor should
+suggest the data paths.
+
+### Desktop licence and activation
+Sell the desktop app, and keep the game folder as ordinary files.
+Still to decide: one price, or a free core with paid features?
 
 ## Follow-ups
+
 - Closing the window does nothing if the studio page did not load
   (from [file-editors](./archive/file-editors/file-editors.md))
 ```
+
+- **Small tasks and loose ideas** are one line each. They can be done directly, or as a one-page spec.
+- **Bigger work** gets a heading and as many notes as you like. It is ready to become a spec. A loose idea moves here when you start to describe it.
+- **Follow-ups** come from finished specs.
+
+How the skill should use the file:
 
 - **Setup creates it,** next to the README and the archive folder (`repo-and-bootstrap.md:15`).
 - **Existing projects get it too.** If there is an `ideas.md` or `todos.md`, the agent offers to rename it and never overwrites it. The update command can do this for projects that are already set up.
 - **You write freely.** The agent adds follow-ups, but does not rewrite your notes.
 - **Archiving moves open follow-ups here,** with a link to the spec. Anything not moved is dropped with a reason.
-- **Starting a spec removes its item,** so the list only holds open work.
+- **Creating a spec deletes its item,** after its notes are copied into the spec's source. The list then only holds open work.
 
 **5.2 Save approved commands in the project settings.** When you approve a command that will be needed again, the agent saves it and tells you. It also looks in the project's own instructions, such as `AGENTS.md`, before asking.
 
 **5.3 Fix a default that failed.** When a build or test command is replaced in one spec, offer to change the project default at the same time.
 
-**5.4 Ask one question at the end.** "Should the project settings change because of this?" The agent suggests the answer. With auto-continue all the way, this is part of the final message.
+**5.4 Ask one question at the end.** "Should the project settings change because of this?" The agent suggests the answer. With auto all the way, this is part of the final message.
 
 **5.5 Keep evidence that lasts.** Save the few important screenshots in the spec folder. Otherwise describe what was seen, without a file name.
 
@@ -496,23 +514,21 @@ Steps 5 and 6 change the file format, so existing folders need an update step. D
 
 ## 9. Decisions
 
-### Settled
+These are settled.
 
 | Question | Your answer | Where |
 | --- | --- | --- |
-| May one approval cover the build and the archive? | Yes, but optional | 3.3 |
+| May the agent go through the build and the archive without stopping? | Yes, as an option that is lightly discouraged | 3.3 |
 | Must the choice between step-by-step and auto-continue stay? | Yes | 3.3 |
 | May the agent settle minor questions itself? | Yes, and it must show them afterwards | 3.5, 2.6 |
 | May the agent save approved commands in the project settings? | Yes | 5.2 |
 | May work that fits one session skip the phases? | Yes | 4.1 |
 | May small work skip the technical spec? | Yes | 4.1 |
-| Should there be one list for ideas and follow-ups? | Yes, under a new name, and created at setup | 5.1 |
+| Should auto-continue show the design once? | Yes, unless you chose to go all the way | 3.4 |
+| Should there be one list for ideas and follow-ups? | Yes: `backlog.md`, with three sections, created at setup | 5.1 |
 | May checks, evidence and results become one list? | Yes | 2.7 |
 
-### Still open
-
-1. **Is `backlog.md` the right name?** I recommend it. `inbox.md` also works, but sounds like unsorted notes only.
-2. **Should auto-continue show you the design once before it goes on?** Today it does not. I recommend yes, because late changes are what you want to avoid.
+No questions are open.
 
 ## How I did this
 
