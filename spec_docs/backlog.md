@@ -1,16 +1,17 @@
-# Loose ideas before creating actual specs
+# Backlog
 
-Ideas for before moving into specs.
+Work that has no spec yet. Write anything here, in any form.
+Delete an item when you create its spec, or when it is done or dropped.
 
-Once promoted to a spec - we should remove it entirely from here.
-
-## Small to-do's (or features that needs elaboration)
+## Small tasks and loose ideas
 
 - Better collaboration tools
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
 - Spec ids from epic should be named Spec* ([name of spec]) instead of just S*
 
-## Host support follow-ups
+## Bigger work
+
+### Host support follow-ups
 
 The core and adapter split has shipped: see `docs/hosts/README.md` and `skills/spec/SKILL.md` › Host capabilities. Still open:
 
@@ -19,24 +20,18 @@ The core and adapter split has shipped: see `docs/hosts/README.md` and `skills/s
 - **Implicit runs.** Agents that ignore `disable-model-invocation` need their own setting. Codex uses `agents/openai.yaml`.
 - **Slash prefix.** Follows the rebrand ([`rebrand-naming.md`](./rebrand-naming.md)).
 
-## Builder check on full-Depth specs
-
-**Superseded** by `spec_docs/cold-reader-ambiguity-gate/`. That folder owns the cold-reader promote gate (optional read-only subagent with same-session fallback) on every tech and phase promote. Depth-gated full-only wording is not an independent open decision.
-
-## Red flags and rationalisation tables
+### Red flags and rationalisation tables
 
 **Borrowed from:** Superpowers and Agent Skills.
 
 Add short "Thought → Reality" tables to `implement.md` and `create-spec.md` for the few rules agents most often bend. Examples:
 
-- "The worker said tests pass" → check the diff and the Close-out output.
+- "The worker said tests pass" → check the diff and the recorded checks.
 - "This tiny edit doesn't need the review" → the review always runs.
 
 Superpowers' own guidance says to use this form only for **discipline** failures, not for omissions. Add a table only where an eval (B1) shows a real violation, so the tables do not add bloat.
 
-## Retrospective at archive
+## Follow-ups
 
-**Borrowed from:** BMAD retrospective and Superpowers finishing-a-branch.
-
-After Archive Converge (`spec_docs/semantic-validate-converge/`), ask one question: "Anything to add to **Project conventions**?" Examples are a missing verify command, a new hotspot, or a principle. If the answer is yes, route to `fill-conventions.md`. This makes each finished spec improve the next one.
-
+- Try the new workflow for real: build one small and one large feature, and count the questions that came after the design was approved (from [the workflow review](./workflow-review.md))
+- Give the old and the new version of one design to someone outside the project, and ask which is easier to follow (from [the workflow review](./workflow-review.md))

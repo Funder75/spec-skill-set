@@ -4,7 +4,7 @@
 
 **Use:** Capture criteria, rejected lanes, collision findings, and active candidates. Update in place as we learn. When a name is chosen, promote a real rebrand spec/todo and retire or archive this note.
 
-**Related:** `todos.md` › Rebrand (pointer only). Provisional Specmill promotion-scope notes live below under candidates, not as accepted scope.
+**Related:** `backlog.md` › Host support follow-ups (pointer only). Provisional Specmill promotion-scope notes live below under candidates, not as accepted scope.
 
 ---
 
@@ -191,7 +191,7 @@ Do not deep-check bare Arch or bare Praxis until a coined/shortened form beats t
 3. React to the active shortlist + Arch / Praxis / Spec stems (keep / kill / coin); invent prefixes early (`/<x>-implement` test).
 4. Deep-check at most 5–8 survivors; append to Collision log.
 5. Draft logline + slash map only for names still standing (host-agnostic copy).
-6. Choose → write rebrand promotion scope → promote implementation work from `todos.md`.
+6. Choose → write rebrand promotion scope → promote implementation work from `backlog.md`.
 
 ---
 

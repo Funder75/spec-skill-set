@@ -1,7 +1,7 @@
 {
   "name": "spec-skill-set",
   "displayName": "Spec",
-  "description": "Short specs for coding agents: approve once, then it is built, checked and archived",
+  "description": "Short specs for coding agents: questions early, then it is built, checked and archived",
   "version": "0.2.0",
   "author": {
     "name": "Funder75"

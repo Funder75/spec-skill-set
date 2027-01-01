@@ -25,7 +25,7 @@ Run the tests of the checker the same way CI does:
 sh tests/run-fixtures.sh
 ```
 
-It runs every folder in `tests/fixtures/`, once for each `awk` it finds (`gawk`, `mawk`, `original-awk`, `busybox`). Install more than one: a pattern that one `awk` does not know silently matches nothing. Folders ending in `-ok` must pass and folders ending in `-fail` must fail. Each line of an `expected.txt` must appear in the output.
+It runs every folder in `tests/fixtures/`, once for each `awk` it finds (`gawk`, `mawk`, `original-awk`, `busybox`). Install more than one: a pattern that one `awk` does not know silently matches nothing. The finished examples in `skills/spec/examples/` must pass without a warning. Folders ending in `-ok` must pass and folders ending in `-fail` must fail. Each line of an `expected.txt` must appear in the output.
 
 When `scripts/update-user-spec-skill.sh` changes, run its tests:
 
@@ -62,6 +62,7 @@ Every run reads these files, so each word costs time.
 - **Say each rule once,** in the file that owns it, and link to it from elsewhere.
 - **Write in everyday words.** What the skill says to users follows [`writing-style.md`](skills/spec/writing-style.md). Add a word that only insiders know to [`insider-words.txt`](skills/spec/insider-words.txt), and the checker warns about it.
 - **No history and no rule numbers** in the instructions. Old names belong in [`old-folders.md`](skills/spec/old-folders.md).
+- **Show, do not explain.** Agents copy what they see, so improve an [example](skills/spec/examples/) before you add a rule or a note to a template.
 - **Think twice before adding a stop.** [`running.md`](skills/spec/running.md) lists when the skill may ask the user.
 
 ## Pull requests

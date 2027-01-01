@@ -30,4 +30,4 @@ We have not confirmed that Antigravity honours `disable-model-invocation`. If it
 
 ## Capabilities
 
-The skill checks which tools the session has. Without a question tool it asks in one numbered list. Without subagents it builds and reviews in the current session. See [`skills/spec/SKILL.md`](../../skills/spec/SKILL.md) › Host capabilities.
+The skill checks which tools the session has. Without a question tool it asks in a numbered list. Without subagents it builds and reviews in the current session. See [`skills/spec/SKILL.md`](../../skills/spec/SKILL.md) › Host capabilities.

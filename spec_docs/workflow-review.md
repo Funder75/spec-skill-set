@@ -4,7 +4,7 @@ A review of the spec skill: its templates, guides and stage files. The evidence 
 
 The review covers five questions: why specs are hard to read, how to simplify the templates, how to involve you less, how to handle small features, and how to stop losing what you learn.
 
-This is a report only. Nothing in the skill or in BoardCraft has changed. Rule references such as `plan.md:41` are in `skills/spec/` or its `stages/` folder. Spec names such as `sheet-files` are folders in BoardCraft's [`spec_docs/`](https://github.com/Funder75/boardcraft/tree/main/spec_docs).
+The skill has since been changed to follow this report. BoardCraft has not. The two live tests at the end of [section 8](#8-suggested-order) are still to do. The text below describes the skill before the change. Rule references such as `plan.md:41` are in `skills/spec/` or its `stages/` folder. Spec names such as `sheet-files` are folders in BoardCraft's [`spec_docs/`](https://github.com/Funder75/boardcraft/tree/main/spec_docs).
 
 ## Summary
 

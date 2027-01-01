@@ -30,7 +30,7 @@ Put the command at the start of the message: `/spec`, `/spec create …`, or a s
 
 | Capability | In Claude Code |
 | ---------- | -------------- |
-| Asking questions | AskUserQuestion, for up to four questions. More come as a numbered list |
+| Asking questions | AskUserQuestion |
 | Fresh agents to read, build and review | Subagents |
 | Cloud agent | Claude Code cloud session. Commit the skill to the project first |
 

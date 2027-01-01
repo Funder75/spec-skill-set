@@ -39,8 +39,8 @@ Run these in a scratch repo:
 1. **Loads.** `/spec help` explains how it works and writes nothing.
 2. **Shortcut works.** `/spec-explore` with a small idea gives one answer and writes nothing.
 3. **Small.** `/spec-create` with a small change writes one page, asks for one "go", builds, and ends with one message.
-4. **Full.** `/spec-create` with a larger change asks all its questions in one message and shows a design summary. After "go" it carries on to the end without asking again.
+4. **Larger.** `/spec-create` with a larger change reads the code, then asks its questions with suggested answers, including how far to go. With "auto until ready to build" it shows the design once and the plan once.
 5. **Checks.** The agent runs `scripts/validate` from the installed skill folder after each document.
 6. **Fresh agents.** With two or more phases, each is built and reviewed by a fresh agent, or in the same session when the host has none.
 
-Count the times it stops for you. It should be one for a small change, and one or two for a larger one without risky work.
+Count the questions that come after the design was approved. Without risky work, the only one should be to start the build.

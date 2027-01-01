@@ -1,253 +1,118 @@
-# Generic tracker support — technical spec
+# Generic tracker support: technical spec
 
-What users get is in the [design](./generic-tracker-support.design.md). This file says how the skill does it.
+What people get is in the [design](./generic-tracker-support.design.md).
 
-## Used by several parts
+## Approach
 
-Only what a second part needs.
+The sync rules stay in one place and name seven actions instead of Linear tool calls. The tracker named under **Work items** in the project settings picks one adapter file, and that file maps each action to a tool call. The Linear adapter takes over the calls that are in the rules today, so nothing changes for a Linear team.
 
-### Rules
-
-#### R1 (tracker values)
-
-**File:** `skills/spec/stages/tracker-sync.md` › Before writing
-
-- **Work items** under Project conventions MUST name one tracker: `Linear`, `Azure DevOps`, or `None`. Any other value warns once and skips write-back.
-- The tracker value picks the adapter file: `tracker-sync/adapter-linear.md` or `tracker-sync/adapter-azure-devops.md`. `None` picks neither.
-
-#### R2 (neutral operations)
-
-**File:** `skills/spec/stages/tracker-sync.md` › Operations (new section)
-
-- Sync rules name seven operations and no tool call: fetch item, create item, update state, add comment, set parent, set blocker, apply tag. Design: G2 (neutral operations).
-- An operation the tracker cannot do MUST warn once and skip. It MUST NOT invent a workaround.
+The header fields that link a spec to its item get neutral names. That changes the folder format, so the update stage gets a step from version 4 to 5.
 
 ## Part 1 (neutral sync rules)
 
-The sync rules decide what to write and when. They speak in tracker terms and never name a tool call. The adapters own the calls.
+Decides what to write and when. It names no tool.
 
-Boundary: this part decides what to write, and it names no tool.
+**Files:**
 
-### Rules
+- `skills/spec/stages/linear-sync.md`: move to `tracker-sync.md`, with a new "Actions" section
+- `skills/spec/stages/linear-sync/status.md`: move to `tracker-sync/`, and name actions
+- `skills/spec/stages/linear-sync/link-document.md`: move to `tracker-sync/`, and name actions
+- `skills/spec/stages/linear-sync/tracker-phases.md`: move to `tracker-sync/`, and name actions
+- `skills/spec/SKILL.md` › What the user asked for: send "sync with tracker" and the Linear wordings to the same stage
 
-#### R3 (operations, not calls)
-
-**File:** `skills/spec/stages/tracker-sync.md` › Sync on request; `skills/spec/stages/tracker-sync/status.md` › The spec; `skills/spec/stages/tracker-sync/status.md` › A phase; `skills/spec/stages/tracker-sync/link-document.md` › Link-back; `skills/spec/stages/tracker-sync/tracker-phases.md` › Create
-
-- Each sync step MUST name an operation from R2 (neutral operations). A step MUST NOT name a Linear or Azure DevOps tool call.
-
-#### R4 (tracker wording)
-
-**File:** `skills/spec/stages/tracker-sync.md` › opening table; `skills/spec/stages/tracker-sync/status.md`; `skills/spec/stages/tracker-sync/link-document.md`; `skills/spec/stages/tracker-sync/tracker-phases.md`
-
-- Stage text uses "tracker" for the concept. "Linear" names only the Linear adapter and places that list Linear as one supported tracker. Design: G1 (tracker wording).
-
-#### R5 (routing)
-
-**File:** `skills/spec/SKILL.md` › What the user asked for (the "linear sync" row)
-
-- The row MUST route `sync with tracker`, `sync to tracker`, and the existing Linear wordings to `tracker-sync.md`. Both forms reach the same stage.
-
-#### R6 (stage file rename)
-
-**File:** `skills/spec/stages/tracker-sync.md` (new, renamed from `linear-sync.md`); `skills/spec/stages/tracker-sync/` (new, renamed from `linear-sync/`)
-
-- Both paths move in one change set. Every citation of the old paths updates in that change set. No redirect stub stays behind.
-
-#### R7 (conventions gate)
-
-**File:** `skills/spec/stages/tracker-sync.md` › Before writing
-
-- **Before writing** reads **Work items** by tracker. The chosen adapter names the fields each operation needs. A missing field warns once and skips write-back.
-- The skill MUST NOT invent a project, type, state, tag, or area. Design: G4 (tracker choice in conventions).
-
-> **Must keep working:** Linear write-back, the repo-is-canonical rule, selective routine writes, the reference gate, and the archive gate work as they do today.
+- The seven actions are: read item, create item, change status, add comment, set parent, set blocker, add or remove label.
+- A sync step names an action. It never names a Linear or Azure DevOps tool.
+- When the tracker cannot do an action, or a setting is missing, the skill warns once and skips it.
+- **Work items** names `Linear`, `Azure DevOps` or `None`. Any other value warns once and writes nothing.
+- The files move in one change, together with every link to them. No old file stays behind.
+- Linear sync, the one-way rule, and the check before closing a ticket keep working as today.
 
 ## Part 2 (tracker adapters)
 
-One adapter per tracker. Each maps the seven operations to that tracker's calls and lists the fields it relies on. An adapter decides no sync rule.
+Maps the actions to tool calls, one file per tracker. It never decides when to write.
 
-Boundary: an adapter maps operations to calls and names its gaps. It never decides when to write.
+**Files:**
 
-### Rules
+- `skills/spec/stages/tracker-sync/adapter-linear.md` (new, because each tracker has its own file): calls and fields
+- `skills/spec/stages/tracker-sync/adapter-azure-devops.md` (new, because each tracker has its own file): calls, fields and gaps
 
-#### R8 (Linear adapter keeps behaviour)
+- Each file lists the statuses, labels and fields the skill needs.
+- The Azure DevOps file needs: project, item type for specs, item type for phases, area path, status map and label map.
+- On Azure DevOps, set blocker warns once and skips. Do not add links that cannot be removed, and do not look for a way around it.
+- The name of the parent link type is confirmed in the test run.
 
-**File:** `skills/spec/stages/tracker-sync/adapter-linear.md` (new) › Operation map
+### Calls
 
-- Fetch → `get_issue`. Create item → `save_issue` create with `parentId` or `project`. Update state → `save_issue` `state`. Add comment → `save_comment`. Set parent → `parentId` or `project`. Set blocker → `blockedBy` on the dependent issue. Apply tag → `addLabels` / `removeLabels`.
-- A Linear team sees no change except names. Design: G3 (tracker adapters).
+| Action | Linear | Azure DevOps |
+| ------ | ------ | ------------ |
+| Read item | `get_issue` | `getWorkItemById` |
+| Create item | `save_issue`, with `parentId` or `project` | `createWorkItem`, with project and type |
+| Change status | `save_issue`, `state` | `updateWorkItemState` |
+| Add comment | `save_comment` | `addWorkItemComment` |
+| Set parent | `parentId` or `project` | `createLink`, parent link type |
+| Set blocker | `blockedBy` on the waiting issue | Not possible |
+| Add or remove label | `addLabels`, `removeLabels` | `updateWorkItem`, tags field |
 
-#### R9 (Azure DevOps adapter)
+## Part 3 (project settings)
 
-**File:** `skills/spec/stages/tracker-sync/adapter-azure-devops.md` (new) › Operation map
+Proposes and records the settings. It makes no tracker call.
 
-- Fetch → `getWorkItemById`. Create item → `createWorkItem` with the conventions project and work item type. Update state → `updateWorkItemState`. Add comment → `addWorkItemComment`. Set parent → `createLink` with the parent link type. Apply tag → `updateWorkItem` tags field, from the conventions tag map.
-- The parent link type name is confirmed in the Azure DevOps run. Design: G6 (proven on Azure DevOps).
+**Files:**
 
-#### R10 (unsupported operations)
+- `skills/spec/stages/fill-conventions.md` › 1. Look: propose the tracker, and a paragraph for Azure DevOps beside the one for Linear
+- `skills/spec/stages/fill-conventions.md` › 2. Ask once: show only what the chosen tracker needs
+- `skills/spec/templates/spec-docs-readme.md` › Work items: one block per tracker
 
-**File:** `skills/spec/stages/tracker-sync/adapter-azure-devops.md` › Gaps (new)
+- The Linear block keeps the field names it has today.
+- The status map covers the spec and its phases, including `Removed`. The label map covers `yes` and `no` under **Needs you**.
 
-- Azure DevOps has no link-removal tool. Set blocker MUST warn once and skip, and the gap is recorded. Design: D6 (blocker removal).
-- The adapter MUST NOT add an add-only blocker or search for a raw-field removal path.
+## Part 4 (field names)
 
-#### R11 (adapter field list)
+Owns the new field names and the update step. The sync rules only use them.
 
-**File:** `skills/spec/stages/tracker-sync/adapter-linear.md` › Fields (new); `skills/spec/stages/tracker-sync/adapter-azure-devops.md` › Fields (new)
+**Files:**
 
-- Each adapter lists the states, tags, and fields the skill relies on.
-- Azure DevOps lists project, work item type for specs, work item type for phases, area path, state map, and tag map.
+- `skills/spec/templates/root.md`: header
+- `skills/spec/templates/small.md`: header
+- `skills/spec/templates/epic.md`: header
+- `skills/spec/UPDATE_CHANGES.md`: new step `## 4 → 5`
+- `skills/spec/SCHEMA_VERSION`: from 4 to 5
+- `skills/spec/scripts/validate` › `check_quiet_design`: forbid the new names in a design
+- `skills/spec/scripts/validate` › `check_tracker_keys`: new function that reports old names
+- `skills/spec/old-folders.md` › Old and new names: add the fields
 
-### Errors
+**Also update these callers:** `skills/spec/stages/epic.md`; `skills/spec/stages/small.md`; `skills/spec/stages/create-spec.md`; `skills/spec/repo-and-bootstrap.md` › Work items
 
-| Condition | Behaviour | Handled by |
-| --------- | --------- | ---------- |
-| Set blocker on Azure DevOps | Warn once; skip the step; record the gap | `adapter-azure-devops.md` › Gaps |
-| Work items value not in R1 (tracker values) | Warn once; skip write-back | `tracker-sync.md` › Before writing |
-| Conventions field missing | Warn once; skip write-back | `tracker-sync.md` › Before writing |
+- After this part, nothing writes `work_item`, `linear_project` or `linear_project_url`.
+- The update step renames each field, keeps its value, and sets the version to 5. It changes no other setting.
+- The update stage itself does not change. It already skips archived folders.
+- The checker reports an old name in an active folder and names the new one.
+- The version and the update step land in the same change, or `scripts/check-schema-version.sh` fails.
 
-## Part 3 (conventions and interview)
+### Header fields
 
-Records the tracker choice and asks only the questions that tracker needs. Live lookups only offer choices. They never fill a setting the user did not give.
+| Field | Value | Replaces |
+| ----- | ----- | -------- |
+| `tracker_spec_id` | id, `n/a` or `pending` | `work_item` |
+| `tracker_spec_url` | address or `n/a` | Same name as today |
+| `tracker_project` (epics) | id, `n/a` or `pending` | `linear_project` |
+| `tracker_project_url` (epics) | address or `n/a` | `linear_project_url` |
 
-Boundary: this part asks and records settings, and it writes no tool call.
+## Part 5 (command and product text)
 
-### Rules
+Renames the shortcut and the product text. It changes no rule.
 
-#### R12 (tracker question)
+**Files:**
 
-**File:** `skills/spec/stages/fill-conventions.md` › 1. Look
+- `skills/spec-tracker-sync/SKILL.md` (new, because the folder name is the command): replaces the old shortcut
+- `skills/spec-linear-sync/SKILL.md`: remove
+- `README.md` › Linear: say "tracker", and list both trackers
 
-- The proposal names `None`, `Linear`, or `Azure DevOps`, and the user can change it. The answer sets the **Work items** tracker value. Value rule: R1 (tracker values).
+- The old command goes in the same change as the new one arrives.
+- `scripts/update-user-spec-skill.sh` needs no change, because it finds the shortcuts by itself.
 
-#### R13 (Azure DevOps questions)
+## Risks
 
-**File:** `skills/spec/stages/fill-conventions.md` › 1. Look, a paragraph for Azure DevOps beside the one for Linear
-
-- On Azure DevOps the one list of proposals also covers: project; work item type for specs; work item type for phases; area path; state map; tag map.
-- The state map covers Progress and phase status, including `Removed`. The tag map covers the **Needs you** values, `yes` and `no`.
-
-#### R14 (ask only what the tracker needs)
-
-**File:** `skills/spec/stages/fill-conventions.md` › 2. Ask once
-
-- `None` leaves out every tracker setting. `Linear` keeps the settings it has today. `Azure DevOps` shows only those in R13 (Azure DevOps questions).
-
-#### R15 (write shape per tracker)
-
-**File:** `skills/spec/templates/spec-docs-readme.md` › Work items; `skills/spec/stages/fill-conventions.md` › 3. Write
-
-- Each tracker writes its own **Work items** block. The Linear block keeps today's field names.
-- The Azure DevOps block names project, work item types, area path, state map, and tag map. Design: G4 (tracker choice in conventions).
-
-## Part 4 (keys and schema hop)
-
-Renames the frontmatter tracker keys, moves the folder format to version 5, and teaches validate the old keys. It owns the key names. The sync rules only use them.
-
-Boundary: this part owns key names and the hop that renames them, and no sync rule.
-
-### Data shapes
-
-#### Root and epic tracker keys
-
-**File:** `skills/spec/templates/root.md` › frontmatter (extend); `skills/spec/templates/epic.md` › frontmatter (extend)
-
-| Field | Type | Required | Validation | Source |
-| ----- | ---- | -------- | ---------- | ------ |
-| `tracker_spec_id` | string | yes | id, `n/a`, or `pending`. Replaces `work_item` | user; tracker response |
-| `tracker_spec_url` | string | yes | URL or `n/a`. Name unchanged | tracker response |
-| `tracker_project` | string | epic only | id, `n/a`, or `pending`. Replaces `linear_project` | tracker response |
-| `tracker_project_url` | string | epic only | URL or `n/a`. Replaces `linear_project_url` | tracker response |
-
-### Rules
-
-#### R16 (keys renamed everywhere)
-
-**File:** `skills/spec/stages/tracker-sync.md` › What is stored where; `skills/spec/stages/epic.md` › Create an epic; `skills/spec/stages/small.md` › Finish; `skills/spec/old-folders.md` › Old and new names; `skills/spec/repo-and-bootstrap.md` › Work items; `skills/spec/templates/root.md` › frontmatter; `skills/spec/templates/epic.md` › frontmatter; `skills/spec/templates/small.md` › frontmatter; `skills/spec/stages/tracker-sync/status.md` › The spec; `skills/spec/stages/tracker-sync/link-document.md` › Link-back; `skills/spec/scripts/validate` › `check_quiet_design`
-
-- Every frontmatter read and write uses the four keys in the table above. After the hop, no file writes `work_item`, `linear_project`, or `linear_project_url`.
-- The epic project pair follows the same pattern as the spec pair. Design: D3 (key names).
-- Retired `document_id` and `document_url` stay ignored. Nothing writes them.
-
-#### R17 (step 4 to 5)
-
-**File:** `skills/spec/UPDATE_CHANGES.md` › `## 4 → 5`, a new section; `skills/spec/SCHEMA_VERSION` (4 → 5)
-
-- The hop block uses the five-section shape from `UPDATE_CHANGES.md`.
-  - **Detect:** a root or epic still has `work_item`, `linear_project`, or `linear_project_url`.
-  - **Change — specs:** rename each key to its table name and keep its value.
-  - **Change — settings:** stamp the tree README `schema_version` to `5`. Change no other setting.
-  - **Human stops:** —.
-  - **Done when:** no active root or epic has an old key, and the tree stamp reads `5`.
-- `SCHEMA_VERSION` MUST move to `5` in the same change set as the hop.
-
-#### R18 (update stage runs the hop unchanged)
-
-**File:** `skills/spec/stages/update.md` › steps 2 to 4 (no edit)
-
-- `update.md` applies the new hop from the catalog. It MUST NOT gain key-specific logic.
-- Archived folders stay untouched. `update.md` already refuses `archive/` paths.
-
-#### R19 (validate reports old keys)
-
-**File:** `skills/spec/scripts/validate` › `check_quiet_design` (forbidden keys renamed); `skills/spec/scripts/validate` › `check_tracker_keys` (new)
-
-- `check_tracker_keys` MUST report each old key on an active root or epic as outdated. It MUST name the replacement key.
-- A folder with only the new keys passes this check.
-- `check_quiet_design` MUST forbid `tracker_spec_id` and `tracker_spec_url` on Design.
-
-### Errors
-
-| Condition | Behaviour | Handled by |
-| --------- | --------- | ---------- |
-| Active folder still has `work_item` | Validate reports outdated; names `tracker_spec_id` | `validate` › `check_tracker_keys` |
-| Folder renamed in part | Validate names the old key and the fix | `validate` › `check_tracker_keys` |
-
-## Part 5 (names and peer skill)
-
-Renames the peer entry and the product wording so the product says tracker. It removes the Linear command name with no alias.
-
-Boundary: this part renames the entry point and product wording, and it changes no rule.
-
-### Rules
-
-#### R20 (peer skill renamed)
-
-**File:** `skills/spec-tracker-sync/SKILL.md` (new, renamed from `skills/spec-linear-sync/SKILL.md`) › frontmatter `name`
-
-- The peer folder and `name` become `spec-tracker-sync`. The body points at `../spec/stages/tracker-sync.md`. It copies no stage, template, or validate script.
-- `scripts/update-user-spec-skill.sh` needs no edit. It discovers `skills/spec-*/` peers by glob.
-
-#### R21 (no Linear command alias)
-
-**File:** `skills/spec-linear-sync/` (removed)
-
-- The `/spec-linear-sync` command is removed with no alias. Design: D4 (old command alias). The removal and the R20 (peer skill renamed) rename land in one change set.
-
-#### R22 (product wording)
-
-**File:** `README.md` › wording that names Linear as the concept; `skills/spec/templates/spec-docs-readme.md` › Work items text
-
-- README and the spec-docs README template use "tracker" for the concept. "Linear" names Linear only as one supported tracker. Design: G1 (tracker wording).
-
-### Interfaces
-
-#### /spec-tracker-sync
-
-- **Kind:** command · **File:** `skills/spec-tracker-sync/SKILL.md` › frontmatter `name`
-- **Command or route:** `/spec-tracker-sync`
-- **Flags:** n/a
-- **Environment:** n/a
-- **Parameters:** folder slug or `@` path, as `/spec` takes them
-- **Exit or status:** n/a
-- **Format markers:** n/a
-- **Payload:** n/a
-- **Side effects:** none. `/spec-linear-sync` is removed.
-
-## Risks across parts
-
-- **Schema contract.** Part 4 (keys and schema hop) and Part 5 (names and peer skill) change `skills/spec/templates/`, a contract path. The `4 → 5` step and `SCHEMA_VERSION` 5 land in the same change set, and `./scripts/check-schema-version.sh` MUST pass. · **Needs you:** no. The version check runs in the plan's checks
-- **Linear behaviour.** Part 1 (neutral sync rules) and Part 2 (tracker adapters) keep Linear write-back, selective writes, and one-way sync. Fixture validation and a diff review of `adapter-linear.md` show it. · **Needs you:** no. The agent reviews the diff
-- **Secrets.** No secret value enters a tracker write. Name the secret, never its value. · **Needs you:** no
-- **Azure DevOps run.** A manual, person-approved run on `EnityDev` covers create-from, link-back, phase create, and status mirror. Blockers are a recorded gap. It does not run in CI. Design: D5 (test project). · **Needs you:** yes, ask me before: the run; after: look at the results in Azure DevOps
+- **The folder format changes.** Every active folder needs the update step. The version check in CI catches a missing step.
+- **Linear sync breaks without anyone noticing.** No test covers it. Compare the calls in the Linear adapter with those in the rules today.
+- **The test run writes to a real project.** A person approves it first, and looks at the result in Azure DevOps.
