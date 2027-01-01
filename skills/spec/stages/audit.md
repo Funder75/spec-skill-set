@@ -8,7 +8,7 @@ The user may narrow it to the documents, the code, or one phase.
 2. Run the checker, `scripts/validate` in this skill's folder, with `--check-paths` when there is a technical spec. Take every error into the report. If it cannot run, say so and check by hand.
 3. Read the main file, the design, the technical spec and the phases in question.
 4. Go through [analysis-checklist.md](../analysis-checklist.md). Skip what does not apply, and say why.
-5. Find the code that the **File** lines name and compare. This is not a full code review.
+5. Find the code that the **Files** lists name and compare. This is not a full code review.
 6. Put findings with the same cause together, and list each place. Report every important finding.
 
 ## Report
@@ -41,9 +41,9 @@ The user may narrow it to the documents, the code, or one phase.
 
 - <…>
 
-## Goals
+## Results
 
-| Goal | Phase | Checks | In the code | Status |
+| Result | Phase | Checks | In the code | Status |
 | ---- | ----- | ------ | ----------- | ------ |
 
 ## Next step

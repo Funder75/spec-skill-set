@@ -10,9 +10,9 @@ Open only what you need to propose an answer: the dependency and build files, CI
 
 | Setting | Where the answer usually is |
 | ------- | --------------------------- |
-| Check with me | `design only`, unless the user said otherwise |
 | Work items | Ticket numbers in commits and branches. Linear, when its tools are connected and the user uses it |
-| Checks | Scripts in the build files and CI. Use one **All** row when every difficulty runs the same |
+| Checks | Scripts in the build files and CI. Use one **All** row, and add **Extra care** when risky work needs a slower or wider check |
+| Approved commands | The project's own instructions, such as `AGENTS.md`, and what the user approved before |
 | Complexity hotspots | Leave empty. People add to it over time |
 | Stack notes | Dependencies and a few source files |
 | Documenting changes | `CONTRIBUTING.md`, and which documents change along with the code |
@@ -28,9 +28,9 @@ Show one list: each setting, your proposal, and in a few words where it comes fr
 
 > **Project settings.** Reply "go" to accept, or tell me what to change.
 >
-> 1. **Check with me:** design only (the default)
-> 2. **Checks:** `npm test` and `npm run lint` for everything (from `package.json`)
-> 3. **Tickets:** none (I found no ticket numbers)
+> 1. **Checks:** `npm test` and `npm run lint` for everything (from `package.json`)
+> 2. **Tickets:** none (I found no ticket numbers)
+> 3. **Approved commands:** `npm run dev` (from `AGENTS.md`)
 > 4. **Texts:** unknown. Where do user-facing texts live?
 
 During another action, add this list to the questions of that action. Do not hold up the work for it: when the user says "go" or skips it, write the proposals that are well supported and leave the rest as `{{…}}`.

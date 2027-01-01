@@ -12,7 +12,7 @@ A shortcut. The work is described in the shared skill, [`../spec/SKILL.md`](../s
 Use [`../spec/stage-detection.md`](../spec/stage-detection.md):
 
 - No technical spec yet: write it with [`../spec/stages/tech-specs.md`](../spec/stages/tech-specs.md).
-- Technical spec but no phases: write the plan with [`../spec/stages/plan.md`](../spec/stages/plan.md).
+- Technical spec but no plan: write it with [`../spec/stages/plan.md`](../spec/stages/plan.md).
 - Both exist: say so, name the next step, and stop.
 - A small page, an epic, or no folder: say that this does not apply, and why.
 

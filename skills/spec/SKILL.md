@@ -3,23 +3,23 @@ name: spec
 description: >-
   Plans and builds a change from a short written spec in spec_docs/: one page
   for a small change, or a design, technical spec and plan for a larger one.
-  Asks for one approval, then builds, checks and archives. Run it only when the
-  user invokes it by name, for example /spec.
+  Asks its questions early, then builds, checks and archives. Run it only when
+  the user invokes it by name, for example /spec.
 disable-model-invocation: true
 ---
 
 # Spec
 
-Turns a request into a short spec, gets one approval, builds it, and reports back. Status and results go in the spec folder. Never edit this skill's own files during a run.
+Turns a request into a short spec, asks what it needs to know early, builds it, and reports back. Status and results go in the spec folder. Never edit this skill's own files during a run.
 
 ## How to work
 
 1. Find the action in [What the user asked for](#what-the-user-asked-for).
-2. Before any action that writes or builds, read [running.md](running.md). It says when to stop, what to ask, and how to end.
+2. Before any action that writes or builds, read [running.md](running.md). It says what to ask, when to stop, and how to end.
 3. Read the one stage file for the action. Move to the next one only when the run gets there.
 4. Read anything else only when a stage links to it. Read [writing-style.md](writing-style.md) before you write a document or a report.
 
-Do not open `spec_docs/archive/` unless the user asks about a finished spec, or an epic there needs its status updated.
+Do not open `spec_docs/archive/` unless the user asks about a finished spec, or an epic there needs its status updated. What was left open in finished specs is in `spec_docs/backlog.md`.
 
 **Talk plainly.** Everything the user reads follows [writing-style.md](writing-style.md), including short status messages. Do not name stages, files or rules of this skill. Say "I'm writing the technical spec", not "running the tech-specs stage".
 
@@ -41,31 +41,33 @@ Match the meaning, not the exact words. Take the first row that fits. Only ask w
 | "write the technical spec", "promote to tech specs" | [stages/tech-specs.md](stages/tech-specs.md), then stop |
 | "plan the work", "promote to implementation phases", "implementation plan" | [stages/plan.md](stages/plan.md), then stop |
 | "implement", "build", "next", "continue" | [stage-detection.md](stage-detection.md), then the stage it names |
+| A note or idea for later, "add to the backlog" | Add it to `spec_docs/backlog.md`. See [spec-docs.md](spec-docs.md) › Backlog |
 | Anything that describes a change, "create a spec from …" | Pick the size in [running.md](running.md), then [stages/small.md](stages/small.md) or [stages/create-spec.md](stages/create-spec.md) |
 
 - **The folder exists already.** Continue there. Never make a second one.
-- **"As small", "as full", "as bugfix", "as feature"** decide the size or the kind. Do not ask about it again.
+- **"As small", "as medium", "as large", "as bugfix", "as feature"** decide the size or the kind. Do not ask about it again.
 - **An epic is never built.** See [stage-detection.md](stage-detection.md) › Epics.
 
 ## Where things are described
 
 | File | What it covers |
 | ---- | -------------- |
-| [running.md](running.md) | Sizes, when to stop, questions, risky actions, the final message |
+| [running.md](running.md) | Sizes, the interview, when to stop, risky actions, the final message |
 | [stage-detection.md](stage-detection.md) | What comes next, and epics |
-| [spec-docs.md](spec-docs.md) | Folders, file names, status, numbering |
+| [spec-docs.md](spec-docs.md) | Folders, file names, status, labels, the backlog |
 | [repo-and-bootstrap.md](repo-and-bootstrap.md) | Reading the repo, first-time setup, tickets |
 | [conventions.md](conventions.md) | Finding a project setting |
-| [design-quality.md](design-quality.md) | Fresh reads, phases, difficulty, checks |
+| [design-quality.md](design-quality.md) | Fresh reads, phases, checks |
+| [examples/](examples/) | One finished example of each document. Look at the one you are about to write |
 | [old-folders.md](old-folders.md) | Folders from older versions |
 
 ## Help
 
 Write nothing and start nothing. If `spec_docs/README.md` exists, link to it. Then say, in your own plain words:
 
-- Describe a change, and you get one page for a small one or a full design for a larger one. You approve once. Then it is built, checked and archived, and you get one message with the result.
-- You can say "check every step" or "just run it" to be asked more or less often.
-- Other things you can ask for: explore an idea, create an epic that lists several specs, continue, audit, archive, sync with Linear, fill in the project settings, and update older folders.
+- Describe a change. The agent reads the code first, then asks what it needs to know. You get one page for a small change, or a design for a larger one. Then it is built, checked and archived, and you get one message with the result.
+- You choose how far it goes without stopping: step by step, until it is ready to build, or all the way.
+- Other things you can ask for: explore an idea, create an epic that lists several specs, continue, audit, archive, sync with Linear, fill in the project settings, and update older folders. Ideas for later go in `spec_docs/backlog.md`.
 - Each has a shortcut: `/spec-create`, `/spec-create-epic`, `/spec-explore`, `/spec-next`, `/spec-promote`, `/spec-implement`, `/spec-auto-continue`, `/spec-audit`, `/spec-archive`, `/spec-update`, `/spec-bootstrap`, `/spec-fill-conventions`, `/spec-linear-sync`.
 
 ## Host capabilities
@@ -75,7 +77,7 @@ This skill runs in any coding agent that can read files, edit files and run a sh
 | Capability | Use | Without it |
 | ---------- | --- | ---------- |
 | **Running a command** | `/spec …` or a `/spec-…` shortcut | The user names this skill and an action in chat |
-| **Asking questions** | The host's question tool, when it can hold all questions at once | A numbered list in chat. See [running.md](running.md) › Questions |
+| **Asking questions** | The host's question tool | A numbered list in chat. See [running.md](running.md) › Interview |
 | **Fresh agent** for a read, a review or a phase | One agent at a time | Do it in this session, from the files on disk. See [design-quality.md](design-quality.md) and [stages/implement.md](stages/implement.md) |
 | **Cloud agent** | Only when the user asked for it | Work in the local checkout |
 

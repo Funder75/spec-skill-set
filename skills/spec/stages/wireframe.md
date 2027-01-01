@@ -13,4 +13,4 @@ The sketch helps people talk about the layout. It decides nothing: the design's 
 
 3. Use only the `wf-*` classes from that list, in black and white. Inline style is for `width` and `min-height` only. Write no other CSS.
 4. Show the normal, empty and error states side by side. Draw only what the design has settled.
-5. Link to the file from the design. Do not paste the HTML into it.
+5. Link to the file from **How it works** in the design. Do not paste the HTML into it.

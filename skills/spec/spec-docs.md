@@ -12,63 +12,78 @@ Each spec is a folder: `spec_docs/<slug>/`. The slug is two to four words in keb
 
 **File names.** These are the only files this skill creates in a spec folder:
 
-| File | Name | Written by |
-| ---- | ---- | ---------- |
-| Small page | `<slug>.md` with `size: small`, and no other file | [stages/small.md](stages/small.md) |
-| Main file | `<slug>.md`: status, source, assumptions, then the plan and its results | [stages/create-spec.md](stages/create-spec.md), [stages/plan.md](stages/plan.md), [stages/implement.md](stages/implement.md) |
-| Design | `<slug>.design.md` | [stages/create-spec.md](stages/create-spec.md) |
-| Technical spec | `<slug>.tech.md` | [stages/tech-specs.md](stages/tech-specs.md) |
-| Wireframe, optional | `<slug>.wire.html` | [stages/wireframe.md](stages/wireframe.md) |
-| Epic | `<slug>.epic.md`, and no other file | [stages/epic.md](stages/epic.md) |
+| File | Name | Question it answers |
+| ---- | ---- | ------------------- |
+| Small page | `<slug>.md` with `size: small`, and no other document | Everything, on one page |
+| Main file | `<slug>.md` | Where are we, and how did it go? |
+| Design | `<slug>.design.md` | What will change, and why? |
+| Technical spec | `<slug>.tech.md` | How will it be built? |
+| Wireframe, optional | `<slug>.wire.html` | What could it look like? |
+| Screenshots, optional | `images/…` | What did we see? |
+| Epic | `<slug>.epic.md`, and no other document | Which specs are needed? |
+
+Beside the folders, each `spec_docs` has a `README.md` with the project settings, a `backlog.md` and an `archive/`.
 
 Files with other names, and headings that are not in the templates, come from older versions. Read [old-folders.md](old-folders.md) only when you meet one.
 
 ## Templates
 
-`templates/` holds the starting shape of each file. `{{…}}` is a blank to fill. HTML comments are notes for the writer: remove them. Leave out a section the feature does not need. Remove every `[SUGGESTION: …]` marker once the user has accepted the text.
+`templates/` holds the starting shape of each file, and [examples/](examples/) a finished one. `{{…}}` is a blank to fill. HTML comments are notes for the writer: remove them. Leave out a section, a field or a table column that has nothing to say.
 
-**Files to change have one home:** the **File** lines in the technical spec, or on the small page. Nothing else lists them a second time.
+**Files to change have one home:** the **Files** lists in the technical spec, or the **Files** line on the small page.
 
 ## Status
 
-The status of the folder is `progress` at the top of `<slug>.md`. It only moves forward:
+`progress` at the top of `<slug>.md` only moves forward:
 
 | `progress` | Meaning | `tech` |
 | ---------- | ------- | ------ |
 | `design` | The design or the small page is written | `pending` |
 | `tech` | The technical spec is written | `emitted` |
-| `plan` | The phases are written | `emitted` |
+| `plan` | The checks, and for large specs the phases, are written. Ready to build | `emitted` |
 | `implementing` | Building has started | `emitted` |
 | `archived` | Finished and moved to `archive/` | `emitted` |
 
-A small page goes from `design` to `implementing` to `archived` and has no `tech` line. An epic has no status line.
+A small page goes from `design` to `implementing` to `archived` and has no `tech` line. An epic has no status.
 
-**Phase status** lives only in the **Phases** table of the main file: `Not started`, `Started`, `Reviewing`, `Waiting for you`, `Done`, `Deferred` or `Blocked`. A host's own to-do list is never a second place for it.
+**The top of the main file** says the same in plain words: **Status**, **Needs you** and **Read more**. Update it whenever `progress` or a phase changes.
 
-**The design is fixed after approval.** Once `progress` is past `design`, do not quietly edit what users get. When the work shows that the design is wrong:
+**Phase status** lives only in the **Phases** table: `Not started`, `Started`, `Reviewing`, `Waiting for you`, `Done`, `Deferred` or `Blocked`. A host's own to-do list is never a second place for it.
 
-- **Small difference.** Users get the same result by another route. Record it under **Changes to the design** in the main file and carry on.
-- **Real difference.** Users would get something else. Ask, with a suggested answer. Then update the design and every document that depends on it in the same session. `progress` stays where it is.
+## Changing the design
 
-New product questions after approval go in the main file, and new technical ones in the technical spec.
+**Until the build starts, the design can change.** Late ideas are still cheap then. Change it with the user, and bring the technical spec and the plan up to date in the same session.
+
+**Once `progress` is `implementing`, it is fixed.** When the work shows that it is wrong:
+
+- **Small difference.** People get the same result by another route. Add "Different from the design: …" under **Result** in the main file and carry on.
+- **Real difference.** People would get something else. Ask, with a suggested answer. Then update the design and everything that depends on it.
+
+A question that comes up after the design goes under **Needs your decision** in the main file.
 
 ## Feature or bug fix
 
-`kind` at the top of the main file is `feature` or `bugfix`. Choose it from the request and say so. The user's own word wins. A failing test alone does not make it a bug fix. A missing `kind` means `feature`.
+`kind` is `feature` or `bugfix`. Choose it from the request and say so. The user's own word wins. A failing test alone does not make it a bug fix.
 
-A bug fix describes behaviour before and after instead of user journeys. One of its checks must fail without the fix and pass with it.
+A bug fix has its own design template, with what happens now, what should happen and what must stay the same. One of its checks must fail without the fix and pass with it.
 
-## Numbers
+## Labels
 
-| Letter | What | Where |
-| ------ | ---- | ----- |
-| `G` | Goal | Design, epic |
-| `D` | Decision | Design |
-| `QD`, `QT`, `Q` | Open question | Design, technical spec, main file |
-| `R` | Technical rule, one sequence for the whole file | Technical spec |
-| `S` | Suggested spec | Epic |
-| `A1.2` | Second check of phase 1 | Main file |
+Few things need a label. Use one only where something else refers to it.
 
-Every letter except `A` takes a short name: `R4 (order lock)`. See [writing-style.md](writing-style.md) › Numbers and names.
+| Label | What | Where it is defined |
+| ----- | ---- | ------------------- |
+| `(G1)` | A result | At the end of its line under **Done when** or **What should happen** |
+| `Part 1 (name)` | A part of the technical spec | Its heading |
+| `S1 (name)` | A suggested spec | Its heading in the epic |
 
-**Parts.** A technical spec that covers several concerns is split into `Part 1 (checkout)`, `Part 2 (emails)` and so on, plus **Used by several parts**.
+Everywhere else, write a plain sentence and put the label in parentheses at the end. See [writing-style.md](writing-style.md). Never reuse a number.
+
+## Backlog
+
+`spec_docs/backlog.md` holds all work that has no spec yet: notes, ideas, chores and follow-ups. The user writes there in any form.
+
+- **Add, but do not rewrite.** Put a new item in the section where it fits: a one-line task or idea, bigger work with its own heading, or a follow-up with a link to its spec. Leave the user's own notes as they are.
+- **Creating a spec deletes its item,** after its notes are copied into **Source**.
+- **Archiving moves open follow-ups there.** See [stages/archive.md](stages/archive.md).
+- **Missing?** Create it from [templates/backlog.md](templates/backlog.md). When there is an `ideas.md` or `todos.md`, offer to rename that file instead, and keep its content. Never overwrite it.

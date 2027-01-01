@@ -37,7 +37,7 @@ Never delete an issue.
 
 Do this once, after all the changes above and after each status change. It covers every sub-issue with a real id.
 
-A sub-issue is blocked by the sub-issues of the phases in its **Depends on** cell, while those are still in the way:
+A sub-issue is blocked by the sub-issues of the phases in its **Depends on** cell, while those are still in the way. Without that column, only the phase just above it counts:
 
 | Status of the other phase | `1` | `1 (after your OK)` |
 | ------------------------- | --- | ------------------- |
@@ -61,12 +61,11 @@ The description points to the repo. It does not replace it. Fill in this form:
 > Synced from slug <slug> on branch <branch>.
 
 - Phase: <number and name>
-- Delivers: <G1 (short name), …>
-- Difficulty: <Low | Medium | High>
+- Delivers: <the lines from the phase>
 - Needs you: <the value from the phases table>
-- Goal and checks: <slug>.md › Phase <n>
-- Read first: <the links from the phase>
-- Stop after this phase. Set its status to Reviewing and fill in the results.
+- Checks: <slug>.md › Phase <n>
+- Read first: <the parts of the technical spec this phase names>
+- Stop after this phase. Set its status to Reviewing and fill in the checks.
 
 [repo=owner/name]
 ```

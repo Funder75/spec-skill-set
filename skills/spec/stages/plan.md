@@ -1,47 +1,46 @@
 # Plan the work
 
-Adds the phases to the main file, `<slug>.md`. Read [design-quality.md](../design-quality.md) and [writing-style.md](../writing-style.md) first.
+Adds the checks, and for a large spec the phases, to the main file. Read [design-quality.md](../design-quality.md) and [writing-style.md](../writing-style.md) first.
 
 ## Before you start
 
 - `<slug>.tech.md` exists. If not, write it first with [tech-specs.md](tech-specs.md).
 - An epic has no plan. See [stage-detection.md](../stage-detection.md) › Epics.
-- If the main file already has phases, change only what needs changing. Keep every status, result and tracker number. Ask before replacing a plan whose work has started.
+- If there is a plan already, change only what needs changing. Keep every status, result and tracker number. Ask before replacing a plan whose work has started.
 
-## Decide the phases
+## Medium or large?
 
-Choose the phases yourself, without asking for approval of the list.
+**Medium:** one session can build it all. Write one `## Checks` list and no phases. Each result of the design stands at the end of at least one check, such as `(G1)`. Add `## Details for the agent` only when something is not clear from the technical spec.
 
-1. **Use as few phases as possible.** [design-quality.md](../design-quality.md) › Phases says when to split. Most specs need one to three. More than five needs a one-line reason under the table.
-2. **Group the parts** of the technical spec. Small or connected parts go in one phase. What several parts use is built with the first phase that needs it.
-3. **Rate the difficulty** of each phase: [design-quality.md](../design-quality.md) › Difficulty.
-4. **Fill "Needs you"** for each phase: [design-quality.md](../design-quality.md) › Needs you. Every risk in the technical spec ends up here.
-5. **Put work that waits for the user last**, when the order allows it.
+**Large:** split the work into phases.
+
+1. **Use as few as possible.** [design-quality.md](../design-quality.md) › Phases says when to split. Most specs need two or three.
+2. **Number them in the order they are built.** Put work that waits for the user last, when the order allows it.
+3. **Fill "Needs you"** for each: [design-quality.md](../design-quality.md) › Needs you.
+4. **Add a column only when it is used.** Without **Depends on**, each phase builds on the ones above it.
+
+If one phase is enough, the spec is medium. Change `size`. Choose all this yourself, without asking for approval of the list.
 
 ## Write
 
-Add the phases section from [templates/root.md](../templates/root.md) to the main file. Keep everything above it.
+Use [templates/root.md](../templates/root.md), and look at the examples: [large](../examples/booking-reminders/booking-reminders.md) and [medium](../examples/double-booking/double-booking.md).
 
-- **One phase:** leave out the **Depends on** and **Can be done together with** columns. No linked ticket: leave out **Tracker phase** too.
-- **Delivers** names whole goals and parts. Together, the phases deliver every goal and every part.
-- **Read first** links to the parts this phase needs, or once to the whole technical spec when it has no parts.
-- **Checks** is one list. Write each check once. The builder fills in the result beside it.
-  - Start with what a user can see, following the journeys. For a bug fix, each item in the three behaviour lists has a check. Mark the one that fails without the fix with "(proves the fix)".
-  - **How** names a test or a command. Code that runs needs a real test, and the check names it. Looking is enough only for text and layout.
-  - The last check is the project's own: the commands under **Checks** in the [project settings](../conventions.md) for this difficulty, or the **All** row.
-  - When the project documents changes, add a check for that too, in the phase that makes the change.
-- Do not list files. The **File** lines in the technical spec do that.
+- **First lines of a phase:** what exists when it is done, and what it leaves alone.
+- **Delivers:** one plain sentence per item, with the label at the end. Together the phases deliver every result and every part.
+- **Checks:** one line each, with **Check by:** a test, a command, or what to look at. The result is added to the same line later.
+  - Start with what a user can see. Code that runs needs a real test, named in the check. Looking is enough only for text and layout.
+  - Group checks that would be nearly the same. One per step is not needed.
+  - A bug fix marks the check that fails without the fix with "(proves the fix)".
+  - The last check is the project's own, from **Checks** in the [project settings](../conventions.md): the **All** row, and also the **Extra care** row for work that needs it. When the project documents changes, add a check for that too.
+- **Details for the agent:** links into the technical spec, tests to write, and the order when it is not obvious. **Extra care** with a reason, only for work that needs it ([design-quality.md](../design-quality.md) › Extra care).
+- Do not list files. The technical spec does that.
 
-## Ask what you already know you will need
-
-Look through **Needs you** for `before:` and `ask me before:` items that have no answer yet. Ask them now in one message, with suggested answers, as [running.md](../running.md) describes. Write each answer next to the item: `(answered: …)`. Write the name of a secret, never its value.
-
-Do not wait when another phase can start without the answers. Start that one.
+Almost every `before:` item was answered in the interview. Write the answer next to it: `(answered: …)`. Ask about new ones now, in one message. Write the name of a secret, never its value.
 
 ## Finish
 
-1. Set `progress: plan`, unless it is already further.
-2. Run the checker, `scripts/validate` in this skill's folder, on the folder. Fix every error, and every warning in text you wrote. If it cannot run, say so, and compare by hand: every goal and part is delivered, every check has a **How**.
+1. Set `progress: plan`, unless it is already further, and update the top of the main file.
+2. Run the checker, `scripts/validate` in this skill's folder, on the folder. Fix every error, and every warning in text you wrote. If it cannot run, say so, and compare by hand: every result and part is covered, every check says how.
 3. Do the [builder read](../design-quality.md#builder-read) on the plan together with the technical spec.
-4. When the ticket is linked, update its status and create the sub-issues: [linear-sync/status.md](linear-sync/status.md), [linear-sync/tracker-phases.md](linear-sync/tracker-phases.md).
-5. Carry on with [implement.md](implement.md). With `every step`, show the list of phases and wait for an OK first.
+4. When the ticket is linked, update its status and, for phases, create the sub-issues: [linear-sync/status.md](linear-sync/status.md), [linear-sync/tracker-phases.md](linear-sync/tracker-phases.md).
+5. **All the way:** carry on with [implement.md](implement.md). **Otherwise** show the plan and ask to start: what is built in which order, how it is checked, when the user is needed, and what was decided for them.

@@ -1,7 +1,7 @@
 ---
 name: spec-create
 description: >-
-  Create a spec, small or full, or continue one.
+  Create a spec of any size, or continue one.
 disable-model-invocation: true
 ---
 

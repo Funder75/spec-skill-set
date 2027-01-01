@@ -6,18 +6,15 @@ linear_project_url: n/a
 ---
 <!-- An epic lists specs to create, and tasks that need no spec. It has no status line and is never built itself.
      Plain words, for a product owner. Remove every comment.
+     A finished example: examples/desk-booking-epic/desk-booking-epic.epic.md
      Leave the header at n/a. Only a ticket number, or the Linear sync, fills it. Never fill both work_item and linear_project. -->
 
 # {{Title}}
 
 **Kind:** epic
 
-## TL;DR
-
-- **What:** {{…}}
-- **Why:** {{…}}
-- **Includes:** {{…}}
-- **Excludes:** {{…}}
+**What changes:** {{one sentence}}
+**Why:** {{one sentence}}
 
 ## Source
 
@@ -29,13 +26,12 @@ linear_project_url: n/a
 
 {{…}}
 
-## Goals and acceptance criteria
+## Done when
+<!-- The results all specs reach together. -->
 
-### G1 ({{short name}}) — {{the result in one line}}
+- [ ] {{One plain sentence}} (G1).
 
-- {{Something anyone can see or try.}}
-
-## Non-goals
+## Not included
 
 - {{…}}
 

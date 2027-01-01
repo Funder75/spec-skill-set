@@ -1,34 +1,11 @@
 # Spec docs
 
-Short specs for changes to this project. Each folder is one change: what it does, why, and how it turned out. The `/spec` skill writes and reads them.
+Short specs for changes to this project, one folder per change. The `/spec` skill writes and reads them: [how it works](https://github.com/Funder75/spec-skill-set#how-to-use).
 
-## How it works
-
-1. Describe a change: `/spec create …`. You get one page for a small change, or a full design for a larger one.
-2. You get at most one message with questions, each with a suggested answer. Reply "go" to accept them all.
-3. You approve once. Then the change is built, checked and archived.
-4. You get one message at the end: what changed, how it was checked, what was assumed, and what is worth a look.
-
-The work still stops for anything risky: sign-in and permissions, stored data, deleting things, changes that other systems depend on, new dependencies, and commits or pull requests.
-
-**To be asked more or less often,** change **Check with me** below, or say "check every step" or "just run it" in a request.
-
-## What is in a folder
-
-| File | What it is |
-| ---- | ---------- |
-| `<slug>/<slug>.md` | The one page of a small change. For a larger one: status, plan, checks and results |
-| `<slug>/<slug>.design.md` | What people get, and why. Read this first |
-| `<slug>/<slug>.tech.md` | Where the change lands in the code. For developers |
-| `<slug>/<slug>.wire.html` | A rough sketch of a screen. Optional |
-| `<slug>/<slug>.epic.md` | A list of specs to create, for something too big for one |
-| `archive/<slug>/` | Finished work |
-
-Each file says at the top of `<slug>.md` how far it is: `design`, `tech`, `plan`, `implementing` or `archived`.
-
-**Names such as `G1 (room order)`** link a goal to the phase and the check that deliver it. You can skip them when you read.
-
-**`[SUGGESTION: …]`** marks text that nobody has accepted yet.
+- **To see what a change does,** read `<slug>/<slug>.design.md`, or `<slug>/<slug>.md` for a small change.
+- **To see how far it is,** read the top of `<slug>/<slug>.md`.
+- **Ideas and work without a spec** are in [backlog.md](./backlog.md). Write there in any form.
+- **Finished work** is in `archive/`.
 
 ## Project conventions
 
@@ -36,13 +13,6 @@ Each file says at the top of `<slug>.md` how far it is: `design`, `tech`, `plan`
      Run /spec-fill-conventions to fill it in. Keep the headings and field names. Remove these comments. -->
 
 schema_version: {{n}}
-
-Check with me: design only
-
-<!-- One of:
-       every step        ask after the design, the technical spec, the plan, each phase, and before archiving
-       design only       ask once, to approve the design. This is the default
-       risky work only   ask for nothing except risky work and questions that matter -->
 
 ### Work items
 
@@ -60,14 +30,20 @@ Check with me: design only
 
 ### Checks
 
-<!-- Commands that prove a change works. Use one All row, or one row each for Low, Medium and High difficulty.
+<!-- Commands that prove a change works. Add an "Extra care" row only when risky work needs a slower or wider check.
      `none` means there is no command: the checks in the plan then name another proof. -->
 
-| Difficulty | Command |
-| ---------- | ------- |
+| When | Command |
+| ---- | ------- |
 | All | {{command, or none}} |
 
 {{Where to run it, and what it needs.}}
+
+### Approved commands
+
+<!-- Commands the agent may run without asking, beyond building and testing. The agent adds to this when you approve one. -->
+
+- `{{command}}`: {{what it is for}}
 
 ### Complexity hotspots
 

@@ -12,26 +12,32 @@ Read this only when a folder does not match the current templates. Everything ab
 
 | Old | Now |
 | --- | --- |
-| Tier (Low, Medium, High) | Difficulty |
-| Close: `automated` | Needs you: `no` |
-| Close: `human` | Needs you: `yes, after: …` |
+| Proposal, TL;DR, Problem | What changes, Why |
+| Goals and acceptance criteria | Done when. In a bug fix, What should happen |
+| `G3 (short name)` in a sentence | A plain sentence, with `(G3)` at the end |
+| User journeys, Experience and states, Users and context | How it works |
+| Out of scope, Non-goals | Not included |
+| Open questions, and `QD1`, `QT1`, `Q1` | Needs your decision, without numbers |
+| Decisions, and `D1` | Choices made, without numbers |
+| Constraints, Concerns, Notes, Glossary | Worth knowing, or explained where the word is used |
+| Current, Expected and Unchanged behaviour | What happens now, What should happen, What must stay the same |
+| Lands in | Files, one list per part |
+| `Shared`, `SL1` | Used by several parts, `Part 1` |
+| `Shared/R1`, `SL1/R1` | Plain bullets, without numbers |
+| Tier (Low, Medium, High), Tier reason | Extra care, only for a phase that needs it |
+| Close: `automated` or `human` | Needs you: `no`, or `yes, after: …` |
+| Pre-flight, Ask-before | Needs you: `yes, before: …`, or `yes, ask me before: …` |
 | Awaiting sign-off | Waiting for you |
 | `1 (needs sign-off)` under Depends on | `1 (after your OK)` |
 | Combinable with | Can be done together with |
 | Covers | Delivers |
-| Acceptance scenarios, Done when, Gates | Checks, one list with the result beside each |
-| Check: `automated` or `agent` | **How** names a command or what the agent looked at |
-| Check: `human` | The phase's **Needs you** says `after: …` |
-| Close-out: Verified | The **Result** of each check |
-| Close-out: Deviations, Follow-ups, Blocked | Result: Changed from the plan, Left for later, Stopped because |
-| Ran while awaiting | Work done while waiting for you |
-| Pre-flight, Ask-before | Needs you: `yes, before: …` or `yes, ask me before: …` |
-| Lands in | File |
-| `Shared`, `SL1` | Used by several parts, `Part 1` |
-| `Shared/R1`, `SL1/R1` | `R1`, `R2`, … in one sequence |
-| Tier reason | Why this difficulty |
-| Design deviations | Changes to the design |
-| In the project settings: Verify tiers | Checks |
+| Test plan, Acceptance scenarios, Done when, Gates, and Close-out: Verified | Checks, one list. Each line ends with **Checked by:** |
+| Approach in a phase | Details for the agent |
+| Close-out: Follow-ups | Follow-ups, and after archiving `backlog.md` |
+| Close-out: Blocked | Stopped because |
+| Ran while awaiting | Built while waiting for your OK |
+| Design deviations, As built | Result |
+| In the project settings: Verify tiers | Checks, with the rows All and Extra care |
 | In the project settings: Close → label map, `human` and `automated` | Needs you → label map, `yes` and `no` |
 
 ## Retired files
@@ -51,7 +57,6 @@ The checker reports the first three, and names without the slug, as errors in an
 - **`tech: skipped`.** Once meant that no technical spec was needed. In an active folder, write the technical spec before building. Leave `progress` as it is when it is already `plan` or later. Do not write this value.
 - **`phase_status`, Flow, Stages, Present?, Depth, and lite, standard or full.** Ignore them, and do not write them.
 - **Code scope, Touched paths, Deliverables and Work split.** Not the list of files to change once a technical spec exists.
-- **TL;DR, Proposed solution and Non-goals** in a design are now **Proposal** and **Out of scope**. An epic still has TL;DR and Non-goals.
+- **Epics** from before version 4 may keep TL;DR, Goals and acceptance criteria, and Non-goals.
 - **Technical notes inside a design.** Read them as a technical spec.
 - **`document_id` and `document_url`.** Ignore them.
-- **Questions written as plain `Q1`** in a design or technical spec are now `QD1` and `QT1`.

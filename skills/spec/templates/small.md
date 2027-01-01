@@ -3,25 +3,26 @@ size: small
 kind: {{feature | bugfix}}
 work_item: {{id, or "n/a"}}
 tracker_spec_url: n/a
+run: {{step by step | until ready to build | all the way}}
 progress: design
 schema_version: {{number from SCHEMA_VERSION}}
 ---
-<!-- One page, at most 400 words below the header. The checker reports a longer page.
-     No other file goes in this folder. Remove every comment.
-     When the page comes from an epic, add `epic: <epic-slug>` and `depends_on: …` to the header. -->
+<!-- One page, at most 400 words below the header. No other document goes in this folder. Remove every comment.
+     From an epic: add "epic: <epic-slug>" and "depends_on: …" to the header.
+     A finished example: examples/desk-photo/desk-photo.md -->
 
-# {{What the user can do afterwards, in a few words}}
+# {{What is true afterwards, in a few words}}
 
-**What changes:** {{What people can do now that they could not before. One or two sentences, no code names.}}
+**What changes:** {{What people can do now, and what happens today. One or two sentences.}}
 **Why:** {{One sentence.}}
 
 **Done when**
-- [ ] {{Something anyone can see or try. For a bug fix, the first line is the fault that is gone.}}
+- [ ] {{Something anyone can see or try.}}
 - [ ] {{Something that must keep working.}}
 
 **Not included:** {{What someone might expect but will not get.}}
-**Assumption:** {{What you decided without asking, and how to change it. Repeat the line for each one. Leave it out when there is none.}}
-**Files:** {{The files that change, in plain words with paths, and the tests.}}
-**Needs you:** {{no | yes, and why}}
+**Decided for you:** {{What you settled without asking, and why. Leave the line out when there is nothing.}}
+**Files:** {{The files that change, and the tests.}}
+**Needs you:** {{no | yes, and what for}}
 
-**Result:** {{Leave empty. Filled in after the work: what changed and how it was checked.}}
+**Result:** {{Leave empty. After the work: what changed and how it was checked.}}

@@ -23,11 +23,11 @@ Write `unknown` when git cannot name the branch.
 
 | Choice | Text after that line |
 | ------ | -------------------- |
-| **Short** | The title and **Proposal**. For a small page, the title, **What changes** and **Why**. For an epic, the title and **TL;DR** |
+| **Short** | The title, **What changes** and **Why** |
 | **Full** | The whole design, epic or small page, without its header. Never the technical spec or the main file |
 | **Custom** | Exactly the user's text |
 | **Leave it** | No change |
 
-**Out of date.** When the proposal, goals or **Out of scope** change on a linked spec, tell the user once that `/spec linear sync` refreshes the text in Linear. A status change does not count.
+**Out of date.** When **What changes**, **Why**, **Done when** or **Not included** change on a linked spec, tell the user once that `/spec linear sync` refreshes the text in Linear. A status change does not count.
 
 **Someone edited the text in Linear.** When you know this, ask before replacing it: replace it with the repo's version, leave it this time, or stop changing descriptions. Never overwrite it without asking, and never copy it into the repo.
