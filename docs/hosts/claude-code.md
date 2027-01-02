@@ -12,9 +12,23 @@ This copies `skills/spec` and the `spec-*` peers into `~/.claude/skills`, or int
 
 Claude Code normally picks up new skills in the running session. If `/spec` is not listed, run `/reload-skills` or start a new session.
 
+## Install on your claude.ai account (cloud and Cowork)
+
+Claude Code **cloud** sessions and Cowork do **not** read `~/.claude/skills` on your computer. They load skills you enable on your [claude.ai account](https://claude.ai/customize/skills) at session start. Updating the copy on this machine does not change cloud.
+
+From a checkout of this repo, build an upload bundle:
+
+```bash
+./scripts/package-claude-account-skill.sh
+```
+
+Upload `dist-claude-upload/spec.skill` on [Customize → Skills](https://claude.ai/customize/skills) (create or replace the `spec` skill and leave it enabled). Start a new cloud session when the upload finishes.
+
+Account uploads accept only standard skill frontmatter. The packager drops `disable-model-invocation` for you. The `spec-*` shortcut peers only work when installed as sibling folders on disk (`~/.claude/skills` or a project). In cloud, invoke **`/spec`** and the subcommands listed in the skill (for example `/spec create …`).
+
 ## Install in a project
 
-Do this to share the skill with a team. It is also needed for Claude Code cloud sessions, which do not load `~/.claude/skills`:
+Do this to share the skill with a team, or to load it in cloud sessions **for that repository only** without using your claude.ai account:
 
 ```bash
 ./scripts/update-user-spec-skill.sh --skills-dir /path/to/project/.claude/skills
@@ -32,7 +46,7 @@ Put the command at the start of the message: `/spec`, `/spec create …`, or a s
 | ---------- | -------------- |
 | Asking questions | AskUserQuestion |
 | Fresh agents to read, build and review | Subagents |
-| Cloud agent | Claude Code cloud session. Commit the skill to the project first |
+| Cloud agent | Claude Code cloud session. Enable the skill on your claude.ai account, or commit it under the project’s `.claude/skills/` |
 
 There is no plugin marketplace entry for Claude Code yet.
 
