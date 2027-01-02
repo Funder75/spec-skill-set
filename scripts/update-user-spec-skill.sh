@@ -7,6 +7,8 @@
 # often load from those, not from ~/.cursor/skills) and Cloud Agent sync trees
 # under ~/.grok/agent-host-daemon/cursor_agent_stores/*/files/skills.
 # Destinations that already match source stay quiet; only real changes print.
+# Retired spec_* shortcut folders (the old underscore names) are removed from
+# each skills directory that this run updates.
 # A single stderr progress line shows Working... n/total while a TTY is attached.
 set -euo pipefail
 
@@ -31,7 +33,8 @@ Usage: update-user-spec-skill.sh [--host NAME]... [--skills-dir DIR]...
                Cannot be combined with --host or --skills-dir.
 
   Each skills directory receives spec/ and every sibling skills/spec-*/ peer
-  that has a SKILL.md.
+  that has a SKILL.md. Leftover spec_* folders from the old shortcut names
+  are removed from those same directories.
   The cursor host also updates every
   ~/Library/Application Support/Cursor/AgentStores/*/files/skills/spec
   that already exists (macOS Agent Store copies), and every
@@ -44,7 +47,8 @@ Usage: update-user-spec-skill.sh [--host NAME]... [--skills-dir DIR]...
   When stderr is a terminal, shows "Preparing..." then a rewriting
   "Working... n/total: name" line.
 
-  --yes        Delete destination-only files without prompting
+  --yes        Delete destination-only files and leftover spec_* folders
+               without prompting
   --dry-run    Show what would change; do not copy or delete
 EOF
 }
@@ -236,6 +240,25 @@ discover_cloud_spec_dests() {
   done < <(find "$stores_root" -type d -path '*/files/skills' 2>/dev/null | sort -u)
 }
 
+# Retired underscore shortcut folders left in a skills directory after the
+# rename to spec-*. Folder name is enough: these are no longer shipped.
+discover_retired_peers() {
+  local skills_dir="$1"
+  local dir base
+  if [ ! -d "$skills_dir" ]; then
+    return 0
+  fi
+  for dir in "$skills_dir"/spec_*/; do
+    [ -d "$dir" ] || continue
+    base="$(basename "$dir")"
+    case "$base" in
+      spec_*) ;;
+      *) continue ;;
+    esac
+    printf '%s\n' "$dir"
+  done | sort -u
+}
+
 # Discover sibling peer folders next to skills/spec (name = token; must have SKILL.md).
 discover_peers() {
   local skills_parent="$1"
@@ -405,6 +428,7 @@ JOB_DESTS=()
 JOB_NAMES=()
 # Skills directories to fill; each receives spec/ plus the peers.
 TARGET_DIRS=()
+RETIRED_DIRS=()
 CLOUD_INCLUDED=0
 
 add_job() {
@@ -466,6 +490,12 @@ else
       add_job "$SKILLS_PARENT/$peer" "$dir/$peer" "$peer"
     done
   done
+  for dir in "${TARGET_DIRS[@]}"; do
+    while IFS= read -r retired; do
+      [ -z "$retired" ] && continue
+      RETIRED_DIRS+=("$retired")
+    done < <(discover_retired_peers "$dir")
+  done
 fi
 
 TOTAL=${#JOB_DESTS[@]}
@@ -476,6 +506,42 @@ while [ "$i" -lt "$TOTAL" ]; do
   sync_one_dest "${JOB_SRCS[$i]}" "${JOB_DESTS[$i]}" "${JOB_NAMES[$i]}"
   i=$((i + 1))
 done
+
+if [ "${#RETIRED_DIRS[@]}" -gt 0 ]; then
+  RETIRED_COUNT=${#RETIRED_DIRS[@]}
+  CHANGED_COUNT=$((CHANGED_COUNT + RETIRED_COUNT))
+  progress_clear
+  echo "Retired spec_* shortcut folders (old underscore names):"
+  for retired in "${RETIRED_DIRS[@]}"; do
+    echo "  $retired"
+  done
+  DELETE_RETIRED=0
+  if [ "$DRY_RUN" -eq 1 ] && [ "$YES" -eq 1 ]; then
+    DELETE_RETIRED=1
+  elif [ "$DRY_RUN" -eq 1 ]; then
+    echo "(dry-run) would ask before deleting these"
+  elif [ "$YES" -eq 1 ]; then
+    DELETE_RETIRED=1
+    echo "Deleting them (--yes)."
+  else
+    printf "Delete these %s retired folder(s)? [y/N] " "$RETIRED_COUNT"
+    read -r answer
+    case "$answer" in
+      y|Y|yes|YES) DELETE_RETIRED=1 ;;
+      *) echo "Leaving retired spec_* folders in place." ;;
+    esac
+  fi
+  if [ "$DRY_RUN" -eq 1 ]; then
+    if [ "$DELETE_RETIRED" -eq 1 ]; then
+      echo "(dry-run) would delete $RETIRED_COUNT retired folder(s)"
+    fi
+  elif [ "$DELETE_RETIRED" -eq 1 ]; then
+    for retired in "${RETIRED_DIRS[@]}"; do
+      rm -rf "$retired"
+    done
+  fi
+  echo
+fi
 progress_clear
 
 REVISION="unknown"

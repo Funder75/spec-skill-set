@@ -28,7 +28,7 @@ From a checkout of this repo:
 ./scripts/update-user-spec-skill.sh
 ```
 
-`cursor` is the default host. The script copies `skills/spec` and the `spec-*` peers into `~/.cursor/skills`. It also updates two other places when they already exist:
+`cursor` is the default host. The script copies `skills/spec` and the `spec-*` peers into `~/.cursor/skills`. It also removes leftover `spec_*` folders from the old shortcut names. It updates two other places when they already exist:
 
 - Agent Store copies under `~/Library/Application Support/Cursor/AgentStores/`
 - the Cloud Agent sync folder, `~/.grok/agent-host-daemon/cursor_agent_stores/*/files/skills/`

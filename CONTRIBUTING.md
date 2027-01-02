@@ -43,7 +43,7 @@ Install your checkout into the agent you use. This loads `/spec` and the `skills
 ./scripts/update-user-spec-skill.sh --host claude
 ```
 
-Replace `claude` with `cursor`, `antigravity`, or `agents`, or pass `--skills-dir` for any other directory. With no option, the host is `cursor`. Use `--dry-run` to preview and `--yes` to skip delete prompts. Start a new session afterward.
+Replace `claude` with `cursor`, `antigravity`, or `agents`, or pass `--skills-dir` for any other directory. With no option, the host is `cursor`. The script also removes leftover `spec_*` folders from the old shortcut names. Use `--dry-run` to preview and `--yes` to skip delete prompts. Start a new session afterward.
 
 In Cursor you can also load a local plugin copy. See [Cursor](docs/hosts/cursor.md) for that, for Cloud Agent sync, and for a smoke test of the GitHub install.
 

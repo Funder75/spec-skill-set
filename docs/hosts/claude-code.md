@@ -8,7 +8,7 @@ From a checkout of this repo:
 ./scripts/update-user-spec-skill.sh --host claude
 ```
 
-This copies `skills/spec` and the `spec-*` peers into `~/.claude/skills`, or into `$CLAUDE_CONFIG_DIR/skills` when that variable is set. Run it again to update.
+This copies `skills/spec` and the `spec-*` peers into `~/.claude/skills`, or into `$CLAUDE_CONFIG_DIR/skills` when that variable is set. It also removes leftover `spec_*` folders from the old shortcut names. Run it again to update.
 
 Claude Code normally picks up new skills in the running session. If `/spec` is not listed, run `/reload-skills` or start a new session.
 

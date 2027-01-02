@@ -263,6 +263,57 @@ expect_usage_error "--host with an explicit destination exits 2" --host claude "
 assert_eq "$(test -e "$HOME/nope" && echo yes || echo no)" "no" \
   "rejected combination copies nothing"
 
+# --- Case 10: leftover spec_* folders from the old shortcut names are removed ---
+make_peer "$HOME/.cursor/skills/spec_create" "spec_create"
+make_peer "$HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec_create" "spec_create"
+make_peer "$HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-with/files/skills/spec_promote" "spec_promote"
+make_peer "$HOME/.claude/skills/spec_audit" "spec_audit"
+RETIRED_DRY="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" 2>&1)" || true
+assert_contains "$RETIRED_DRY" "Retired spec_* shortcut folders (old underscore names):" \
+  "dry-run lists retired spec_* folders"
+assert_contains "$RETIRED_DRY" "$HOME/.cursor/skills/spec_create" \
+  "dry-run lists leftover ~/.cursor/skills/spec_create"
+assert_contains "$RETIRED_DRY" \
+  "$HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec_create" \
+  "dry-run lists leftover Agent Store spec_create"
+assert_contains "$RETIRED_DRY" \
+  "$HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-with/files/skills/spec_promote" \
+  "dry-run lists leftover Cloud Agent spec_promote"
+assert_not_contains "$RETIRED_DRY" "$HOME/.claude/skills/spec_audit" \
+  "default cursor host does not list Claude leftovers"
+assert_contains "$RETIRED_DRY" "(dry-run) would ask before deleting these" \
+  "dry-run without --yes asks before deleting retired folders"
+assert_eq "$(test -d "$HOME/.cursor/skills/spec_create" && echo yes || echo no)" "yes" \
+  "dry-run leaves retired folders in place"
+
+RETIRED_CLAUDE_DRY="$(bash "$SCRIPT" --dry-run --host claude "$FIXTURE/skills/spec" 2>&1)" || true
+assert_contains "$RETIRED_CLAUDE_DRY" "$HOME/.claude/skills/spec_audit" \
+  "--host claude lists leftover ~/.claude/skills/spec_audit"
+
+RETIRED_LIVE="$(bash "$SCRIPT" --yes "$FIXTURE/skills/spec" 2>&1)" || true
+assert_contains "$RETIRED_LIVE" "Deleting them (--yes)." \
+  "live sync deletes retired folders with --yes"
+assert_eq "$(test -e "$HOME/.cursor/skills/spec_create" && echo yes || echo no)" "no" \
+  "live sync removes ~/.cursor/skills/spec_create"
+assert_eq "$(test -e "$HOME/Library/Application Support/Cursor/AgentStores/store-with/files/skills/spec_create" && echo yes || echo no)" "no" \
+  "live sync removes Agent Store spec_create"
+assert_eq "$(test -e "$HOME/.grok/agent-host-daemon/cursor_agent_stores/cloud-with/files/skills/spec_promote" && echo yes || echo no)" "no" \
+  "live sync removes Cloud Agent spec_promote"
+assert_eq "$(test -f "$HOME/.cursor/skills/spec-promote/SKILL.md" && echo yes || echo no)" "yes" \
+  "live sync keeps current spec-promote beside removed leftovers"
+assert_eq "$(test -d "$HOME/.claude/skills/spec_audit" && echo yes || echo no)" "yes" \
+  "cursor host leaves Claude leftovers for --host claude"
+
+CLAUDE_CLEAN="$(bash "$SCRIPT" --yes --host claude "$FIXTURE/skills/spec" 2>&1)" || true
+assert_eq "$(test -e "$HOME/.claude/skills/spec_audit" && echo yes || echo no)" "no" \
+  "--host claude removes leftover spec_audit"
+assert_eq "$(test -f "$HOME/.claude/skills/spec-promote/SKILL.md" && echo yes || echo no)" "yes" \
+  "--host claude keeps current spec-promote"
+
+QUIET_AFTER_RETIRED="$(bash "$SCRIPT" --dry-run "$FIXTURE/skills/spec" 2>&1)" || true
+assert_not_contains "$QUIET_AFTER_RETIRED" "Retired spec_* shortcut folders" \
+  "dry-run is quiet once retired folders are gone"
+
 echo
 echo "Passed: $PASS  Failed: $FAIL"
 if [ "$FAIL" -ne 0 ]; then

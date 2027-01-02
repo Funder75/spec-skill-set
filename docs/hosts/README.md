@@ -18,7 +18,7 @@ Host names and tool names stay out of the stage files. The skill names a capabil
 
 ## Install the whole family
 
-Keep `spec/` and the `spec-*/` shortcuts side by side in one skills directory. Each shortcut reads `../spec/SKILL.md`, so one without `spec/` beside it does not work.
+Keep `spec/` and the `spec-*/` shortcuts side by side in one skills directory. Each shortcut reads `../spec/SKILL.md`, so one without `spec/` beside it does not work. The install script removes leftover `spec_*` folders from the old shortcut names.
 
 Install into **one** directory per agent. Some agents also read other agents' directories. Cursor, for example, may also load `~/.agents/skills` and `~/.claude/skills`. If you install for several agents on one machine, `/spec` may be listed more than once. The copies are identical when you update them together:
 
