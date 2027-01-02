@@ -14,7 +14,7 @@ Claude Code normally picks up new skills in the running session. If `/spec` is n
 
 ## Install on your claude.ai account (cloud and Cowork)
 
-Claude Code **cloud** sessions and Cowork do **not** read `~/.claude/skills` on your computer. They load skills you enable on your [claude.ai account](https://claude.ai/customize/skills) at session start. Updating the copy on this machine does not change cloud.
+Claude Code **cloud** sessions and Cowork do **not** read `~/.claude/skills` on your computer. They load the plugin you enable on your [claude.ai account](https://claude.ai/plugins) at session start. Updating the copy on this machine does not change cloud.
 
 From a checkout of this repo, build an upload bundle:
 
@@ -22,9 +22,9 @@ From a checkout of this repo, build an upload bundle:
 ./scripts/package-claude-account-skill.sh
 ```
 
-Upload `dist-claude-upload/spec.skill` on [Customize → Skills](https://claude.ai/customize/skills) (create or replace the `spec` skill and leave it enabled). Start a new cloud session when the upload finishes.
+The current Spec item on the account is a skill. A plugin zip cannot replace a skill. Open Spec, choose **Delete**, then on [Plugins](https://claude.ai/plugins) use **Add**, then **Upload plugin**, and choose `dist-claude-upload/spec-plugin.zip`. Leave Spec enabled. Start a new cloud session when the upload finishes. Later updates can use **Upload new version** on that plugin.
 
-Account uploads accept only standard skill frontmatter. The packager drops `disable-model-invocation` for you. The `spec-*` shortcut peers only work when installed as sibling folders on disk (`~/.claude/skills` or a project). In cloud, invoke **`/spec`** and the subcommands listed in the skill (for example `/spec create …`).
+Account uploads accept only standard skill frontmatter. The packager drops `disable-model-invocation` for you. The zip holds `/spec` and the short commands, including `/spec-create`. Those short names work in cloud and Cowork. Claude may also list a longer name such as `/spec:spec-create`.
 
 ## Install in a project
 
@@ -38,7 +38,7 @@ Commit the result in that project. When the same skill exists in both places, Cl
 
 ## Invoke
 
-Put the command at the start of the message: `/spec`, `/spec create …`, or a shortcut such as `/spec-create`. The skills set `disable-model-invocation: true`, so Claude does not start them on its own.
+Put the command at the start of the message: `/spec`, `/spec create …`, or a shortcut such as `/spec-create`. Local copies set `disable-model-invocation: true`, so Claude does not start them on its own. Packed account copies drop that field.
 
 ## Capabilities
 
@@ -46,7 +46,7 @@ Put the command at the start of the message: `/spec`, `/spec create …`, or a s
 | ---------- | -------------- |
 | Asking questions | AskUserQuestion |
 | Fresh agents to read, build and review | Subagents |
-| Cloud agent | Claude Code cloud session. Enable the skill on your claude.ai account, or commit it under the project’s `.claude/skills/` |
+| Cloud agent | Claude Code cloud session. Enable the account plugin, or commit the skill under the project’s `.claude/skills/` |
 
 There is no plugin marketplace entry for Claude Code yet.
 

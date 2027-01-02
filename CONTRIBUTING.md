@@ -33,6 +33,12 @@ When `scripts/update-user-spec-skill.sh` changes, run its tests:
 bash tests/update-user-spec-skill/run.sh
 ```
 
+When `scripts/package-claude-account-skill.sh` changes, run its tests:
+
+```bash
+bash tests/package-claude-account-skill/run.sh
+```
+
 When templates, file names, `SCHEMA_VERSION` or `UPDATE_CHANGES.md` change, also run `./scripts/check-schema-version.sh`.
 
 ### Try skill changes live (`/spec`)

@@ -22,6 +22,7 @@ When this PR changes `skills/spec/templates/` or the table of file names in `ski
 
 - [ ] Exercised the affected `/spec` stage or path (name the agent you used)
 - [ ] Ran `sh tests/run-fixtures.sh` when the checker or a template changed
+- [ ] Ran `bash tests/package-claude-account-skill/run.sh` when the packager changed
 - [ ] README / CONTRIBUTING updated if the change affects install or contrib flow
 - [ ] Ran `./scripts/check-schema-version.sh` when templates, file names, `SCHEMA_VERSION`, or `UPDATE_CHANGES.md` changed
 

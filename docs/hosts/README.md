@@ -5,14 +5,14 @@ A **host** is the coding agent that loads this skill. The workflow is the same o
 | Host | Guide | Skills directory | Tested |
 | ---- | ----- | ---------------- | ------ |
 | Cursor | [cursor.md](cursor.md) | Plugin, or `~/.cursor/skills` | Original host |
-| Claude Code | [claude-code.md](claude-code.md) | `~/.claude/skills` or `<project>/.claude/skills` | Partly, before version 4 of the folder format (2.1.358): steps 1 and 2 below, and building without subagents |
+| Claude Code | [claude-code.md](claude-code.md) | `~/.claude/skills`, `<project>/.claude/skills`, or the claude.ai account plugin | Partly, before version 4 of the folder format (2.1.358): steps 1 and 2 below, and building without subagents |
 | Google Antigravity | [antigravity.md](antigravity.md) | `~/.gemini/config/skills` or `<project>/.agents/skills` | Not yet; paths come from vendor docs |
 | Any other agent | [other.md](other.md) | `~/.agents/skills` or your agent's own directory | Not yet |
 
 ## What is portable and what is not
 
 - **Portable:** everything under `skills/`. That is the stages, templates, checklists, the checker, and the `spec-*` shortcuts. The same files are installed on every host.
-- **Host adapter:** `.cursor-plugin/`, the `--host` targets in `scripts/update-user-spec-skill.sh`, and the guides in this folder.
+- **Host adapter:** `.cursor-plugin/`, `.claude-plugin/`, the `--host` targets in `scripts/update-user-spec-skill.sh`, and the guides in this folder.
 
 Host names and tool names stay out of the stage files. The skill names a capability instead, and gives a fallback for a host that lacks it. The contract is in [`skills/spec/SKILL.md`](../../skills/spec/SKILL.md) › Host capabilities.
 

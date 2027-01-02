@@ -27,6 +27,7 @@ Run from the repo root, with the folder name for `<slug>`. When the work changes
 
 - `sh tests/run-fixtures.sh`: test the checker
 - `bash tests/update-user-spec-skill/run.sh`: test the install script
+- `bash tests/package-claude-account-skill/run.sh`: test the Claude account packager
 - `./scripts/check-schema-version.sh`: check the version of the folder format
 
 ### Complexity hotspots
@@ -55,4 +56,5 @@ Run from the repo root, with the folder name for `<slug>`. When the work changes
 | Update user skill | `./scripts/update-user-spec-skill.sh` | Copies `skills/spec` and the `skills/spec-*/` shortcuts into an agent's skills directory. `--host cursor\|claude\|antigravity\|agents` or `--skills-dir`; default `cursor`. See `docs/hosts/` |
 | Test the checker | `sh tests/run-fixtures.sh` | Runs in CI, once for each `awk` it finds |
 | Test the install script | `bash tests/update-user-spec-skill/run.sh` | Run when `scripts/update-user-spec-skill.sh` changes. Not in CI |
+| Test the Claude packager | `bash tests/package-claude-account-skill/run.sh` | Run when `scripts/package-claude-account-skill.sh` changes. Not in CI |
 | Check schema version (maintainers) | `./scripts/check-schema-version.sh` | The version may match `main` or be one higher. Needed when templates or file names change. Runs in CI for this repo only |

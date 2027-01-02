@@ -19,7 +19,7 @@ You should get an acknowledgement within a few days. If the report is accepted, 
 
 In scope for this repository:
 
-- The skill content under `skills/`, and the agent adapters (`.cursor-plugin/`, `docs/hosts/`)
+- The skill content under `skills/`, and the agent adapters (`.cursor-plugin/`, `.claude-plugin/`, `docs/hosts/`)
 - Scripts in this repo that run on a contributor or maintainer machine
 - Supply-chain concerns in published plugin metadata (for example misleading install instructions that could lead users to a malicious fork)
 

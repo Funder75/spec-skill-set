@@ -22,7 +22,7 @@ git clone https://github.com/Funder75/spec-skill-set
 cd spec-skill-set
 ```
 
-To share the skill with a team, or to use it in a cloud session, install it into a project instead. `--skills-dir` takes any skills directory:
+To share the skill with a team, install it into a project. A personal Claude cloud session uses the account plugin in the [Claude Code](docs/hosts/claude-code.md) guide. `--skills-dir` takes any skills directory:
 
 ```bash
 ./scripts/update-user-spec-skill.sh --skills-dir /path/to/project/.claude/skills
@@ -46,6 +46,7 @@ See [`docs/hosts/`](docs/hosts/README.md) for what each agent has, a smoke test,
 
 - **Script installs:** pull this repo and run the same command again.
 - **Cursor plugin:** GitHub installs can stay pinned to the first commit. See [Cursor](docs/hosts/cursor.md#update-the-plugin) for the workaround.
+- **Claude account plugin:** after a repo change, rebuild `spec-plugin.zip` and upload it again to refresh cloud sessions.
 
 ## How to use
 
@@ -152,7 +153,7 @@ Optional. The repo is the original, and Linear shows a copy: an issue per spec, 
 - **`/spec linear sync`** creates missing issues and repairs links. It asks once what the description in Linear should say: a short summary, the full text, your own words, or no change.
 - **Epics** become a Linear project or an issue, as you choose. Their specs go under it.
 - **Edit the markdown, not Linear.** Text in Linear is never copied back.
-- **Cloud agents.** To have one build a phase, assign its sub-issue yourself and mention `/spec implement`. Install the skill in the repo first, because a cloud machine does not have your personal skills. The sub-issue only points to the plan in the repo, so editing it does not change the work. Linear often needs a separate sign-in there. If it has none, run `/spec linear sync` from your own machine afterwards.
+- **Cloud agents.** To have one build a phase, assign its sub-issue yourself and mention `/spec implement`. A Claude cloud session can load the account plugin. Other cloud machines still need the skill in the repo. The sub-issue only points to the plan in the repo, so editing it does not change the work. Linear often needs a separate sign-in there. If it has none, run `/spec linear sync` from your own machine afterwards.
 
 ## Contribute
 
