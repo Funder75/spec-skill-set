@@ -26,6 +26,63 @@ Rough positioning (name-agnostic):
 2. **Arqis Spec** — Clean opaque coin; /q/ gives distinctiveness vs Arch*. Spoken is OK if you commit to “AR-kiss” or “AR-kwis” and stick to it. Metaphor is thinner (structure via Arch echo only). Ownability looks freer than Arqen/Arxen. Risk: spelling → pronunciation drift.
 3. **Arken Spec** — Sayable, brand-y, soft Arch echo. Spoken test passes. Risk: Tolkien Arkenstone gravity; also generic fantasy-product vibes. Worth a deep-check only if you want more English-feeling than Arqis.
 4. **Arka Spec** — Short and sayable, but the coin is thin: Arka is a real name/word in several languages. Feels less “ours” than Arcrite/Arqis. Borderline — mutate further or drop.
+
+These coins predate the January 2027 round below, which has a newer brief.
+
+---
+
+## Latest round: writing-first direction (January 2027)
+
+**In short:** No name chosen. The brief moved from "harness for AI agents" to "writing clear specs and steering them". Spec Director is the strongest candidate so far, but it is not felt to be perfect.
+
+### Brief for this round
+
+- **Focus.** Writing specifications, steering them, and keeping them clear and concise. Do not target AI agents in the name.
+- **Length.** A longer or multi-word name is fine. The abbreviation and skill name come after the name is chosen.
+- **Ring.** The name needs a ring to it. A correct idea that sounds flat is not enough.
+- **Spec in the name.** The last request was for names that all contain "spec".
+- **Inspiration words.** regulator, nutshell, concise, pithy, succinct, incisive, conical, hone, whetstone.
+
+This brief is newer than the positioning under **What we are naming** and the coins under **In play**. Where they differ, start from this one.
+
+### Reactions so far
+
+| Name | Idea | Outcome |
+| ---- | ---- | ------- |
+| **Spec Director** | You direct; the spec carries it out | Liked most; not perfect |
+| **Spec Tailor** | Spec cut to fit, nothing extra | Considered; two close lookalikes |
+| **Nib** | Pen tip: broad idea to fine line | Liked; too crowded |
+| **Step by Spec** | Guided stages, led by the spec | Right idea, no ring |
+| **Sharp Nib** | Incisive pen | Rejected: sounds like C# and F# |
+| **Whetstone** | Hones a rough idea | Asked for; too crowded |
+
+- **Spec Director, for:** it says "spec" and "steering", and it needs no explanation. No product with that name was found.
+- **Spec Director, against:** it can sound like a job title, and clear and concise is left to the tagline.
+- **Spec Tailor, for:** it is warmer, and it says concise. Measure, pattern, cut, fitting, finish map onto our stages.
+- **Spec Tailor, against:** it is weak on steering, because the tailor does the work.
+
+### Suggested, no reaction yet
+
+- **Up to Spec.** Everyday phrase for "meets the standard". It says quality more than steering.
+- **Stage Directions.** Short written lines that steer a performance, and our workflow runs in stages. It lacks "spec".
+- **Spec Direction.** Like "art direction": a craft, not a job title.
+- **Spec-in-Chief.** From "editor-in-chief". Playful.
+- **Spec & Span.** From "spick and span": clean and tidy, from idea to done.
+- **Nibmeister.** The expert who grinds a pen nib to suit its writer.
+- **Nib & Tuck.** From "nip and tuck": small, precise trims.
+- **Also raised.** Short Sharp Spec, Cut to Spec, To the Letter, Spell It Out, Plain Spec, Spec Producer, Bespec, Circumspec.
+
+### What we learned
+
+- **Ring comes from a beat or an image.** A repeatable phrase or one sharp picture works better than an accurate description.
+- **Short everyday words are mostly gone.** AI coding tools have taken many of them.
+- **Judge collisions by weight.** A known, similar product should block a name. An unused hobby project need not.
+- **Steering is the hard part.** Most names that say concise do not say who is in charge.
+
+### Limits of the checks
+
+Candidates were checked to different depths on npm, PyPI, GitHub, and web search. Domains were not checked. Trademarks got one web search, for Nib only. "Free" here means "nothing found", not cleared for use.
+
 ---
 
 ## Criteria (draft)
@@ -105,6 +162,19 @@ Update this table when re-checking. “Taken” means hard collision in our cate
 | Hone / Steward / Marshal | Burned nearby | Existing agent skills / tools |
 | Coldread as brand | Avoid | Keep cold-reader as a *feature*; cold-read-spec skill already exists |
 | Kerf / Datum-as-CAD | Avoid | CAD products; wrong collision class if we stay metaphor-only |
+| Nib | Crowded | waagbo/nib: spec and implement skills; several coding agents; mynib.dev (PRD writer); npm and PyPI taken |
+| Fine Nib | Avoid | Plugin name used by waagbo/nib |
+| Whetstone | Crowded | calebini/whetstone: spec sharpening; iliaal/whetstone: agent plugin; npm and PyPI taken |
+| Spec Tailor | Burned nearby | leonardopordeus/tailor-spec: near-identical skill; AmanKtyr/Tailor: spec-driven framework. Both tiny |
+| Spec Director | Nothing found | Nearest is Intertek SpecDIRECT, a building-products database |
+| Up to Spec | Nothing found | Checked on npm, PyPI, GitHub, and web |
+| Stage Directions | Nothing found | No spec or coding tool by this name |
+| Nibmeister / Nib & Tuck | Nothing found | Nibmeister is a real fountain-pen term |
+| True to Spec | Burned nearby | Used as a slogan by two agent tools |
+| Showrunner | Burned nearby | Coding-agent session tool and a Claude Code skill |
+| Spec Maestro / Spec Conductor | Burned nearby | Tiagofv/spec-maestro; several Conductor spec workflows |
+| Clearspec / Specwright / Throughline | Burned nearby | Existing AI coding or requirements tools |
+| Plain Spec | Minor | Small PlainSpec standard on GitHub |
 
 ---
 
