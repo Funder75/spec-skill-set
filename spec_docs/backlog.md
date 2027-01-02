@@ -8,6 +8,7 @@ Delete an item when you create its spec, or when it is done or dropped.
 - Better collaboration tools
 - Check if a linear synced plan is updated if the phases are started from cursor ide / cursor cloud agents
 - Spec ids from epic should be named Spec* ([name of spec]) instead of just S*
+- follow-ups from specs should be in a seperate sub section instead of just mixed in the same list as the rest. Then we can also have the "from spec_docs/ddd.md" only at the top of the foloow-up section
 
 ## Bigger work
 
